@@ -55,6 +55,12 @@ export const subscribeToMailerLite = createServerFn({ method: "POST" })
     const body: Record<string, unknown> = {
       email: data.email,
       fields: { name: data.firstName },
+      // Une personne qui s'était désinscrite et qui remplit à nouveau un
+      // formulaire demande explicitement à se réinscrire. Sans ce paramètre,
+      // MailerLite refuse l'appel (422 « This subscriber is unsubscribed and
+      // cannot be imported ») et la personne ne reçoit jamais son guide.
+      // Doc : https://developers.mailerlite.com/docs/subscribers (resubscribe).
+      resubscribe: true,
     };
     // Si le groupe est mappé, on l'ajoute → déclenche l'automation MailerLite.
     if (groupId) body.groups = [groupId];
