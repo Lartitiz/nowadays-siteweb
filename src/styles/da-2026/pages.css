@@ -1209,6 +1209,25 @@
   }
 }
 
+/* Aperçus de pages d'un guide, côte à côte ; empilés sur téléphone. */
+.da26:where(.interieur) .pages-guide {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 1.6vw, 28px);
+  margin-top: clamp(32px, 4vw, 72px);
+}
+.da26:where(.interieur) .pages-guide img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  border-radius: 12px;
+}
+@media (max-width: 760px) {
+  .da26:where(.interieur) .pages-guide {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* === Guides gratuits ====================================================== */
 .da26:where(.interieur) .recevoir {
   max-width: 980px;
@@ -1315,6 +1334,7 @@
 .da26:where(.interieur) .huit li {
   display: grid;
   grid-template-columns: 1.6em 1fr;
+  grid-template-rows: auto 1fr;
   gap: 0 18px;
   padding: clamp(18px, 1.7vw, 32px) 0;
   border-top: 1px solid var(--filet);
