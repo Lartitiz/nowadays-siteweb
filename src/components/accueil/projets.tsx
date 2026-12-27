@@ -6,14 +6,28 @@ import type { ReactNode } from "react";
  * - `etude` : la page d'étude de cas ; sans elle, la vignette ouvre une fiche.
  * - `cadrage` : object-position (ou object-contain) quand le centre ne va pas.
  * - `fiche` : le texte de la fiche ; sans lui, elle montre la photo seule.
- * - `image` absente : la photo manquait dans l'archive de la maquette (planches
- *   culture.webp et mode.webp). La vignette affiche alors le nom du projet.
- *   Déposer la photo dans public/da-2026/accueil/ et renseigner `image` suffit.
+ * - `image` : un fichier de public/da-2026/accueil/, ou une zone découpée dans
+ *   une planche qui réunit plusieurs projets (culture.webp, mode.webp).
  */
+type Extrait = { planche: string; width: number; height: number; viewBox: string };
+
+const culture = (viewBox: string): Extrait => ({
+  planche: "culture.webp",
+  width: 2016,
+  height: 834,
+  viewBox,
+});
+const mode = (viewBox: string): Extrait => ({
+  planche: "mode.webp",
+  width: 2048,
+  height: 603,
+  viewBox,
+});
+
 export type Projet = {
   nom: string;
   info: string;
-  image?: string;
+  image: string | Extrait;
   cadrage?: string;
   entier?: boolean;
   fiche?: ReactNode;
@@ -47,8 +61,8 @@ export const PROJETS: Projet[] = [
     cadrage: "70% 50%",
     etude: "/etudes/ensad",
   },
-  { nom: "Olympe4000", info: "DJ" },
-  { nom: "Yes We Camp", info: "Lieux culturels et solidaires" },
+  { nom: "Olympe4000", info: "DJ", image: culture("1183 179 347 466") },
+  { nom: "Yes We Camp", info: "Lieux culturels et solidaires", image: culture("1566 179 346 466") },
   { nom: "Sophie Brillouet", info: "Sculpture de coquillages", image: "zsophie.jpeg" },
   {
     nom: "Péline",
@@ -120,11 +134,9 @@ export const PROJETS: Projet[] = [
   },
   { nom: "Okahina Wave", info: "Surf", image: "zwave.jpeg", etude: "/etudes/okahina-wave" },
   { nom: "Inti Personal Shopper", info: "Conseil en style", image: "inti-personal-shopper.jpeg" },
-  { nom: "Amey", info: "Enceintes acoustiques" },
+  { nom: "Amey", info: "Enceintes acoustiques", image: culture("39 179 347 466") },
   { nom: "We Slow", info: "Tourisme durable", image: "zweslow.jpeg", entier: true },
-  // Absente de l'archive elle aussi : c'est la photo déjà en ligne dans les
-  // études de cas « créatrices éthiques ».
-  { nom: "File ton cuir", info: "Sculpture sur cuir", image: "file-ton-cuir.webp" },
+  { nom: "File ton cuir", info: "Sculpture sur cuir", image: mode("1639 41 368 446") },
   { nom: "Hopla Studio", info: "Design culinaire", image: "zhopla.jpeg", entier: true },
   {
     nom: "L’école des femmes de Massoba",
@@ -154,8 +166,12 @@ export const PROJETS: Projet[] = [
       "Comment expliquer qu’on peut aussi louer, faire réparer ou acheter d’occasion ? On a construit une campagne autour de ces usages.",
     ),
   },
-  { nom: "Maison Mourcel", info: "Mode upcyclée" },
-  { nom: "Collectif P2Z", info: "Festivals pluridisciplinaires" },
+  { nom: "Maison Mourcel", info: "Mode upcyclée", image: mode("25 41 369 446") },
+  {
+    nom: "Collectif P2Z",
+    info: "Festivals pluridisciplinaires",
+    image: culture("422 179 346 465"),
+  },
   {
     nom: "Boom Boom Dance",
     info: "Danse avec bébé",
