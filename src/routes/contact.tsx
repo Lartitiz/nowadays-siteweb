@@ -368,7 +368,7 @@ function ContactPage() {
               },
               {
                 q: "Donnez-vous une fourchette tarifaire ?",
-                a: `Oui. Ta Binôme, c'est ${BINOME_PRICING.monthlyTtc} par mois pendant six mois (${BINOME_PRICING.monthlyHt} par mois), soit ${BINOME_PRICING.totalTtc} au total, en paiement étalé, pas un abonnement. Pour les structures, Ton Agency de Com' démarre à 1 250 € HT (1 500 € TTC), en budget de mission fixé avant de commencer. On ajuste ensemble au premier appel.`,
+                a: `Oui. Ta Binôme, c'est ${BINOME_PRICING.monthlyTtc} par mois pendant six mois (${BINOME_PRICING.monthlyHt} par mois), soit ${BINOME_PRICING.totalTtc} au total, en paiement étalé, pas un abonnement. Pour les structures, Ton Agency de Com' démarre à 2 500 € HT (3 000 € TTC), en budget de mission fixé avant de commencer. On ajuste ensemble au premier appel.`,
               },
             ].map((f) => (
               <div key={f.q} className="border-b border-rose-pale pb-6">

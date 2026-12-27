@@ -128,9 +128,9 @@ const QUESTIONS = [
       "Une programmatrice, une fondation, le public de votre prochain spectacle. Selon la réponse, je ne prépare ni les mêmes mots ni le même calendrier.",
   },
   {
-    question: "Qu’avez-vous déjà prévu de financer\u00a0?",
+    question: "Quel budget pouvez-vous y consacrer\u00a0?",
     raison:
-      "Je sépare ce dont vous avez besoin pour vous lancer de ce qui peut attendre la prochaine subvention.",
+      "Une fourchette me suffit. Je vous dis ce qu’on peut faire avec, par quoi je commencerais et ce qui peut attendre.",
   },
   {
     question: "Qu’est-ce que vous tenez à garder\u00a0?",
@@ -174,14 +174,14 @@ export function Budget() {
         <div className="montant">
           <p>
             <small>À partir de</small>
-            <strong>1&nbsp;250&nbsp;€&nbsp;HT</strong>
-            <small>1&nbsp;500&nbsp;€&nbsp;TTC, pour toute la mission</small>
+            <strong>2&nbsp;500&nbsp;€&nbsp;HT</strong>
+            <small>3&nbsp;000&nbsp;€&nbsp;TTC, pour toute la mission</small>
           </p>
         </div>
         <div className="details">
           <p>
             Le montant dépend de ce que vous me confiez. Une campagne courte démarre à
-            1&nbsp;250&nbsp;€&nbsp;HT, une mission de grande ampleur peut aller jusqu’à
+            2&nbsp;500&nbsp;€&nbsp;HT, une mission de grande ampleur peut aller jusqu’à
             20&nbsp;000&nbsp;€&nbsp;HT.
           </p>
           <p>
@@ -215,6 +215,14 @@ const PROJETS = [
     vers: "/etudes/ensad",
   },
   {
+    nom: "Decathlon × Quechua",
+    photo: "/da-2026/accueil/zdecathlon.jpeg",
+    taille: [1000, 667],
+    alt: "Deux personnes en sandales de randonnée sur un sentier de terre",
+    quoi: "Une campagne pour expliquer qu’on peut aussi louer, faire réparer ou acheter d’occasion.",
+    vers: "/etudes-de-cas-pro",
+  },
+  {
     nom: "Okahina Wave",
     photo: "/da-2026/accueil/zwave.jpeg",
     taille: [768, 432],
@@ -230,7 +238,7 @@ export function Projets() {
     <section className="wrap projets" aria-labelledby="projets-confies">
       <div className="tete">
         <h2 id="projets-confies">
-          Ce qu’on m’a confié, <em>et ce que ça a donné.</em>
+          Des campagnes <em>qu’on m’a confiées.</em>
         </h2>
       </div>
       <ul>
@@ -247,8 +255,12 @@ export function Projets() {
               <div>
                 <h3>{p.nom}</h3>
                 <p>{p.quoi}</p>
-                <p className="bilan">{p.bilan}</p>
-                <span className="lien">Lire l’étude de cas</span>
+                {"bilan" in p && <p className="bilan">{p.bilan}</p>}
+                <span className="lien">
+                  {p.vers === "/etudes-de-cas-pro"
+                    ? "Voir tous les projets"
+                    : "Lire l’étude de cas"}
+                </span>
               </div>
             </Link>
           </li>
@@ -326,8 +338,8 @@ export function Accord() {
         <h3>On va bien s’entendre si…</h3>
         <ul>
           <li>
-            Vous portez un projet culturel, associatif ou coopératif, et vous avez une mission à
-            confier.
+            Vous avez une mission à confier, que vous soyez une petite association ou une grande
+            maison, et votre projet a une utilité pour les autres.
           </li>
           <li>Vous avez un budget, et une personne qui peut décider.</li>
           <li>Vous voulez que ce soit fait, au lieu de recevoir une liste de conseils.</li>
@@ -366,6 +378,10 @@ const FAQ: { q: string; r: ReactNode }[] = [
   {
     q: "Comment on garde la main sur ce qui sort\u00a0?",
     r: "Vous validez les grandes lignes, c’est-à-dire la stratégie, les messages et les moments clés. Rien ne sort sans votre accord, et vous n’avez pas quinze allers-retours à faire.",
+  },
+  {
+    q: "On a déjà une équipe de communication. Vous travaillez avec elle\u00a0?",
+    r: "Oui. Vous me confiez une campagne ou un canal précis, et votre équipe garde le reste. Le devis dit qui écrit, qui relit et qui publie.",
   },
   {
     q: "Qui fait le travail, concrètement\u00a0?",

@@ -3,6 +3,7 @@ import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { Ouverture } from "@/components/deleguer/Ouverture";
 import { Listes } from "@/components/deleguer/Listes";
 import { Devis } from "@/components/deleguer/Devis";
+import { Realisations } from "@/components/deleguer/Realisations";
 import {
   Accord,
   Budget,
@@ -19,9 +20,9 @@ import socle from "../styles/da-2026/socle.css?url";
 import chute from "../styles/da-2026/chute.css?url";
 import deleguer from "../styles/da-2026/deleguer.css?url";
 
-const TITRE = "Déléguer sa communication | Culture, associations, coopératives | Nowadays";
+const TITRE = "Déléguer sa communication | Associations, culture, entreprises | Nowadays";
 const DESCRIPTION =
-  "Je prends en charge la communication des structures culturelles, des associations et des coopératives. Budget global de mission, échelonnable, à partir de 1 250 € HT.";
+  "Je prends en charge la communication des associations, des institutions culturelles et des entreprises. Budget global de mission, échelonnable, à partir de 2 500 € HT.";
 
 export const Route = createFileRoute("/cooperative-asso")({
   head: () => ({
@@ -49,6 +50,7 @@ function Deleguer() {
         <References />
         <Listes />
         <Missions />
+        <Realisations />
         <Questions />
         <Devis />
         <Budget />

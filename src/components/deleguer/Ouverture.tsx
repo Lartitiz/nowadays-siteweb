@@ -28,10 +28,10 @@ export function Ouverture() {
           </em>
         </h1>
         <p className="promesse">
-          Une communication pro, réactive et stylée pour les structures qui ont mieux à faire que de
-          galérer sur Instagram.{" "}
+          Une communication pro, réactive et stylée pour les associations, les institutions et les
+          entreprises qui ont mieux à faire que de galérer sur Instagram.{" "}
           <span>
-            À&nbsp;partir de 1&nbsp;250&nbsp;€&nbsp;HT (1&nbsp;500&nbsp;€&nbsp;TTC) la mission.
+            À&nbsp;partir de 2&nbsp;500&nbsp;€&nbsp;HT (3&nbsp;000&nbsp;€&nbsp;TTC) la mission.
           </span>
         </p>
         <a className="pill solid" href={CALENDLY_AGENCY_URL} target="_blank" rel="noopener">

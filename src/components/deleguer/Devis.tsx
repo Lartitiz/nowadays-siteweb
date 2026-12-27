@@ -1,11 +1,6 @@
 import { useState } from "react";
 
-const LECTEURS = [
-  "Toute l’équipe",
-  "La direction",
-  "La trésorerie",
-  "La personne qui fait la com’",
-];
+const LECTEURS = ["Toute l’équipe", "La direction", "Les finances", "La personne qui fait la com’"];
 
 // pour : les lecteurs (rang dans LECTEURS) qui cherchent cette ligne en premier.
 const LIGNES = [
@@ -16,7 +11,7 @@ const LIGNES = [
   },
   {
     titre: "Les priorités",
-    texte: "Ce qui est indispensable au lancement, et ce qui peut attendre un financement.",
+    texte: "Ce que je ferais en premier, et ce qui peut attendre.",
     pour: [1, 2],
   },
   {
@@ -53,9 +48,9 @@ export function Devis() {
             Un devis que vous pouvez <em>faire circuler.</em>
           </h2>
           <p>
-            Dans une association ou une coopérative, on décide rarement seul·e. J’écris une
-            proposition que vos collègues peuvent lire sans avoir participé à notre appel, et sans
-            vous demander la traduction.
+            Entre la direction, le conseil d’administration et les finances, on décide rarement
+            seul·e. J’écris une proposition que vos collègues peuvent lire sans avoir participé à
+            notre appel, et sans vous demander la traduction.
           </p>
           <div className="lecteurs" role="group" aria-label="Qui lit le devis ?">
             <p>Qui le lit&nbsp;?</p>
