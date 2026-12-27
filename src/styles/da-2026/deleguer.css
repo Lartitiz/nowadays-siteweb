@@ -270,7 +270,27 @@
 #deleguer .missions summary span {
   display: block;
 }
-#deleguer .bascule,
+#deleguer .missions .bascule {
+  width: fit-content;
+  margin-top: 0.9em;
+  padding: 0.55em 1em;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 1rem;
+  line-height: 1.1;
+  transition:
+    background 0.22s,
+    color 0.22s;
+}
+#deleguer .missions summary:hover .bascule {
+  border-color: var(--blanc);
+  background: var(--blanc);
+  color: var(--prune);
+}
+#deleguer .deja {
+  padding: clamp(6px, 0.6vw, 12px) var(--x) clamp(16px, 1.4vw, 28px);
+  font: italic 400 clamp(26px, 2vw, 40px) / 1.1 var(--titre);
+}
 #deleguer .exemples .action {
   margin-top: 0.5em;
   text-decoration: underline;
@@ -297,10 +317,10 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(16px, 1.8vw, 36px);
-  padding: clamp(10px, 1vw, 20px) var(--x) clamp(40px, 4vw, 80px);
+  padding: 0 var(--x) clamp(40px, 4vw, 80px);
 }
 #deleguer .exemples.deux {
-  grid-template-columns: 1.5fr 1fr;
+  grid-template-columns: 1fr 1fr;
 }
 #deleguer .exemples li {
   min-width: 0;
@@ -414,62 +434,6 @@
   }
 }
 
-/* Le plan d'exemple : tout est en em, pour servir en vignette et en grand. */
-#deleguer .calendrier {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 1.6em 1.8em;
-  background: var(--blanc);
-  color: var(--prune);
-  font-size: clamp(9px, 0.95vw, 18px);
-}
-#deleguer .calendrier > span {
-  display: grid;
-  grid-template-columns: 7.4em 1fr;
-  align-items: center;
-  padding: 0.42em 0;
-  border-top: 1px solid var(--filet);
-}
-#deleguer .calendrier > span:first-child {
-  border: 0;
-}
-#deleguer .piste {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 0.35em;
-}
-#deleguer .piste i {
-  overflow: hidden;
-  padding: 0.75em 0.7em;
-  border-radius: 0.5em;
-  background: var(--teinte, none);
-  color: inherit;
-  font-style: normal;
-  line-height: 1.15;
-}
-#deleguer .calendrier .mois i {
-  padding: 0 0 0.2em;
-  font: 400 1.35em/1.1 var(--titre);
-}
-#deleguer .calendrier > span:nth-child(2) {
-  --teinte: var(--rose);
-}
-#deleguer .calendrier > span:nth-child(3) {
-  --teinte: var(--jaune);
-}
-#deleguer .calendrier > span:nth-child(4) {
-  --teinte: var(--lilas);
-}
-#deleguer .calendrier > span:nth-child(5) {
-  --teinte: var(--beurre);
-}
-#deleguer .vue .calendrier {
-  width: min(960px, 86vw);
-  height: auto;
-  border-radius: 0;
-  font-size: clamp(9px, 2.1vw, 17px);
-}
 #deleguer .apart {
   margin-inline: var(--x);
   padding-top: 22px;
@@ -534,78 +498,81 @@
   background: var(--jaune);
 }
 
-/* --- Le déroulé d'une mission --------------------------------------------- */
-#deleguer .deroule {
+/* --- Une phrase réécrite --------------------------------------------------- */
+#deleguer .phrases {
   padding-block: var(--space);
 }
-#deleguer .situations {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px clamp(22px, 3vw, 60px);
-  margin-top: clamp(32px, 3.4vw, 64px);
-}
-#deleguer .situations button {
-  min-height: 48px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: 400 clamp(30px, 2.9vw, 60px) / 1.1 var(--titre);
-  letter-spacing: -0.017em;
-  text-align: left;
-  text-decoration: underline transparent 1px;
-  text-underline-offset: 0.16em;
-  transition: text-decoration-color 0.22s;
-}
-#deleguer .situations button:hover,
-#deleguer .situations button[aria-pressed="true"] {
-  text-decoration-color: currentColor;
-}
-#deleguer .situations button[aria-pressed="true"] {
-  font-style: italic;
-}
-#deleguer .temps {
-  --teinte: var(--jaune);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-block: clamp(22px, 2.2vw, 44px) clamp(32px, 3vw, 56px);
-}
-#deleguer .temps.dons {
-  --teinte: var(--lilas);
-}
-#deleguer .temps.lancement {
-  --teinte: var(--rose);
-}
-#deleguer .temps li {
+#deleguer .essai {
   display: flex;
   flex-direction: column;
-  border-radius: 14px;
-  background: var(--teinte);
-  transition: background 0.5s;
+  gap: clamp(28px, 3vw, 56px);
+  align-items: flex-start;
+  margin-block: clamp(36px, 4vw, 72px) clamp(28px, 2.6vw, 48px);
+  padding: clamp(26px, 4vw, 80px);
+  border-radius: 16px;
+  background: var(--rose);
 }
-#deleguer .temps li > div {
-  flex: 1;
-  padding: clamp(20px, 1.8vw, 36px);
+#deleguer .pile {
+  display: grid;
+  width: 100%;
 }
-#deleguer .temps h3 {
-  margin-bottom: 0.7em;
-  font-size: clamp(30px, 2.5vw, 52px);
+#deleguer .pile > div {
+  grid-area: 1 / 1;
+  visibility: hidden;
 }
-#deleguer .temps .besoin {
-  margin: 0 8px 8px;
-  padding: clamp(14px, 1.2vw, 26px);
-  border-radius: 8px;
-  background: var(--blanc);
+#deleguer .pile > .active {
+  visibility: visible;
 }
-#deleguer .temps small {
-  display: block;
-  margin-bottom: 0.25em;
-  font: italic 400 max(24px, 1.3em) / 1.1 var(--titre);
+#deleguer .ou {
+  font: italic 400 clamp(26px, 1.9vw, 38px) / 1.1 var(--titre);
 }
-@media (min-width: 1051px) {
-  #deleguer .temps .besoin {
-    min-height: 6.6em;
+#deleguer .avant {
+  margin-top: 1.2em;
+  font-size: clamp(18px, 1.6vw, 30px);
+  line-height: 1.35;
+}
+#deleguer .avant del {
+  background: linear-gradient(currentColor, currentColor) 0 54% / 100% 2px no-repeat;
+  text-decoration: none;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+#deleguer .apres {
+  max-width: 17em;
+  margin-top: 0.3em;
+  font: 400 clamp(40px, 5.2vw, 110px) / 1.02 var(--titre);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+#deleguer .apres ins {
+  text-decoration: none;
+}
+#deleguer .pourquoi {
+  margin-top: 1.4em;
+}
+#deleguer .attend .active :is(.apres, .pourquoi) {
+  opacity: 0;
+}
+#deleguer .attend .active del {
+  background-size: 0 2px;
+}
+#deleguer .joue .active del {
+  animation: deleguer-raye 0.6s 0.15s ease-out backwards;
+}
+#deleguer .joue .active :is(.apres span, .pourquoi) {
+  animation: deleguer-ecrit 0.4s ease-out backwards;
+}
+#deleguer .joue .pile .active .pourquoi {
+  animation-delay: 1.9s;
+}
+@keyframes deleguer-raye {
+  from {
+    background-size: 0 2px;
+  }
+}
+@keyframes deleguer-ecrit {
+  from {
+    opacity: 0;
   }
 }
 
@@ -949,9 +916,6 @@
   #deleguer .devis > .wrap {
     grid-template-columns: 1fr;
   }
-  #deleguer .temps {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 @media (min-width: 641px) and (max-width: 1050px) {
   #deleguer .ouverture h1 {
@@ -973,25 +937,6 @@
   #deleguer .exemples.deux {
     grid-template-columns: 1fr;
     gap: 34px;
-  }
-  /* Le nom du canal passe au-dessus de sa ligne : le plan reste lisible. */
-  #deleguer .missions .calendrier {
-    height: auto;
-    padding: 1.2em 1em;
-    font-size: 12px;
-  }
-  #deleguer .calendrier > span {
-    grid-template-columns: 1fr;
-    gap: 0.3em;
-  }
-  #deleguer .calendrier .piste:not(.mois) i {
-    padding-inline: 0.5em;
-  }
-  #deleguer .calendrier .mois i {
-    font-size: 1.2em;
-  }
-  #deleguer .temps {
-    grid-template-columns: 1fr;
   }
   #deleguer .missions summary {
     gap: 10px;

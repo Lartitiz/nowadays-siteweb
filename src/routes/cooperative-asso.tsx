@@ -3,8 +3,8 @@ import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { Ouverture } from "@/components/deleguer/Ouverture";
 import { Listes } from "@/components/deleguer/Listes";
 import { Devis } from "@/components/deleguer/Devis";
-import { Deroule } from "@/components/deleguer/Deroule";
 import { Missions } from "@/components/deleguer/Missions";
+import { Phrases } from "@/components/deleguer/Phrases";
 import {
   Accord,
   Budget,
@@ -49,7 +49,7 @@ function Deleguer() {
         <References />
         <Listes />
         <Missions />
-        <Deroule />
+        <Phrases />
         <Devis />
         <Budget />
         <Projets />

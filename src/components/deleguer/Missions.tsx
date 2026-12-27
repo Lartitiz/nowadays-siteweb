@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { MOIS, PLAN } from "@/components/accueil/plan";
 
 type Page = { src: string; alt: string; taille: [number, number] };
-/** Ce qui s'ouvre dans la fenêtre : des pages à tourner, ou un seul contenu. */
-type Fenetre = { titre: string; pages: Page[] } | { titre: string; contenu: ReactNode };
+/** Ce qui s'ouvre dans la fenêtre : des pages à tourner. */
+type Fenetre = { titre: string; pages: Page[] };
 type Exemple = {
   nom: string;
   qui: string;
@@ -97,34 +96,6 @@ function Pages({ pages }: { pages: Page[] }) {
   );
 }
 
-/** Le plan de com' de l'accueil, en petit dans la bande et en grand une fois ouvert. */
-function Calendrier() {
-  return (
-    <span className="visuel calendrier">
-      <span aria-hidden="true">
-        <span />
-        <span className="piste mois">
-          {MOIS.map((mois) => (
-            <i key={mois}>{mois}</i>
-          ))}
-        </span>
-      </span>
-      {PLAN.map(({ canal, messages }) => (
-        <span key={canal}>
-          <span>{canal}</span>
-          <span className="piste">
-            {messages.map(({ texte, de, a }) => (
-              <i key={texte} style={{ gridColumn: `${de} / ${a}` }}>
-                {texte}
-              </i>
-            ))}
-          </span>
-        </span>
-      ))}
-    </span>
-  );
-}
-
 // Uniquement des réalisations et des résultats déjà publiés ailleurs sur le site.
 const MISSIONS: { nom: string; texte: string; exemples: Exemple[] }[] = [
   {
@@ -133,11 +104,11 @@ const MISSIONS: { nom: string; texte: string; exemples: Exemple[] }[] = [
       "Je pars de votre objectif, une salle à remplir ou des dons à réunir, et je remonte jusqu’au nombre de personnes à toucher sur chaque canal.",
     exemples: [
       {
-        nom: "Un plan de com’",
-        qui: "Six mois d’un coup d’œil, avec quoi dire, où et à quel moment. Celui-ci est un exemple.",
-        action: "Voir le plan en grand",
-        visuel: <Calendrier />,
-        fenetre: { titre: "Un plan de com’ sur six mois (exemple)", contenu: <Calendrier /> },
+        nom: "Un nouveau positionnement",
+        qui: "Ressources, un traiteur devenu laboratoire de la cuisine durable, avec sa fondatrice en porte-parole.",
+        action: "Lire l’étude de cas",
+        visuel: <Photo src="/da-2026/deleguer/ressources-equipe.jpg" taille={[1200, 785]} />,
+        etude: "/etudes/ressources",
       },
       {
         nom: "Une campagne de dons",
@@ -311,7 +282,7 @@ export function Missions() {
     setPage(0);
     setOuverte(fenetre);
   };
-  const pages = ouverte && "pages" in ouverte ? ouverte.pages : [];
+  const pages = ouverte?.pages ?? [];
   const vue = pages[page];
   const tourner = (pas: number) => setPage((p) => (p + pas + pages.length) % pages.length);
 
@@ -329,25 +300,25 @@ export function Missions() {
         </h2>
         <p>
           Ça peut être une campagne de quelques semaines ou la communication d’une année entière. On
-          choisit le périmètre ensemble, puis je m’en occupe de A à Z. Ouvrez une ligne pour voir ce
-          que ça donne.
+          choisit le périmètre ensemble, puis je m’en occupe de A à Z. Sur chaque ligne, vous pouvez
+          ouvrir des exemples de ce que j’ai déjà fait.
         </p>
       </div>
       <ul>
-        {MISSIONS.map(({ nom, texte, exemples }, i) => (
+        {MISSIONS.map(({ nom, texte, exemples }) => (
           <li key={nom}>
-            {/* La première est ouverte : on comprend que les autres s'ouvrent aussi. */}
-            <details className="fibre" open={i === 0}>
+            <details className="fibre">
               <summary>
                 <h3>{nom}</h3>
                 <span>
                   {texte}
                   <span className="bascule">
-                    <span className="ouvrir">Voir des exemples</span>
+                    <span className="ouvrir">Voir ce que j’ai déjà fait</span>
                     <span className="fermer">Refermer</span>
                   </span>
                 </span>
               </summary>
+              <p className="deja">Quelques exemples de ce que j’ai déjà fait</p>
               <ul className={exemples.length === 2 ? "exemples deux" : "exemples"}>
                 {exemples.map((exemple) => (
                   <li key={exemple.nom}>
@@ -384,7 +355,6 @@ export function Missions() {
                 Fermer
               </button>
             </div>
-            {"contenu" in ouverte && ouverte.contenu}
             {vue && (
               <>
                 <img
