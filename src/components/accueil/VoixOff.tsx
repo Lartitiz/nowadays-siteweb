@@ -51,7 +51,7 @@ export function VoixOff() {
         >
           Je m’abonne à La Voix Off
         </button>
-        <small>Gratuit. Déjà plus de 2&nbsp;800 personnes la reçoivent.</small>
+        <small>Gratuit. Déjà environ 2&nbsp;800 personnes la reçoivent.</small>
 
         <div id="abonnement" className="abonnement" hidden={!ouvert}>
           {sent ? (
@@ -78,9 +78,7 @@ export function VoixOff() {
               {error}
             </p>
           )}
-          <small>
-            Une fois par semaine, désinscription en un clic. Votre e-mail ne sert qu’à ça.
-          </small>
+          <small>Désinscription en un clic. Votre e-mail ne sert qu’à ça.</small>
         </div>
       </div>
     </section>

@@ -19,7 +19,7 @@ import accueilCss from "../styles/da-2026/accueil.css?url";
 const TITRE = "Agence de communication indépendante et engagée, art de vivre et culture | Nowadays";
 
 const DESCRIPTION =
-  "Agence de communication engagée basée à Joigny : créatrices, associations, coopératives et PME à impact gagnent en visibilité, sans vendre leur âme.";
+  "Agence de communication indépendante et engagée à Joigny, spécialisée dans l'art de vivre et la culture. Gagnez en visibilité sans vendre votre âme.";
 
 const OG_IMAGE = absoluteUrl("/og-image-nowadays.jpg");
 
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITRE },
       {
         property: "og:description",
-        content: "On aide les projets engagés à gagner en visibilité, sans vendre leur âme.",
+        content: "J'aide les projets engagés à gagner en visibilité, sans vendre leur âme.",
       },
       { property: "og:url", content: absoluteUrl("/") },
       { property: "og:image", content: OG_IMAGE },
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: TITRE },
       {
         name: "twitter:description",
-        content: "On aide les projets engagés à gagner en visibilité, sans vendre leur âme.",
+        content: "J'aide les projets engagés à gagner en visibilité, sans vendre leur âme.",
       },
       { name: "twitter:image", content: OG_IMAGE },
     ],
