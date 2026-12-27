@@ -28,12 +28,13 @@ export const demanderCarnet = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { getRequest } = await import("@tanstack/react-start/server");
     const { traiterDemande } = await import("@/lib/carnet-envoi.server");
-    const { autoriserEnvoi } = await import("@/lib/carnet-limites.server");
+    const { autoriserEnvoi, memoire } = await import("@/lib/carnet-limites.server");
     const requete = getRequest();
     return traiterDemande(
       data,
       { url: requete.url, entetes: requete.headers },
       process.env,
       autoriserEnvoi,
+      memoire,
     );
   });

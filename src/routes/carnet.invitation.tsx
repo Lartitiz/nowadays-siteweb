@@ -304,6 +304,8 @@ const ERREURS: Record<Exclude<ResultatEnvoi["etat"], "envoye">, string> = {
   limite: "Il y a eu trop de demandes. Réessayez un peu plus tard.",
   expire: "Cette page est ouverte depuis longtemps. Rechargez-la, puis réessayez.",
   erreur: "Le lien n’est pas parti. Réessayez dans un instant.",
+  incertain:
+    "Je n’ai pas pu vérifier l’envoi. Regardez votre boîte mail dans quelques minutes. S’il n’y a rien, réessayez.",
 };
 
 function Couverture({
@@ -349,7 +351,8 @@ function Couverture({
         }
         setEnvoye(res.newsletter);
       } catch {
-        setErreur(ERREURS.erreur);
+        // Connexion coupée : la demande a pu arriver jusqu'au serveur.
+        setErreur(ERREURS.incertain);
         return;
       } finally {
         setEnvoi(false);
@@ -505,7 +508,7 @@ function MailEnvoye({ newsletter }: { newsletter: EtatNewsletter }) {
   return (
     <>
       <h1 className="carnet-question" tabIndex={-1}>
-        Le lien est dans votre boîte mail.
+        Le lien arrive dans votre boîte mail.
       </h1>
       <p className="carnet-aide">
         Cherchez « {OBJET_MAIL} ». S’il n’arrive pas, regardez dans les indésirables.
@@ -538,17 +541,21 @@ function Confidentialite() {
         <dt>Votre e-mail</dt>
         <dd>
           Il sert à vous envoyer le lien du carnet. L’envoi passe par Resend, aux États-Unis, qui en
-          garde la trace 30 jours. Ce site ne conserve pas votre adresse.
+          garde la trace 30 jours, ou par MailerLite si vous cochez La Voix Off. Ce site ne conserve
+          pas votre adresse.
         </dd>
         <dt>La Voix Off</dt>
         <dd>
           Si vous cochez la case, votre adresse rejoint ma newsletter, gérée avec MailerLite. Sinon,
-          elle n’y va pas. Vous pouvez vous désinscrire depuis chaque envoi.
+          elle n’y va pas. Vous recevez le carnet tout de suite, puis les conseils à partir de la
+          semaine suivante. MailerLite mesure les ouvertures et les clics. Vous pouvez vous
+          désinscrire depuis chaque envoi.
         </dd>
         <dt>Contre les abus</dt>
         <dd>
-          Pour limiter les envois, le site compte les demandes avec une empreinte de votre adresse
-          IP, jamais l’adresse elle-même. Cette empreinte est effacée au plus tard le lendemain.
+          Pour limiter les envois et éviter les doublons, le site garde une empreinte de votre
+          adresse IP et de votre e-mail, jamais les adresses elles-mêmes. Ces empreintes sont
+          effacées en moins de 48 heures.
         </dd>
         <dt>Vos réponses</dt>
         <dd>

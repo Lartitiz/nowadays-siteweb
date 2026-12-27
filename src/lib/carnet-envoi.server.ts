@@ -1,10 +1,15 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 
 import { BOUTON_MAIL, OBJET_MAIL, TEXTE_MAIL } from "@/lib/carnet-invitation";
 import { SITE_ORIGIN } from "@/lib/site";
 
 /*
- * Envoi du lien du petit carnet par Resend.
+ * Envoi du lien du petit carnet. Un seul prestataire envoie, jamais les deux :
+ *  - case « La Voix Off » cochée : l'adresse rejoint le groupe MailerLite du
+ *    carnet, dont l'automatisation envoie le lien puis, 7 jours après, fait
+ *    entrer la personne dans la séquence de conseils ;
+ *  - sinon, ou si la personne est désinscrite, déjà dans ce groupe, ou si
+ *    MailerLite refuse : e-mail de service par Resend.
  *
  * Actif uniquement sur le domaine de production (`SITE_ORIGIN`). Un aperçu, un
  * brouillon ou l'adresse lovable.app restent en simulation, même s'ils
@@ -38,11 +43,20 @@ export type ModeEnvoi = "simulation" | "actif" | "pause";
 /** `demandee` ne dit pas si l'adresse était déjà connue, abonnée ou désinscrite. */
 export type EtatNewsletter = "aucune" | "demandee" | "echec";
 export type ResultatEnvoi =
-  | { etat: "simulation" | "pause" | "expire" | "limite" | "erreur" }
+  /** incertain : le lien est peut-être parti. Rien d'autre ne part, on peut réessayer. */
+  | { etat: "simulation" | "pause" | "expire" | "limite" | "erreur" | "incertain" }
   | { etat: "envoye"; newsletter: EtatNewsletter };
 
 /** Réserve un envoi pour cette empreinte. `false` si un plafond est atteint. */
 export type Autoriser = (visiteur: string) => Promise<boolean>;
+
+/** Mémoire courte, partagée entre les instances. Ne reçoit que des empreintes. */
+export interface Memoire {
+  /** `false` si la clé est déjà notée. */
+  noter: (cle: string, dureeMs: number) => Promise<boolean>;
+  connait: (cle: string) => Promise<boolean>;
+  oublier: (cle: string) => Promise<void>;
+}
 
 export interface DemandeCarnet {
   email: string;
@@ -59,10 +73,15 @@ const LIEN_CARNET = `${SITE_ORIGIN}/carnet/invitation?etape=titre`;
 const AGE_MIN_MS = 2_000;
 const AGE_MAX_MS = 6 * 60 * 60 * 1000;
 const DELAI_MAX_MS = 10_000;
-// Même groupe que les autres formulaires « newsletter » du site. La Voix Off
-// s'appelait Le Mégaphone ; dans MailerLite : « Newsletter sans email de bienvenue ».
-const GROUPE_NEWSLETTER = "168045674357589073";
-const MAILERLITE = "https://connect.mailerlite.com/api/subscribers";
+const DELAI_MAILERLITE_MS = 8_000;
+// Plus long que le pire enchaînement d'appels ci-dessous.
+const VERROU_MS = 60_000;
+const MEMOIRE_MS = 24 * 60 * 60 * 1000;
+const MAILERLITE = "https://connect.mailerlite.com/api";
+// Groupe et automatisation « Le petit carnet de com’ ». Le formulaire n'inscrit
+// jamais directement au groupe newsletter : c'est l'automatisation qui le fait.
+const GROUPE_CARNET = "208024609073661151";
+const AUTOMATISATION_CARNET = "208024609203685335";
 
 export function modeEnvoi(env: EnvServeur, urlRequete: string): ModeEnvoi {
   if (new URL(urlRequete).hostname !== HOTE_PRODUCTION) return "simulation";
@@ -138,53 +157,193 @@ export function composerMailCarnet() {
   return { html, texte };
 }
 
-/*
- * Inscription à La Voix Off, seulement si la case a été cochée. On regarde
- * d'abord si la personne existe : quelqu'un qui s'est désinscrit (ou dont
- * l'adresse est en erreur) reste tel quel. Jamais de paramètre `resubscribe`.
- * Les autres groupes de la personne ne changent pas.
+function clientMailerLite(cle: string, appeler: Fetch) {
+  const demander = (chemin: string, init: RequestInit = {}) =>
+    appeler(`${MAILERLITE}${chemin}`, {
+      ...init,
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Authorization: `Bearer ${cle}`,
+      },
+      signal: AbortSignal.timeout(DELAI_MAILERLITE_MS),
+    });
+
+  return {
+    /** Désactivée, elle n'enverrait rien : on ne lui confie personne. */
+    async automatisationActive(): Promise<boolean> {
+      const res = await demander(`/automations/${AUTOMATISATION_CARNET}`);
+      if (!res.ok) throw new Error(`automations ${res.status}`);
+      const { data } = (await res.json()) as { data?: { enabled?: boolean } };
+      return data?.enabled === true;
+    },
+    /** null si l'adresse est inconnue. */
+    async lire(email: string): Promise<{ statut: string; membre: boolean } | null> {
+      const res = await demander(`/subscribers/${encodeURIComponent(email)}`);
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`subscribers ${res.status}`);
+      const { data } = (await res.json()) as {
+        data?: { status?: string; groups?: Array<{ id?: string }> };
+      };
+      if (!data?.status || !data.groups) throw new Error("subscribers : réponse illisible");
+      return { statut: data.status, membre: data.groups.some((g) => g.id === GROUPE_CARNET) };
+    },
+    /**
+     * Ajoute au groupe du carnet sans toucher aux autres. Peut être répété sans
+     * risque : on n'entre qu'une fois dans un groupe, et l'automatisation ne se
+     * rejoue pas. Sans `resubscribe`, MailerLite refuse une adresse désinscrite.
+     */
+    rejoindre: (email: string) =>
+      demander("/subscribers", {
+        method: "POST",
+        body: JSON.stringify({ email, groups: [GROUPE_CARNET] }),
+      }),
+  };
+}
+
+/**
+ * confie : MailerLite envoie le lien. service : à envoyer par Resend, sans
+ * inscription à faire. echec : inscription non faite, à envoyer par Resend.
+ * incertain : MailerLite l'a peut-être prise, donc surtout pas de second envoi.
  */
-async function inscrireNewsletter(
-  env: EnvServeur,
+type Issue = "confie" | "service" | "echec" | "incertain";
+
+async function confierAMailerLite(
+  client: ReturnType<typeof clientMailerLite>,
   email: string,
-  appeler: Fetch,
-): Promise<EtatNewsletter> {
-  const cle = env["MAILERLITE_API_KEY"];
-  if (!cle) {
-    console.error("[carnet] réglage manquant : MAILERLITE_API_KEY");
+  memoire: Memoire,
+  trace: string,
+): Promise<Issue> {
+  let abonne: Awaited<ReturnType<typeof client.lire>>;
+  try {
+    const [active, lu] = await Promise.all([client.automatisationActive(), client.lire(email)]);
+    if (!active) {
+      console.error("[carnet] automatisation MailerLite désactivée");
+      return "echec";
+    }
+    abonne = lu;
+  } catch {
+    // Rien n'a encore été écrit : Resend peut prendre le relais sans doublon.
+    console.error("[carnet] MailerLite injoignable");
     return "echec";
   }
-  const init = {
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-      Authorization: `Bearer ${cle}`,
-    },
-    signal: AbortSignal.timeout(DELAI_MAX_MS),
-  };
+  if (abonne?.statut === "unsubscribed") return "service";
+  if (abonne && abonne.statut !== "active") return "echec";
+  if (abonne?.membre) return "service";
 
-  const recherche = await appeler(`${MAILERLITE}/${encodeURIComponent(email)}`, init);
-  let res: Response;
-  if (recherche.status === 404) {
-    res = await appeler(MAILERLITE, {
-      ...init,
-      method: "POST",
-      body: JSON.stringify({ email, groups: [GROUPE_NEWSLETTER] }),
-    });
-  } else if (recherche.ok) {
-    const { data } = (await recherche.json()) as { data?: { id?: string; status?: string } };
-    if (data?.status === "unsubscribed") return "demandee";
-    if (data?.status !== "active" || !data.id) return "echec";
-    res = await appeler(
-      `${MAILERLITE}/${encodeURIComponent(data.id)}/groups/${GROUPE_NEWSLETTER}`,
-      { ...init, method: "POST" },
-    );
-  } else {
-    res = recherche;
+  // Noté avant d'écrire : si tout s'arrête ici, la demande suivante vérifiera.
+  await memoire.noter(trace, MEMOIRE_MS);
+  let sansReponse = false;
+  let relue = false;
+  for (let essai = 0; essai < 2; essai++) {
+    try {
+      const res = await client.rejoindre(email);
+      if (res.ok) return "confie";
+      console.error("[carnet] MailerLite", res.status);
+      if (res.status < 500 && res.status !== 408 && !sansReponse) {
+        await memoire.oublier(trace);
+        return "echec";
+      }
+      // Une passerelle a répondu à la place de MailerLite.
+      if (res.status !== 500 && res.status !== 503) sansReponse = true;
+    } catch {
+      sansReponse = true;
+    }
+    try {
+      if ((await client.lire(email))?.membre) return "confie";
+      relue = true;
+    } catch {
+      relue = false;
+    }
   }
-  if (res.ok) return "demandee";
-  console.error("[carnet] MailerLite", res.status);
+  if (sansReponse || !relue) {
+    console.error("[carnet] MailerLite : inscription incertaine");
+    return "incertain";
+  }
+  await memoire.oublier(trace);
   return "echec";
+}
+
+async function envoyerParResend(
+  env: EnvServeur,
+  email: string,
+  empreinte: string,
+  newsletter: EtatNewsletter,
+  appeler: Fetch,
+): Promise<ResultatEnvoi> {
+  const { html, texte } = composerMailCarnet();
+  try {
+    const res = await appeler("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env["RESEND_API_KEY"]}`,
+        "Content-Type": "application/json",
+        // Resend ignore pendant 24 h un second envoi portant la même clé. Le
+        // contenu doit rester identique d'un envoi à l'autre, sinon il refuse.
+        "Idempotency-Key": `carnet-invitation-${empreinte}`,
+      },
+      signal: AbortSignal.timeout(DELAI_MAX_MS),
+      body: JSON.stringify({
+        from: "Laetitia de Nowadays <notifications@nowadaysagency.com>",
+        to: [email],
+        reply_to: "laetitia@nowadaysagency.com",
+        subject: OBJET_MAIL,
+        html,
+        text: texte,
+      }),
+    });
+    if (res.ok) return { etat: "envoye", newsletter };
+    console.error("[carnet] Resend", res.status);
+    return { etat: res.status === 429 ? "limite" : "erreur" };
+  } catch {
+    // Peut-être parti. Réessayer est sans risque grâce à la clé ci-dessus.
+    console.error("[carnet] Resend sans réponse");
+    return { etat: "incertain" };
+  }
+}
+
+async function envoyerLeLien(
+  demande: DemandeCarnet,
+  env: EnvServeur,
+  memoire: Memoire,
+  appeler: Fetch,
+): Promise<ResultatEnvoi> {
+  const email = demande.email.trim().toLowerCase();
+  const empreinte = signer(env, `adresse|${email}`);
+  const verrou = `verrou:${empreinte}`;
+  const trace = `mailerlite:${empreinte}`;
+  const cle = env["MAILERLITE_API_KEY"];
+  const client = cle ? clientMailerLite(cle, appeler) : null;
+  if (!client) console.error("[carnet] réglage manquant : MAILERLITE_API_KEY");
+
+  // Deux demandes au même instant pour la même adresse : une seule est traitée.
+  if (!(await memoire.noter(verrou, VERROU_MS))) return { etat: "incertain" };
+  try {
+    // Confiée à MailerLite depuis moins de 24 h : on vérifie avant tout envoi.
+    if (await memoire.connait(trace)) {
+      try {
+        if (!client) return { etat: "incertain" };
+        if ((await client.lire(email))?.membre) {
+          return { etat: "envoye", newsletter: demande.newsletter ? "demandee" : "aucune" };
+        }
+      } catch {
+        return { etat: "incertain" };
+      }
+      await memoire.oublier(trace);
+    }
+
+    let newsletter: EtatNewsletter = "aucune";
+    if (demande.newsletter) {
+      const issue = client ? await confierAMailerLite(client, email, memoire, trace) : "echec";
+      if (issue === "confie") return { etat: "envoye", newsletter: "demandee" };
+      if (issue === "incertain") return { etat: "incertain" };
+      newsletter = issue === "service" ? "demandee" : "echec";
+    }
+    return await envoyerParResend(env, email, empreinte, newsletter, appeler);
+  } finally {
+    // S'il ne s'efface pas, le verrou expire de lui-même.
+    await memoire.oublier(verrou).catch(() => {});
+  }
 }
 
 export async function traiterDemande(
@@ -192,6 +351,7 @@ export async function traiterDemande(
   requete: { url: string; entetes: Headers },
   env: EnvServeur,
   autoriser: Autoriser,
+  memoire: Memoire,
   appeler: Fetch = fetch,
   maintenant = Date.now(),
 ): Promise<ResultatEnvoi> {
@@ -219,49 +379,10 @@ export async function traiterDemande(
     return { etat: "pause" };
   }
 
-  const email = demande.email.trim().toLowerCase();
-  const jour = new Date(maintenant).toISOString().slice(0, 10);
-  // Resend ignore pendant 24 h un second envoi portant la même clé : une
-  // adresse reçoit donc au plus un e-mail par jour, sans rien stocker ici.
-  // Le contenu doit rester identique d'un envoi à l'autre, sinon Resend refuse.
-  const cleUnique = createHash("sha256")
-    .update(`${env["MESURE_SEL"]}|${jour}|${email}`)
-    .digest("hex");
-  const { html, texte } = composerMailCarnet();
-
   try {
-    const res = await appeler("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env["RESEND_API_KEY"]}`,
-        "Content-Type": "application/json",
-        "Idempotency-Key": `carnet-invitation-${cleUnique}`,
-      },
-      signal: AbortSignal.timeout(DELAI_MAX_MS),
-      body: JSON.stringify({
-        from: "Laetitia de Nowadays <notifications@nowadaysagency.com>",
-        to: [email],
-        reply_to: "laetitia@nowadaysagency.com",
-        subject: OBJET_MAIL,
-        html,
-        text: texte,
-      }),
-    });
-    if (!res.ok) {
-      console.error("[carnet] Resend", res.status);
-      return { etat: res.status === 429 ? "limite" : "erreur" };
-    }
+    return await envoyerLeLien(demande, env, memoire, appeler);
   } catch {
-    console.error("[carnet] Resend injoignable");
-    return { etat: "erreur" };
-  }
-
-  if (!demande.newsletter) return { etat: "envoye", newsletter: "aucune" };
-  try {
-    return { etat: "envoye", newsletter: await inscrireNewsletter(env, email, appeler) };
-  } catch {
-    // L'e-mail du carnet est parti : on le dit, et on dit aussi l'échec.
-    console.error("[carnet] MailerLite injoignable");
-    return { etat: "envoye", newsletter: "echec" };
+    console.error("[carnet] mémoire anti-doublon indisponible : envoi refusé");
+    return { etat: "pause" };
   }
 }

@@ -9,6 +9,7 @@ import {
   traiterDemande,
   type Autoriser,
   type EnvServeur,
+  type Memoire,
 } from "../src/lib/carnet-envoi.server";
 
 const T = Date.UTC(2026, 11, 27, 12);
@@ -29,26 +30,81 @@ const ENV: EnvServeur = {
   SUPABASE_SERVICE_ROLE_KEY: "cle-de-test",
 };
 
-/** Faux réseau : note les appels, ne contacte personne. */
+const CARNET = "208024609073661151";
+const NEWSLETTER = "168045674357589073";
+
+type Abonne = { status: string; groups: string[] };
+type Panne = "coupure" | "perdue" | number;
+
+/**
+ * Faux Resend et faux MailerLite, sans contacter personne. `ecritures` donne le
+ * sort de chaque inscription : un code HTTP, « coupure » (jamais arrivée) ou
+ * « perdue » (faite, mais la réponse se perd).
+ */
 function reseau(
-  options: { abonne?: { status: string }; resend?: number; mailerlite?: number } = {},
+  options: {
+    abonne?: Abonne;
+    automatisation?: boolean;
+    resend?: number | "coupure";
+    lecture?: number;
+    ecritures?: Panne[];
+  } = {},
 ) {
   const appels: Array<{ url: string; methode: string; corps: Record<string, unknown> }> = [];
+  const etat = { abonne: options.abonne ?? null, lecture: options.lecture ?? 200 };
+  const ecritures = [...(options.ecritures ?? [])];
+  const resend = new Set<string>();
+  let automatisation = 0;
+
   const appeler = async (url: string, init: RequestInit) => {
-    appels.push({
-      url,
-      methode: init.method ?? "GET",
-      corps: init.body ? JSON.parse(String(init.body)) : {},
-    });
-    if (url.includes("resend")) return Response.json({}, { status: options.resend ?? 200 });
-    if (!init.method) {
-      return options.abonne
-        ? Response.json({ data: { id: "42", ...options.abonne } })
-        : new Response("{}", { status: 404 });
+    const corps = init.body ? JSON.parse(String(init.body)) : {};
+    appels.push({ url, methode: init.method ?? "GET", corps });
+    if (url.includes("resend")) {
+      if (options.resend === "coupure") throw new Error("coupure");
+      if (options.resend) return new Response("{}", { status: options.resend });
+      resend.add(new Headers(init.headers).get("idempotency-key") ?? "");
+      return Response.json({});
     }
-    return Response.json({}, { status: options.mailerlite ?? 200 });
+    if (url.includes("/automations/")) {
+      return Response.json({ data: { enabled: options.automatisation ?? true } });
+    }
+    if (!init.method) {
+      if (etat.lecture !== 200) return new Response("{}", { status: etat.lecture });
+      if (!etat.abonne) return new Response("{}", { status: 404 });
+      const groups = etat.abonne.groups.map((id) => ({ id }));
+      return Response.json({ data: { id: "42", status: etat.abonne.status, groups } });
+    }
+    const panne = ecritures.shift();
+    if (panne === "coupure") throw new Error("coupure");
+    if (typeof panne === "number") return new Response("{}", { status: panne });
+    etat.abonne ??= { status: "active", groups: [] };
+    if (etat.abonne.status !== "active") return new Response("{}", { status: 422 });
+    if (!etat.abonne.groups.includes(CARNET)) {
+      etat.abonne.groups.push(CARNET);
+      automatisation++;
+    }
+    if (panne === "perdue") throw new Error("coupure");
+    return Response.json({ data: {} });
   };
-  return { appels, appeler };
+  return {
+    appels,
+    appeler,
+    etat,
+    /** E-mails que la personne reçoit, par prestataire. */
+    recus: () => ({ resend: resend.size, mailerlite: automatisation }),
+    ecrituresMailerLite: () =>
+      appels.filter((a) => a.url.includes("mailerlite") && a.methode !== "GET"),
+  };
+}
+
+function memoireDeTest(): Memoire & { cles: Set<string> } {
+  const cles = new Set<string>();
+  return {
+    cles,
+    noter: async (cle) => !cles.has(cle) && Boolean(cles.add(cle)),
+    connait: async (cle) => cles.has(cle),
+    oublier: async (cle) => void cles.delete(cle),
+  };
 }
 
 function demander(
@@ -61,6 +117,7 @@ function demander(
     jeton?: string;
     ip?: string;
     autoriser?: Autoriser;
+    memoire?: Memoire;
   } = {},
 ) {
   const env = extra.env ?? ENV;
@@ -78,6 +135,7 @@ function demander(
     },
     env,
     extra.autoriser ?? (async () => true),
+    extra.memoire ?? memoireDeTest(),
     appeler,
     T,
   );
@@ -127,10 +185,19 @@ describe("envoi du lien", () => {
     expect(appels).toEqual([]);
   });
 
-  test("échec de Resend : pas d'envoi annoncé, pas d'inscription", async () => {
-    const { appels, appeler } = reseau({ resend: 500 });
-    expect(await demander(true, appeler)).toEqual({ etat: "erreur" });
-    expect(appels).toHaveLength(1);
+  test("échec de Resend : pas d'envoi annoncé", async () => {
+    expect(await demander(false, reseau({ resend: 500 }).appeler)).toEqual({ etat: "erreur" });
+    expect(await demander(false, reseau({ resend: "coupure" }).appeler)).toEqual({
+      etat: "incertain",
+    });
+  });
+
+  test("demande répétée sans la case : une seule clé Resend, donc un seul e-mail", async () => {
+    const { appeler, recus } = reseau();
+    const memoire = memoireDeTest();
+    await demander(false, appeler, { memoire });
+    await demander(false, appeler, { memoire });
+    expect(recus()).toEqual({ resend: 1, mailerlite: 0 });
   });
 });
 
@@ -143,6 +210,8 @@ describe("limite anti-abus", () => {
     const panne = () => Promise.reject(new Error("base injoignable"));
     expect(await demander(true, appeler, { autoriser: panne })).toEqual({ etat: "pause" });
     expect(await demander(true, appeler, { ip: "" })).toEqual({ etat: "pause" });
+    const memoire = { ...memoireDeTest(), noter: panne };
+    expect(await demander(true, appeler, { memoire })).toEqual({ etat: "pause" });
     expect(appels).toEqual([]);
   });
 
@@ -158,33 +227,105 @@ describe("limite anti-abus", () => {
 });
 
 describe("La Voix Off", () => {
-  test("une personne désinscrite n'est jamais réinscrite", async () => {
-    const { appels, appeler } = reseau({ abonne: { status: "unsubscribed" } });
-    await demander(true, appeler);
-    const mailerlite = appels.filter((a) => a.url.includes("mailerlite"));
-    expect(mailerlite.map((a) => a.methode)).toEqual(["GET"]);
+  const ENVOYE = { etat: "envoye", newsletter: "demandee" } as const;
+
+  test("case cochée : MailerLite envoie seul, uniquement par le groupe du carnet", async () => {
+    const { appeler, recus, ecrituresMailerLite } = reseau();
+    expect(await demander(true, appeler)).toEqual(ENVOYE);
+    expect(recus()).toEqual({ resend: 0, mailerlite: 1 });
+    expect(ecrituresMailerLite().map((a) => a.corps)).toEqual([
+      { email: "personne@example.com", groups: [CARNET] },
+    ]);
   });
 
-  test("nouvelle personne consentante : seul groupe newsletter, sans resubscribe", async () => {
-    const { appels, appeler } = reseau();
-    expect(await demander(true, appeler)).toEqual({ etat: "envoye", newsletter: "demandee" });
-    const ajout = appels.find((a) => a.url.includes("mailerlite") && a.methode === "POST");
-    expect(ajout?.corps).toEqual({
-      email: "personne@example.com",
-      groups: ["168045674357589073"],
+  test("déjà abonnée à la newsletter : rejoint aussi le groupe du carnet", async () => {
+    const { appeler, recus, etat } = reseau({
+      abonne: { status: "active", groups: [NEWSLETTER] },
     });
+    expect(await demander(true, appeler)).toEqual(ENVOYE);
+    expect(recus()).toEqual({ resend: 0, mailerlite: 1 });
+    expect(etat.abonne?.groups).toEqual([NEWSLETTER, CARNET]);
   });
 
-  test("personne déjà active : ajoutée au groupe sans toucher aux autres", async () => {
-    const { appels, appeler } = reseau({ abonne: { status: "active" } });
-    await demander(true, appeler);
-    expect(appels.at(-1)?.url).toEndWith("/subscribers/42/groups/168045674357589073");
-    expect(appels.at(-1)?.corps).toEqual({});
+  test("désinscrite ou déjà dans le groupe du carnet : Resend seul, rien n'est écrit", async () => {
+    for (const abonne of [
+      { status: "unsubscribed", groups: [NEWSLETTER] },
+      { status: "active", groups: [CARNET] },
+    ]) {
+      const { appeler, recus, ecrituresMailerLite } = reseau({ abonne });
+      expect(await demander(true, appeler)).toEqual(ENVOYE);
+      expect(recus()).toEqual({ resend: 1, mailerlite: 0 });
+      expect(ecrituresMailerLite()).toEqual([]);
+    }
   });
 
-  test("échec de MailerLite : signalé, pas annoncé comme une inscription", async () => {
-    const { appeler } = reseau({ mailerlite: 500 });
-    expect(await demander(true, appeler)).toEqual({ etat: "envoye", newsletter: "echec" });
+  test("demande répétée, case cochée ou non : pas de second e-mail", async () => {
+    const { appeler, recus } = reseau();
+    const memoire = memoireDeTest();
+    await demander(true, appeler, { memoire });
+    expect(await demander(true, appeler, { memoire })).toEqual(ENVOYE);
+    expect(await demander(false, appeler, { memoire })).toEqual({
+      etat: "envoye",
+      newsletter: "aucune",
+    });
+    expect(recus()).toEqual({ resend: 0, mailerlite: 1 });
+  });
+
+  test("double envoi simultané : une seule demande traitée", async () => {
+    const { appeler, recus } = reseau();
+    const memoire = memoireDeTest();
+    const res = await Promise.all([1, 2, 3].map(() => demander(true, appeler, { memoire })));
+    expect(res.map((x) => x.etat).sort()).toEqual(["envoye", "incertain", "incertain"]);
+    expect(recus()).toEqual({ resend: 0, mailerlite: 1 });
+  });
+
+  test("MailerLite indisponible, refus ou parcours désactivé : Resend, inscription non annoncée", async () => {
+    for (const options of [
+      { lecture: 500 },
+      { ecritures: [422] },
+      { ecritures: [429] },
+      { ecritures: [500, 503] },
+      { automatisation: false },
+      { abonne: { status: "bounced", groups: [] } },
+    ]) {
+      const { appeler, recus } = reseau(options);
+      expect(await demander(true, appeler)).toEqual({ etat: "envoye", newsletter: "echec" });
+      expect(recus()).toEqual({ resend: 1, mailerlite: 0 });
+    }
+    const { appeler, recus } = reseau();
+    const env = { ...ENV, MAILERLITE_API_KEY: undefined };
+    expect(await demander(true, appeler, { env })).toEqual({ etat: "envoye", newsletter: "echec" });
+    expect(recus()).toEqual({ resend: 1, mailerlite: 0 });
+  });
+
+  test("réponse de MailerLite perdue : relue, pas d'envoi par Resend", async () => {
+    const { appeler, recus } = reseau({ ecritures: ["perdue"] });
+    expect(await demander(true, appeler)).toEqual(ENVOYE);
+    expect(recus()).toEqual({ resend: 0, mailerlite: 1 });
+  });
+
+  test("doute persistant : rien d'autre ne part, puis la demande suivante tranche", async () => {
+    const { appeler, recus } = reseau({ ecritures: ["coupure", 504] });
+    const memoire = memoireDeTest();
+    expect(await demander(true, appeler, { memoire })).toEqual({ etat: "incertain" });
+    expect(recus()).toEqual({ resend: 0, mailerlite: 0 });
+    expect(await demander(true, appeler, { memoire })).toEqual(ENVOYE);
+    expect(recus()).toEqual({ resend: 0, mailerlite: 1 });
+  });
+
+  test("inscrite puis MailerLite tombe : toujours aucun doublon", async () => {
+    const { appeler, recus, etat } = reseau();
+    const memoire = memoireDeTest();
+    await demander(true, appeler, { memoire });
+    etat.lecture = 503;
+    expect(await demander(false, appeler, { memoire })).toEqual({ etat: "incertain" });
+    expect(recus()).toEqual({ resend: 0, mailerlite: 1 });
+  });
+
+  test("la mémoire ne contient jamais l'adresse en clair", async () => {
+    const memoire = memoireDeTest();
+    await demander(true, reseau().appeler, { memoire });
+    expect([...memoire.cles]).toEqual([expect.stringMatching(/^mailerlite:[0-9a-f]{64}$/)]);
   });
 });
 
