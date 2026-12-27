@@ -2,16 +2,11 @@
 @source "../src";
 @import "tw-animate-css";
 
-/* Polices du design system (Instrument Serif + Hanken Grotesk), chargées via
-   <link> dans __root.tsx. Libre Baskerville et IBM Plex Mono ont été retirées :
-   plus aucune page ne les utilisait depuis le passage à la nouvelle DA. */
-
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Nowadays Agency — design system
- * Palette imposée par la cliente. Typo : Instrument Serif (titres, jamais bold)
- * + Hanken Grotesk (corps). Toutes les couleurs en oklch dérivées des hex fournis.
+ * Réglages de Tailwind. L'habillage des pages est dans src/styles/da-2026/ :
+ * ici, seulement les couleurs et polices par défaut, alignées dessus.
  */
 
 @theme inline {
@@ -23,9 +18,9 @@
   --radius-3xl: 18px;
   --radius-4xl: 22px;
 
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "Hanken Grotesk", Arial, sans-serif;
-  --font-sans: "Hanken Grotesk", Arial, sans-serif;
+  --font-serif: Instrument, Georgia, serif;
+  --font-mono: Hanken, Arial, sans-serif;
+  --font-sans: Hanken, Arial, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -47,112 +42,30 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-
-  /* Couleurs de marque Nowadays */
-  --color-bordeaux: var(--bordeaux);
-  --color-rose-dark: var(--rose-dark);
-  --color-rose-mid: var(--rose-mid);
-
-  --color-rose-light: var(--rose-light);
-  --color-cream: var(--cream);
-  --color-orange: var(--orange);
-  --color-ink: var(--ink);
-  --color-yellow: var(--yellow);
-
-  /* ---------------------------------------------------------------------
-   * Design system Nowadays — DESIGN_SYSTEM_NOWADAYS.md (racine) fait foi.
-   *
-   * Ajouts SEULEMENT : aucun jeton existant n'est modifié, donc aucune page
-   * ne change d'aspect tant qu'elle n'a pas été convertie (un lot par PR).
-   * Ces jetons donnent les classes Tailwind utilisées pour convertir les
-   * pages, qui sont toutes écrites en Tailwind : bg-rose-pale, text-framboise,
-   * font-titre, rounded-carte…
-   *
-   * --color-bordeaux existe déjà plus haut et vaut bien #91014B : on le réutilise.
-   * ------------------------------------------------------------------- */
-
-  --font-titre: "Instrument Serif", Georgia, serif;
-  --font-courant: "Hanken Grotesk", Arial, sans-serif;
-
-  --color-framboise: #fb3d80;
-  /* Le framboise vif ne contraste qu'à 3,45:1 sur blanc : conforme au-dessus de
-     24 px (seuil 3), pas en dessous (seuil 4,5). Ce rose plus dense monte à
-     5,18:1 et sert donc au petit texte : sur-titres, « Lire la suite », fonds de
-     bouton. Le vif reste la couleur des grands moments (titres, chiffres, prix). */
-  --color-framboise-dense: #d4155c;
-  --color-jaune: #ffe561;
-  --color-rose-moyen: #ffa7c6;
-  --color-rose-doux: #ffd6e8;
-  --color-rose-pale: #fff4f8;
-  --color-encre: #1a1a1a;
-  --color-gris-chaud: #6b5a62;
-  /* Orange et rouge : petites touches (flèches, confettis), jamais en fond.
-     Nommés « vif » car --color-orange existe déjà et vaut un ambre différent. */
-  --color-orange-vif: #ff7a33;
-  --color-rouge-vif: #e8402e;
-
-  /* Rectangles arrondis asymétriques : jamais quatre coins égaux sur les
-     cartes importantes. */
-  --radius-carte: 12px 24px 10px 20px;
-  --radius-carte-douce: 10px 20px 8px 16px;
-}
-
-/*
- * Contraste du framboise.
- *
- * #fb3d80 ne monte qu'à 3,45:1 sur blanc : conforme au-dessus de 24 px (seuil 3),
- * pas en dessous (seuil 4,5). Or `text-framboise` est posé 143 fois dans les
- * pages écrites en Tailwind, à toutes les tailles.
- *
- * Plutôt que de reprendre les 143 appels un par un, on s'appuie sur une règle
- * que le design system tient déjà : les grands moments roses sont TOUS en
- * Instrument Serif (`font-titre`) — le titre d'accueil, les chiffres d'étape,
- * les prix — et les petits libellés sont TOUS en Hanken : sur-titres,
- * « Lire la suite », étiquettes. On densifie donc le rose partout sauf sur le
- * serif, et sur les fonds de bouton, qui portent du blanc en petit corps.
- */
-.text-framboise:not(.font-titre) {
-  color: var(--color-framboise-dense);
-}
-
-.bg-framboise {
-  background-color: var(--color-framboise-dense);
 }
 
 :root {
   --radius: 9999px;
 
-  /* Couleurs de marque (converties depuis les hex fournis) */
-  --bordeaux: oklch(0.4 0.17 0); /* #91014b */
-  --rose-dark: oklch(0.66 0.24 5); /* #fb3d80 */
-  --rose-mid: oklch(0.81 0.13 5); /* #fd9ebf */
-
-  --rose-light: oklch(0.96 0.025 5); /* #feedf0 */
-  --cream: oklch(1 0 0); /* #ffffff — blanc pur (demande cliente : fond blanc partout) */
-  --orange: oklch(0.74 0.17 60); /* #f19700 */
-  --ink: oklch(0.18 0.04 5); /* #1a050d — noir chaud teinté bordeaux */
-  --yellow: oklch(0.93 0.16 95); /* #FFE561 — jaune badge "ou" */
-
-  /* Mapping sémantique shadcn */
-  --background: var(--cream);
-  --foreground: var(--ink);
-  --card: oklch(1 0 0);
-  --card-foreground: var(--bordeaux);
-  --popover: oklch(1 0 0);
-  --popover-foreground: var(--bordeaux);
-  --primary: var(--rose-dark);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: var(--rose-light);
-  --secondary-foreground: var(--bordeaux);
-  --muted: var(--rose-light);
-  --muted-foreground: oklch(0.5 0.1 0);
-  --accent: var(--orange);
-  --accent-foreground: oklch(1 0 0);
+  --background: #ffffff;
+  --foreground: #550d2c;
+  --card: #ffffff;
+  --card-foreground: #550d2c;
+  --popover: #ffffff;
+  --popover-foreground: #550d2c;
+  --primary: #550d2c;
+  --primary-foreground: #ffffff;
+  --secondary: #ded2fa;
+  --secondary-foreground: #550d2c;
+  --muted: #f1edfc;
+  --muted-foreground: #550d2c;
+  --accent: #f9f4b9;
+  --accent-foreground: #550d2c;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: var(--rose-light);
-  --input: var(--rose-light);
-  --ring: var(--rose-dark);
+  --border: rgb(85 13 44 / 0.2);
+  --input: rgb(85 13 44 / 0.2);
+  --ring: #550d2c;
 }
 
 @layer base {
@@ -163,32 +76,20 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Instrument Serif n'existe qu'en 400 : jamais de gras. */
   h1,
   h2,
+  h3,
   h4,
   h5,
   h6 {
     font-family: var(--font-serif);
-    font-weight: 400; /* jamais bold */
-    color: var(--ink);
+    font-weight: 400;
     line-height: 1.1;
-  }
-
-  h3 {
-    font-family: var(--font-serif);
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.1;
-  }
-
-  em,
-  i {
-    font-style: italic;
-    color: var(--rose-dark);
   }
 }

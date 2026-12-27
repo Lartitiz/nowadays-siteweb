@@ -3,6 +3,27 @@
  * touchée. Couleurs propres au carnet, choisies par Laetitia.
  */
 
+/* Mêmes polices que le site, avec toutes les graisses que le carnet utilise. */
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/da-2026/polices/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/da-2026/polices/instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/da-2026/polices/instrument-serif-latin-400-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
 .carnet {
   --prune: #550d2c;
   --rose: #ffdae8;

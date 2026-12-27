@@ -1,16 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
-import { useSubscribe } from "@/lib/useSubscribe";
-import { PageHero } from "@/components/da/PageHero";
-import { DaLayout } from "@/components/da/DaLayout";
-import cover from "@/assets/guide-storytelling/cover.png";
-import canvas from "@/assets/guide-storytelling/mockup-canvas.png";
+import { Benefices, Guide, PourQui, Pourquoi, Programme } from "@/components/da-2026/Guide";
 import { absoluteUrl } from "@/lib/site";
-
-// `cover` et `canvas` passent par l'import Vite : leur URL est hachée au build,
-// donc absente du manifeste des tailles (qui indexe des chemins publics). Ces
-// deux visuels sont fixes — mesurés à 1024×1024 dans src/assets.
-const GUIDE_VISUAL = { width: 1024, height: 1024 };
 
 export const Route = createFileRoute("/guide-storytelling")({
   head: () => ({
@@ -29,170 +19,30 @@ export const Route = createFileRoute("/guide-storytelling")({
       },
       { property: "og:url", content: absoluteUrl("/guide-storytelling") },
       { property: "og:type", content: "article" },
-      { property: "og:image", content: absoluteUrl(cover) },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/guide-storytelling") }],
   }),
   component: Page,
 });
 
-function Page() {
-  return (
-    <DaLayout>
-      <Hero />
-      <SocialProof />
-      <Why />
-      <Benefits />
-      <Apercu />
-      <Audience />
-      <Program />
-      <FinalCTA />
-      <Signature />
-    </DaLayout>
-  );
-}
-
-/* ---------------------------------------------------------------- HERO --- */
-
-function Hero() {
-  return (
-    <PageHero
-      vichy="clair"
-      pill="Guide gratuit"
-      titre={
-        <>
-          Le guide storytelling <em>gratuit</em>
-        </>
-      }
-      chapo={
-        <>
-          Écris l'histoire de ta marque en 5 étapes, avec la méthode que j'utilise avec nos clientes
-          pour transformer un message flou en récit qui résonne.
-        </>
-      }
-      couverture={{
-        src: cover,
-        alt: "Aperçu du guide Storytelling gratuit Nowadays : couverture éditoriale et méthode en 5 étapes.",
-        ...GUIDE_VISUAL,
-      }}
-      cta="Recevoir le guide"
-      ctaHref="#recevoir"
-      note="Guide · 5 étapes · canevas inclus."
-    />
-  );
-}
-
-/* -------------------------------------------------------- SOCIAL PROOF --- */
-
-function SocialProof() {
-  return (
-    <section className="border-t border-ink/10 bg-rose-pale">
-      <div className="mx-auto max-w-7xl px-6 py-6">
-        <p className="text-center text-xs uppercase tracking-[0.24em] text-encre">
-          +200 marques engagées · ont structuré leur récit
-        </p>
-      </div>
-    </section>
-  );
-}
-
-/* ----------------------------------------------------------------- WHY --- */
-
-function Why() {
-  return (
-    <section className="bg-white">
-      <div className="mx-auto max-w-5xl px-6 py-24 md:py-32">
-        <h2 className="font-titre text-3xl md:text-5xl leading-[1.1] text-encre">
-          Pourquoi écrire son <em className="text-framboise">storytelling</em> ?
-        </h2>
-
-        <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-5 md:gap-16">
-          <div className="md:col-span-3 space-y-6 text-base text-encre leading-relaxed">
-            <p>
-              Tu sais ce que tu fais. Tu sais pourquoi tu le fais. Mais quand il faut{" "}
-              <em>le raconter</em> (bio Instagram, page À propos, pitch en soirée), la phrase juste
-              s'évapore.
-            </p>
-            <p>
-              Le storytelling, ce n'est pas un exercice de style. C'est le fil qui relie ce que tu
-              fais, à qui tu le fais, et pourquoi ça compte. Sans ce fil, ta communication ressemble
-              à toutes les autres.
-            </p>
-            <p>
-              Ce guide te donne une méthode concrète, testée sur les marques qu'on accompagne, pour
-              formuler un récit qui te ressemble, et que tu pourras décliner partout.
-            </p>
-          </div>
-
-          <blockquote className="md:col-span-2 rounded-carte bg-rose-pale px-8 py-6 font-titre text-2xl italic text-framboise leading-snug">
-            « Simple, clair et hyper efficace. Ce guide m'a permis de créer un storytelling qui
-            résonne vraiment. »
-            <footer className="mt-4 text-xs not-italic uppercase tracking-[0.2em] text-encre/70">
-              Témoignage d'une lectrice
-            </footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------ BENEFITS --- */
-
 const BENEFITS = [
   {
-    n: "01",
     title: "Un récit qui résonne",
     body: "Une histoire de marque ancrée, qui parle au cœur sans tomber dans le pathos ni le storytelling de coach.",
   },
   {
-    n: "02",
     title: "Une voix distinctive",
     body: "Un ton de marque reconnaissable en 3 lignes, qui te différencie sans avoir à crier plus fort.",
   },
   {
-    n: "03",
     title: "Un fil réutilisable partout",
     body: "Bio, page À propos, posts, pitch client, newsletter : la même colonne vertébrale, déclinée.",
   },
   {
-    n: "04",
     title: "Des contenus qui convertissent",
     body: "Sans vendre. Parce qu'une bonne histoire fait plus de travail qu'une promo répétée 30 fois.",
   },
 ];
-
-function Benefits() {
-  return (
-    <section className="bg-rose-pale">
-      <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
-          <div className="md:col-span-5">
-            <h2 className="font-titre text-3xl md:text-5xl leading-[1.1] text-encre">
-              Ce que tu vas en <em className="text-framboise">tirer</em>
-            </h2>
-            <p className="mt-8 text-sm text-encre leading-relaxed">
-              4 acquis concrets, pour passer d'un message qu'on oublie à un récit qu'on retient, et
-              qu'on partage.
-            </p>
-          </div>
-
-          <ul className="md:col-span-7 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2">
-            {BENEFITS.map((b) => (
-              <li key={b.n}>
-                <p className="text-xs uppercase tracking-[0.24em] text-framboise">{b.n}</p>
-                <h3 className="mt-3 font-titre text-2xl text-encre leading-snug">{b.title}</h3>
-                <p className="mt-3 text-sm text-encre leading-relaxed">{b.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------ AUDIENCE --- */
 
 const AUDIENCE = [
   {
@@ -209,82 +59,9 @@ const AUDIENCE = [
   },
 ];
 
-function Apercu() {
-  return (
-    <section className="bg-white">
-      <div className="mx-auto max-w-5xl px-6 py-24 md:py-32">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs uppercase tracking-[0.24em] text-framboise">· Aperçu ·</p>
-          <h2 className="mt-6 font-titre text-3xl md:text-5xl leading-[1.1] text-encre">
-            Un aperçu de ce qui t'attend <em className="text-framboise">dedans</em>
-          </h2>
-          <p className="mt-6 text-sm text-encre leading-relaxed">
-            Les mots qui font mouche, la structure du récit étape par étape, des exemples concrets
-            (oui, même Harry Potter) : tout est prêt à appliquer.
-          </p>
-        </div>
-        <div className="mt-14 flex justify-center">
-          <img
-            src="/guide/apercu-storytelling.webp"
-            alt="Aperçu des pages du guide storytelling : mots à utiliser, structure du récit en étapes, exemples concrets."
-            loading="lazy"
-            width={1032}
-            height={1556}
-            className="h-auto w-full max-w-3xl rounded-carte shadow-[0_30px_70px_-30px_rgba(26,5,13,0.35)]"
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Audience() {
-  return (
-    <section className="bg-rose-pale">
-      <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-        <h2 className="font-titre text-3xl md:text-5xl leading-[1.1] text-encre">
-          Pour qui c'est <em className="text-framboise">fait</em> ?
-        </h2>
-
-        <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
-          {AUDIENCE.map((a, i) => (
-            <div key={a.label} className="border-t border-ink pt-6">
-              <p className="text-xs uppercase tracking-[0.24em] text-framboise">0{i + 1}</p>
-              <h3 className="mt-4 font-titre text-2xl text-encre leading-snug">{a.label}</h3>
-              <p className="mt-3 text-sm text-encre leading-relaxed">{a.body}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-20 grid grid-cols-1 items-center gap-10 md:grid-cols-2">
-          <img
-            src={canvas}
-            alt="Mockup d'une page intérieure du guide : le canevas de storytelling en 5 étapes."
-            loading="lazy"
-            {...GUIDE_VISUAL}
-            className="h-auto w-full rounded-sm shadow-[0_30px_60px_-30px_rgba(26,5,13,0.3)]"
-            style={{ transform: "rotate(-1deg)" }}
-          />
-          <img
-            src={cover}
-            alt="Aperçu de la couverture du guide storytelling."
-            loading="lazy"
-            {...GUIDE_VISUAL}
-            className="h-auto w-full rounded-sm shadow-[0_30px_60px_-30px_rgba(26,5,13,0.3)]"
-            style={{ transform: "rotate(1.2deg)" }}
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------- PROGRAM --- */
-
 const STEPS = [
   {
-    n: "01",
-    duration: "≈ 15 min",
+    duration: "environ 15 min",
     title: "Le terreau",
     goal: "Remonter aux racines : le déclic, la colère ou l'évidence qui a fait naître ta marque.",
     content: [
@@ -297,8 +74,7 @@ const STEPS = [
     deliverable: "Ton paragraphe d'origine prêt à l'emploi (bio long format, page À propos).",
   },
   {
-    n: "02",
-    duration: "≈ 15 min",
+    duration: "environ 15 min",
     title: "La mission",
     goal: "Formuler la transformation que tu rends possible, pas ce que tu vends.",
     content: [
@@ -311,8 +87,7 @@ const STEPS = [
     deliverable: "Ta phrase de mission validée, utilisable en pitch et en bio.",
   },
   {
-    n: "03",
-    duration: "≈ 15 min",
+    duration: "environ 15 min",
     title: "Le personnage",
     goal: "Mettre ton client·e au centre du récit, pas ta marque. C'est lui ou elle, le héros.",
     content: [
@@ -325,23 +100,21 @@ const STEPS = [
     deliverable: "Une fiche personnage actionnable + 2 phrases d'accroche orientées client·e.",
   },
   {
-    n: "04",
-    duration: "≈ 20 min",
+    duration: "environ 20 min",
     title: "Le récit en 3 actes",
     goal: "Structurer ton histoire de marque en 3 actes, la mécanique narrative qui fonctionne depuis Aristote.",
     content: [
       "Acte 1 : le monde d'avant (le problème, le statu quo qui dysfonctionne).",
       "Acte 2 : la rencontre (ce qui change, ta proposition, le pivot).",
       "Acte 3 : le monde d'après (la transformation concrète, ce qui devient possible).",
-      "Adaptation aux formats courts : bio Instagram, sequence email, page de vente.",
+      "Adaptation aux formats courts : bio Instagram, séquence e-mail, page de vente.",
     ],
     activity: "Remplir le canevas en 3 actes avec les éléments des étapes 1 à 3.",
     deliverable:
       "Ta narrative complète, prête à être déclinée : la colonne vertébrale de toute ta com'.",
   },
   {
-    n: "05",
-    duration: "≈ 15 min",
+    duration: "environ 15 min",
     title: "La mise en voix",
     goal: "Décliner le récit partout sans le diluer, avec un ton de marque cohérent du pitch au post.",
     content: [
@@ -355,162 +128,78 @@ const STEPS = [
   },
 ];
 
-function Program() {
+function Page() {
   return (
-    <section className="border-t border-ink/10 bg-white">
-      <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-        <div className="max-w-3xl">
-          <p className="text-xs uppercase tracking-[0.24em] text-framboise">· La méthode ·</p>
-          <h2 className="mt-6 font-titre text-3xl md:text-5xl leading-[1.1] text-encre">
-            5 étapes, <em className="text-framboise">~80 min</em> pour écrire ton récit
-          </h2>
-        </div>
-
-        <ol className="mt-16 divide-y divide-ink/15">
-          {STEPS.map((m) => (
-            <li key={m.n} className="grid grid-cols-1 gap-6 py-12 md:grid-cols-12 md:gap-10">
-              <div className="md:col-span-2">
-                <p
-                  className="font-titre text-7xl leading-none text-framboise"
-                  style={{ opacity: 0.85 }}
-                >
-                  {m.n}
-                </p>
-              </div>
-
-              <div className="md:col-span-4">
-                <p className="text-xs uppercase tracking-[0.24em] text-encre/70">{m.duration}</p>
-                <h3 className="mt-3 font-titre text-3xl text-encre leading-tight">{m.title}</h3>
-                <p className="mt-4 text-sm text-encre leading-relaxed">{m.goal}</p>
-              </div>
-
-              <div className="md:col-span-6 space-y-6">
-                <ul className="space-y-2 text-sm text-encre leading-relaxed list-disc pl-5 marker:text-framboise">
-                  {m.content.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ul>
-
-                <div className="space-y-3 border border-ink/20 bg-white p-5 rounded-sm">
-                  <p className="text-xs uppercase tracking-[0.2em] text-framboise">
-                    Activité guidée
-                  </p>
-                  <p className="text-sm text-encre leading-relaxed">{m.activity}</p>
-                  <p className="mt-4 text-xs uppercase tracking-[0.2em] text-framboise">Livrable</p>
-                  <p className="text-sm text-encre leading-relaxed">{m.deliverable}</p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ----------------------------------------------------------- FINAL CTA --- */
-
-function FinalCTA() {
-  const [email, setEmail] = useState("");
-  const [firstName, setFirstName] = useState("");
-  const { sent, sending, error, submit } = useSubscribe("guide-storytelling");
-
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    void submit(firstName, email);
-  }
-
-  return (
-    <section id="recevoir" className="bg-jaune">
-      <div className="mx-auto max-w-5xl px-6 py-24 md:py-32">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16 md:items-end">
-          <div className="md:col-span-6">
-            <p className="text-xs uppercase tracking-[0.24em] text-encre/80">
-              · Téléchargement gratuit ·
-            </p>
-            <h2 className="mt-6 font-titre text-3xl md:text-5xl leading-[1.1] text-bordeaux">
-              Reçois ton guide <em className="text-framboise">maintenant</em>
-            </h2>
-            <p className="mt-6 text-sm text-encre/80 leading-relaxed">
-              Le guide arrive directement dans ta boîte mail. Pas de spam, désinscription en 1 clic.
-            </p>
-          </div>
-
-          <div className="md:col-span-6">
-            {sent ? (
-              <div className="border border-encre/20 bg-white/60 p-8 rounded-sm">
-                <p className="font-titre text-2xl text-bordeaux leading-snug">
-                  Merci ! Ton guide arrive dans quelques minutes.
-                </p>
-                <p className="mt-4 text-sm text-encre/80">
-                  Il vient de « Nowadays Agency » : regarde aussi tes spams et les autres onglets de ta boîte.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={onSubmit} className="space-y-5">
-                <div>
-                  <label
-                    htmlFor="gs-prenom"
-                    className="text-xs uppercase tracking-[0.2em] text-encre/80"
-                  >
-                    Ton prénom
-                  </label>
-                  <input
-                    id="gs-prenom"
-                    type="text"
-                    required
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    className="mt-2 block w-full rounded-sm bg-white border border-encre/25 px-4 py-3 text-sm text-encre placeholder:text-encre/40 outline-none focus:border-framboise"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="gs-email"
-                    className="text-xs uppercase tracking-[0.2em] text-encre/80"
-                  >
-                    Ton e-mail
-                  </label>
-                  <input
-                    id="gs-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="mt-2 block w-full rounded-sm bg-white border border-encre/25 px-4 py-3 text-sm text-encre placeholder:text-encre/40 outline-none focus:border-framboise"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={sending}
-                  className="inline-flex items-center justify-center rounded-sm bg-encre px-7 py-4 text-sm uppercase tracking-[0.16em] text-white transition-colors hover:bg-bordeaux disabled:opacity-60"
-                >
-                  {sending ? "Envoi…" : "Envoyer le guide"}
-                </button>
-                {error && <p className="text-[11px] text-bordeaux leading-relaxed">{error}</p>}
-                <p className="text-[11px] text-encre/70 leading-relaxed">
-                  En soumettant, tu acceptes de recevoir le guide et nos emails. Tes données restent
-                  confidentielles (RGPD).
-                </p>
-              </form>
-            )}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ----------------------------------------------------------- SIGNATURE --- */
-
-function Signature() {
-  return (
-    <section className="bg-white">
-      <div className="mx-auto max-w-5xl px-6 py-16 text-right">
-        <p className="font-titre text-2xl italic text-encre">
-          Bonne écriture, <span className="text-framboise">♡ Laetitia</span>
+    <Guide
+      fond="beurre"
+      source="guide-storytelling"
+      titre={
+        <>
+          Le guide storytelling <em>gratuit</em>
+        </>
+      }
+      chapo="Écris l'histoire de ta marque en 5 étapes, avec la méthode que j'utilise avec mes clientes pour transformer un message flou en récit qui résonne."
+      bouton="Recevoir le guide"
+      note="5 étapes, canevas inclus. Plus de 200 marques engagées ont déjà structuré leur récit avec."
+      merci="Merci ! Ton guide arrive dans quelques minutes."
+      expediteur="Nowadays Agency"
+      fin={{
+        titre: (
+          <>
+            Reçois ton guide <em>maintenant</em>
+          </>
+        ),
+        texte: "Le guide arrive directement dans ta boîte mail. Bonne écriture, Laetitia.",
+      }}
+    >
+      <Pourquoi
+        titre={
+          <>
+            Pourquoi écrire <em>son storytelling&nbsp;?</em>
+          </>
+        }
+        avis="« Simple, clair et hyper efficace. Ce guide m'a permis de créer un storytelling qui résonne vraiment. »"
+        signature="Une lectrice"
+      >
+        <p>
+          Tu sais ce que tu fais. Tu sais pourquoi tu le fais. Mais quand il faut le raconter (bio
+          Instagram, page À propos, pitch en soirée), la phrase juste s’évapore.
         </p>
-      </div>
-    </section>
+        <p>
+          Le storytelling, ce n’est pas un exercice de style. C’est le fil qui relie ce que tu fais,
+          à qui tu le fais, et pourquoi ça compte. Sans ce fil, ta communication ressemble à toutes
+          les autres.
+        </p>
+        <p>
+          Ce guide te donne une méthode concrète, testée sur les marques que j’accompagne, pour
+          formuler un récit qui te ressemble, et que tu pourras décliner partout.
+        </p>
+      </Pourquoi>
+      <Benefices
+        titre={
+          <>
+            Ce que tu vas <em>en tirer</em>
+          </>
+        }
+        texte="Les mots qui font mouche, la structure du récit étape par étape, des exemples concrets (oui, même Harry Potter) : tout est prêt à appliquer."
+        liste={BENEFITS}
+      />
+      <Programme
+        titre={
+          <>
+            5 étapes, <em>environ 80&nbsp;min</em> pour écrire ton récit
+          </>
+        }
+        etapes={STEPS}
+      />
+      <PourQui
+        titre={
+          <>
+            Pour qui <em>c’est fait&nbsp;?</em>
+          </>
+        }
+        liste={AUDIENCE}
+      />
+    </Guide>
   );
 }

@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero } from "@/components/da/PageHero";
-import { DaLayout } from "@/components/da/DaLayout";
+
+import { Fin, Tete } from "@/components/da-2026/Briques";
+import { Da26Layout } from "@/components/da-2026/Da26Layout";
+import { Projets, type Projet } from "@/components/da-2026/Projets";
 import { CALENDLY_BINOME_URL } from "@/lib/links";
-import { CtaFinal } from "@/components/da/CtaFinal";
-import { VichyBand } from "@/components/da/VichyBand";
 
 export const Route = createFileRoute("/creatrices-ethiques")({
   head: () => ({
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/creatrices-ethiques")({
       {
         name: "description",
         content:
-          "Une sélection de projets créatifs et engagés (mode, design, beauté, bien-être, culture) que nous avons accompagnés avec passion.",
+          "Une sélection de projets créatifs et engagés (mode, design, beauté, bien-être, culture) que j’ai accompagnés avec passion.",
       },
       {
         property: "og:title",
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/creatrices-ethiques")({
       {
         property: "og:description",
         content:
-          "Marques engagées, artisanes et créatrices : découvrez les projets que nous avons accompagnés.",
+          "Marques engagées, artisanes et créatrices : découvrez les projets que j’ai accompagnés.",
       },
       { property: "og:url", content: absoluteUrl("/creatrices-ethiques") },
     ],
@@ -65,17 +65,8 @@ import leJardinParfume from "@/assets/etudes/le-jardin-parfume.webp.asset.json";
 import flanelleAtelierStyliste from "@/assets/etudes/flanelle-atelier-styliste.jpg.asset.json";
 import ombelineMares from "@/assets/etudes/ombeline-mares.jpg.asset.json";
 import { absoluteUrl } from "@/lib/site";
-import { imageSize } from "@/lib/image-sizes";
 
-type Project = {
-  name: string;
-  description: string;
-  image?: string;
-  slug?: string;
-  externalUrl?: string;
-};
-
-const PROJECTS: Project[] = [
+const PROJECTS: Projet[] = [
   {
     name: "Black Stallion Trading",
     slug: "black-stallion-trading",
@@ -313,100 +304,23 @@ const PROJECTS: Project[] = [
   },
 ];
 
-function Hero() {
-  return (
-    // Ce H1 était identique à celui de /etudes-de-cas-pro, et l'intro
-    // quasi jumelle : deux pages qui disent la même chose à Google se
-    // font concurrence. Chacune nomme désormais son public.
-    <PageHero
-      vichy="jaune"
-      ctaHref={CALENDLY_BINOME_URL}
-      pill="Créateur·ices lifestyle éthiques"
-      pillTon="bordeaux"
-      titre={
-        <>
-          Créatrices et artisanes nous ont fait <em>confiance</em>
-        </>
-      }
-      chapo={
-        <>
-          Mode, design, beauté, bien-être, culture : voici ce qu'on a construit avec elles, et ce
-          que ça a donné.
-        </>
-      }
-    />
-  );
-}
-
-function EtudesGrid() {
-  return (
-    <section className="bg-rose-pale">
-      <div className="mx-auto max-w-7xl px-6 pb-24">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
-          {PROJECTS.map((p) => {
-            const inner = (
-              <>
-                <div className="aspect-[16/10] w-full overflow-hidden rounded-sm bg-rose-pale">
-                  {p.image && (
-                    <img
-                      src={p.image}
-                      {...imageSize(p.image)}
-                      alt={p.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
-                  )}
-                </div>
-                <h2 className="mt-5 font-titre text-2xl leading-tight text-encre">{p.name}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-encre">{p.description}</p>
-                {(p.slug || p.externalUrl) && (
-                  <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-wider text-framboise transition-all group-hover:gap-3">
-                    Voir le projet
-                    <span aria-hidden="true">{p.externalUrl ? "↗" : "→"}</span>
-                  </span>
-                )}
-              </>
-            );
-            if (p.slug) {
-              return (
-                <a key={p.name} href={`/etudes/${p.slug}`} className="group flex flex-col">
-                  {inner}
-                </a>
-              );
-            }
-            if (p.externalUrl) {
-              return (
-                <a
-                  key={p.name}
-                  href={p.externalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visiter le site de ${p.name} (nouvel onglet)`}
-                  className="group flex flex-col"
-                >
-                  {inner}
-                </a>
-              );
-            }
-            return (
-              <article key={p.name} className="flex flex-col">
-                {inner}
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Page() {
   return (
-    <DaLayout>
-      <Hero />
-      <EtudesGrid />
-      <VichyBand />
-      <CtaFinal href={CALENDLY_BINOME_URL} />
-    </DaLayout>
+    <Da26Layout>
+      {/* Chaque page de liste nomme son public dans son titre : avec le même H1,
+          les deux se feraient concurrence sur Google. */}
+      <Tete
+        fond="rose"
+        long
+        titre={
+          <>
+            Créatrices et artisanes m’ont fait <em>confiance</em>
+          </>
+        }
+        chapo="Mode, design, beauté, bien-être, culture : voici ce qu’on a construit ensemble, et ce que ça a donné."
+      />
+      <Projets projets={PROJECTS} />
+      <Fin href={CALENDLY_BINOME_URL} duree={30} />
+    </Da26Layout>
   );
 }

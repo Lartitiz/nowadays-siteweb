@@ -10,37 +10,31 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import designSystemCss from "../styles/design-system.css?url";
+import socleCss from "../styles/da-2026/socle.css?url";
+import pagesCss from "../styles/da-2026/pages.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SITE_ORIGIN, absoluteUrl } from "@/lib/site";
-import { DaLayout } from "@/components/da/DaLayout";
+import { Da26Layout } from "@/components/da-2026/Da26Layout";
+import { Tete } from "@/components/da-2026/Briques";
 import { Mesure } from "@/components/Mesure";
 
-// La 404 était en anglais et hors charte. Seule page où le brief autorise
-// quelques lignes de texte neuves : on en profite pour la rendre accueillante.
 function NotFoundComponent() {
   return (
-    <DaLayout>
-      <section className="hero vichy">
-        <div className="wrap">
-          <div className="hero-card">
-            <h1>
-              Cette page n'existe pas.
-              <br />
-              <em>Votre visibilité, si.</em>
-            </h1>
-            <p className="hero-copy">
-              Le lien est peut-être périmé, ou l'adresse mal recopiée. Reprenons depuis le début.
-            </p>
-            <div className="actions" style={{ justifyContent: "center" }}>
-              <Link className="btn btn-primary" to="/">
-                Retour à l'accueil
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </DaLayout>
+    <Da26Layout>
+      <Tete
+        fond="lilas"
+        titre={
+          <>
+            Cette page n’existe pas. <em>Votre visibilité, si.</em>
+          </>
+        }
+        chapo="Le lien est peut-être périmé, ou l’adresse mal recopiée. Reprenons depuis le début."
+      >
+        <Link className="pill solid small" to="/">
+          Revenir à l’accueil
+        </Link>
+      </Tete>
+    </Da26Layout>
   );
 }
 
@@ -52,31 +46,31 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="font-serif text-xl tracking-tight text-foreground">This page didn't load</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+    <Da26Layout>
+      <Tete
+        fond="lilas"
+        titre={
+          <>
+            La page ne s’est pas <em>chargée.</em>
+          </>
+        }
+        chapo="Le problème vient du site, pas de vous. Rechargez la page, ou repartez de l’accueil."
+      >
+        <button
+          type="button"
+          className="pill solid small"
+          onClick={() => {
+            void router.invalidate();
+            reset();
+          }}
+        >
+          Réessayer
+        </button>
+        <p className="note">
+          <a href="/">Revenir à l’accueil</a>
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
-        </div>
-      </div>
-    </div>
+      </Tete>
+    </Da26Layout>
   );
 }
 
@@ -89,33 +83,33 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       // Vérification de propriété Google Search Console (compte laetitia@nowadaysagency.com).
       { name: "google-site-verification", content: "Y8J3OIMf50JQivkiGDJIxV9tWPeWhHU2y6Ev6ZHBoTQ" },
-      { title: "Nowadays | Agence de communication engagée et responsable" },
+      { title: "Nowadays | Agence de communication indépendante et engagée" },
       {
         name: "description",
         content:
-          "Nowadays accompagne les projets engagés (créateur·ices, assos, coopératives, PME à impact) avec une communication joyeuse, éthique et efficace.",
+          "Agence de communication indépendante et engagée, spécialisée dans l’art de vivre et la culture. J’aide les projets engagés à gagner en visibilité, sans vendre leur âme.",
       },
       { property: "og:site_name", content: "Nowadays Agency" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "fr_FR" },
       {
         property: "og:title",
-        content: "Nowadays | Agence de communication engagée et responsable",
+        content: "Nowadays | Agence de communication indépendante et engagée",
       },
       {
         property: "og:description",
         content:
-          "Nowadays accompagne les projets engagés (créateur·ices, assos, coopératives, PME à impact) avec une communication joyeuse, éthique et efficace.",
+          "Agence de communication indépendante et engagée, spécialisée dans l’art de vivre et la culture. J’aide les projets engagés à gagner en visibilité, sans vendre leur âme.",
       },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "Nowadays | Agence de communication engagée et responsable",
+        content: "Nowadays | Agence de communication indépendante et engagée",
       },
       {
         name: "twitter:description",
         content:
-          "Nowadays accompagne les projets engagés (créateur·ices, assos, coopératives, PME à impact) avec une communication joyeuse, éthique et efficace.",
+          "Agence de communication indépendante et engagée, spécialisée dans l’art de vivre et la culture. J’aide les projets engagés à gagner en visibilité, sans vendre leur âme.",
       },
       // Image de partage par défaut (LinkedIn, WhatsApp, Slack…). C'était une
       // capture d'écran de l'éditeur Lovable, hébergée sur son CDN : hors
@@ -125,25 +119,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: DEFAULT_OG_IMAGE },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      // Polices du design system. Chargées pour tout le site : elles ne
-      // changent rien tant qu'une page ne les demande pas, et les pages sont
-      // converties lot par lot.
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Instrument+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap",
-      },
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      // Styles du design system, entièrement scopés sous .nowadays-da : sans
-      // cette classe sur la page, ils n'ont aucun effet.
-      {
-        rel: "stylesheet",
-        href: designSystemCss,
-      },
+      // Les polices sont servies par le site : rien ne part chez Google.
+      ...[
+        "instrument-serif-latin-400-normal",
+        "instrument-serif-latin-400-italic",
+        "hanken-grotesk-latin-400-normal",
+      ].map((police) => ({
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: `/da-2026/polices/${police}.woff2`,
+        crossOrigin: "anonymous" as const,
+      })),
+      { rel: "stylesheet", href: appCss },
+      // Direction artistique 2026 : tout est scopé sous .da26 (<Da26Layout>).
+      { rel: "stylesheet", href: socleCss },
+      { rel: "stylesheet", href: pagesCss },
     ],
     scripts: [
       {
@@ -155,7 +146,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "Nowadays Agency",
           alternateName: "Nowadays",
           description:
-            "Agence de communication engagée et responsable pour les projets plus doux pour le monde.",
+            "Agence de communication indépendante et engagée, spécialisée dans l’art de vivre et la culture.",
           url: absoluteUrl("/"),
         }),
       },

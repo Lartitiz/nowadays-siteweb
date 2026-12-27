@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DaLayout } from "@/components/da/DaLayout";
-import { CtaFinal } from "@/components/da/CtaFinal";
-import { VichyBand } from "@/components/da/VichyBand";
+import { Da26Layout } from "@/components/da-2026/Da26Layout";
+import photo from "@/assets/etudes/black-stallion-trading.webp.asset.json";
 import { CaseStudy, type CaseStudyData } from "@/components/site/CaseStudy";
 import logo from "@/assets/etudes/black-stallion-trading/black-stallion-trading.webp.asset.json";
 import imgSite from "@/assets/etudes/black-stallion-trading/Site-Web-Pr-sentation.webp.asset.json";
@@ -48,6 +47,10 @@ export const Route = createFileRoute("/etudes/black-stallion-trading")({
 const data: CaseStudyData = {
   brand: "Black Stallion Trading",
   logo: { src: logo.url, alt: "Black Stallion Trading" },
+  photo: {
+    src: photo.url,
+    alt: "Groupe de cinq personnes assises autour d’une table de bureau avec des ordinateurs, dans une salle lumineuse.",
+  },
   title: "Développer la notoriété d'un showroom à NYC avec communication digitale globale",
   subtitle: "Vous êtes une marque lifestyle et éthique et vous souhaitez de l'aide ?",
   context: {
@@ -154,10 +157,8 @@ const data: CaseStudyData = {
 
 function Page() {
   return (
-    <DaLayout>
+    <Da26Layout>
       <CaseStudy data={data} />
-      <VichyBand />
-      <CtaFinal />
-    </DaLayout>
+    </Da26Layout>
   );
 }

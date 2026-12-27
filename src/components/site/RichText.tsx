@@ -1,7 +1,8 @@
 import { Fragment, type ReactNode } from "react";
 
-const LINK_CLASS =
-  "text-framboise underline underline-offset-2 decoration-framboise/40 transition-colors hover:text-bordeaux break-words";
+import { typo } from "@/components/da-2026/Briques";
+
+const EMOJIS = /(?:[\u{1F000}-\u{1FAFF}\u2600-\u27BF][\uFE0F\u200D]*)+ ?/gu;
 
 /** Gras / italique / sauts de ligne dans un fragment SANS lien. */
 function renderInline(text: string, kp: string): ReactNode[] {
@@ -13,7 +14,7 @@ function renderInline(text: string, kp: string): ReactNode[] {
     lines.forEach((line, j) => {
       out.push(
         <Fragment key={`${kp}-t${idx++}`}>
-          {line}
+          {typo(line)}
           {j < lines.length - 1 && <br />}
         </Fragment>,
       );
@@ -26,11 +27,7 @@ function renderInline(text: string, kp: string): ReactNode[] {
     let im: RegExpExecArray | null;
     while ((im = italicRe.exec(s))) {
       if (im.index > l) pushText(s.slice(l, im.index));
-      out.push(
-        <em key={`${kp}-i${idx++}`} className="italic text-framboise">
-          {im[1]}
-        </em>,
-      );
+      out.push(<em key={`${kp}-i${idx++}`}>{typo(im[1])}</em>);
       l = im.index + im[0].length;
     }
     if (l < s.length) pushText(s.slice(l));
@@ -41,11 +38,7 @@ function renderInline(text: string, kp: string): ReactNode[] {
   let m: RegExpExecArray | null;
   while ((m = boldRe.exec(text))) {
     if (m.index > last) pushItalic(text.slice(last, m.index));
-    out.push(
-      <strong key={`${kp}-b${idx++}`} className="font-semibold text-ink">
-        {m[1]}
-      </strong>,
-    );
+    out.push(<strong key={`${kp}-b${idx++}`}>{typo(m[1])}</strong>);
     last = m.index + m[0].length;
   }
   if (last < text.length) pushItalic(text.slice(last));
@@ -60,6 +53,10 @@ export function RichText({ text }: { text: string }) {
   // Le scraper a parfois double-encode le gras (****mot****) → on normalise
   // toute suite de 3+ asterisques en un gras propre (**).
   text = text.replace(/\*{3,}/g, "**");
+  // Gras ou italique posé AUTOUR d'un lien : on le rentre dans le libellé.
+  text = text.replace(/(\*{1,2})\[\**([^\]]+?)\**\](\([^)\s]+\))\1/g, "[$1$2$1]$3");
+  // Pas d'emoji sur le site : le texte reste tel quel en base, on ne les affiche pas.
+  text = text.replace(EMOJIS, "");
   const out: ReactNode[] = [];
   // Lien markdown [txt](url) OU URL brute http(s)://…
   const re = /\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s)]+)/g;
@@ -85,7 +82,6 @@ export function RichText({ text }: { text: string }) {
           href={m[2]}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
-          className={LINK_CLASS}
         >
           {renderInline(m[1], `l${idx}`)}
         </a>,
@@ -107,13 +103,7 @@ export function RichText({ text }: { text: string }) {
         label = url;
       }
       out.push(
-        <a
-          key={`u${idx++}`}
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={LINK_CLASS}
-        >
+        <a key={`u${idx++}`} href={url} target="_blank" rel="noopener noreferrer">
           {label}
         </a>,
       );

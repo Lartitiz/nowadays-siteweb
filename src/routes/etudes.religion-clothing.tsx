@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DaLayout } from "@/components/da/DaLayout";
-import { CtaFinal } from "@/components/da/CtaFinal";
-import { VichyBand } from "@/components/da/VichyBand";
+import { Da26Layout } from "@/components/da-2026/Da26Layout";
+import photo from "@/assets/etudes/religion-clothing.png.asset.json";
 import { CaseStudy, type CaseStudyData } from "@/components/site/CaseStudy";
 import logo from "@/assets/etudes/religion-clothing/religion-clothing.webp.asset.json";
 import imgEvt from "@/assets/etudes/religion-clothing/Capture-d-e-cran-2017-12-15-a-19.37.16.png.asset.json";
@@ -35,6 +34,10 @@ export const Route = createFileRoute("/etudes/religion-clothing")({
 const data: CaseStudyData = {
   brand: "Religion Clothing",
   logo: { src: logo.url, alt: "Religion Clothing" },
+  photo: {
+    src: photo.url,
+    alt: "Une femme et un homme en pulls graphiques Religion, assis dans un champ d’herbes hautes.",
+  },
   title: "Lancement de produit pour Religion Clothing",
   subtitle:
     "Comment assurer un lancement de produit avec une stratégie de partenariats événementiels ?",
@@ -70,10 +73,8 @@ const data: CaseStudyData = {
 
 function Page() {
   return (
-    <DaLayout>
+    <Da26Layout>
       <CaseStudy data={data} />
-      <VichyBand />
-      <CtaFinal />
-    </DaLayout>
+    </Da26Layout>
   );
 }
