@@ -405,7 +405,7 @@
   margin: 0 calc(-1 * var(--x));
   padding: clamp(52px, 5.4vw, 112px) 0 4vw;
   border-block: 1px solid var(--filet);
-  background: var(--blanc);
+  background: var(--lilas);
   text-align: center;
 }
 .da26 .gallery h2 {
@@ -821,11 +821,11 @@
 .da26 .tickets li {
   position: relative;
   padding: 2.7vw 2.55vw 3.3vw;
-  background: var(--beurre);
+  background: #f1edfc;
 }
 .da26 .tickets li:nth-child(2) {
   border-inline: 1px dashed #550d2c99;
-  background: var(--blanc);
+  background: var(--lilas);
 }
 .da26 .tickets li:last-child {
   background: var(--prune);
