@@ -74,7 +74,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   );
 }
 
-const DEFAULT_OG_IMAGE = absoluteUrl("/og-image-nowadays.jpg");
+const DEFAULT_OG_IMAGE = absoluteUrl("/og-image-nowadays.jpg?v=2027");
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
