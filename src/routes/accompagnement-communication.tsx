@@ -40,13 +40,10 @@ function FaireEnsemble(){
  <div className="intro">
   <img src="/da-2026/ensemble/binome.png" alt="Ta binôme de com’" className="signature" />
   <h1>6 mois pour mettre en place <em>toute ta communication.</em></h1>
-  <p>On construit ta stratégie à deux. Je crée ton site, j’écris tes posts et je programme tes emails pour t’aider à vendre.</p>
-  <p className="terms"><span>Accompagnement individuel</span><span><span>450</span> € TTC par mois (<span>375</span> € HT)</span></p>
-  <div className="book"><a className="action" href={CALENDLY_BINOME_URL} target="_blank" rel="noopener">Réserver un appel découverte</a><small>30 minutes, gratuites et sans engagement.</small></div>
-  <a className="textlink voir" href="#dossiers">Voir avec quoi tu repars</a>
+  <p>On construit ta stratégie à deux.</p>
+  <div className="book"><a className="action" href={CALENDLY_BINOME_URL} target="_blank" rel="noopener">Réserver un appel découverte</a><small>450 € TTC par mois (375 € HT)</small></div>
  </div>
  </Chute>
- <figure className="portrait"><img src="/da-2026/ensemble/photo7.webp" width="1260" height="1889" fetchPriority="high" alt="Laetitia Mattioli, ordinateur sur les genoux, dans une prairie" /></figure>
 </section>
 <section className="width references" aria-label="Quelques références">
  <h2>On a fait équipe.</h2>

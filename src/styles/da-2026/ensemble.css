@@ -564,19 +564,12 @@ html:has(.da26 #ensemble #album[open]){overflow:hidden}
 .da26 #ensemble .visionneuse button:hover{background:var(--beurre)}
 
 /* Ouverture sur fond beurre : les mots tombent (chute.css) devant le bas de la photo. */
-.da26 #ensemble .ouverture{position:relative;margin-bottom:clamp(40px,4vw,80px)}
-.da26 #ensemble .ouverture .intro{padding-top:clamp(12px,3svh,48px)}
-.da26 #ensemble .ouverture .signature{mix-blend-mode:multiply}
-.da26 #ensemble .ouverture .intro>.voir{margin-top:4px}
-@media(min-width:761px){
-.da26 #ensemble .ouverture .intro{width:58%}
-.da26 #ensemble .ouverture h1{font-size:min(4.9vw,9.4svh,92px);text-wrap:balance}
-.da26 #ensemble .ouverture .signature{width:clamp(130px,min(11vw,17svh),200px);margin-bottom:16px}
-.da26 #ensemble .ouverture .portrait{position:absolute;right:5.5%;bottom:0;top:clamp(12px,3svh,48px);width:34%}
-.da26 #ensemble .ouverture .portrait img{height:100%;aspect-ratio:auto;border-radius:12px 12px 0 0;object-position:50% 25%}
-}
+.da26 #ensemble .ouverture{margin-bottom:clamp(40px,4vw,80px)}
+.da26 #ensemble .ouverture .intro{padding-top:clamp(16px,5svh,72px);text-align:center}
+.da26 #ensemble .ouverture .signature{display:block;width:clamp(140px,min(11vw,18svh),210px);margin:0 auto clamp(18px,3svh,36px);mix-blend-mode:multiply}
+.da26 #ensemble .ouverture h1{max-width:none;margin:0 auto;font-size:clamp(44px,min(7.6vw,13.4svh),150px);line-height:.96;text-wrap:balance}
+.da26 #ensemble .ouverture h1 em{display:block}
+.da26 #ensemble .ouverture .intro>p{margin:clamp(18px,3svh,36px) auto 0;font-size:clamp(19px,1.6vw,27px)}
 @media(max-width:760px){
-.da26 #ensemble .ouverture .intro{text-align:center}
-.da26 #ensemble .ouverture h1{font-size:clamp(38px,11vw,65px)}
-.da26 #ensemble .ouverture .portrait{width:89%;margin:36px auto 0}
+.da26 #ensemble .ouverture h1{font-size:clamp(42px,13vw,80px)}
 }

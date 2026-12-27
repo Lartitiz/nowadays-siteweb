@@ -110,6 +110,12 @@
   -webkit-mask-image: var(--masque);
   mask-image: var(--masque);
 }
+/* L'en-tête est plus haut sur grand écran : le tas reste entier à l'écran. */
+@media (min-width: 1200px) {
+  .da26 .chute {
+    min-height: calc(100svh - 122px);
+  }
+}
 @media (max-width: 760px) {
   .da26 .chute {
     min-height: calc(100svh - 76px);
