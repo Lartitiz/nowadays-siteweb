@@ -95,7 +95,7 @@ export const Route = createFileRoute("/")({
             "référencement naturel",
           ],
           sameAs: [
-            "https://www.instagram.com/nowadays.agency/",
+            "https://www.instagram.com/nowadaysagency/",
             "https://www.linkedin.com/company/nowadays-agency/",
           ],
         }),

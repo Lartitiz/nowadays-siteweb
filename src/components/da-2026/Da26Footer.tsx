@@ -35,9 +35,7 @@ export function Da26Footer() {
         <LienAccueil ancre="manifeste">Le manifeste</LienAccueil>
         <Link to="/demarche-ethique">Ma démarche éthique</Link>
         <LienAccueil ancre="voix-off">La Voix Off</LienAccueil>
-        {/* Le compte déjà utilisé par la page contact ; la maquette écrivait
-            « nowadaysagency », sans point. */}
-        <a href="https://www.instagram.com/nowadays.agency/">Instagram</a>
+        <a href="https://www.instagram.com/nowadaysagency/">Instagram</a>
       </div>
       <div>
         <h3>À emporter, gratuitement</h3>
