@@ -55,7 +55,7 @@ export function HomeOffres() {
               <li>Un budget global défini avant de commencer</li>
             </ul>
             <div className="price">
-              À partir de 1 250 € HT <small>soit 1 500 € TTC</small>
+              À partir de 2 500 € HT <small>soit 3 000 € TTC</small>
             </div>
             <p className="small muted">
               Budget global de mission ou de campagne · paiement échelonnable.

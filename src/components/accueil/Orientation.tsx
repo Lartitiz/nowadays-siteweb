@@ -136,9 +136,9 @@ export function Orientation() {
                 budget. Je prépare la campagne et je la lance avec votre feu vert.
               </p>
               <p className="cost">
-                À partir de 1 250 € HT par mission
+                À partir de 2 500 € HT par mission
                 <br />
-                <small>Soit 1 500 € TTC. Budget global sur devis.</small>
+                <small>Soit 3 000 € TTC. Budget global sur devis.</small>
               </p>
               <Link className="pill solid small" to="/cooperative-asso">
                 Découvrir l’agence
