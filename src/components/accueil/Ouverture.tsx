@@ -15,7 +15,7 @@ export function Ouverture() {
           de vivre et la culture. Votre com’ mérite mieux que «&nbsp;je posterai lundi&nbsp;» (on
           est jeudi).
           <br />
-          On s’y met ensemble, ou je m’en occupe pour vous&nbsp;?
+          On s’y met ensemble, ou je m’en occupe pour&nbsp;vous&nbsp;?
         </p>
         <LienAccueil ancre="offres" className="small solid pill">
           Trouver mon accompagnement
