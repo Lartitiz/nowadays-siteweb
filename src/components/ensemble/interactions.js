@@ -13,43 +13,77 @@ ecouter(window,'hashchange',revealTerms);
 ecouter(root.querySelector('a[href="#arret"]'),'click',()=>{root.querySelector('#arret').open=true});
 revealTerms();
 
-// Les six fiches se choisissent au clic, au clavier ou au doigt. La page défile
-// normalement : le défilement ne change jamais de fiche (retour du 27/12/2026).
-const dossier=root.querySelector('#dossiers'), pile=dossier.querySelector('.pile');
+// Les six fiches s'empilent au défilement : la suivante monte en suivant la molette
+// ou le doigt, puis marque une courte pause. Si l'écran est trop petit pour tenir une
+// fiche entière, elles restent simplement l'une sous l'autre.
+const dossier=root.querySelector('#dossiers'), scene=dossier.querySelector('.folio'), pile=dossier.querySelector('.pile');
 const liens=[...dossier.querySelectorAll('nav a')],fiches=liens.map(a=>root.querySelector(a.hash));
 const commandes=dossier.querySelector('.pages'),[avant,apres]=commandes.querySelectorAll('button');
-let actif=0;
+const calme=matchMedia('(prefers-reduced-motion: reduce)');
+const PAUSE=.3; // part du trajet où la fiche ne bouge pas
+let fixe=false,actif=-1,pas=1,course=0,vise=null,minuteur=0,frame=0;
 function montrer(n){
- if(n<0||n>=fiches.length)return;
+ if(n===actif)return;
  actif=n;
  fiches.forEach((f,i)=>{
-   f.classList.toggle('choisie',n===i);
-   f.inert=n!==i;
+   f.inert=fixe && n!==i;
    if(n===i)liens[i].setAttribute('aria-current','true');
    else liens[i].removeAttribute('aria-current');
  });
  commandes.querySelector('output').textContent=(n+1)+' / '+fiches.length;
  avant.disabled=n===0;apres.disabled=n===fiches.length-1;
 }
-function suivreAdresse(){
- const n=liens.findIndex(l=>l.hash===location.hash);
- if(n<0)return;
- montrer(n);dossier.scrollIntoView({block:'start'});
+function suivre(){
+ let n=0;
+ if(!fixe){
+  fiches.forEach((f,i)=>{if(f.getBoundingClientRect().top<innerHeight*.45)n=i});
+  montrer(n);return;
+ }
+ const t=-dossier.getBoundingClientRect().top/pas;
+ const montee=fiches.map((f,i)=>{
+  if(i===0)return 1;
+  const q=Math.min(1,Math.max(0,(t-(i-1)-PAUSE)/(1-PAUSE)));
+  return calme.matches?Math.round(q):q*q*(3-2*q);
+ });
+ fiches.forEach((f,i)=>{
+  if(montee[i]>=.5)n=i;
+  f.style.visibility=montee[i]>0&&!(montee[i+1]>=1)?'visible':'hidden';
+  f.style.transform=montee[i]<1?'translateY('+((1-montee[i])*course).toFixed(1)+'px)':'none';
+ });
+ montrer(n);
 }
-liens.forEach((l,i)=>ecouter(l,'click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();montrer(i)}}));
-ecouter(avant,'click',()=>montrer(actif-1));ecouter(apres,'click',()=>montrer(actif+1));
-ecouter(dossier,'keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();montrer(actif+(e.key==='ArrowRight'?1:-1));liens[actif].focus({preventScroll:true})});
-let doigt=null;
-ecouter(pile,'touchstart',e=>{doigt=e.touches.length===1?e.touches[0]:null},{passive:true});
-ecouter(pile,'touchend',e=>{
- if(!doigt)return;
- const dx=e.changedTouches[0].clientX-doigt.clientX,dy=e.changedTouches[0].clientY-doigt.clientY;
- doigt=null;
- if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)montrer(actif-Math.sign(dx));
-},{passive:true});
-dossier.classList.add('onglets');commandes.hidden=false;
-montrer(0);suivreAdresse();
-ecouter(window,'hashchange',suivreAdresse);
+function aller(n){
+ if(n<0||n>=fiches.length)return;
+ if(!fixe){fiches[n].scrollIntoView({block:'start'});return}
+ vise=n;clearTimeout(minuteur);minuteur=setTimeout(()=>{vise=null},700);
+ window.scrollBy({top:dossier.getBoundingClientRect().top+(n+PAUSE/2)*pas,behavior:calme.matches?'instant':'smooth'});
+}
+const voisine=d=>aller((vise??actif)+d);
+function regler(){
+ actif=-1;
+ dossier.classList.add('fixe');commandes.hidden=false;
+ const hauteur=scene.clientHeight;
+ fixe=hauteur>0 && scene.scrollHeight<=hauteur+2 && pile.offsetHeight<=hauteur*.99 && scene.querySelector('.index').offsetHeight<=hauteur*.99 && scene.getBoundingClientRect().width>290;
+ dossier.classList.toggle('fixe',fixe);
+ commandes.hidden=!fixe;
+ pas=Math.round(hauteur*.45);
+ dossier.style.height=fixe?Math.round(hauteur+pas*(fiches.length-1+PAUSE))+'px':'';
+ if(fixe)course=scene.getBoundingClientRect().bottom-pile.getBoundingClientRect().top;
+ else fiches.forEach(f=>{f.style.visibility='';f.style.transform=''});
+ suivre();
+}
+const cible=()=>liens.findIndex(l=>l.hash===location.hash);
+liens.forEach((l,i)=>ecouter(l,'click',e=>{if(fixe&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();aller(i)}}));
+ecouter(avant,'click',()=>voisine(-1));ecouter(apres,'click',()=>voisine(1));
+ecouter(dossier,'keydown',e=>{if(!fixe||!['ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();voisine(e.key==='ArrowRight'?1:-1)});
+let attente=false;
+ecouter(window,'scroll',()=>{if(!attente){attente=true;frame=requestAnimationFrame(()=>{suivre();attente=false})}},{passive:true});
+let w=innerWidth,h=innerHeight;
+ecouter(window,'resize',()=>{if(w===innerWidth && Math.abs(h-innerHeight)<125 && w<860)return;w=innerWidth;h=innerHeight;regler()});
+ecouter(window,'hashchange',()=>{if(cible()>=0)aller(cible())});
+regler();
+document.fonts.ready.then(()=>{if(controle.signal.aborted)return;regler();if(cible()>=0)aller(cible())});
+ecouter(window,'load',()=>{regler();if(cible()>=0)aller(cible())});
 root.querySelectorAll('.cadre').forEach(el=>{
  const adapter=()=>el.querySelector('iframe').style.transform='scale('+(el.clientWidth/1380)+')';
  const obs=new ResizeObserver(adapter);obs.observe(el);observateurs.push(obs);adapter();
@@ -132,6 +166,7 @@ planche.ontouchend=e=>{
 
  return ()=>{
   controle.abort();
+  cancelAnimationFrame(frame);clearTimeout(minuteur);
   observateurs.forEach(o=>o.disconnect());
   if(album.open)album.close();
  };

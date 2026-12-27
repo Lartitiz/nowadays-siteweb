@@ -107,7 +107,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <Da26Layout>
+    <Da26Layout page="accueil">
       <Ouverture />
       <Orientation />
       <Travail />
