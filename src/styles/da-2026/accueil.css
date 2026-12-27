@@ -7,50 +7,170 @@
 
 /* --- Ouverture ---------------------------------------------------------- */
 .da26 .hero {
-  padding-block: clamp(68px, 7vw, 144px) clamp(92px, 10.5vw, 220px);
+  padding-block: clamp(14px, 3svh, 48px) clamp(40px, 5vw, 96px);
   text-align: center;
 }
 .da26 .hero h1 {
-  font-size: clamp(64px, 8.35vw, 184px);
+  font-size: clamp(56px, min(8vw, 14svh), 150px);
   line-height: 0.98;
 }
-.da26 .hero p {
-  max-width: 30em;
-  margin: 2.3vw auto 1.65vw;
-  font-size: clamp(18px, 1.49vw, 25px);
+.da26 .hero > p {
+  max-width: 32em;
+  margin: min(2vw, 3svh) auto min(1.5vw, 2.4svh);
+  font-size: clamp(18px, 1.4vw, 23px);
   line-height: 1.38;
   text-wrap: balance;
 }
-.da26 .hero .who {
+.da26 .hero > .who {
   max-width: 100%;
-  margin: 0 auto 2.2vw;
-  font-size: clamp(16px, 1.23vw, 22px);
-}
-.da26 .hero .pill {
-  margin-top: 7px;
+  margin: 0 auto min(1.7vw, 2.4svh);
+  font-size: clamp(16px, 1.2vw, 20px);
 }
 @media (max-width: 760px) {
   .da26 .hero {
-    padding-block: 53px 82px;
+    padding-block: 20px 48px;
   }
   .da26 .hero h1 {
     font-size: 10.85vw;
     line-height: 1.04;
   }
-  .da26 .hero p {
+  .da26 .hero > p {
     max-width: 25em;
-    margin: 26px auto 22px;
+    margin: 20px auto 18px;
     font-size: 17px;
   }
-  .da26 .hero .who {
+  .da26 .hero > .who {
     max-width: 22em;
-    margin-bottom: 26px;
+    margin-bottom: 18px;
     font-size: 16px;
   }
 }
 @media (max-width: 355px) {
   .da26 .hero h1 {
     font-size: 10.6vw;
+  }
+}
+
+/* L'éventail de cartes. --d : place par rapport au centre ; --s : sens d'inclinaison. */
+.da26 .eventail {
+  --w: clamp(196px, 18.4vw, 300px);
+  display: flex;
+  justify-content: center;
+  margin: clamp(28px, 4.4svh, 60px) calc(-1 * var(--x)) 0;
+  padding: 14px 0 76px;
+  list-style: none;
+  overflow-x: clip;
+}
+.da26 .eventail li {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: var(--w);
+  aspect-ratio: 4 / 5;
+  margin-inline: calc(var(--w) * -0.045);
+  overflow: hidden;
+  border-radius: 20px;
+  transform: translateY(calc(var(--d) * var(--d) * 7px)) rotate(calc(var(--d) * 2.6deg));
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.da26 .eventail .carte-photo img {
+  height: 100%;
+  object-fit: cover;
+}
+.da26 .eventail .nom {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  translate: -50%;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--blanc);
+  font-size: 15px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.da26 .eventail .carte-chiffre,
+.da26 .eventail .carte-presse {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 3;
+  padding: clamp(18px, 1.6vw, 26px);
+  text-align: left;
+}
+.da26 .eventail .carte-chiffre {
+  background: var(--lilas);
+}
+.da26 .eventail .carte-presse {
+  z-index: 4;
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .eventail p {
+  margin: 0;
+}
+.da26 .eventail .chiffre {
+  font-size: clamp(44px, 4.1vw, 66px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.da26 .eventail .detail {
+  margin: 8px 0 auto;
+  font-size: 16px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.da26 .eventail .envie {
+  font: 400 clamp(25px, 1.95vw, 31px) / 1.05 var(--titre);
+}
+.da26 .eventail .titre-presse {
+  font: 400 clamp(32px, 2.7vw, 44px) / 1.05 var(--titre);
+}
+.da26 .eventail .medias {
+  font: 400 clamp(27px, 2.25vw, 36px) / 1.12 var(--titre);
+}
+.da26 .eventail :is(.envie, .titre-presse) em,
+.da26 .eventail .medias span {
+  display: block;
+}
+.da26 .eventail .titre-presse em {
+  color: var(--lilas);
+}
+@media (hover: hover) {
+  .da26 .eventail li:hover {
+    z-index: 9;
+    transform: translateY(-10px) rotate(0);
+  }
+}
+@media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
+  .da26 .eventail li {
+    animation: eventail-ouvre 1.1s cubic-bezier(0.2, 0.75, 0.2, 1) 0.15s backwards;
+  }
+  @keyframes eventail-ouvre {
+    from {
+      transform: translateX(calc(var(--d) * var(--w) * -0.88)) translateY(70px) rotate(0);
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .da26 .eventail {
+    --w: 230px;
+    justify-content: flex-start;
+    margin-top: 26px;
+    padding: 18px calc(50% - var(--w) / 2) 30px;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .da26 .eventail li {
+    margin-inline: -4px;
+    transform: rotate(calc(var(--s) * 2.4deg));
+    scroll-snap-align: center;
+  }
+}
+@media (max-width: 640px) {
+  .da26 .eventail {
+    --w: 212px;
   }
 }
 

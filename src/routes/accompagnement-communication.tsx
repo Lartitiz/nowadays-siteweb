@@ -3,8 +3,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { CALENDLY_BINOME_URL } from "@/lib/links";
 import { absoluteUrl } from "@/lib/site";
+import { Chute, type MotQuiTombe } from "@/components/da-2026/Chute";
 import { activerEnsemble } from "@/components/ensemble/interactions";
 import socle from "../styles/da-2026/socle.css?url";
+import chute from "../styles/da-2026/chute.css?url";
 import ensemble from "../styles/da-2026/ensemble.css?url";
 
 const title = "Ta binôme de com’ | Accompagnement 6 mois | Nowadays";
@@ -17,17 +19,24 @@ export const Route = createFileRoute("/accompagnement-communication")({
    ],
    links: [
      {rel:"canonical",href:absoluteUrl("/accompagnement-communication")},
-     {rel:"stylesheet",href:socle}, {rel:"stylesheet",href:ensemble},
+     {rel:"stylesheet",href:socle}, {rel:"stylesheet",href:chute}, {rel:"stylesheet",href:ensemble},
    ],
  }),
  component: FaireEnsemble,
 });
 
+const MOTS: MotQuiTombe[] = [
+ {mot:"Instagram",grand:true}, {mot:"Identité visuelle"}, {mot:"Site web",grand:true}, {mot:"Newsletter"},
+ {mot:"Branding",grand:true}, {mot:"Toi et moi",grand:true,accent:true}, {mot:"Presse"}, {mot:"E-mailing"},
+ {mot:"Plan de com’",grand:true}, {mot:"Prospection"},
+];
+
 function FaireEnsemble(){
  const page=useRef<HTMLDivElement>(null);
  useEffect(()=>{ if(page.current) return activerEnsemble(page.current); },[]);
  return <Da26Layout><div id="ensemble" ref={page}>
-<section className="width opening">
+<section className="ouverture">
+ <Chute mots={MOTS} label="Ce qu’on met en place ensemble" className="width">
  <div className="intro">
   <img src="/da-2026/ensemble/binome.png" alt="Ta binôme de com’" className="signature" />
   <h1>6 mois pour mettre en place <em>toute ta communication.</em></h1>
@@ -36,6 +45,7 @@ function FaireEnsemble(){
   <div className="book"><a className="action" href={CALENDLY_BINOME_URL} target="_blank" rel="noopener">Réserver un appel découverte</a><small>30 minutes, gratuites et sans engagement.</small></div>
   <a className="textlink voir" href="#dossiers">Voir avec quoi tu repars</a>
  </div>
+ </Chute>
  <figure className="portrait"><img src="/da-2026/ensemble/photo7.webp" width="1260" height="1889" fetchPriority="high" alt="Laetitia Mattioli, ordinateur sur les genoux, dans une prairie" /></figure>
 </section>
 <section className="width references" aria-label="Quelques références">
