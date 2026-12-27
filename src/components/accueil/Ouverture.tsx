@@ -29,31 +29,14 @@ export function Ouverture() {
           <br /> et des injonctions&nbsp;? <em>Moi aussi.</em>
         </h2>
         <p className="conviction">
-          Pour moi, la communication, ce&nbsp;n’est qu’une histoire d’empathie.
+          On vous conseille de poster tous les jours… Sauf que dans la vraie vie, ça ressemble
+          plutôt à&nbsp;ça.
         </p>
-        <dl>
-          <div>
-            <dt>Je ne manipule pas</dt>
-            <dd>
-              Manipuler, c’est faire arriver quelqu’un à une fin dont il n’a pas conscience. Donc
-              pas de fausse urgence, ni de «&nbsp;dernières places&nbsp;» quand il en reste vingt.
-            </dd>
-          </div>
-          <div>
-            <dt>Je demande avant</dt>
-            <dd>
-              Quand on écrit à quelqu’un pour lui proposer votre projet, on lui demande d’abord si
-              ça l’intéresse. Et on s’arrête à trois relances.
-            </dd>
-          </div>
-          <div>
-            <dt>Je crois à la beauté</dt>
-            <dd>
-              C’est elle qui donne envie de changer. Je refuse de choisir entre l’esthétique et
-              l’éthique.
-            </dd>
-          </div>
-        </dl>
+        <ul>
+          <li>Vous postez quand vous pouvez, entre deux urgences.</li>
+          <li>Personne n’a vraiment le temps de s’occuper de la com’.</li>
+          <li>Le plan de com’ a fini dans un Google Doc que personne n’a rouvert.</li>
+        </ul>
       </section>
     </>
   );

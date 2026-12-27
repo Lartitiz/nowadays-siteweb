@@ -184,23 +184,21 @@
   text-align: center;
   text-wrap: balance;
 }
-.da26 #constat dl {
+.da26 #constat ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 4.4vw;
-  margin: 4.7vw 0 0;
+  margin: 4vw 0 0;
+  padding: 0;
+  list-style: none;
 }
-.da26 #constat dt {
-  font: 400 clamp(32px, 3vw, 74px) / 1.07 var(--titre);
+.da26 #constat li {
+  font: 400 clamp(28px, 2.4vw, 56px) / 1.14 var(--titre);
   letter-spacing: -0.02em;
-}
-.da26 #constat dd {
-  max-width: 23em;
-  margin: 16px 0 0;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 @media (min-width: 761px) and (max-width: 1050px) {
-  .da26 #constat dl {
+  .da26 #constat ul {
     gap: 26px;
   }
 }
@@ -219,18 +217,10 @@
   .da26 #constat h2 br {
     display: none;
   }
-  .da26 #constat dl {
-    display: block;
+  .da26 #constat ul {
+    gap: 24px;
+    grid-template-columns: 1fr;
     margin-top: 30px;
-  }
-  .da26 #constat dl div {
-    padding: 14px 0;
-  }
-  .da26 #constat dt {
-    font-size: 30px;
-  }
-  .da26 #constat dd {
-    margin-top: 7px;
   }
 }
 
@@ -1477,7 +1467,7 @@
   }
 }
 
-/* --- Ce qui compte pour moi --------------------------------------------- */
+/* --- Travailler ensemble ------------------------------------------------ */
 .da26 .fit {
   margin: var(--space) 0;
 }

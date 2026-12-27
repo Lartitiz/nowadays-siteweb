@@ -33,13 +33,14 @@ export function VoixOff() {
         <h2>
           La <em>Voix Off</em>
         </h2>
-        <p className="accroche">Ma newsletter sur ce qui nous donne envie.</p>
+        <p className="accroche">
+          Un e-mail par semaine avec des conseils pour faire grandir votre compte Instagram.
+        </p>
       </div>
       <div className="extrait">
         <p>
-          Pourquoi les boutiques de musées nous donnent tellement envie d’acheter&nbsp;? Chaque
-          semaine, je décortique un exemple comme celui-là, et vous repartez avec une idée à essayer
-          dans votre com’.
+          Vous saurez quoi raconter dans vos posts, comment écrire une première phrase qu’on a envie
+          de lire, et quels conseils arrêter de suivre.
         </p>
         <button
           type="button"
