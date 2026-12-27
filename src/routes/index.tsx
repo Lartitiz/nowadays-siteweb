@@ -16,7 +16,7 @@ import { RendezVous } from "@/components/accueil/RendezVous";
 import socleCss from "../styles/da-2026/socle.css?url";
 import accueilCss from "../styles/da-2026/accueil.css?url";
 
-const TITRE = "Agence de communication engagée et responsable | Nowadays";
+const TITRE = "Agence de communication indépendante et engagée, art de vivre et culture | Nowadays";
 
 const DESCRIPTION =
   "Agence de communication engagée basée à Joigny : créatrices, associations, coopératives et PME à impact gagnent en visibilité, sans vendre leur âme.";
