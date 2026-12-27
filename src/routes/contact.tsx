@@ -5,6 +5,7 @@ import { Calendar, Mail, Instagram, Linkedin, ArrowRight } from "lucide-react";
 import { DaLayout } from "@/components/da/DaLayout";
 import { PageHero } from "@/components/da/PageHero";
 import { submitContact } from "@/lib/contact.functions";
+import { BINOME_PRICING } from "@/lib/binome-pricing";
 import { absoluteUrl } from "@/lib/site";
 
 const CALENDLY_URL = "https://calendly.com/laetitia-mattioli/30-min-de-diagnostic-offert";
@@ -367,7 +368,7 @@ function ContactPage() {
               },
               {
                 q: "Donnez-vous une fourchette tarifaire ?",
-                a: "Oui. Ta Binôme, c'est 325 € HT par mois pendant six mois (390 € TTC), en paiement étalé, pas un abonnement. Pour les structures, Ton Agency de Com' démarre à 1 250 € HT (1 500 € TTC), en budget de mission fixé avant de commencer. On ajuste ensemble au premier appel.",
+                a: `Oui. Ta Binôme, c'est ${BINOME_PRICING.monthlyTtc} par mois pendant six mois (${BINOME_PRICING.monthlyHt} par mois), soit ${BINOME_PRICING.totalTtc} au total, en paiement étalé, pas un abonnement. Pour les structures, Ton Agency de Com' démarre à 1 250 € HT (1 500 € TTC), en budget de mission fixé avant de commencer. On ajuste ensemble au premier appel.`,
               },
             ].map((f) => (
               <div key={f.q} className="border-b border-rose-pale pb-6">

@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
+import { withCurrentBinomeArticlePrice } from "./article-pricing";
 
 function getPublicClient() {
   return createClient<Database>(
@@ -64,5 +65,5 @@ export const getArticleBySlug = createServerFn({ method: "GET" })
       .maybeSingle();
     if (error) throw new Error(error.message);
     if (!row) return null;
-    return row as unknown as ArticleFull;
+    return withCurrentBinomeArticlePrice(row as unknown as ArticleFull);
   });

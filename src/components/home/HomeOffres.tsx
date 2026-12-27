@@ -1,5 +1,6 @@
 import { Pill } from "@/components/da/Pill";
 import { Link } from "@tanstack/react-router";
+import { BINOME_PRICING } from "@/lib/binome-pricing";
 
 export function HomeOffres() {
   return (
@@ -29,7 +30,7 @@ export function HomeOffres() {
               <li>Votre marque, votre plan, vos modèles et vos vingt premiers posts</li>
             </ul>
             <div className="price">
-              325 € HT <small>/ mois pendant six mois (390 € TTC par mois), soit 1 950 € HT en tout</small>
+              {BINOME_PRICING.monthlyTtc} <small>/ mois pendant six mois ({BINOME_PRICING.monthlyHt} par mois), soit {BINOME_PRICING.totalTtc} en tout</small>
             </div>
             <div className="price-note">Un paiement étalé, pas un abonnement.</div>
             <div className="offer-footer">

@@ -157,10 +157,12 @@ function FaireEnsemble(){
 <p>De ton côté, prévois trois à quatre heures par semaine.</p>
 </div><div className="book"><a className="action" href={CALENDLY_BINOME_URL} target="_blank" rel="noopener">Réserver un appel découverte</a><small>30 minutes, gratuites et sans engagement.</small><a className="textlink" href="#arret">Voir les conditions de pause et d’arrêt</a></div></div></section><section className="width author space" id="laetitia">
  <div className="bio">
- <h2>Ta binôme,<br />c’est <em>moi.</em></h2>
- <p>Je m’appelle Laetitia Mattioli. De notre premier appel jusqu’au bilan, c’est moi que tu retrouveras en visio.</p>
- <p>J’ai fondé Nowadays, une agence de communication engagée et responsable. En plus de dix ans de marketing digital, j’ai accompagné plus de 150 projets.</p>
- <p>J’enseigne aussi la communication, notamment à l’École des Arts Décoratifs de Paris, au CESACOM et à l’ISCPA.</p>
+ <h2>Ta binôme de com’,<br />c’est <em>moi</em>.</h2>
+ <p>Je m’appelle Laetitia Mattioli et j’ai fondé Nowadays. Quand on raccroche, je garde ta page de vente ouverte. Je reprends tes mots, je retravaille l’accroche et je mets le tout en page.</p>
+ <div className="reperes" aria-label="Quelques repères">
+  <div><strong>Plus de 10 ans</strong><span>dans la communication</span></div>
+  <div><strong>Plus de 150</strong><span>projets accompagnés</span></div>
+ </div>
  <a href="/a-propos" className="textlink">En savoir plus sur mon parcours</a>
  </div>
  <img src="/da-2026/ensemble/photo23.webp" width="1260" height="1889" loading="lazy" alt="Laetitia Mattioli, accoudée à une chaise près des fleurs" />

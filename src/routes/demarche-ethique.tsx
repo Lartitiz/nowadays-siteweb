@@ -6,6 +6,7 @@ import { Pill } from "@/components/da/Pill";
 import { StickerNote } from "@/components/da/StickerNote";
 import { VichyBand } from "@/components/da/VichyBand";
 import { CALENDLY_URL } from "@/lib/links";
+import { BINOME_PRICING } from "@/lib/binome-pricing";
 import { absoluteUrl } from "@/lib/site";
 
 // Refonte du 07/08/2026 : la page absorbe le document de travail « Faire
@@ -501,9 +502,9 @@ function PositionIa() {
               Chez moi, tout ensemble, en binôme
             </span>
             <span className="font-medium text-jaune">
-              1 950 € HT{" "}
+              {BINOME_PRICING.totalTtc}{" "}
               <span className="text-sm text-rose-doux">
-                (325 € HT/mois × 6, soit 390 € TTC/mois)
+                ({BINOME_PRICING.monthlyTtc}/mois × 6, soit {BINOME_PRICING.monthlyHt}/mois, {BINOME_PRICING.totalHt} au total)
               </span>
             </span>
           </div>

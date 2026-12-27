@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Link, useLocation } from "@tanstack/react-router";
 import { LienAccueil } from "@/components/da-2026/LienAccueil";
+import { BINOME_PRICING } from "@/lib/binome-pricing";
 
 type Vue = "debut" | "doute" | "ensemble" | "deleguer";
 
@@ -106,9 +107,9 @@ export function Orientation() {
                 plan de com’ et vos vingt premières publications ensemble.
               </p>
               <p className="cost">
-                325 € HT par mois pendant six mois
+                {BINOME_PRICING.monthlyTtc} par mois pendant six mois
                 <br />
-                <small>390 € TTC par mois, soit 2 340 € TTC au total.</small>
+                <small>{BINOME_PRICING.monthlyHt} par mois, soit {BINOME_PRICING.totalTtc} au total.</small>
               </p>
               <Link className="pill solid small" to="/accompagnement-communication">
                 Découvrir la Binôme
