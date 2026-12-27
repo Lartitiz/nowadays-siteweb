@@ -434,6 +434,163 @@
   }
 }
 
+/* Le plan d'exemple : tout est en em, pour servir en vignette et en grand. */
+#deleguer .calendrier {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.6em 1.8em;
+  background: var(--blanc);
+  color: var(--prune);
+  font-size: clamp(9px, 0.95vw, 18px);
+}
+#deleguer .calendrier > span {
+  display: grid;
+  grid-template-columns: 7.4em 1fr;
+  align-items: center;
+  padding: 0.42em 0;
+  border-top: 1px solid var(--filet);
+}
+#deleguer .calendrier > span:first-child {
+  border: 0;
+}
+#deleguer .piste {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.35em;
+}
+#deleguer .piste i {
+  overflow: hidden;
+  padding: 0.75em 0.7em;
+  border-radius: 0.5em;
+  background: var(--teinte, none);
+  color: inherit;
+  font-style: normal;
+  line-height: 1.15;
+}
+#deleguer .calendrier .mois i {
+  padding: 0 0 0.2em;
+  font: 400 1.15em/1.1 var(--titre);
+}
+#deleguer .calendrier > span:nth-child(2) {
+  --teinte: var(--rose);
+}
+#deleguer .calendrier > span:nth-child(3) {
+  --teinte: var(--jaune);
+}
+#deleguer .calendrier > span:nth-child(4) {
+  --teinte: var(--lilas);
+}
+#deleguer .calendrier > span:nth-child(5) {
+  --teinte: var(--beurre);
+}
+#deleguer .vue .calendrier .mois i {
+  font-size: 1.35em;
+}
+#deleguer .vue .calendrier {
+  width: min(960px, 86vw);
+  height: auto;
+  border-radius: 0;
+  font-size: clamp(9px, 2.1vw, 17px);
+}
+/* La campagne en actes, du texte dans des aplats. */
+#deleguer .actes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--blanc);
+  counter-reset: acte;
+}
+#deleguer .actes > span {
+  counter-increment: acte;
+  padding: clamp(12px, 1.1vw, 22px);
+  background: var(--jaune);
+}
+#deleguer .actes > span:nth-child(2) {
+  background: var(--lilas);
+}
+#deleguer .actes > span:nth-child(3) {
+  background: var(--rose);
+}
+#deleguer .actes > span:nth-child(4) {
+  background: var(--prune);
+  color: var(--blanc);
+}
+#deleguer .actes b {
+  display: block;
+  font: italic 400 clamp(26px, 2.1vw, 44px) / 1 var(--titre);
+}
+#deleguer .actes b::before {
+  content: counter(acte);
+  display: block;
+  font-style: normal;
+}
+#deleguer .actes span span {
+  display: none;
+}
+#deleguer .vue .actes {
+  width: min(960px, 86vw);
+  height: auto;
+}
+#deleguer .vue .actes > span {
+  padding: clamp(16px, 2.6vw, 34px);
+}
+#deleguer .vue .actes b {
+  font-size: clamp(28px, 4vw, 56px);
+}
+#deleguer .vue .actes span span {
+  display: block;
+  margin-top: 0.8em;
+  line-height: 1.35;
+}
+#deleguer .publics > span {
+  position: absolute;
+  inset: auto 12px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#deleguer .publics i {
+  padding: 0.25em 0.6em;
+  border-radius: 6px;
+  background: var(--jaune);
+  font: italic 400 clamp(20px, 1.5vw, 30px) / 1.1 var(--titre);
+}
+#deleguer .publics i:nth-child(2) {
+  background: var(--rose);
+}
+#deleguer .publics i:nth-child(3) {
+  background: var(--lilas);
+}
+#deleguer .recherche {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(18px, 2vw, 40px);
+  background: var(--blanc);
+}
+#deleguer .recherche > span {
+  margin-bottom: 1.3em;
+  padding: 0.6em 1em;
+  border: 1px solid var(--prune);
+  border-radius: 2em;
+}
+#deleguer .recherche b {
+  padding: 0.3em 0.45em;
+  border-radius: 6px;
+  background: var(--jaune);
+  font: 400 clamp(26px, 2.1vw, 44px) / 1.05 var(--titre);
+}
+#deleguer .recherche i {
+  width: 82%;
+  height: 0.6em;
+  margin-top: 0.9em;
+  border-radius: 1em;
+  background: var(--filet);
+}
+#deleguer .recherche i:last-child {
+  width: 58%;
+}
+
 #deleguer .apart {
   margin-inline: var(--x);
   padding-top: 22px;
@@ -496,6 +653,94 @@
 }
 #deleguer .barre button:hover {
   background: var(--jaune);
+}
+
+/* --- Le tour complet ------------------------------------------------------ */
+#deleguer .tour {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(36px, 5vw, 96px);
+  align-items: center;
+  padding-block: var(--space);
+}
+#deleguer .dire > p {
+  max-width: 34em;
+  margin-top: 1.4em;
+  text-wrap: pretty;
+}
+#deleguer .dire .pile {
+  margin-block: clamp(28px, 3vw, 56px) clamp(22px, 2vw, 36px);
+  padding-top: clamp(22px, 2vw, 36px);
+  border-top: 1px solid var(--filet);
+}
+#deleguer .dire .pile h3 {
+  font-style: italic;
+}
+#deleguer .dire .pile p {
+  max-width: 32em;
+  margin-top: 0.6em;
+  text-wrap: pretty;
+}
+#deleguer .roue {
+  position: relative;
+  aspect-ratio: 1;
+}
+#deleguer .roue svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.9s cubic-bezier(0.3, 0.8, 0.25, 1);
+}
+#deleguer .roue svg.lancee {
+  transition: transform 2.6s cubic-bezier(0.25, 0.7, 0.2, 1);
+}
+#deleguer .roue img {
+  position: absolute;
+  inset: 25%;
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+#deleguer .roue g {
+  cursor: pointer;
+  outline: none;
+}
+#deleguer .roue g path {
+  fill: var(--rose);
+  stroke: var(--blanc);
+  stroke-width: 6;
+  transition: fill 0.35s;
+}
+#deleguer .roue g:nth-of-type(4n + 2) path {
+  fill: var(--jaune);
+}
+#deleguer .roue g:nth-of-type(4n + 3) path {
+  fill: var(--lilas);
+}
+#deleguer .roue g:nth-of-type(4n) path {
+  fill: var(--beurre);
+}
+#deleguer .roue text {
+  fill: var(--prune);
+  font: 400 54px var(--titre);
+  transition: fill 0.35s;
+}
+#deleguer .roue g[aria-pressed="true"] path {
+  fill: var(--prune);
+}
+#deleguer .roue g[aria-pressed="true"] text {
+  fill: var(--blanc);
+  font-style: italic;
+}
+#deleguer .roue g:hover text {
+  font-style: italic;
+}
+#deleguer .roue g:focus-visible path {
+  stroke: var(--prune);
+  stroke-width: 10;
 }
 
 /* --- Une phrase réécrite --------------------------------------------------- */
@@ -835,22 +1080,68 @@
 /* --- Avant l'appel -------------------------------------------------------- */
 #deleguer .accord {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(32px, 3.6vw, 66px) 6vw;
+  gap: clamp(32px, 3.4vw, 64px);
   padding-block: var(--space);
-  border-top: 1px solid var(--filet);
-}
-#deleguer .accord h2,
-#deleguer .accord > p {
-  grid-column: 1 / -1;
 }
 #deleguer .accord h3 {
   margin-bottom: 0.7em;
 }
+#deleguer .accord ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 1.1vw, 22px);
+}
 #deleguer .accord li {
-  padding: 0.85em 0;
-  border-top: 1px solid var(--filet);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.6em;
+  min-height: clamp(220px, 20vw, 400px);
+  padding: clamp(20px, 1.8vw, 36px);
+  border-radius: 12px;
+  background: var(--jaune);
   text-wrap: pretty;
+}
+#deleguer .accord li:nth-child(2) {
+  background: var(--rose);
+}
+#deleguer .accord li:nth-child(3) {
+  background: var(--lilas);
+}
+#deleguer .accord .non li {
+  background: var(--prune);
+  color: var(--blanc);
+}
+#deleguer .accord strong {
+  font: italic 400 clamp(42px, 4.4vw, 92px) / 0.98 var(--titre);
+  letter-spacing: -0.02em;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #deleguer .oui li:hover {
+    animation: deleguer-oui 0.7s ease-in-out;
+  }
+  #deleguer .non li:hover {
+    animation: deleguer-non 0.6s ease-in-out;
+  }
+}
+@keyframes deleguer-oui {
+  25%,
+  75% {
+    transform: translateY(12px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes deleguer-non {
+  20%,
+  60% {
+    transform: translateX(-10px);
+  }
+  40%,
+  80% {
+    transform: translateX(10px);
+  }
 }
 
 /* --- Questions fréquentes ------------------------------------------------- */
@@ -860,7 +1151,6 @@
   gap: 6vw;
   align-items: start;
   padding-block: var(--space);
-  border-top: 1px solid var(--filet);
 }
 #deleguer .faq details {
   border-top: 1px solid var(--filet);
@@ -928,10 +1218,34 @@
   #deleguer .budget > .wrap,
   #deleguer .projets figure,
   #deleguer .laetitia,
-  #deleguer .accord,
+  #deleguer .tour,
+  #deleguer .accord ul,
   #deleguer .faq,
   #deleguer .fin > .wrap {
     grid-template-columns: 1fr;
+  }
+  /* Au téléphone, la roue passe entre le titre et ce qu'elle désigne. */
+  #deleguer .dire {
+    display: contents;
+  }
+  #deleguer .dire .pile,
+  #deleguer .dire .pill {
+    order: 1;
+    margin: 0;
+    justify-self: start;
+  }
+  #deleguer .dire .pile {
+    padding: 0;
+    border: 0;
+  }
+  #deleguer .tour {
+    gap: 28px;
+  }
+  #deleguer .dire > p {
+    margin: 0;
+  }
+  #deleguer .accord li {
+    min-height: 190px;
   }
   #deleguer .exemples,
   #deleguer .exemples.deux {
@@ -948,6 +1262,22 @@
   }
   #deleguer .references li {
     --h: 50px;
+  }
+  /* Le nom du canal passe au-dessus de sa ligne : le plan reste lisible. */
+  #deleguer .missions .calendrier {
+    height: auto;
+    padding: 1.2em 1em;
+    font-size: 12px;
+  }
+  #deleguer .calendrier > span {
+    grid-template-columns: 1fr;
+    gap: 0.3em;
+  }
+  #deleguer .calendrier .piste:not(.mois) i {
+    padding-inline: 0.5em;
+  }
+  #deleguer .calendrier .mois i {
+    font-size: 1.2em;
   }
   #deleguer .paire {
     grid-template-columns: 1fr;

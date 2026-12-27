@@ -229,34 +229,49 @@ export function Laetitia() {
   );
 }
 
+const OUI = [
+  {
+    si: "Vous avez une mission à confier, dans une petite association ou une grande maison, et votre projet est utile aux autres.",
+    alors: "Avec plaisir.",
+  },
+  { si: "Vous avez un budget, et une personne qui peut décider.", alors: "Parfait." },
+  {
+    si: "Vous voulez que ce soit fait, au lieu de recevoir une liste de conseils.",
+    alors: "Je m’en occupe.",
+  },
+];
+const NON = [
+  { si: "Chaque publication doit être validée par douze personnes.", alors: "Aïe." },
+  { si: "Il vous faut un post viral pour jeudi.", alors: "Impossible." },
+  {
+    si: "La communication doit verdir un projet qui ne l’est pas, même avec un beau budget.",
+    alors: "C’est non.",
+  },
+];
+
+/** Les cartes « oui » hochent la tête au survol, les « non » la secouent. */
 export function Accord() {
   return (
     <section className="wrap accord" aria-labelledby="accord">
       <h2 id="accord">
         Autant se le dire <em>avant l’appel.</em>
       </h2>
-      <div>
-        <h3>On va bien s’entendre si…</h3>
-        <ul>
-          <li>
-            Vous avez une mission à confier, que vous soyez une petite association ou une grande
-            maison, et votre projet a une utilité pour les autres.
-          </li>
-          <li>Vous avez un budget, et une personne qui peut décider.</li>
-          <li>Vous voulez que ce soit fait, au lieu de recevoir une liste de conseils.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Ça va coincer si…</h3>
-        <ul>
-          <li>Chaque publication doit être validée par douze personnes.</li>
-          <li>Il vous faut un post viral pour jeudi.</li>
-          <li>
-            La communication doit verdir un projet qui ne l’est pas. Là, c’est non, même avec un
-            beau budget.
-          </li>
-        </ul>
-      </div>
+      {[
+        { titre: "On va bien s’entendre si…", cartes: OUI, sens: "oui" },
+        { titre: "Ça va coincer si…", cartes: NON, sens: "non" },
+      ].map(({ titre, cartes, sens }) => (
+        <div key={sens}>
+          <h3>{titre}</h3>
+          <ul className={sens}>
+            {cartes.map(({ si, alors }) => (
+              <li key={alors} className="fibre">
+                <p>{si}</p>
+                <strong>{alors}</strong>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
       <p>
         Vous travaillez en solo et vous voulez garder la main&nbsp;?{" "}
         <Link to="/accompagnement-communication">

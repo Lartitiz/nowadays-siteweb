@@ -1,20 +1,16 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { MOIS, PLAN } from "@/components/accueil/plan";
 
 type Page = { src: string; alt: string; taille: [number, number] };
-/** Ce qui s'ouvre dans la fenêtre : des pages à tourner. */
-type Fenetre = { titre: string; pages: Page[] };
-type Exemple = {
-  nom: string;
-  qui: string;
-  action: string;
-  visuel: ReactNode;
-} & (
-  | { fenetre: Fenetre }
-  | { site: string }
-  | { etude: "/etudes/sea-shepherd" | "/etudes/ressources" }
-  | { etude: "/etudes/atelier-des-lunettes" | "/etudes/clip-it" | "/etudes/ensad" }
-  | { ancre: string }
+/** Ce qui s'ouvre dans la fenêtre : des pages à tourner, ou un seul contenu. */
+type Fenetre = { titre: string; pages: Page[] } | { titre: string; contenu: ReactNode };
+type Exemple = { nom: string; qui: string; visuel: ReactNode } & (
+  | { action: string; fenetre: Fenetre }
+  | { action: string; site: string }
+  | { action: string; ancre: string }
+  // Le visuel dit tout : rien à ouvrir.
+  | { action?: undefined }
 );
 
 const carre = (src: string, alt: string): Page => ({ src, alt, taille: [400, 500] });
@@ -44,6 +40,16 @@ const CARROUSEL: Page[] = [
     "Si tu as l’impression de parler sans être entendue, tu peux m’écrire.",
   ),
 ];
+const PAGE: Page = {
+  src: "/da-2026/deleguer/ressources-page.jpg",
+  alt: "La cantine bonne pour les enfants, excellente pour la planète\u00a0! Une page de Ressources pour les écoles",
+  taille: [1100, 745],
+};
+const GRILLE: Page = {
+  src: "/da-2026/deleguer/ressources-instagram.jpg",
+  alt: "Six publications de Ressources, dont On mange quoi à la cantine\u00a0?",
+  taille: [1000, 888],
+};
 const COMMUNIQUES: Page[] = [
   {
     src: "/da-2026/ensemble/cpens.png",
@@ -69,6 +75,11 @@ const CHARTE: Fenetre = {
     planche("/da-2026/ensemble/lum10.png", "Les proportions entre les couleurs"),
   ],
 };
+
+function Image({ page }: { page: Page }) {
+  const [largeur, hauteur] = page.taille;
+  return <img className="large" src={page.src} width={largeur} height={hauteur} alt={page.alt} />;
+}
 
 function Photo({ src, taille }: { src: string; taille: [number, number] }) {
   return (
@@ -96,6 +107,61 @@ function Pages({ pages }: { pages: Page[] }) {
   );
 }
 
+/** Le plan de com' de l'accueil, en petit dans la bande et en grand une fois ouvert. */
+function Calendrier() {
+  return (
+    <span className="visuel calendrier">
+      <span aria-hidden="true">
+        <span />
+        <span className="piste mois">
+          {MOIS.map((mois) => (
+            <i key={mois}>{mois}</i>
+          ))}
+        </span>
+      </span>
+      {PLAN.map(({ canal, messages }) => (
+        <span key={canal}>
+          <span>{canal}</span>
+          <span className="piste">
+            {messages.map(({ texte, de, a }) => (
+              <i key={texte} style={{ gridColumn: `${de} / ${a}` }}>
+                {texte}
+              </i>
+            ))}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+const ACTES = [
+  { nom: "Informer", texte: "Expliquer que l’association vit surtout des dons de particuliers." },
+  {
+    nom: "Mobiliser",
+    texte: "Une vidéo montée avec ses images d’archives, sur le thème #PlutôtQue.",
+  },
+  {
+    nom: "Échanger",
+    texte: "Un live pour répondre aux questions et montrer à quoi servent les dons.",
+  },
+  { nom: "Remercier", texte: "Dire merci, et donner envie de continuer." },
+];
+
+/** La campagne de Sea Shepherd, acte par acte. */
+function Actes() {
+  return (
+    <span className="visuel actes">
+      {ACTES.map(({ nom, texte }) => (
+        <span key={nom}>
+          <b>{nom}</b>
+          <span>{texte}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 // Uniquement des réalisations et des résultats déjà publiés ailleurs sur le site.
 const MISSIONS: { nom: string; texte: string; exemples: Exemple[] }[] = [
   {
@@ -104,18 +170,28 @@ const MISSIONS: { nom: string; texte: string; exemples: Exemple[] }[] = [
       "Je pars de votre objectif, une salle à remplir ou des dons à réunir, et je remonte jusqu’au nombre de personnes à toucher sur chaque canal.",
     exemples: [
       {
-        nom: "Un nouveau positionnement",
-        qui: "Ressources, un traiteur devenu laboratoire de la cuisine durable, avec sa fondatrice en porte-parole.",
-        action: "Lire l’étude de cas",
-        visuel: <Photo src="/da-2026/deleguer/ressources-equipe.jpg" taille={[1200, 785]} />,
-        etude: "/etudes/ressources",
+        nom: "Un plan de com’",
+        qui: "Un exemple sur six mois, à adapter à votre projet.",
+        action: "Le voir en grand",
+        visuel: <Calendrier />,
+        fenetre: { titre: "Un exemple de plan de com’ sur six mois", contenu: <Calendrier /> },
       },
       {
         nom: "Une campagne de dons",
-        qui: "Sea Shepherd, une campagne en quatre actes, menée avec Racines de Demain.",
-        action: "Voir comment on s’y est pris",
-        visuel: <Photo src="/da-2026/accueil/zsea.jpeg" taille={[1000, 667]} />,
-        etude: "/etudes/sea-shepherd",
+        qui: "Sea Shepherd, en quatre actes, avec Racines de Demain.",
+        action: "La voir en grand",
+        visuel: <Actes />,
+        fenetre: { titre: "La campagne de Sea Shepherd, en quatre actes", contenu: <Actes /> },
+      },
+      {
+        nom: "Un message clair",
+        qui: "Ressources, un traiteur durable qui s’adresse aux écoles.",
+        action: "Le voir en grand",
+        visuel: <Ecran src={PAGE.src} taille={PAGE.taille} />,
+        fenetre: {
+          titre: "Une page de Ressources, pour les écoles",
+          contenu: <Image page={PAGE} />,
+        },
       },
     ],
   },
@@ -127,9 +203,9 @@ const MISSIONS: { nom: string; texte: string; exemples: Exemple[] }[] = [
       {
         nom: "Un compte Instagram",
         qui: "Ressources, un traiteur durable à Paris.",
-        action: "Lire l’étude de cas",
-        visuel: <Photo src="/da-2026/deleguer/ressources-instagram.jpg" taille={[1000, 888]} />,
-        etude: "/etudes/ressources",
+        action: "Le voir en grand",
+        visuel: <Photo src={GRILLE.src} taille={GRILLE.taille} />,
+        fenetre: { titre: "Le compte Instagram de Ressources", contenu: <Image page={GRILLE} /> },
       },
       {
         nom: "Un carrousel",
@@ -141,9 +217,16 @@ const MISSIONS: { nom: string; texte: string; exemples: Exemple[] }[] = [
       {
         nom: "Une campagne d’influence",
         qui: "Clip It, un jeu en plastique recyclé. 50 micro-influenceur·ses choisi·es.",
-        action: "Lire l’étude de cas",
-        visuel: <Photo src="/da-2026/accueil/zclip.jpeg" taille={[768, 409]} />,
-        etude: "/etudes/clip-it",
+        visuel: (
+          <span className="visuel photo publics">
+            <img src="/da-2026/accueil/zclip.jpeg" width={768} height={409} alt="" loading="lazy" />
+            <span>
+              <i>Des parents</i>
+              <i>Des enseignant·es</i>
+              <i>Des animateur·ices</i>
+            </span>
+          </span>
+        ),
       },
     ],
   },
@@ -168,10 +251,15 @@ const MISSIONS: { nom: string; texte: string; exemples: Exemple[] }[] = [
       },
       {
         nom: "La première page de Google",
-        qui: "L’Atelier des Lunettes, quand on cherchait «\u00a0lunette paris\u00a0».",
-        action: "Lire l’étude de cas",
-        visuel: <Photo src="/da-2026/accueil/zlunettes.jpeg" taille={[768, 512]} />,
-        etude: "/etudes/atelier-des-lunettes",
+        qui: "Une boutique de lunettes de créateurs, à Paris.",
+        visuel: (
+          <span className="visuel recherche">
+            <span>lunette paris</span>
+            <b>Atelier des Lunettes</b>
+            <i />
+            <i />
+          </span>
+        ),
       },
     ],
   },
@@ -215,8 +303,7 @@ const MISSIONS: { nom: string; texte: string; exemples: Exemple[] }[] = [
       },
       {
         nom: "Une expo dans la presse",
-        qui: "L’École des Arts Décoratifs, pour une exposition de Gérard Baudoin.",
-        action: "Lire l’étude de cas",
+        qui: "L’École des Arts Décoratifs, pour Gérard Baudoin. 700 visiteurs en une semaine.",
         visuel: (
           <span className="visuel mots petits">
             Le Parisien
@@ -226,7 +313,6 @@ const MISSIONS: { nom: string; texte: string; exemples: Exemple[] }[] = [
             Connaissance des Arts
           </span>
         ),
-        etude: "/etudes/ensad",
       },
     ],
   },
@@ -240,10 +326,12 @@ function Carte({ exemple, ouvrir }: { exemple: Exemple; ouvrir: (fenetre: Fenetr
       <span aria-hidden="true">{visuel}</span>
       <strong>{nom}</strong>
       <span className="qui">{qui}</span>
-      <span className="action">
-        {action}
-        {externe && " ↗"}
-      </span>
+      {action && (
+        <span className="action">
+          {action}
+          {externe && " ↗"}
+        </span>
+      )}
     </>
   );
   if ("site" in exemple) {
@@ -253,7 +341,6 @@ function Carte({ exemple, ouvrir }: { exemple: Exemple; ouvrir: (fenetre: Fenetr
       </a>
     );
   }
-  if ("etude" in exemple) return <Link to={exemple.etude}>{contenu}</Link>;
   if ("ancre" in exemple) {
     return (
       <Link to="/" hash={exemple.ancre}>
@@ -261,6 +348,7 @@ function Carte({ exemple, ouvrir }: { exemple: Exemple; ouvrir: (fenetre: Fenetr
       </Link>
     );
   }
+  if (!("fenetre" in exemple)) return <div>{contenu}</div>;
   return (
     <button type="button" aria-haspopup="dialog" onClick={() => ouvrir(exemple.fenetre)}>
       {contenu}
@@ -282,7 +370,7 @@ export function Missions() {
     setPage(0);
     setOuverte(fenetre);
   };
-  const pages = ouverte?.pages ?? [];
+  const pages = ouverte && "pages" in ouverte ? ouverte.pages : [];
   const vue = pages[page];
   const tourner = (pas: number) => setPage((p) => (p + pas + pages.length) % pages.length);
 
@@ -296,12 +384,11 @@ export function Missions() {
     <section className="missions" aria-labelledby="missions">
       <div className="wrap tete">
         <h2 id="missions">
-          Vous me confiez tout, <em>ou juste un morceau.</em>
+          Ou juste <em>un morceau.</em>
         </h2>
         <p>
-          Ça peut être une campagne de quelques semaines ou la communication d’une année entière. On
-          choisit le périmètre ensemble, puis je m’en occupe de A à Z. Sur chaque ligne, vous pouvez
-          ouvrir des exemples de ce que j’ai déjà fait.
+          Vous pouvez aussi me confier une seule campagne, ou un seul canal. Ouvrez une ligne pour
+          voir concrètement ce que je peux faire.
         </p>
       </div>
       <ul>
@@ -313,12 +400,12 @@ export function Missions() {
                 <span>
                   {texte}
                   <span className="bascule">
-                    <span className="ouvrir">Voir ce que j’ai déjà fait</span>
+                    <span className="ouvrir">Voir des exemples concrets</span>
                     <span className="fermer">Refermer</span>
                   </span>
                 </span>
               </summary>
-              <p className="deja">Quelques exemples de ce que j’ai déjà fait</p>
+              <p className="deja">Concrètement, ça peut donner ça</p>
               <ul className={exemples.length === 2 ? "exemples deux" : "exemples"}>
                 {exemples.map((exemple) => (
                   <li key={exemple.nom}>
@@ -355,6 +442,7 @@ export function Missions() {
                 Fermer
               </button>
             </div>
+            {"contenu" in ouverte && ouverte.contenu}
             {vue && (
               <>
                 <img

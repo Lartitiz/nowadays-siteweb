@@ -5,6 +5,7 @@ import { Listes } from "@/components/deleguer/Listes";
 import { Devis } from "@/components/deleguer/Devis";
 import { Missions } from "@/components/deleguer/Missions";
 import { Phrases } from "@/components/deleguer/Phrases";
+import { Roue } from "@/components/deleguer/Roue";
 import {
   Accord,
   Budget,
@@ -48,6 +49,7 @@ function Deleguer() {
         <Ouverture />
         <References />
         <Listes />
+        <Roue />
         <Missions />
         <Phrases />
         <Devis />
