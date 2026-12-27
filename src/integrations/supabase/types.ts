@@ -7,12 +7,17 @@ export type Json =
   | Json[]
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.5"
+  }
   public: {
     Tables: {
       articles: {
         Row: {
           author: string
-          content: Json
+          content: NonNullable<Json>
           cover_alt: string | null
           cover_url: string | null
           created_at: string
@@ -25,9 +30,10 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author?: string
-          content?: Json
+          content?: NonNullable<Json>
           cover_alt?: string | null
           cover_url?: string | null
           created_at?: string
@@ -42,7 +48,7 @@ export type Database = {
         }
         Update: {
           author?: string
-          content?: Json
+          content?: NonNullable<Json>
           cover_alt?: string | null
           cover_url?: string | null
           created_at?: string
@@ -64,6 +70,7 @@ export type Database = {
           expire_le: string
           fenetre: string
         }
+        ComputedFields: never
         Insert: {
           cle: string
           compte?: number
@@ -91,6 +98,7 @@ export type Database = {
           organization: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           consent?: boolean
           created_at?: string
@@ -128,6 +136,7 @@ export type Database = {
           source: string
           visiteur_jour: string
         }
+        ComputedFields: never
         Insert: {
           device?: string
           id?: never
@@ -297,4 +306,3 @@ export const Constants = {
     Enums: {},
   },
 } as const
-
