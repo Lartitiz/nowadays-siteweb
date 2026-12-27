@@ -21,7 +21,7 @@ const TITRE = "Agence de communication indépendante et engagée, art de vivre e
 const DESCRIPTION =
   "Agence de communication indépendante et engagée à Joigny, spécialisée dans l'art de vivre et la culture. Gagnez en visibilité sans vendre votre âme.";
 
-const OG_IMAGE = absoluteUrl("/og-image-nowadays.jpg");
+const OG_IMAGE = absoluteUrl("/og-image-nowadays.jpg?v=2027");
 
 export const Route = createFileRoute("/")({
   head: () => ({
