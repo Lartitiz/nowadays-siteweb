@@ -4,10 +4,10 @@
  */
 
 /* --- Cadre -------------------------------------------------------------- */
-.da26 #principal:has(> #deleguer) {
+.da26:where(.deleguer) #principal:has(> #deleguer) {
   margin-inline: 0;
 }
-.da26:has(#deleguer .chute) {
+.da26:where(.deleguer):has(#deleguer .chute) {
   --chute-fond: var(--lilas);
   --chute-accent: #ffed9c;
 }

@@ -6,9 +6,22 @@ import { Da26Footer } from "./Da26Footer";
 //
 // Il pose la classe .da26, dont dépendent toutes les règles de
 // src/styles/da-2026/ (socle.css et pages.css sont chargées par __root.tsx).
-export function Da26Layout({ children }: { children: ReactNode }) {
+//
+// Une feuille de style reste chargée quand on passe d'une page à l'autre. `page` dit
+// donc quelle feuille s'applique ici, pour qu'elles ne se mélangent pas :
+// interieur → pages.css, accueil → accueil.css, deleguer → deleguer.css,
+// offre → aucune des trois (ensemble.css a son propre cadre, #ensemble).
+type Page = "interieur" | "accueil" | "deleguer" | "offre";
+
+export function Da26Layout({
+  children,
+  page = "interieur",
+}: {
+  children: ReactNode;
+  page?: Page;
+}) {
   return (
-    <div className="da26" id="haut">
+    <div className={`da26 ${page}`} id="haut">
       <a href="#principal" className="skip">
         Aller au contenu
       </a>

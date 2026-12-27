@@ -44,7 +44,7 @@ export const Route = createFileRoute("/cooperative-asso")({
 
 function Deleguer() {
   return (
-    <Da26Layout>
+    <Da26Layout page="deleguer">
       <div id="deleguer">
         <Ouverture />
         <References />

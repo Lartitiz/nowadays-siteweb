@@ -9,41 +9,41 @@
   font-weight: 600;
   font-display: swap;
 }
-.da26 {
+.da26:where(.interieur) {
   --rose: #ffdce8;
   --brume: #f1edfc;
 }
-.da26 [data-fond="blanc"] {
+.da26:where(.interieur) [data-fond="blanc"] {
   background: var(--blanc);
 }
-.da26 [data-fond="lilas"] {
+.da26:where(.interieur) [data-fond="lilas"] {
   background: var(--lilas);
 }
-.da26 [data-fond="beurre"] {
+.da26:where(.interieur) [data-fond="beurre"] {
   background: var(--beurre);
 }
-.da26 [data-fond="rose"] {
+.da26:where(.interieur) [data-fond="rose"] {
   background: var(--rose);
 }
-.da26 [data-fond="brume"] {
+.da26:where(.interieur) [data-fond="brume"] {
   background: var(--brume);
 }
-.da26 [data-fond="prune"] {
+.da26:where(.interieur) [data-fond="prune"] {
   --foyer: var(--beurre);
   --filet: rgb(255 255 255 / 0.38);
   background: var(--prune);
   color: var(--blanc);
 }
-.da26 [data-fond="prune"] .pill {
+.da26:where(.interieur) [data-fond="prune"] .pill {
   background: var(--beurre);
   border-color: var(--beurre);
   color: var(--prune);
 }
-.da26 [data-fond="prune"] .pill:hover {
+.da26:where(.interieur) [data-fond="prune"] .pill:hover {
   background: var(--blanc);
   border-color: var(--blanc);
 }
-.da26 :is(.tete, .bande, .duo, .faq-page, .fin, .prose) :where(p, ul, ol, dl, dd, figure) {
+.da26:where(.interieur) :is(.tete, .bande, .duo, .faq-page, .fin, .prose) :where(p, ul, ol, dl, dd, figure) {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -51,107 +51,107 @@
 
 /* --- Haut de page ------------------------------------------------------- */
 /* L'en-tête du site prend la couleur du haut de page. */
-.da26:has(.tete) {
+.da26:where(.interieur):has(.tete) {
   background: linear-gradient(var(--fond-tete), var(--fond-tete)) top / 100% 160px no-repeat
     var(--blanc);
 }
-.da26:has(.tete[data-fond="lilas"]) {
+.da26:where(.interieur):has(.tete[data-fond="lilas"]) {
   --fond-tete: var(--lilas);
 }
-.da26:has(.tete[data-fond="beurre"]) {
+.da26:where(.interieur):has(.tete[data-fond="beurre"]) {
   --fond-tete: var(--beurre);
 }
-.da26:has(.tete[data-fond="rose"]) {
+.da26:where(.interieur):has(.tete[data-fond="rose"]) {
   --fond-tete: var(--rose);
 }
-.da26:has(.tete[data-fond="blanc"]) {
+.da26:where(.interieur):has(.tete[data-fond="blanc"]) {
   --fond-tete: var(--blanc);
 }
-.da26:has(.tete) > header {
+.da26:where(.interieur):has(.tete) > header {
   background: none;
 }
-.da26:has(.tete) > header .brand img {
+.da26:where(.interieur):has(.tete) > header .brand img {
   mix-blend-mode: multiply;
 }
-.da26 .tete {
+.da26:where(.interieur) .tete {
   margin-inline: calc(-1 * var(--x));
   padding: clamp(24px, 4.4vw, 84px) var(--x) clamp(48px, 6vw, 112px);
   text-align: center;
 }
-.da26 .tete h1 {
+.da26:where(.interieur) .tete h1 {
   max-width: 13em;
   margin-inline: auto;
   font-size: clamp(46px, 7.2vw, 132px);
   line-height: 0.98;
 }
-.da26 .tete.long h1 {
+.da26:where(.interieur) .tete.long h1 {
   max-width: 17em;
   font-size: clamp(38px, 5.3vw, 98px);
   line-height: 1.02;
 }
-.da26 .tete .chapo {
+.da26:where(.interieur) .tete .chapo {
   max-width: 35em;
   margin: clamp(18px, 1.9vw, 34px) auto 0;
   font-size: clamp(18px, 1.4vw, 24px);
   line-height: 1.4;
   text-wrap: pretty;
 }
-.da26 .tete .pill {
+.da26:where(.interieur) .tete .pill {
   margin-top: 26px;
 }
-.da26 .tete .note {
+.da26:where(.interieur) .tete .note {
   margin-top: 12px;
   font-size: 1rem;
 }
-.da26 .retour {
+.da26:where(.interieur) .retour {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   margin-bottom: 10px;
   font-size: 1rem;
 }
-.da26 .tete + :is(.duo, .faq-page) {
+.da26:where(.interieur) .tete + :is(.duo, .faq-page) {
   margin-top: var(--space);
 }
 
 /* --- Sections ----------------------------------------------------------- */
-.da26 .bande {
+.da26:where(.interieur) .bande {
   margin-block: var(--space);
 }
-.da26 .bande[data-fond] {
+.da26:where(.interieur) .bande[data-fond] {
   margin-inline: calc(-1 * var(--x));
   padding: clamp(60px, 7vw, 132px) var(--x);
 }
 /* Deux aplats qui se suivent se touchent. */
-.da26 .bande[data-fond] + .bande[data-fond],
-.da26 .bande[data-fond] + .fin,
-.da26 .tete:not([data-fond="blanc"]) + .bande[data-fond] {
+.da26:where(.interieur) .bande[data-fond] + .bande[data-fond],
+.da26:where(.interieur) .bande[data-fond] + .fin,
+.da26:where(.interieur) .tete:not([data-fond="blanc"]) + .bande[data-fond] {
   margin-top: calc(-1 * var(--space));
 }
-.da26 .tete:not([data-fond="blanc"]) + .bande[data-fond] {
+.da26:where(.interieur) .tete:not([data-fond="blanc"]) + .bande[data-fond] {
   margin-top: 0;
 }
-.da26 .centre {
+.da26:where(.interieur) .centre {
   text-align: center;
 }
-.da26 .centre > h2 {
+.da26:where(.interieur) .centre > h2 {
   max-width: 15em;
   margin-inline: auto;
 }
-.da26 .centre > p {
+.da26:where(.interieur) .centre > p {
   max-width: 34em;
   margin: 22px auto 0;
   font-size: clamp(18px, 1.4vw, 24px);
   text-wrap: pretty;
 }
-.da26 .bande h2 {
+.da26:where(.interieur) .bande h2 {
   text-wrap: balance;
 }
-.da26 .bande h3 {
+.da26:where(.interieur) .bande h3 {
   font-size: clamp(28px, 2.5vw, 48px);
   line-height: 1.06;
 }
-.da26 .grande-phrase {
+.da26:where(.interieur) .grande-phrase {
   max-width: 17em;
   margin-inline: auto;
   font: 400 clamp(36px, 5.2vw, 104px) / 1.05 var(--titre);
@@ -161,40 +161,40 @@
 }
 
 /* Titre à gauche, texte à droite. */
-.da26 .duo {
+.da26:where(.interieur) .duo {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 28px 6vw;
   align-items: start;
   margin-block: var(--space);
 }
-.da26 .duo h2 {
+.da26:where(.interieur) .duo h2 {
   max-width: 10em;
 }
-.da26 .bande > .duo {
+.da26:where(.interieur) .bande > .duo {
   margin-block: 0;
 }
-.da26 .texte > * + * {
+.da26:where(.interieur) .texte > * + * {
   margin-top: 1.1em;
 }
-.da26 .texte {
+.da26:where(.interieur) .texte {
   max-width: 34em;
 }
-.da26 .texte p {
+.da26:where(.interieur) .texte p {
   text-wrap: pretty;
 }
-.da26 .texte .fort {
+.da26:where(.interieur) .texte .fort {
   font: 400 clamp(30px, 3vw, 58px) / 1.08 var(--titre);
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
-.da26 .duo img,
-.da26 .photo-large img {
+.da26:where(.interieur) .duo img,
+.da26:where(.interieur) .photo-large img {
   border-radius: 12px;
 }
 
 /* Lignes séparées par un filet : un intitulé, puis son explication. */
-.da26 .lignes > * {
+.da26:where(.interieur) .lignes > * {
   display: grid;
   grid-template-columns: 1fr 1.35fr;
   gap: 8px 5vw;
@@ -202,27 +202,27 @@
   padding: clamp(18px, 1.7vw, 32px) 0;
   border-top: 1px solid var(--filet);
 }
-.da26 .lignes > :last-child {
+.da26:where(.interieur) .lignes > :last-child {
   border-bottom: 1px solid var(--filet);
 }
-.da26 .lignes h3,
-.da26 .lignes dt {
+.da26:where(.interieur) .lignes h3,
+.da26:where(.interieur) .lignes dt {
   font: 400 clamp(26px, 2.2vw, 42px) / 1.08 var(--titre);
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
-.da26 .lignes p,
-.da26 .lignes dd {
+.da26:where(.interieur) .lignes p,
+.da26:where(.interieur) .lignes dd {
   max-width: 38em;
   text-wrap: pretty;
 }
-.da26 h2 + .lignes,
-.da26 .centre + .lignes {
+.da26:where(.interieur) h2 + .lignes,
+.da26:where(.interieur) .centre + .lignes {
   margin-top: clamp(32px, 4vw, 72px);
 }
 
 /* Cartes en aplat, bord à bord, comme « Je passe à l'action » sur l'accueil. */
-.da26 .aplats {
+.da26:where(.interieur) .aplats {
   display: grid;
   grid-auto-columns: 1fr;
   grid-auto-flow: column;
@@ -230,7 +230,7 @@
   margin-top: clamp(32px, 4vw, 72px);
   border-radius: 20px;
 }
-.da26 .aplats > * {
+.da26:where(.interieur) .aplats > * {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -239,57 +239,57 @@
   text-decoration: none;
   text-align: left;
 }
-.da26 .aplats p {
+.da26:where(.interieur) .aplats p {
   text-wrap: pretty;
 }
-.da26 .aplats h3 {
+.da26:where(.interieur) .aplats h3 {
   font-size: clamp(30px, 2.9vw, 56px);
   line-height: 1.04;
 }
 
 /* Une grande porte par offre. */
-.da26 .portes > * {
+.da26:where(.interieur) .portes > * {
   transition: gap 0.2s;
 }
-.da26 .portes .aller {
+.da26:where(.interieur) .portes .aller {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.da26 .portes p + .aller {
+.da26:where(.interieur) .portes p + .aller {
   display: block;
   margin-top: 16px;
 }
-.da26 .sous-portes {
+.da26:where(.interieur) .sous-portes {
   margin-top: 22px;
   font-size: 1rem;
 }
 
 /* --- Questions ---------------------------------------------------------- */
-.da26 .faq-page {
+.da26:where(.interieur) .faq-page {
   display: grid;
   grid-template-columns: 1fr 1.35fr;
   gap: 32px 6vw;
   align-items: start;
   margin-block: var(--space);
 }
-.da26 .faq-page details {
+.da26:where(.interieur) .faq-page details {
   border-top: 1px solid var(--filet);
 }
-.da26 .faq-page details:last-child {
+.da26:where(.interieur) .faq-page details:last-child {
   border-bottom: 1px solid var(--filet);
 }
-.da26 .faq-page summary {
+.da26:where(.interieur) .faq-page summary {
   min-height: 48px;
   padding: 0.95em 0;
   line-height: 1.3;
 }
-.da26 .faq-page details p {
+.da26:where(.interieur) .faq-page details p {
   max-width: 40em;
   padding-bottom: 1.4em;
 }
 
 /* --- Fin de page -------------------------------------------------------- */
-.da26 .fin {
+.da26:where(.interieur) .fin {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
   gap: 32px 6vw;
@@ -297,27 +297,27 @@
   margin: var(--space) calc(-1 * var(--x)) 0;
   padding: clamp(64px, 7vw, 130px) var(--x);
 }
-.da26 .fin h2 {
+.da26:where(.interieur) .fin h2 {
   font-size: clamp(56px, 8.4vw, 184px);
   line-height: 0.95;
 }
-.da26 .fin.long h2 {
+.da26:where(.interieur) .fin.long h2 {
   font-size: clamp(42px, 5.6vw, 118px);
   line-height: 1;
 }
-.da26 .fin em {
+.da26:where(.interieur) .fin em {
   color: var(--lilas);
 }
-.da26 .fin p {
+.da26:where(.interieur) .fin p {
   max-width: 30em;
 }
-.da26 .fin p + p {
+.da26:where(.interieur) .fin p + p {
   margin-top: 1em;
 }
-.da26 .fin .pill {
+.da26:where(.interieur) .fin .pill {
   margin-top: 1.4em;
 }
-.da26 .fin .note {
+.da26:where(.interieur) .fin .note {
   margin-top: 12px;
   font-size: 1rem;
 }
@@ -440,17 +440,17 @@
 }
 
 /* --- Formulaires -------------------------------------------------------- */
-.da26 .champs {
+.da26:where(.interieur) .champs {
   display: grid;
   gap: 18px;
   text-align: left;
 }
-.da26 .champs label:not(.case) {
+.da26:where(.interieur) .champs label:not(.case) {
   display: grid;
   gap: 7px;
   font-size: 1rem;
 }
-.da26 .champs :is(input:not([type="checkbox"]), select, textarea) {
+.da26:where(.interieur) .champs :is(input:not([type="checkbox"]), select, textarea) {
   width: 100%;
   min-height: 50px;
   padding: 12px 14px;
@@ -461,95 +461,95 @@
   font-size: 1.0625rem;
   line-height: 1.4;
 }
-.da26 .champs textarea {
+.da26:where(.interieur) .champs textarea {
   min-height: 170px;
   resize: vertical;
 }
-.da26 .champs ::placeholder {
+.da26:where(.interieur) .champs ::placeholder {
   color: rgb(85 13 44 / 0.72);
 }
-.da26 .champs :is(select, textarea):focus-visible {
+.da26:where(.interieur) .champs :is(select, textarea):focus-visible {
   outline: 3px solid var(--foyer, var(--prune));
   outline-offset: 3px;
 }
-.da26 .champs .case {
+.da26:where(.interieur) .champs .case {
   display: grid;
   grid-template-columns: 24px 1fr;
   gap: 12px;
   align-items: start;
   font-size: 1rem;
 }
-.da26 .champs .case input {
+.da26:where(.interieur) .champs .case input {
   width: 24px;
   height: 24px;
   accent-color: var(--prune);
 }
-.da26 .champs .pill {
+.da26:where(.interieur) .champs .pill {
   justify-self: start;
   letter-spacing: inherit;
 }
-.da26 .champs .pill:disabled {
+.da26:where(.interieur) .champs .pill:disabled {
   opacity: 0.6;
   cursor: progress;
 }
-.da26 .champs small {
+.da26:where(.interieur) .champs small {
   font-size: 1rem;
   line-height: 1.4;
 }
-.da26 .alerte {
+.da26:where(.interieur) .alerte {
   padding: 14px 16px;
   border-radius: 8px;
   background: var(--rose);
   color: var(--prune);
 }
-.da26 .confirme h2,
-.da26 .confirme h3 {
+.da26:where(.interieur) .confirme h2,
+.da26:where(.interieur) .confirme h3 {
   font-size: clamp(34px, 3.6vw, 64px);
   line-height: 1.04;
 }
-.da26 .confirme p {
+.da26:where(.interieur) .confirme p {
   max-width: 32em;
   margin-top: 16px;
 }
-.da26 .confirme .pill {
+.da26:where(.interieur) .confirme .pill {
   margin-top: 22px;
 }
-.da26 .hors-champ {
+.da26:where(.interieur) .hors-champ {
   position: absolute;
   left: -9999px;
 }
 
 @media (max-width: 900px) {
-  .da26 .aplats {
+  .da26:where(.interieur) .aplats {
     grid-auto-flow: row;
   }
-  .da26 .aplats > * {
+  .da26:where(.interieur) .aplats > * {
     gap: 22px;
   }
 }
 @media (max-width: 760px) {
-  .da26 :is(.duo, .faq-page, .fin) {
+  .da26:where(.interieur) :is(.duo, .faq-page, .fin) {
     grid-template-columns: 1fr;
   }
-  .da26 .duo {
+  .da26:where(.interieur) .duo {
     gap: 22px;
   }
-  .da26 .duo h2 {
+  .da26:where(.interieur) .duo h2 {
     max-width: none;
   }
-  .da26 .lignes > * {
+  .da26:where(.interieur) .lignes > * {
     grid-template-columns: 1fr;
   }
-  .da26 .tete h1 {
+  .da26:where(.interieur) .tete h1 {
     font-size: clamp(42px, 12.4vw, 76px);
   }
-  .da26 .tete.long h1 {
+  .da26:where(.interieur) .tete.long h1 {
     font-size: clamp(34px, 9.6vw, 60px);
   }
 }
 
 /* Une phrase et un bouton, au milieu d'une page longue. */
-.da26 .relance {
+.da26:where(.interieur) .relance {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -558,45 +558,45 @@
   margin-top: clamp(40px, 4.5vw, 84px);
   text-align: center;
 }
-.da26 .relance p {
+.da26:where(.interieur) .relance p {
   font: 400 clamp(26px, 2.2vw, 42px) / 1.1 var(--titre);
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
-.da26 .apres {
+.da26:where(.interieur) .apres {
   max-width: 44em;
   margin-top: clamp(28px, 3vw, 56px);
   text-wrap: pretty;
 }
-.da26 .apres.centre {
+.da26:where(.interieur) .apres.centre {
   margin-inline: auto;
 }
-.da26 .bande .soustitre {
+.da26:where(.interieur) .bande .soustitre {
   max-width: 16em;
   margin: clamp(64px, 7vw, 130px) auto 0;
   font-size: clamp(34px, 3.7vw, 74px);
   text-align: center;
 }
-.da26 .bande > .soustitre:first-child {
+.da26:where(.interieur) .bande > .soustitre:first-child {
   margin-top: 0;
 }
 
 /* === À propos ============================================================ */
 /* La photo chevauche le bas de l'aplat. */
-.da26 .portrait {
+.da26:where(.interieur) .portrait {
   margin-top: calc(-1 * clamp(20px, 3.4vw, 66px));
 }
-.da26 .portrait img {
+.da26:where(.interieur) .portrait img {
   width: min(100%, 1080px);
   margin-inline: auto;
   border-radius: 12px;
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
-.da26 .larmes {
+.da26:where(.interieur) .larmes {
   margin-block: clamp(48px, 6vw, 112px);
 }
-.da26 .reponse {
+.da26:where(.interieur) .reponse {
   display: grid;
   grid-template-columns: 1fr 1.35fr;
   gap: 28px 6vw;
@@ -604,52 +604,52 @@
   max-width: 1180px;
   margin-inline: auto;
 }
-.da26 .reponse > p {
+.da26:where(.interieur) .reponse > p {
   font: 400 clamp(28px, 2.7vw, 52px) / 1.1 var(--titre);
   letter-spacing: -0.015em;
 }
-.da26 .courrier {
+.da26:where(.interieur) .courrier {
   padding: clamp(24px, 2.7vw, 50px);
   border-radius: 16px;
 }
-.da26 .courrier p + p {
+.da26:where(.interieur) .courrier p + p {
   margin-top: 0.8em;
 }
-.da26 .aire {
+.da26:where(.interieur) .aire {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   gap: 32px 5vw;
   align-items: center;
   margin-block: var(--space);
 }
-.da26 .aire img {
+.da26:where(.interieur) .aire img {
   border-radius: 12px;
 }
-.da26 .aire .texte {
+.da26:where(.interieur) .aire .texte {
   margin-top: 28px;
 }
 
 /* === Contact ============================================================= */
-.da26 .contact {
+.da26:where(.interieur) .contact {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
   gap: 48px 7vw;
   align-items: start;
 }
-.da26 .contact .visio {
+.da26:where(.interieur) .contact .visio {
   padding: clamp(26px, 2.8vw, 52px);
   border-radius: 20px;
 }
-.da26 .contact .visio h2 {
+.da26:where(.interieur) .contact .visio h2 {
   font-size: clamp(38px, 3.7vw, 72px);
 }
-.da26 .contact .visio p {
+.da26:where(.interieur) .contact .visio p {
   margin: 16px 0 22px;
 }
-.da26 .contact .canaux {
+.da26:where(.interieur) .contact .canaux {
   margin-block: 30px;
 }
-.da26 .contact .canaux div {
+.da26:where(.interieur) .contact .canaux div {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -657,111 +657,111 @@
   padding: 12px 0;
   border-bottom: 1px solid var(--filet);
 }
-.da26 .contact .canaux a {
+.da26:where(.interieur) .contact .canaux a {
   overflow-wrap: anywhere;
 }
 
 @media (max-width: 760px) {
-  .da26 :is(.reponse, .aire, .contact) {
+  .da26:where(.interieur) :is(.reponse, .aire, .contact) {
     grid-template-columns: 1fr;
   }
-  .da26 .portrait img {
+  .da26:where(.interieur) .portrait img {
     aspect-ratio: 4 / 5;
   }
-  .da26 .portrait.laetitia img {
+  .da26:where(.interieur) .portrait.laetitia img {
     object-position: 72% 50%;
   }
 }
 
 /* === Ma démarche ========================================================= */
-.da26 .bande ul:not([class]) li + li {
+.da26:where(.interieur) .bande ul:not([class]) li + li {
   margin-top: 0.55em;
 }
-.da26 .voies {
+.da26:where(.interieur) .voies {
   overflow: hidden;
   margin-top: clamp(32px, 4vw, 72px);
   border-radius: 20px;
 }
-.da26 .voies > * {
+.da26:where(.interieur) .voies > * {
   display: grid;
   grid-template-columns: 1fr 1.35fr;
   gap: 18px 5vw;
   padding: clamp(28px, 3vw, 56px) clamp(22px, 3.4vw, 64px);
 }
-.da26 .voies h3 {
+.da26:where(.interieur) .voies h3 {
   font-size: clamp(32px, 3vw, 58px);
 }
-.da26 .voies .grande {
+.da26:where(.interieur) .voies .grande {
   padding-block: clamp(48px, 5.6vw, 108px);
 }
-.da26 .voies .grande h3 {
+.da26:where(.interieur) .voies .grande h3 {
   font-size: clamp(44px, 5vw, 98px);
   line-height: 1;
 }
-.da26 .voies .grande h3 + p {
+.da26:where(.interieur) .voies .grande h3 + p {
   margin-top: 14px;
 }
-.da26 .voies .grande .texte {
+.da26:where(.interieur) .voies .grande .texte {
   align-self: center;
 }
-.da26 .ficelles {
+.da26:where(.interieur) .ficelles {
   width: 100%;
   margin-top: clamp(32px, 4vw, 72px);
   border-collapse: collapse;
 }
-.da26 .ficelles :is(th, td) {
+.da26:where(.interieur) .ficelles :is(th, td) {
   width: 50%;
   padding: 1em 4vw 1em 0;
   border-bottom: 1px solid var(--filet);
   text-align: left;
   vertical-align: baseline;
 }
-.da26 .ficelles th {
+.da26:where(.interieur) .ficelles th {
   font: 400 clamp(26px, 2.2vw, 42px) / 1.1 var(--titre);
 }
-.da26 .ficelles s {
+.da26:where(.interieur) .ficelles s {
   text-decoration-thickness: 1px;
 }
-.da26 .bande h4 {
+.da26:where(.interieur) .bande h4 {
   margin: 0;
   color: inherit;
   font: 400 clamp(26px, 2.2vw, 42px) / 1.06 var(--titre);
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
-.da26 .troisportes h4 + p {
+.da26:where(.interieur) .troisportes h4 + p {
   margin-top: 10px;
 }
-.da26 .chaine > * {
+.da26:where(.interieur) .chaine > * {
   gap: 40px;
 }
-.da26 .devis {
+.da26:where(.interieur) .devis {
   max-width: 860px;
   margin-inline: auto;
   padding: clamp(24px, 4vw, 72px);
   border-radius: 20px;
 }
-.da26 .devis h3 {
+.da26:where(.interieur) .devis h3 {
   font-size: clamp(34px, 3.4vw, 66px);
 }
-.da26 .devis dl {
+.da26:where(.interieur) .devis dl {
   margin-top: 28px;
 }
-.da26 .devis dl div {
+.da26:where(.interieur) .devis dl div {
   display: flex;
   justify-content: space-between;
   gap: 8px 28px;
   padding: 0.75em 0;
   border-bottom: 1px solid var(--filet);
 }
-.da26 .devis dd {
+.da26:where(.interieur) .devis dd {
   text-align: right;
 }
-.da26 .devis dl .total {
+.da26:where(.interieur) .devis dl .total {
   border: 0;
   font-size: 1.2em;
 }
-.da26 .devis .binome {
+.da26:where(.interieur) .devis .binome {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -771,34 +771,34 @@
   padding: clamp(20px, 2vw, 36px);
   border-radius: 14px;
 }
-.da26 .devis .binome p:first-child {
+.da26:where(.interieur) .devis .binome p:first-child {
   max-width: 9em;
   font: 400 clamp(28px, 2.4vw, 46px) / 1.06 var(--titre);
 }
-.da26 .devis .binome p + p {
+.da26:where(.interieur) .devis .binome p + p {
   max-width: 20em;
   font-size: 1rem;
 }
-.da26 .devis strong {
+.da26:where(.interieur) .devis strong {
   display: block;
   font-size: clamp(32px, 3vw, 58px);
   font-weight: 400;
   line-height: 1.15;
 }
-.da26 .rouges dt {
+.da26:where(.interieur) .rouges dt {
   font: 400 clamp(26px, 2.2vw, 42px) / 1.1 var(--titre);
 }
-.da26 .rouges div + div {
+.da26:where(.interieur) .rouges div + div {
   margin-top: 20px;
 }
-.da26 .compteurs {
+.da26:where(.interieur) .compteurs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 28px 3vw;
   margin-top: clamp(32px, 4vw, 72px);
 }
 /* La case du chiffre reste vide exprès, seule son unité est posée. */
-.da26 .compteurs li::before {
+.da26:where(.interieur) .compteurs li::before {
   content: "%";
   display: block;
   margin-bottom: 18px;
@@ -808,99 +808,99 @@
   font-size: clamp(38px, 3.6vw, 70px);
   text-align: right;
 }
-.da26 .compteurs [data-unite]::before {
+.da26:where(.interieur) .compteurs [data-unite]::before {
   content: "h";
 }
-.da26 .charte {
+.da26:where(.interieur) .charte {
   max-width: 1080px;
   margin-inline: auto;
 }
 
 @media (max-width: 1050px) {
-  .da26 .compteurs {
+  .da26:where(.interieur) .compteurs {
     grid-template-columns: 1fr 1fr;
   }
 }
 @media (max-width: 760px) {
-  .da26 .voies > * {
+  .da26:where(.interieur) .voies > * {
     grid-template-columns: 1fr;
   }
-  .da26 .ficelles thead {
+  .da26:where(.interieur) .ficelles thead {
     position: absolute;
     left: -9999px;
   }
-  .da26 .ficelles :is(tr, td) {
+  .da26:where(.interieur) .ficelles :is(tr, td) {
     display: block;
     width: 100%;
   }
-  .da26 .ficelles tr {
+  .da26:where(.interieur) .ficelles tr {
     padding: 18px 0;
     border-bottom: 1px solid var(--filet);
   }
-  .da26 .ficelles td {
+  .da26:where(.interieur) .ficelles td {
     padding: 0;
     border: 0;
   }
-  .da26 .ficelles td + td {
+  .da26:where(.interieur) .ficelles td + td {
     margin-top: 8px;
     font: 400 26px / 1.12 var(--titre);
   }
 }
 
 /* === Projets et études de cas ============================================ */
-.da26 .projets {
+.da26:where(.interieur) .projets {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(44px, 5vw, 96px) clamp(20px, 2.8vw, 56px);
 }
 /* Nombre impair de projets : le premier prend toute la largeur. */
-.da26 .projets:not(.suite) li:first-child:nth-last-child(odd) {
+.da26:where(.interieur) .projets:not(.suite) li:first-child:nth-last-child(odd) {
   grid-column: 1 / -1;
 }
-.da26 .projets:not(.suite) li:first-child:nth-last-child(odd) img {
+.da26:where(.interieur) .projets:not(.suite) li:first-child:nth-last-child(odd) img {
   aspect-ratio: 2 / 1;
 }
-.da26 .projets :is(a, li > div) {
+.da26:where(.interieur) .projets :is(a, li > div) {
   display: block;
   text-decoration: none;
 }
-.da26 .projets img {
+.da26:where(.interieur) .projets img {
   border-radius: 12px;
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
-.da26 .projets h3 {
+.da26:where(.interieur) .projets h3 {
   margin-top: 20px;
   font-size: clamp(32px, 3vw, 60px);
 }
-.da26 .projets p {
+.da26:where(.interieur) .projets p {
   max-width: 34em;
   margin-top: 10px;
   text-wrap: pretty;
 }
-.da26 .aller {
+.da26:where(.interieur) .aller {
   display: inline-block;
   margin-top: 12px;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.19em;
 }
-.da26 .projets.suite {
+.da26:where(.interieur) .projets.suite {
   grid-template-columns: repeat(4, 1fr);
   margin-top: clamp(32px, 4vw, 72px);
 }
-.da26 .projets.suite :is(p, .aller) {
+.da26:where(.interieur) .projets.suite :is(p, .aller) {
   font-size: max(1rem, 0.88em);
 }
-.da26 .projets.suite h3 {
+.da26:where(.interieur) .projets.suite h3 {
   margin-top: 14px;
   font-size: clamp(26px, 1.9vw, 38px);
 }
-.da26 .portrait.petite img {
+.da26:where(.interieur) .portrait.petite img {
   width: 225px;
   aspect-ratio: 1;
 }
-.da26 .solutions .planche {
+.da26:where(.interieur) .solutions .planche {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -908,42 +908,42 @@
   align-items: start;
   margin-top: 20px;
 }
-.da26 .solutions .planche[data-nombre="1"] {
+.da26:where(.interieur) .solutions .planche[data-nombre="1"] {
   grid-template-columns: minmax(0, 1080px);
   justify-content: center;
 }
-.da26 .solutions .planche[data-nombre="3"] {
+.da26:where(.interieur) .solutions .planche[data-nombre="3"] {
   grid-template-columns: repeat(3, 1fr);
 }
-.da26 .solutions .planche[data-nombre="4"] {
+.da26:where(.interieur) .solutions .planche[data-nombre="4"] {
   grid-template-columns: repeat(4, 1fr);
 }
-.da26 .solutions .planche img {
+.da26:where(.interieur) .solutions .planche img {
   border-radius: 12px;
 }
-.da26 .influenceurs {
+.da26:where(.interieur) .influenceurs {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 28px clamp(14px, 1.8vw, 34px);
   margin-top: clamp(32px, 4vw, 72px);
 }
-.da26 .influenceurs li {
+.da26:where(.interieur) .influenceurs li {
   overflow-wrap: anywhere;
 }
-.da26 .influenceurs a {
+.da26:where(.interieur) .influenceurs a {
   text-decoration: none;
 }
-.da26 .influenceurs img {
+.da26:where(.interieur) .influenceurs img {
   margin-bottom: 12px;
   border-radius: 12px;
   aspect-ratio: 1;
   object-fit: cover;
 }
-.da26 .influenceurs :is(span, small) {
+.da26:where(.interieur) .influenceurs :is(span, small) {
   display: block;
   font-size: 1rem;
 }
-.da26 .chiffres {
+.da26:where(.interieur) .chiffres {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -951,31 +951,31 @@
   margin-top: clamp(40px, 4.5vw, 84px);
   text-align: center;
 }
-.da26 .chiffres div {
+.da26:where(.interieur) .chiffres div {
   flex: 0 1 11.5em;
 }
-.da26 .chiffres dt {
+.da26:where(.interieur) .chiffres dt {
   font-size: clamp(50px, 5.4vw, 112px);
   line-height: 1;
   letter-spacing: -0.05em;
   white-space: nowrap;
 }
-.da26 .chiffres dd {
+.da26:where(.interieur) .chiffres dd {
   margin-top: 12px;
   text-wrap: balance;
 }
-.da26 .parole {
+.da26:where(.interieur) .parole {
   max-width: 1080px;
   margin-inline: auto;
   text-align: center;
 }
-.da26 .parole blockquote {
+.da26:where(.interieur) .parole blockquote {
   margin: 0;
   font: 400 clamp(32px, 3.7vw, 74px) / 1.1 var(--titre);
   letter-spacing: -0.017em;
   text-wrap: balance;
 }
-.da26 .parole figcaption {
+.da26:where(.interieur) .parole figcaption {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -983,44 +983,44 @@
   margin-top: 32px;
   text-align: left;
 }
-.da26 .parole img {
+.da26:where(.interieur) .parole img {
   width: 64px;
   height: 64px;
   border-radius: 50%;
   object-fit: cover;
 }
-.da26 .portes h2 {
+.da26:where(.interieur) .portes h2 {
   font-size: clamp(32px, 3.2vw, 64px);
 }
 
 @media (max-width: 1050px) {
-  .da26 .projets.suite {
+  .da26:where(.interieur) .projets.suite {
     grid-template-columns: 1fr 1fr;
   }
-  .da26 .influenceurs {
+  .da26:where(.interieur) .influenceurs {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 @media (max-width: 760px) {
-  .da26 .projets {
+  .da26:where(.interieur) .projets {
     grid-template-columns: 1fr;
   }
-  .da26 .projets.suite {
+  .da26:where(.interieur) .projets.suite {
     gap: 32px 16px;
   }
-  .da26 .solutions .planche:is([data-nombre="3"], [data-nombre="4"]) {
+  .da26:where(.interieur) .solutions .planche:is([data-nombre="3"], [data-nombre="4"]) {
     grid-template-columns: 1fr 1fr;
   }
-  .da26 .influenceurs {
+  .da26:where(.interieur) .influenceurs {
     grid-template-columns: 1fr 1fr;
   }
-  .da26 .chiffres div {
+  .da26:where(.interieur) .chiffres div {
     flex-basis: 42%;
   }
 }
 
 /* === Blog ================================================================ */
-.da26 .une {
+.da26:where(.interieur) .une {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   align-items: center;
@@ -1028,179 +1028,179 @@
   border-radius: 20px;
   text-decoration: none;
 }
-.da26 .une img {
+.da26:where(.interieur) .une img {
   height: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
-.da26 .une div {
+.da26:where(.interieur) .une div {
   padding: clamp(24px, 3.4vw, 64px);
 }
-.da26 .une h2 {
+.da26:where(.interieur) .une h2 {
   font-size: clamp(36px, 3.7vw, 74px);
 }
-.da26 .une p {
+.da26:where(.interieur) .une p {
   margin-top: 18px;
 }
-.da26 .une .aller {
+.da26:where(.interieur) .une .aller {
   margin: 0;
 }
-.da26 .articles {
+.da26:where(.interieur) .articles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(40px, 4.5vw, 84px) clamp(20px, 2.4vw, 46px);
 }
-.da26 h2 + .articles {
+.da26:where(.interieur) h2 + .articles {
   margin-top: clamp(32px, 4vw, 72px);
 }
-.da26 .articles a {
+.da26:where(.interieur) .articles a {
   display: block;
   text-decoration: none;
 }
-.da26 .articles img {
+.da26:where(.interieur) .articles img {
   border-radius: 12px;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
-.da26 .articles h3 {
+.da26:where(.interieur) .articles h3 {
   margin-top: 18px;
   font-size: clamp(28px, 2.3vw, 46px);
 }
-.da26 .articles p {
+.da26:where(.interieur) .articles p {
   margin-top: 10px;
 }
-.da26 .articles small {
+.da26:where(.interieur) .articles small {
   display: block;
   margin-top: 12px;
   font-size: 1rem;
 }
-.da26 .articles a:hover h3,
-.da26 .projets a:hover h3,
-.da26 .une:hover h2 {
+.da26:where(.interieur) .articles a:hover h3,
+.da26:where(.interieur) .projets a:hover h3,
+.da26:where(.interieur) .une:hover h2 {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.12em;
 }
 
 /* Texte long : une colonne étroite, pour les articles et les pages légales. */
-.da26 .prose {
+.da26:where(.interieur) .prose {
   max-width: 36em;
   margin: clamp(48px, 5vw, 92px) auto var(--space);
   overflow-wrap: break-word;
 }
-.da26 .prose > * + * {
+.da26:where(.interieur) .prose > * + * {
   margin-top: 1.05em;
 }
-.da26 .prose > p {
+.da26:where(.interieur) .prose > p {
   text-wrap: pretty;
 }
-.da26 .prose h2 {
+.da26:where(.interieur) .prose h2 {
   font-size: clamp(36px, 3.4vw, 66px);
 }
-.da26 .prose > * + h2 {
+.da26:where(.interieur) .prose > * + h2 {
   margin-top: 1.5em;
 }
-.da26 .prose h3 {
+.da26:where(.interieur) .prose h3 {
   font-size: clamp(27px, 2.2vw, 42px);
   line-height: 1.1;
 }
-.da26 .prose > * + h3 {
+.da26:where(.interieur) .prose > * + h3 {
   margin-top: 1.5em;
 }
-.da26 .prose :is(h2, h3) + * {
+.da26:where(.interieur) .prose :is(h2, h3) + * {
   margin-top: 0.8em;
 }
 /* Le gras n'existe que dans les textes longs, où il aide à parcourir. */
-.da26 .prose strong {
+.da26:where(.interieur) .prose strong {
   font-weight: 600;
 }
-.da26 .prose figure,
-.da26 .prose blockquote,
-.da26 .prose aside,
-.da26 .prose table {
+.da26:where(.interieur) .prose figure,
+.da26:where(.interieur) .prose blockquote,
+.da26:where(.interieur) .prose aside,
+.da26:where(.interieur) .prose table {
   margin-block: 2em;
 }
-.da26 .prose figure img {
+.da26:where(.interieur) .prose figure img {
   max-height: 90vh;
   object-fit: cover;
   border-radius: 12px;
 }
-.da26 .prose figcaption {
+.da26:where(.interieur) .prose figcaption {
   margin-top: 10px;
   font-size: 1rem;
 }
-.da26 .prose blockquote {
+.da26:where(.interieur) .prose blockquote {
   margin-inline: 0;
   font: italic 400 clamp(28px, 2.7vw, 52px) / 1.14 var(--titre);
   letter-spacing: -0.015em;
 }
-.da26 .prose aside {
+.da26:where(.interieur) .prose aside {
   padding: clamp(20px, 1.8vw, 34px);
   border-radius: 14px;
   background: var(--beurre);
 }
-.da26 .prose .bouton {
+.da26:where(.interieur) .prose .bouton {
   margin-block: 1.8em;
 }
-.da26 .prose table {
+.da26:where(.interieur) .prose table {
   width: 100%;
   border-collapse: collapse;
   font-size: 1rem;
   overflow-wrap: anywhere;
 }
-.da26 .prose caption {
+.da26:where(.interieur) .prose caption {
   margin-bottom: 14px;
   text-align: left;
 }
-.da26 .prose :is(th, td) {
+.da26:where(.interieur) .prose :is(th, td) {
   padding: 14px 14px 14px 0;
   border-bottom: 1px solid var(--filet);
   text-align: left;
   vertical-align: top;
 }
-.da26 .prose th {
+.da26:where(.interieur) .prose th {
   font: 400 1.375rem / 1.1 var(--titre);
 }
 @media (min-width: 1051px) {
-  .da26 .prose :is(figure, table) {
+  .da26:where(.interieur) .prose :is(figure, table) {
     width: calc(100% + 8em);
     margin-inline: -4em;
   }
 }
 
 @media (max-width: 1050px) {
-  .da26 .articles {
+  .da26:where(.interieur) .articles {
     grid-template-columns: 1fr 1fr;
   }
 }
 @media (max-width: 760px) {
-  .da26 :is(.une, .articles) {
+  .da26:where(.interieur) :is(.une, .articles) {
     grid-template-columns: 1fr;
   }
-  .da26 .prose thead {
+  .da26:where(.interieur) .prose thead {
     position: absolute;
     left: -9999px;
   }
-  .da26 .prose :is(tbody, tr, td) {
+  .da26:where(.interieur) .prose :is(tbody, tr, td) {
     display: block;
   }
-  .da26 .prose tr {
+  .da26:where(.interieur) .prose tr {
     margin-top: 14px;
     padding: 18px 20px;
     border-radius: 14px;
     background: var(--brume);
   }
-  .da26 .prose td {
+  .da26:where(.interieur) .prose td {
     padding: 0;
     border: 0;
   }
-  .da26 .prose td:first-child {
+  .da26:where(.interieur) .prose td:first-child {
     font: 400 26px / 1.1 var(--titre);
   }
-  .da26 .prose td:not(:first-child) {
+  .da26:where(.interieur) .prose td:not(:first-child) {
     margin-top: 12px;
   }
-  .da26 .prose td:not(:first-child)::before {
+  .da26:where(.interieur) .prose td:not(:first-child)::before {
     content: attr(data-label);
     display: block;
     text-decoration: underline;
@@ -1210,63 +1210,63 @@
 }
 
 /* === Guides gratuits ====================================================== */
-.da26 .recevoir {
+.da26:where(.interieur) .recevoir {
   max-width: 980px;
   margin: clamp(28px, 3vw, 56px) auto 0;
   scroll-margin-top: 24px;
 }
-.da26 .recevoir .champs {
+.da26:where(.interieur) .recevoir .champs {
   grid-template-columns: 1fr 1.25fr auto;
   gap: 14px;
   align-items: end;
 }
-.da26 .recevoir .pill {
+.da26:where(.interieur) .recevoir .pill {
   min-height: 50px;
   margin: 0;
 }
-.da26 .recevoir .alerte {
+.da26:where(.interieur) .recevoir .alerte {
   margin-top: 16px;
   background: var(--blanc);
 }
-.da26 .recevoir .note {
+.da26:where(.interieur) .recevoir .note {
   max-width: 40em;
   margin: 16px auto 0;
 }
-.da26 .recevoir .note + .note {
+.da26:where(.interieur) .recevoir .note + .note {
   margin-top: 6px;
 }
-.da26 .recevoir.confirme {
+.da26:where(.interieur) .recevoir.confirme {
   padding: clamp(24px, 3vw, 56px);
   border-radius: 16px;
   background: var(--blanc);
 }
-.da26 .recevoir.confirme p {
+.da26:where(.interieur) .recevoir.confirme p {
   margin-inline: auto;
 }
-.da26 .avis {
+.da26:where(.interieur) .avis {
   margin: 0;
   padding: clamp(28px, 4vw, 76px);
   border-radius: 20px;
   text-align: center;
 }
-.da26 .avis blockquote {
+.da26:where(.interieur) .avis blockquote {
   max-width: 24em;
   margin: 0 auto;
   font: italic 400 clamp(28px, 2.9vw, 56px) / 1.12 var(--titre);
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
-.da26 .avis figcaption {
+.da26:where(.interieur) .avis figcaption {
   margin-top: 18px;
   font-size: 1rem;
 }
-.da26 .programme li + li details {
+.da26:where(.interieur) .programme li + li details {
   border-top: 1px solid var(--filet);
 }
-.da26 .programme li:not(:last-child) details {
+.da26:where(.interieur) .programme li:not(:last-child) details {
   border-bottom: 0;
 }
-.da26 .programme summary > span {
+.da26:where(.interieur) .programme summary > span {
   display: flex;
   flex: 1;
   flex-wrap: wrap;
@@ -1275,29 +1275,29 @@
   gap: 2px 20px;
   padding-right: 20px;
 }
-.da26 .programme summary b {
+.da26:where(.interieur) .programme summary b {
   font: 400 clamp(26px, 2.2vw, 42px) / 1.1 var(--titre);
   letter-spacing: -0.015em;
 }
-.da26 .programme summary small {
+.da26:where(.interieur) .programme summary small {
   font-size: 1rem;
 }
-.da26 .programme .detail {
+.da26:where(.interieur) .programme .detail {
   max-width: 40em;
   padding-bottom: 1.8em;
 }
-.da26 .programme .detail p {
+.da26:where(.interieur) .programme .detail p {
   padding-bottom: 0;
 }
-.da26 .programme .detail ul {
+.da26:where(.interieur) .programme .detail ul {
   margin-top: 1em;
   padding-left: 1.1em;
   list-style: disc;
 }
-.da26 .programme .detail li + li {
+.da26:where(.interieur) .programme .detail li + li {
   margin-top: 0.4em;
 }
-.da26 .programme .detail dl {
+.da26:where(.interieur) .programme .detail dl {
   display: grid;
   grid-template-columns: 8.5em 1fr;
   gap: 10px 18px;
@@ -1306,142 +1306,142 @@
   border-radius: 14px;
   background: var(--brume);
 }
-.da26 .huit {
+.da26:where(.interieur) .huit {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0 6vw;
   margin-top: clamp(32px, 4vw, 72px);
 }
-.da26 .huit li {
+.da26:where(.interieur) .huit li {
   display: grid;
   grid-template-columns: 1.6em 1fr;
   gap: 0 18px;
   padding: clamp(18px, 1.7vw, 32px) 0;
   border-top: 1px solid var(--filet);
 }
-.da26 .huit span {
+.da26:where(.interieur) .huit span {
   grid-row: span 2;
   font: italic 400 clamp(36px, 3vw, 58px) / 0.9 var(--titre);
 }
-.da26 .huit h3 {
+.da26:where(.interieur) .huit h3 {
   font-size: clamp(26px, 2.2vw, 42px);
 }
-.da26 .huit p {
+.da26:where(.interieur) .huit p {
   grid-column: 2;
   margin-top: 8px;
   text-wrap: pretty;
 }
 @media (max-width: 760px) {
-  .da26 .recevoir .champs,
-  .da26 .huit {
+  .da26:where(.interieur) .recevoir .champs,
+  .da26:where(.interieur) .huit {
     grid-template-columns: 1fr;
   }
-  .da26 .recevoir .pill {
+  .da26:where(.interieur) .recevoir .pill {
     justify-self: stretch;
   }
-  .da26 .programme .detail dl {
+  .da26:where(.interieur) .programme .detail dl {
     grid-template-columns: 1fr;
     gap: 2px;
   }
-  .da26 .programme .detail dd + dt {
+  .da26:where(.interieur) .programme .detail dd + dt {
     margin-top: 12px;
   }
 }
-.da26 .texte .puces {
+.da26:where(.interieur) .texte .puces {
   padding-left: 1.1em;
   list-style: disc;
 }
-.da26 .puces li + li {
+.da26:where(.interieur) .puces li + li {
   margin-top: 0.5em;
 }
 
 /* === CGV et mentions légales ============================================== */
-.da26 .page-legale {
+.da26:where(.interieur) .page-legale {
   display: grid;
   grid-template-columns: minmax(230px, 1fr) 2.2fr;
   gap: 48px 6vw;
   align-items: start;
 }
-.da26 .page-legale nav {
+.da26:where(.interieur) .page-legale nav {
   display: block;
   position: sticky;
   top: 32px;
   font-size: 1rem;
 }
-.da26 .page-legale nav h2 {
+.da26:where(.interieur) .page-legale nav h2 {
   margin-bottom: 14px;
   font-size: clamp(28px, 2.2vw, 40px);
 }
-.da26 .page-legale nav li {
+.da26:where(.interieur) .page-legale nav li {
   display: grid;
   grid-template-columns: 1.7em 1fr;
   align-items: baseline;
 }
-.da26 .page-legale nav a {
+.da26:where(.interieur) .page-legale nav a {
   padding: 5px 0;
   text-decoration-color: var(--filet);
 }
-.da26 .page-legale article {
+.da26:where(.interieur) .page-legale article {
   max-width: 44em;
 }
-.da26 .page-legale section {
+.da26:where(.interieur) .page-legale section {
   padding-block: clamp(32px, 3.4vw, 60px);
   border-top: 1px solid var(--filet);
   scroll-margin-top: 16px;
 }
-.da26 .page-legale section:first-of-type {
+.da26:where(.interieur) .page-legale section:first-of-type {
   padding-top: 0;
   border-top: 0;
 }
-.da26 .page-legale article h2 {
+.da26:where(.interieur) .page-legale article h2 {
   margin-bottom: 22px;
   font-size: clamp(32px, 3vw, 56px);
 }
-.da26 .page-legale article h2 em {
+.da26:where(.interieur) .page-legale article h2 em {
   margin-right: 0.2em;
 }
-.da26 .page-legale :is(p, ul, dl) + :is(p, ul, dl) {
+.da26:where(.interieur) .page-legale :is(p, ul, dl) + :is(p, ul, dl) {
   margin-top: 1em;
 }
-.da26 .page-legale article ul {
+.da26:where(.interieur) .page-legale article ul {
   padding-left: 1.1em;
   list-style: disc;
 }
-.da26 .page-legale article li + li {
+.da26:where(.interieur) .page-legale article li + li {
   margin-top: 0.4em;
 }
-.da26 .page-legale dl {
+.da26:where(.interieur) .page-legale dl {
   display: grid;
   grid-template-columns: 9em 1fr;
   gap: 10px 24px;
 }
-.da26 .page-legale .bref {
+.da26:where(.interieur) .page-legale .bref {
   margin-bottom: clamp(40px, 4vw, 72px);
   padding: clamp(22px, 2.6vw, 46px);
   border-radius: 16px;
 }
 @media (max-width: 760px) {
-  .da26 .page-legale {
+  .da26:where(.interieur) .page-legale {
     grid-template-columns: 1fr;
   }
-  .da26 .page-legale nav {
+  .da26:where(.interieur) .page-legale nav {
     display: block;
     position: static;
   }
-  .da26 .page-legale nav a {
+  .da26:where(.interieur) .page-legale nav a {
     padding: 11px 0;
   }
-  .da26 .page-legale dl {
+  .da26:where(.interieur) .page-legale dl {
     grid-template-columns: 1fr;
     gap: 2px;
   }
-  .da26 .page-legale dd + dt {
+  .da26:where(.interieur) .page-legale dd + dt {
     margin-top: 12px;
   }
 }
 
 /* === Ta Binôme, saison 2 ================================================== */
-.da26 .bonds {
+.da26:where(.interieur) .bonds {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px 6vw;
@@ -1450,57 +1450,57 @@
   padding: clamp(24px, 3.4vw, 64px);
   border-radius: 20px;
 }
-.da26 .bonds h3 {
+.da26:where(.interieur) .bonds h3 {
   margin-bottom: 16px;
   font-size: clamp(34px, 3.4vw, 64px);
 }
-.da26 .courbe {
+.da26:where(.interieur) .courbe {
   width: 100%;
   overflow: visible;
 }
-.da26 .courbe path {
+.da26:where(.interieur) .courbe path {
   fill: none;
   stroke: var(--prune);
   stroke-width: 1.5;
   stroke-linejoin: round;
 }
-.da26 .courbe .deux {
+.da26:where(.interieur) .courbe .deux {
   stroke-width: 5;
 }
-.da26 .courbe text {
+.da26:where(.interieur) .courbe text {
   fill: var(--prune);
   font: italic 400 22px var(--titre);
 }
-.da26 .aplats.cycles > * {
+.da26:where(.interieur) .aplats.cycles > * {
   gap: clamp(28px, 4vw, 76px);
 }
 @media (min-width: 901px) {
   /* Six mois, trois mois, trois mois. */
-  .da26 .aplats.cycles {
+  .da26:where(.interieur) .aplats.cycles {
     grid-template-columns: 2fr 1fr 1fr;
   }
 }
-.da26 .cycles p {
+.da26:where(.interieur) .cycles p {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 2px 16px;
 }
-.da26 .cycles h3 {
+.da26:where(.interieur) .cycles h3 {
   font-size: clamp(28px, 2.3vw, 44px);
 }
-.da26 .cycles small {
+.da26:where(.interieur) .cycles small {
   font-size: 1rem;
 }
-.da26 .trimestre {
+.da26:where(.interieur) .trimestre {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(8px, 1.2vw, 22px);
   max-width: 900px;
   margin: clamp(32px, 4vw, 72px) auto 0;
 }
-.da26 .trimestre li {
+.da26:where(.interieur) .trimestre li {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1510,102 +1510,102 @@
   background: var(--brume);
   text-align: center;
 }
-.da26 .trimestre b {
+.da26:where(.interieur) .trimestre b {
   padding: 12px;
   border-radius: 8px;
   background: var(--prune);
   color: var(--blanc);
   font-weight: 400;
 }
-.da26 .trimestre i {
+.da26:where(.interieur) .trimestre i {
   margin: auto;
   font: italic 400 clamp(21px, 2vw, 34px) / 1.05 var(--titre);
   color: inherit;
 }
-.da26 .entre-deux {
+.da26:where(.interieur) .entre-deux {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px 6vw;
   margin-top: clamp(32px, 4vw, 72px);
 }
-.da26 .entre-deux h3 {
+.da26:where(.interieur) .entre-deux h3 {
   margin-bottom: 20px;
 }
-.da26 :is(.entre-deux, .cafe) dl > div {
+.da26:where(.interieur) :is(.entre-deux, .cafe) dl > div {
   padding: 16px 0;
   border-top: 1px solid var(--filet);
 }
-.da26 :is(.entre-deux, .cafe) dt {
+.da26:where(.interieur) :is(.entre-deux, .cafe) dt {
   font: 400 clamp(24px, 1.8vw, 34px) / 1.1 var(--titre);
 }
-.da26 :is(.entre-deux, .cafe) dd {
+.da26:where(.interieur) :is(.entre-deux, .cafe) dd {
   margin-top: 5px;
 }
-.da26 .messages {
+.da26:where(.interieur) .messages {
   display: grid;
   gap: 10px;
   margin-bottom: 18px;
 }
-.da26 .messages p {
+.da26:where(.interieur) .messages p {
   max-width: 88%;
   padding: 14px 18px;
   border-radius: 16px;
   background: var(--blanc);
 }
-.da26 .messages p[data-fond="prune"] {
+.da26:where(.interieur) .messages p[data-fond="prune"] {
   justify-self: end;
   background: var(--prune);
 }
-.da26 .cafe {
+.da26:where(.interieur) .cafe {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: 32px 6vw;
   align-items: center;
 }
-.da26 .cafe img {
+.da26:where(.interieur) .cafe img {
   width: 100%;
   border-radius: 12px;
 }
-.da26 .cafe h2 + p,
-.da26 .cafe dl {
+.da26:where(.interieur) .cafe h2 + p,
+.da26:where(.interieur) .cafe dl {
   margin-block: 22px;
 }
-.da26 .dispensable em {
+.da26:where(.interieur) .dispensable em {
   color: var(--lilas);
 }
-.da26 .dispensable .pill {
+.da26:where(.interieur) .dispensable .pill {
   margin-top: 28px;
 }
-.da26 .tarif {
+.da26:where(.interieur) .tarif {
   padding: clamp(36px, 5vw, 92px) 24px;
   border-radius: 20px;
   text-align: center;
 }
-.da26 .tarif .montant {
+.da26:where(.interieur) .tarif .montant {
   margin: 20px 0 8px;
   font-size: clamp(30px, 3.6vw, 64px);
   line-height: 1.1;
 }
-.da26 .tarif .pill {
+.da26:where(.interieur) .tarif .pill {
   margin-top: 24px;
 }
 @media (max-width: 760px) {
-  .da26 :is(.bonds, .entre-deux, .cafe) {
+  .da26:where(.interieur) :is(.bonds, .entre-deux, .cafe) {
     grid-template-columns: 1fr;
   }
 }
 
 /* === Les coulisses (page privée) ========================================== */
-.da26 .coulisses h1 {
+.da26:where(.interieur) .coulisses h1 {
   font-size: clamp(44px, 5vw, 76px);
 }
-.da26 .coulisses h2 {
+.da26:where(.interieur) .coulisses h2 {
   font-size: 30px;
 }
-.da26 .prose {
+.da26:where(.interieur) .prose {
   overflow-wrap: break-word;
 }
-.da26 .prose .pill {
+.da26:where(.interieur) .prose .pill {
   max-width: 100%;
   white-space: normal;
 }

@@ -1,20 +1,22 @@
 /*
  * Sections de la page d'accueil, direction artistique 2026.
- * S'appuie sur socle.css (jetons, typographie, boutons), toujours sous .da26.
+ * S'appuie sur socle.css (jetons, typographie, boutons), toujours sous .da26 :
+ * la feuille reste chargée quand on change de page, et sans ce cadre elle déformait
+ * les autres (« Faire ensemble », « Déléguer »).
  * L'ordre suit celui de la page ; chaque section garde ses points de rupture
  * juste sous elle.
  */
 
 /* --- Ouverture ---------------------------------------------------------- */
-.da26 .hero {
+.da26:where(.accueil) .hero {
   padding-block: clamp(14px, 3svh, 48px) clamp(40px, 5vw, 96px);
   text-align: center;
 }
-.da26 .hero h1 {
+.da26:where(.accueil) .hero h1 {
   font-size: clamp(56px, min(8vw, 14svh), 150px);
   line-height: 0.98;
 }
-.da26 .hero > p {
+.da26:where(.accueil) .hero > p {
   max-width: 36em;
   margin: min(2vw, 3svh) auto min(1.5vw, 2.4svh);
   font-size: clamp(18px, 1.4vw, 23px);
@@ -22,27 +24,27 @@
   text-wrap: balance;
 }
 @media (max-width: 760px) {
-  .da26 .hero {
+  .da26:where(.accueil) .hero {
     padding-block: 20px 48px;
   }
-  .da26 .hero h1 {
+  .da26:where(.accueil) .hero h1 {
     font-size: 10.85vw;
     line-height: 1.04;
   }
-  .da26 .hero > p {
+  .da26:where(.accueil) .hero > p {
     max-width: 25em;
     margin: 20px auto 18px;
     font-size: 17px;
   }
 }
 @media (max-width: 355px) {
-  .da26 .hero h1 {
+  .da26:where(.accueil) .hero h1 {
     font-size: 10.6vw;
   }
 }
 
 /* L'éventail de cartes. --d : place par rapport au centre ; --s : sens d'inclinaison. */
-.da26 .eventail {
+.da26:where(.accueil) .eventail {
   --w: clamp(196px, 18.4vw, 300px);
   display: flex;
   justify-content: center;
@@ -51,7 +53,7 @@
   list-style: none;
   overflow-x: clip;
 }
-.da26 .eventail li {
+.da26:where(.accueil) .eventail li {
   position: relative;
   z-index: 1;
   flex: none;
@@ -63,11 +65,11 @@
   transform: translateY(calc(var(--d) * var(--d) * 7px)) rotate(calc(var(--d) * 2.6deg));
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.da26 .eventail .carte-photo img {
+.da26:where(.accueil) .eventail .carte-photo img {
   height: 100%;
   object-fit: cover;
 }
-.da26 .eventail .nom {
+.da26:where(.accueil) .eventail .nom {
   position: absolute;
   bottom: 16px;
   left: 50%;
@@ -79,8 +81,8 @@
   line-height: 1.2;
   white-space: nowrap;
 }
-.da26 .eventail .carte-chiffre,
-.da26 .eventail .carte-presse {
+.da26:where(.accueil) .eventail .carte-chiffre,
+.da26:where(.accueil) .eventail .carte-presse {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -88,58 +90,58 @@
   padding: clamp(18px, 1.6vw, 26px);
   text-align: left;
 }
-.da26 .eventail .carte-chiffre {
+.da26:where(.accueil) .eventail .carte-chiffre {
   background: var(--lilas);
 }
-.da26 .eventail .carte-presse {
+.da26:where(.accueil) .eventail .carte-presse {
   z-index: 4;
   background: var(--prune);
   color: var(--blanc);
 }
-.da26 .eventail p {
+.da26:where(.accueil) .eventail p {
   margin: 0;
 }
-.da26 .eventail .chiffre {
+.da26:where(.accueil) .eventail .chiffre {
   font-size: clamp(44px, 4.1vw, 66px);
   line-height: 1;
   letter-spacing: -0.045em;
 }
-.da26 .eventail .detail {
+.da26:where(.accueil) .eventail .detail {
   margin: 8px 0 auto;
   font-size: 16px;
   line-height: 1.3;
   text-wrap: balance;
 }
-.da26 .eventail .envie {
+.da26:where(.accueil) .eventail .envie {
   font: 400 clamp(25px, 1.95vw, 31px) / 1.05 var(--titre);
 }
-.da26 .eventail .titre-presse {
+.da26:where(.accueil) .eventail .titre-presse {
   font: 400 clamp(32px, 2.7vw, 44px) / 1.05 var(--titre);
 }
-.da26 .eventail .medias {
+.da26:where(.accueil) .eventail .medias {
   font: 400 clamp(27px, 2.25vw, 36px) / 1.12 var(--titre);
 }
-.da26 .eventail :is(.envie, .titre-presse) em,
-.da26 .eventail .medias :is(a, span) {
+.da26:where(.accueil) .eventail :is(.envie, .titre-presse) em,
+.da26:where(.accueil) .eventail .medias :is(a, span) {
   display: block;
 }
-.da26 .eventail .medias a {
+.da26:where(.accueil) .eventail .medias a {
   text-decoration-color: var(--lilas);
 }
-.da26 .eventail .medias a:hover {
+.da26:where(.accueil) .eventail .medias a:hover {
   color: var(--lilas);
 }
-.da26 .eventail .titre-presse em {
+.da26:where(.accueil) .eventail .titre-presse em {
   color: var(--lilas);
 }
 @media (hover: hover) {
-  .da26 .eventail li:hover {
+  .da26:where(.accueil) .eventail li:hover {
     z-index: 9;
     transform: translateY(-10px) rotate(0);
   }
 }
 @media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
-  .da26 .eventail li {
+  .da26:where(.accueil) .eventail li {
     animation: eventail-ouvre 1.1s cubic-bezier(0.2, 0.75, 0.2, 1) 0.15s backwards;
   }
   @keyframes eventail-ouvre {
@@ -149,7 +151,7 @@
   }
 }
 @media (max-width: 1000px) {
-  .da26 .eventail {
+  .da26:where(.accueil) .eventail {
     --w: 230px;
     justify-content: flex-start;
     margin-top: 26px;
@@ -158,33 +160,33 @@
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
-  .da26 .eventail li {
+  .da26:where(.accueil) .eventail li {
     margin-inline: -4px;
     transform: rotate(calc(var(--s) * 2.4deg));
     scroll-snap-align: center;
   }
 }
 @media (max-width: 640px) {
-  .da26 .eventail {
+  .da26:where(.accueil) .eventail {
     --w: 212px;
   }
 }
 
 /* --- Constat ------------------------------------------------------------ */
-.da26 #constat {
+.da26:where(.accueil) #constat {
   padding-top: 3vw;
 }
-.da26 #constat h2 {
+.da26:where(.accueil) #constat h2 {
   text-align: center;
 }
-.da26 #constat .conviction {
+.da26:where(.accueil) #constat .conviction {
   max-width: 24em;
   margin: 28px auto 0;
   font-size: clamp(20px, 1.72vw, 30px);
   text-align: center;
   text-wrap: balance;
 }
-.da26 #constat ul {
+.da26:where(.accueil) #constat ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 4.4vw;
@@ -192,32 +194,32 @@
   padding: 0;
   list-style: none;
 }
-.da26 #constat li {
+.da26:where(.accueil) #constat li {
   font: 400 clamp(28px, 2.4vw, 56px) / 1.14 var(--titre);
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 @media (min-width: 761px) and (max-width: 1050px) {
-  .da26 #constat ul {
+  .da26:where(.accueil) #constat ul {
     gap: 26px;
   }
 }
 @media (max-width: 760px) {
-  .da26 #constat {
+  .da26:where(.accueil) #constat {
     padding-top: 24px;
   }
-  .da26 #constat h2 {
+  .da26:where(.accueil) #constat h2 {
     text-align: left;
     text-wrap: pretty;
   }
-  .da26 #constat .conviction {
+  .da26:where(.accueil) #constat .conviction {
     margin-top: 18px;
     text-align: left;
   }
-  .da26 #constat h2 br {
+  .da26:where(.accueil) #constat h2 br {
     display: none;
   }
-  .da26 #constat ul {
+  .da26:where(.accueil) #constat ul {
     gap: 24px;
     grid-template-columns: 1fr;
     margin-top: 30px;
@@ -225,10 +227,10 @@
 }
 
 /* --- Questionnaire d'orientation ---------------------------------------- */
-.da26 #offres {
+.da26:where(.accueil) #offres {
   margin: 1vw 0 var(--space);
 }
-.da26 .stage {
+.da26:where(.accueil) .stage {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -236,18 +238,18 @@
   margin: auto;
   padding: 6.4vw 4.2vw 3.7vw 1.8vw;
 }
-.da26 .stack {
+.da26:where(.accueil) .stack {
   position: relative;
   isolation: isolate;
   width: 100%;
   scroll-margin-block: 25px;
 }
-.da26 .stack::before,
-.da26 .sheet {
+.da26:where(.accueil) .stack::before,
+.da26:where(.accueil) .sheet {
   border-radius: clamp(20px, 2.4vw, 70px);
 }
 /* La carte du dessous, qui dépasse, avec sa perforation. */
-.da26 .stack::before {
+.da26:where(.accueil) .stack::before {
   --perforation: radial-gradient(circle at 94% 7%, white 0 1.1vw, transparent 1.12vw);
   content: "";
   position: absolute;
@@ -256,7 +258,7 @@
   background: var(--perforation), var(--prune);
   transform: translate(3.2%, -2%) rotate(5deg);
 }
-.da26 .sheet {
+.da26:where(.accueil) .sheet {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -267,7 +269,7 @@
   line-height: 1.28;
   transform: rotate(-3deg);
 }
-.da26 .sheet::before {
+.da26:where(.accueil) .sheet::before {
   content: "";
   position: absolute;
   top: 6%;
@@ -277,16 +279,16 @@
   border-radius: 50%;
   background: var(--blanc);
 }
-.da26 .sheet h2 {
+.da26:where(.accueil) .sheet h2 {
   margin-bottom: 0.5em;
   font-size: clamp(48px, 4.2vw, 86px);
   line-height: 0.98;
   outline: none;
 }
-.da26 .sheet button {
+.da26:where(.accueil) .sheet button {
   letter-spacing: inherit;
 }
-.da26 .answers > * {
+.da26:where(.accueil) .answers > * {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -298,7 +300,7 @@
   text-align: left;
   text-decoration: none;
 }
-.da26 .answers > *::after {
+.da26:where(.accueil) .answers > *::after {
   content: "";
   flex: 0 0 0.76em;
   height: 0.76em;
@@ -312,11 +314,11 @@
   );
   font: 1.26em/1 Arial;
 }
-.da26 .answers > *:hover {
+.da26:where(.accueil) .answers > *:hover {
   background: #ffffff33;
 }
-.da26 .sheet .back,
-.da26 .alt button {
+.da26:where(.accueil) .sheet .back,
+.da26:where(.accueil) .alt button {
   display: inline-flex;
   align-items: center;
   min-height: 46px;
@@ -324,19 +326,19 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.da26 .sheet .back {
+.da26:where(.accueil) .sheet .back {
   align-self: flex-start;
   margin-top: 0.8em;
   font-size: clamp(0.88rem, 1.1vw, 1.45rem);
 }
-.da26 .alt button {
+.da26:where(.accueil) .alt button {
   font-size: clamp(14px, 1.05vw, 19px);
 }
-.da26 .sheet .back:hover,
-.da26 .alt button:hover {
+.da26:where(.accueil) .sheet .back:hover,
+.da26:where(.accueil) .alt button:hover {
   text-decoration-color: var(--framboise);
 }
-.da26 .alt {
+.da26:where(.accueil) .alt {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -344,43 +346,43 @@
   width: 100%;
   margin-top: 1.1em;
 }
-.da26 .sheet.result {
+.da26:where(.accueil) .sheet.result {
   align-items: flex-start;
 }
-.da26 .sheet.result h2 {
+.da26:where(.accueil) .sheet.result h2 {
   margin: 0.48em 0 0.42em;
   line-height: 1.04;
 }
-.da26 .result > span {
+.da26:where(.accueil) .result > span {
   display: block;
   font-size: clamp(16px, 1.3vw, 23px);
 }
-.da26 .result .cost {
+.da26:where(.accueil) .result .cost {
   margin: 1.3em 0;
   font-variant-numeric: lining-nums;
 }
-.da26 .cost small {
+.da26:where(.accueil) .cost small {
   display: inline-block;
   font-size: 0.87em;
 }
-.da26 .stack[data-face="ensemble"] .sheet {
+.da26:where(.accueil) .stack[data-face="ensemble"] .sheet {
   background: var(--lilas);
 }
-.da26 .stack[data-face="deleguer"]::before {
+.da26:where(.accueil) .stack[data-face="deleguer"]::before {
   background: var(--perforation), var(--lilas);
 }
-.da26 .stack[data-face="deleguer"] .sheet {
+.da26:where(.accueil) .stack[data-face="deleguer"] .sheet {
   --foyer: var(--beurre);
   background: var(--prune);
   color: var(--blanc);
 }
-.da26 .stack[data-face="deleguer"] .pill {
+.da26:where(.accueil) .stack[data-face="deleguer"] .pill {
   background: var(--beurre);
   border-color: transparent;
   color: var(--prune);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .da26 .stack .sheet {
+  .da26:where(.accueil) .stack .sheet {
     animation: da26-carte 0.24s ease-out;
   }
   @keyframes da26-carte {
@@ -395,108 +397,108 @@
   }
 }
 @media (max-width: 1050px) {
-  .da26 .sheet {
+  .da26:where(.accueil) .sheet {
     padding: 42px;
   }
-  .da26 .answers > * {
+  .da26:where(.accueil) .answers > * {
     gap: 12px;
   }
 }
 @media (max-width: 760px) {
-  .da26 #offres {
+  .da26:where(.accueil) #offres {
     margin: 0 0 66px;
   }
-  .da26 .stage {
+  .da26:where(.accueil) .stage {
     align-items: end;
     max-width: 480px;
     padding: 38px 15px 20px 10px;
   }
-  .da26 .stack::before {
+  .da26:where(.accueil) .stack::before {
     --perforation: none;
     transform: translate(1%, -3%) rotate(3deg);
   }
-  .da26 .stack[data-face="deleguer"]::before {
+  .da26:where(.accueil) .stack[data-face="deleguer"]::before {
     --perforation: radial-gradient(circle at 94% 7%, white 0 1.1vw, transparent 1.12vw);
   }
-  .da26 .sheet {
+  .da26:where(.accueil) .sheet {
     padding: 36px 23px 26px;
     font-size: 16px;
     transform: rotate(-1.65deg);
   }
-  .da26 .sheet::before {
+  .da26:where(.accueil) .sheet::before {
     top: 4.8vw;
     right: 4.8vw;
     width: 4.8vw;
   }
-  .da26 .sheet h2 {
+  .da26:where(.accueil) .sheet h2 {
     font-size: clamp(34px, 8.9vw, 54px);
   }
-  .da26 .sheet.result {
+  .da26:where(.accueil) .sheet.result {
     padding: 32px 22px 18px;
   }
-  .da26 .sheet.result h2 {
+  .da26:where(.accueil) .sheet.result h2 {
     font-size: clamp(31px, 8.6vw, 48px);
   }
-  .da26 .cost small {
+  .da26:where(.accueil) .cost small {
     font-size: 14px;
   }
-  .da26 .sheet .pill {
+  .da26:where(.accueil) .sheet .pill {
     padding: 12px 14px;
     font-size: 0.96rem;
   }
-  .da26 .alt {
+  .da26:where(.accueil) .alt {
     gap: 6px;
   }
 }
 
 /* --- Ce que je fais pour vous ------------------------------------------- */
 /* Tout se mesure sur la largeur de la section (cqw), pas sur l'écran. */
-.da26 #travail {
+.da26:where(.accueil) #travail {
   --rose: #ffdae8;
   container-type: inline-size;
   margin: var(--space) 0;
 }
-.da26 #travail h2,
-.da26 .chapeau {
+.da26:where(.accueil) #travail h2,
+.da26:where(.accueil) .chapeau {
   text-align: center;
 }
-.da26 .chapeau {
+.da26:where(.accueil) .chapeau {
   max-width: 36em;
   margin: 18px auto clamp(32px, 3.6cqw, 64px);
   font-size: clamp(18px, 1.72cqw, 28px);
   text-wrap: balance;
 }
-.da26 #travail h3 {
+.da26:where(.accueil) #travail h3 {
   font-size: clamp(38px, 4.2cqw, 72px);
   line-height: 1.04;
   letter-spacing: -0.02em;
 }
-.da26 #travail h3 em {
+.da26:where(.accueil) #travail h3 em {
   display: block;
 }
 
 /* L'écoute */
-.da26 .ecoute {
+.da26:where(.accueil) .ecoute {
   display: grid;
   grid-template-columns: 27% 1fr;
   align-items: center;
   gap: 6%;
   padding: 0 0 48px;
 }
-.da26 .ecoute img {
+.da26:where(.accueil) .ecoute img {
   border-radius: 12px;
 }
-.da26 .ecoute p {
+.da26:where(.accueil) .ecoute p {
   max-width: 26em;
   font-size: clamp(18px, 1.6cqw, 24px);
   text-wrap: pretty;
 }
-.da26 .ecoute h3 {
+.da26:where(.accueil) .ecoute h3 {
   margin-bottom: 20px;
 }
 
 /* Le plan de com' : six mois en colonnes, un canal par ligne */
-.da26 .plan {
+.da26:where(.accueil) .plan {
   display: grid;
   grid-template-columns: 26% 1fr;
   align-items: center;
@@ -505,45 +507,45 @@
   border-radius: 20px;
   background: var(--lilas);
 }
-.da26 .plan h3 {
+.da26:where(.accueil) .plan h3 {
   margin-bottom: 16px;
 }
-.da26 .plan h3 + p {
+.da26:where(.accueil) .plan h3 + p {
   max-width: 15em;
   font-size: clamp(18px, 1.6cqw, 24px);
   text-wrap: balance;
 }
-.da26 .plan figure {
+.da26:where(.accueil) .plan figure {
   --canal: 148px;
   padding: 24px 28px 20px;
   border-radius: 12px;
   background: var(--blanc);
 }
-.da26 .mois,
-.da26 .piste {
+.da26:where(.accueil) .mois,
+.da26:where(.accueil) .piste {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
 }
-.da26 .mois {
+.da26:where(.accueil) .mois {
   margin-left: var(--canal);
   padding-bottom: 12px;
   font: 400 24px/1.1 var(--titre);
 }
-.da26 .mois i {
+.da26:where(.accueil) .mois i {
   color: inherit;
   font-style: normal;
 }
-.da26 .canal {
+.da26:where(.accueil) .canal {
   display: grid;
   grid-template-columns: var(--canal) 1fr;
   align-items: center;
   padding: 10px 0;
   border-top: 1px solid;
 }
-.da26 .canal p {
+.da26:where(.accueil) .canal p {
   font-size: 18px;
 }
-.da26 .piste span {
+.da26:where(.accueil) .piste span {
   display: flex;
   align-items: center;
   min-height: 52px;
@@ -554,54 +556,54 @@
   font-size: 17px;
   line-height: 1.2;
 }
-.da26 .piste span:last-child {
+.da26:where(.accueil) .piste span:last-child {
   margin-right: 0;
 }
-.da26 .canal:nth-of-type(2) {
+.da26:where(.accueil) .canal:nth-of-type(2) {
   --teinte: var(--rose);
 }
-.da26 .canal:nth-of-type(3) {
+.da26:where(.accueil) .canal:nth-of-type(3) {
   --teinte: var(--prune);
 }
-.da26 .canal:nth-of-type(3) span {
+.da26:where(.accueil) .canal:nth-of-type(3) span {
   color: var(--blanc);
 }
-.da26 .canal:nth-of-type(4) {
+.da26:where(.accueil) .canal:nth-of-type(4) {
   --teinte: var(--beurre);
 }
-.da26 .canal:nth-of-type(5) {
+.da26:where(.accueil) .canal:nth-of-type(5) {
   --teinte: var(--lilas);
 }
-.da26 .plan figcaption {
+.da26:where(.accueil) .plan figcaption {
   padding-top: 14px;
   border-top: 1px solid;
   font-size: 16px;
 }
-.da26 .attend .piste span {
+.da26:where(.accueil) .attend .piste span {
   clip-path: inset(0 100% 0 0 round 8px);
 }
-.da26 .deroule .piste span {
+.da26:where(.accueil) .deroule .piste span {
   clip-path: inset(0 round 8px);
   transition: clip-path 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.da26 .deroule .canal:nth-of-type(3) span {
+.da26:where(.accueil) .deroule .canal:nth-of-type(3) span {
   transition-delay: 0.25s;
 }
-.da26 .deroule .canal:nth-of-type(4) span {
+.da26:where(.accueil) .deroule .canal:nth-of-type(4) span {
   transition-delay: 0.5s;
 }
-.da26 .deroule .canal:nth-of-type(5) span {
+.da26:where(.accueil) .deroule .canal:nth-of-type(5) span {
   transition-delay: 0.75s;
 }
 
 /* L'action : quatre aplats sur une ligne */
-.da26 .action {
+.da26:where(.accueil) .action {
   padding-top: 88px;
 }
-.da26 #travail .action h3 {
+.da26:where(.accueil) #travail .action h3 {
   font-size: clamp(38px, 6cqw, 104px);
 }
-.da26 .action ul {
+.da26:where(.accueil) .action ul {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   overflow: hidden;
@@ -610,7 +612,7 @@
   border-radius: 20px;
   list-style: none;
 }
-.da26 .action li {
+.da26:where(.accueil) .action li {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -621,20 +623,20 @@
   letter-spacing: -0.02em;
   cursor: default;
 }
-.da26 .action li:nth-child(2) {
+.da26:where(.accueil) .action li:nth-child(2) {
   background: var(--prune);
   color: var(--blanc);
 }
-.da26 .action li:nth-child(2) em {
+.da26:where(.accueil) .action li:nth-child(2) em {
   color: var(--beurre);
 }
-.da26 .action li:nth-child(3) {
+.da26:where(.accueil) .action li:nth-child(3) {
   background: var(--beurre);
 }
-.da26 .action li:nth-child(4) {
+.da26:where(.accueil) .action li:nth-child(4) {
   background: var(--lilas);
 }
-.da26 .action .fin {
+.da26:where(.accueil) .action .fin {
   margin-top: 56px;
   font: 400 clamp(28px, 3.2cqw, 54px) / 1.15 var(--titre);
   letter-spacing: -0.01em;
@@ -642,75 +644,75 @@
   text-wrap: balance;
 }
 @container (min-width: 1000px) {
-  .da26 .action li {
+  .da26:where(.accueil) .action li {
     font-size: clamp(29px, 2.9cqw, 48px);
   }
-  .da26 .action li p em {
+  .da26:where(.accueil) .action li p em {
     display: block;
   }
 }
 
 /* Chaque carte fait ce qu'elle dit quand elle est .jouee (voir Travail.tsx) */
-.da26 .scene {
+.da26:where(.accueil) .scene {
   position: relative;
   height: 218px;
   color: var(--prune);
   font: 400 18px/1.3 var(--texte);
   letter-spacing: -0.018em;
 }
-.da26 .scene i {
+.da26:where(.accueil) .scene i {
   color: inherit;
   font-style: normal;
   transition: 0.55s cubic-bezier(0.3, 0.8, 0.3, 1);
 }
 /* 1. Des blocs en désordre deviennent une page. */
-.da26 .scene-page {
+.da26:where(.accueil) .scene-page {
   overflow: hidden;
   border-radius: 8px;
   background: var(--blanc);
 }
-.da26 .scene-page i {
+.da26:where(.accueil) .scene-page i {
   position: absolute;
   border-radius: 4px;
   transition-duration: 0.7s;
 }
-.da26 .scene-page i:nth-child(1) {
+.da26:where(.accueil) .scene-page i:nth-child(1) {
   inset: 78% 8% 10% 44%;
   background: var(--prune);
 }
-.da26 .scene-page i:nth-child(2) {
+.da26:where(.accueil) .scene-page i:nth-child(2) {
   inset: 66% 64% 8% 8%;
   background: var(--rose);
 }
-.da26 .scene-page i:nth-child(3) {
+.da26:where(.accueil) .scene-page i:nth-child(3) {
   inset: 9% 66% 77% 8%;
   background: var(--beurre);
 }
-.da26 .scene-page i:nth-child(4) {
+.da26:where(.accueil) .scene-page i:nth-child(4) {
   inset: 9% 8% 65% 42%;
   background: var(--lilas);
 }
-.da26 .scene-page i:nth-child(5) {
+.da26:where(.accueil) .scene-page i:nth-child(5) {
   inset: 44% 34% 42% 26%;
   background: var(--prune);
 }
-.da26 .jouee .scene-page i:nth-child(1) {
+.da26:where(.accueil) .jouee .scene-page i:nth-child(1) {
   inset: 9% 8% 79% 8%;
 }
-.da26 .jouee .scene-page i:nth-child(5) {
+.da26:where(.accueil) .jouee .scene-page i:nth-child(5) {
   inset: 26% 36% 62% 8%;
 }
-.da26 .jouee .scene-page i:nth-child(4) {
+.da26:where(.accueil) .jouee .scene-page i:nth-child(4) {
   inset: 46% 52% 8% 8%;
 }
-.da26 .jouee .scene-page i:nth-child(2) {
+.da26:where(.accueil) .jouee .scene-page i:nth-child(2) {
   inset: 46% 8% 30% 53%;
 }
-.da26 .jouee .scene-page i:nth-child(3) {
+.da26:where(.accueil) .jouee .scene-page i:nth-child(3) {
   inset: 77% 8% 8% 53%;
 }
 /* 2. Une publication en devient quatre. */
-.da26 .scene-posts i {
+.da26:where(.accueil) .scene-posts i {
   position: absolute;
   top: 0;
   left: 0;
@@ -723,74 +725,74 @@
   background: var(--beurre);
   font: 400 25px/1 var(--titre);
 }
-.da26 .scene-posts i:nth-child(1) {
+.da26:where(.accueil) .scene-posts i:nth-child(1) {
   background: var(--blanc);
 }
-.da26 .scene-posts i:nth-child(2) {
+.da26:where(.accueil) .scene-posts i:nth-child(2) {
   background: var(--rose);
 }
-.da26 .scene-posts i:nth-child(3) {
+.da26:where(.accueil) .scene-posts i:nth-child(3) {
   background: var(--lilas);
 }
-.da26 .jouee .scene-posts i:nth-child(3) {
+.da26:where(.accueil) .jouee .scene-posts i:nth-child(3) {
   transform: translateX(calc(100% + 8px));
   transition-delay: 0.05s;
 }
-.da26 .jouee .scene-posts i:nth-child(2) {
+.da26:where(.accueil) .jouee .scene-posts i:nth-child(2) {
   transform: translateY(calc(100% + 8px));
   transition-delay: 0.2s;
 }
-.da26 .jouee .scene-posts i:nth-child(1) {
+.da26:where(.accueil) .jouee .scene-posts i:nth-child(1) {
   transform: translate(calc(100% + 8px), calc(100% + 8px));
   transition-delay: 0.35s;
 }
 /* 3. La lettre s'écrit mot après mot. */
-.da26 .scene-lettre {
+.da26:where(.accueil) .scene-lettre {
   padding: 20px;
   border-radius: 8px;
   background: var(--blanc);
   font-size: 22px;
 }
-.da26 .scene-lettre b {
+.da26:where(.accueil) .scene-lettre b {
   display: inline-block;
   margin-bottom: 8px;
   font-weight: 400;
 }
-.da26 .scene-lettre i {
+.da26:where(.accueil) .scene-lettre i {
   opacity: 0;
   transition: opacity 0.12s;
 }
-.da26 .jouee .scene-lettre i {
+.da26:where(.accueil) .jouee .scene-lettre i {
   opacity: 1;
 }
-.da26 .jouee .scene-lettre i:nth-of-type(1) {
+.da26:where(.accueil) .jouee .scene-lettre i:nth-of-type(1) {
   transition-delay: 0.15s;
 }
-.da26 .jouee .scene-lettre i:nth-of-type(2) {
+.da26:where(.accueil) .jouee .scene-lettre i:nth-of-type(2) {
   transition-delay: 0.3s;
 }
-.da26 .jouee .scene-lettre i:nth-of-type(3) {
+.da26:where(.accueil) .jouee .scene-lettre i:nth-of-type(3) {
   transition-delay: 0.45s;
 }
-.da26 .jouee .scene-lettre i:nth-of-type(4) {
+.da26:where(.accueil) .jouee .scene-lettre i:nth-of-type(4) {
   transition-delay: 0.65s;
 }
-.da26 .jouee .scene-lettre i:nth-of-type(5) {
+.da26:where(.accueil) .jouee .scene-lettre i:nth-of-type(5) {
   transition-delay: 0.8s;
 }
-.da26 .jouee .scene-lettre i:nth-of-type(6) {
+.da26:where(.accueil) .jouee .scene-lettre i:nth-of-type(6) {
   transition-delay: 1s;
 }
-.da26 .jouee .scene-lettre i:nth-of-type(7) {
+.da26:where(.accueil) .jouee .scene-lettre i:nth-of-type(7) {
   transition-delay: 1.15s;
 }
 /* 4. Dans la liste, les bons partenaires ressortent. */
-.da26 .scene-liste {
+.da26:where(.accueil) .scene-liste {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
-.da26 .scene-liste i {
+.da26:where(.accueil) .scene-liste i {
   display: flex;
   align-items: center;
   height: 50px;
@@ -798,137 +800,137 @@
   background: linear-gradient(white, white) 0 0 / 0 100% no-repeat;
   font: 400 28px/1 var(--titre);
 }
-.da26 .jouee .scene-liste i:nth-child(odd) {
+.da26:where(.accueil) .jouee .scene-liste i:nth-child(odd) {
   opacity: 0.35;
 }
-.da26 .jouee .scene-liste i:nth-child(even) {
+.da26:where(.accueil) .jouee .scene-liste i:nth-child(even) {
   padding-left: 14px;
   background-size: 100% 100%;
 }
-.da26 .jouee .scene-liste i:nth-child(4) {
+.da26:where(.accueil) .jouee .scene-liste i:nth-child(4) {
   transition-delay: 0.25s;
 }
 
 @container (max-width: 980px) {
-  .da26 .ecoute {
+  .da26:where(.accueil) .ecoute {
     grid-template-columns: 31% 1fr;
     gap: 5%;
   }
-  .da26 .plan {
+  .da26:where(.accueil) .plan {
     display: block;
     padding: 32px;
   }
-  .da26 .plan h3 + p {
+  .da26:where(.accueil) .plan h3 + p {
     max-width: none;
     margin-bottom: 28px;
   }
-  .da26 .action li {
+  .da26:where(.accueil) .action li {
     padding: 16px;
     font-size: 26px;
   }
-  .da26 .scene {
+  .da26:where(.accueil) .scene {
     height: 180px;
   }
-  .da26 .scene-posts i {
+  .da26:where(.accueil) .scene-posts i {
     padding: 7px;
     font-size: 20px;
   }
-  .da26 .scene-lettre {
+  .da26:where(.accueil) .scene-lettre {
     padding: 14px;
     font-size: 18px;
   }
-  .da26 .scene-liste i {
+  .da26:where(.accueil) .scene-liste i {
     height: 42px;
     font-size: 25px;
   }
 }
 @container (max-width: 690px) {
-  .da26 #travail h3 {
+  .da26:where(.accueil) #travail h3 {
     font-size: clamp(34px, 10.4cqw, 44px);
   }
-  .da26 #travail .action h3 {
+  .da26:where(.accueil) #travail .action h3 {
     font-size: clamp(38px, 12cqw, 52px);
   }
-  .da26 .ecoute {
+  .da26:where(.accueil) .ecoute {
     display: block;
     padding: 32px 0 40px;
   }
-  .da26 .ecoute img {
+  .da26:where(.accueil) .ecoute img {
     width: 52%;
     margin-bottom: 24px;
   }
-  .da26 .plan {
+  .da26:where(.accueil) .plan {
     padding: 32px 16px 16px;
   }
-  .da26 .plan > div {
+  .da26:where(.accueil) .plan > div {
     padding-inline: 8px;
   }
-  .da26 .plan h3 + p {
+  .da26:where(.accueil) .plan h3 + p {
     max-width: 300px;
     margin-bottom: 24px;
   }
-  .da26 .plan figure {
+  .da26:where(.accueil) .plan figure {
     padding: 16px 12px 14px;
   }
-  .da26 .mois {
+  .da26:where(.accueil) .mois {
     margin-left: 0;
   }
-  .da26 .mois i {
+  .da26:where(.accueil) .mois i {
     display: none;
   }
-  .da26 .canal {
+  .da26:where(.accueil) .canal {
     display: block;
     padding: 8px 0 10px;
   }
-  .da26 .canal p {
+  .da26:where(.accueil) .canal p {
     margin-bottom: 6px;
     font-size: 16px;
   }
-  .da26 .piste span {
+  .da26:where(.accueil) .piste span {
     min-height: 48px;
     margin-right: 4px;
     padding: 4px 8px;
     font-size: 16px;
   }
-  .da26 .action {
+  .da26:where(.accueil) .action {
     padding-top: 56px;
   }
-  .da26 .action ul {
+  .da26:where(.accueil) .action ul {
     grid-template-columns: 1fr 1fr;
     margin-top: 32px;
   }
-  .da26 .action li {
+  .da26:where(.accueil) .action li {
     gap: 20px;
     padding: 12px 12px 16px;
     font-size: clamp(24px, 7.6cqw, 31px);
   }
-  .da26 .scene {
+  .da26:where(.accueil) .scene {
     height: 46cqw;
   }
-  .da26 .scene-posts i {
+  .da26:where(.accueil) .scene-posts i {
     padding: 6px;
     font-size: clamp(17px, 5.3cqw, 21px);
   }
-  .da26 .scene-lettre {
+  .da26:where(.accueil) .scene-lettre {
     padding: 12px;
     font-size: 17px;
   }
-  .da26 .scene-liste i {
+  .da26:where(.accueil) .scene-liste i {
     height: 10.4cqw;
     font-size: 24px;
   }
-  .da26 .jouee .scene-liste i:nth-child(even) {
+  .da26:where(.accueil) .jouee .scene-liste i:nth-child(even) {
     padding-left: 8px;
   }
 }
 @media (max-width: 760px) {
-  .da26 #travail {
+  .da26:where(.accueil) #travail {
     margin: 68px 0;
   }
 }
 
 /* --- Projets ------------------------------------------------------------ */
-.da26 .gallery {
+.da26:where(.accueil) .gallery {
   --t: clamp(234px, 24vw, 520px);
   overflow: hidden;
   margin: 0 calc(-1 * var(--x));
@@ -937,10 +939,10 @@
   background: var(--lilas);
   text-align: center;
 }
-.da26 .gallery h2 {
+.da26:where(.accueil) .gallery h2 {
   font-size: clamp(48px, 5.8vw, 130px);
 }
-.da26 .marks {
+.da26:where(.accueil) .marks {
   display: grid;
   grid-template-columns: 1fr 1.55fr 0.94fr 1.4fr 1.25fr 1fr;
   gap: 3.85vw;
@@ -949,24 +951,24 @@
   margin: 2.4vw auto 1.4vw;
 }
 /* Les logos fournis en couleur sont repeints en prune par un filtre SVG. */
-.da26 .marks img,
-.da26 .marks .notaires {
+.da26:where(.accueil) .marks img,
+.da26:where(.accueil) .marks .notaires {
   filter: url("#da26-encre");
 }
-.da26 .marks .l214 {
+.da26:where(.accueil) .marks .l214 {
   width: 92%;
 }
-.da26 .marks .artsmark {
+.da26:where(.accueil) .marks .artsmark {
   width: 96%;
 }
-.da26 .marks .emmaus {
+.da26:where(.accueil) .marks .emmaus {
   width: 88%;
 }
-.da26 .marks .notaires {
+.da26:where(.accueil) .marks .notaires {
   width: 100%;
   max-height: 100%;
 }
-.da26 .marks .ywc {
+.da26:where(.accueil) .marks .ywc {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -974,20 +976,20 @@
   width: 100%;
   aspect-ratio: 3.35;
 }
-.da26 .marks .ywc img {
+.da26:where(.accueil) .marks .ywc img {
   flex: none;
   width: 98%;
 }
-.da26 .catalog {
+.da26:where(.accueil) .catalog {
   display: flex;
   justify-content: center;
   margin: 16px 0 2.8vw;
 }
-.da26 .catalog button,
-.da26 .bottom button,
-.da26 .bottom a,
-.da26 .pager button,
-.da26 .fermer {
+.da26:where(.accueil) .catalog button,
+.da26:where(.accueil) .bottom button,
+.da26:where(.accueil) .bottom a,
+.da26:where(.accueil) .pager button,
+.da26:where(.accueil) .fermer {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -997,22 +999,22 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }
-.da26 .catalog button:hover,
-.da26 .bottom button:hover,
-.da26 .bottom a:hover,
-.da26 .fermer:hover {
+.da26:where(.accueil) .catalog button:hover,
+.da26:where(.accueil) .bottom button:hover,
+.da26:where(.accueil) .bottom a:hover,
+.da26:where(.accueil) .fermer:hover {
   text-decoration-color: var(--framboise);
 }
-.da26 .reel {
+.da26:where(.accueil) .reel {
   position: relative;
   height: calc(var(--t) * 1.24 + 6px);
   touch-action: pan-y;
   user-select: none;
 }
-.da26 .reel:focus-visible {
+.da26:where(.accueil) .reel:focus-visible {
   outline-offset: -3px;
 }
-.da26 .folio {
+.da26:where(.accueil) .folio {
   position: absolute;
   top: 3px;
   left: 50%;
@@ -1022,7 +1024,7 @@
   transform: translateX(calc(-50% + var(--shift))) scale(var(--scale));
   transition: transform 0.42s cubic-bezier(0.15, 0.73, 0.28, 1);
 }
-.da26 .art {
+.da26:where(.accueil) .art {
   display: block;
   overflow: hidden;
   width: 100%;
@@ -1031,25 +1033,25 @@
   background: var(--blanc);
   pointer-events: none;
 }
-.da26 .art > * {
+.da26:where(.accueil) .art > * {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.da26 .cap {
+.da26:where(.accueil) .cap {
   display: none;
 }
-.da26 .controls,
-.da26 .bottom {
+.da26:where(.accueil) .controls,
+.da26:where(.accueil) .bottom {
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.da26 .controls {
+.da26:where(.accueil) .controls {
   gap: clamp(24px, 4vw, 75px);
   margin-top: 32px;
 }
-.da26 .controls button {
+.da26:where(.accueil) .controls button {
   display: grid;
   flex-shrink: 0;
   place-items: center;
@@ -1058,7 +1060,7 @@
   border: 1px solid currentColor;
   border-radius: 50%;
 }
-.da26 .controls button::before {
+.da26:where(.accueil) .controls button::before {
   content: "";
   width: 12px;
   height: 12px;
@@ -1066,30 +1068,30 @@
   border-right: 1.5px solid;
   transform: translateX(-2px) rotate(45deg);
 }
-.da26 .controls .precedent::before {
+.da26:where(.accueil) .controls .precedent::before {
   transform: translateX(2px) rotate(-135deg);
 }
-.da26 .credit {
+.da26:where(.accueil) .credit {
   width: clamp(285px, 30vw, 580px);
 }
-.da26 .credit h3 {
+.da26:where(.accueil) .credit h3 {
   font-size: clamp(32px, 3.25vw, 70px);
 }
-.da26 .credit p {
+.da26:where(.accueil) .credit p {
   margin-top: 6px;
 }
-.da26 .bottom {
+.da26:where(.accueil) .bottom {
   gap: 20px;
   min-height: 44px;
   margin-top: 8px;
   font-size: clamp(16px, 1.1vw, 22px);
 }
-.da26 .compteur {
+.da26:where(.accueil) .compteur {
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 /* « en-grille » et non « grid » : ce nom-là est une classe Tailwind. */
-.da26 .en-grille .reel {
+.da26:where(.accueil) .en-grille .reel {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 30px 18px;
@@ -1097,100 +1099,100 @@
   height: auto;
   padding: 0 var(--x);
 }
-.da26 .en-grille .folio {
+.da26:where(.accueil) .en-grille .folio {
   position: static;
   width: 100%;
   text-align: left;
   transform: none;
   transition: none;
 }
-.da26 .en-grille .cap {
+.da26:where(.accueil) .en-grille .cap {
   display: block;
   margin-top: 10px;
   font-size: clamp(16px, 1.25vw, 22px);
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
-.da26 .en-grille .folio:hover .cap {
+.da26:where(.accueil) .en-grille .folio:hover .cap {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.da26 .en-grille .case-label {
+.da26:where(.accueil) .en-grille .case-label {
   display: block;
   margin-top: 6px;
   font-size: 0.875rem;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.da26 .en-grille .controls,
-.da26 .en-grille .bottom {
+.da26:where(.accueil) .en-grille .controls,
+.da26:where(.accueil) .en-grille .bottom {
   display: none;
 }
 @media (max-width: 760px) {
-  .da26 .gallery {
+  .da26:where(.accueil) .gallery {
     --t: min(53vw, 288px);
     padding: 56px 0 48px;
   }
-  .da26 .gallery h2 {
+  .da26:where(.accueil) .gallery h2 {
     max-width: 8em;
     margin: auto;
     font-size: clamp(38px, 10.2vw, 62px);
   }
-  .da26 .marks {
+  .da26:where(.accueil) .marks {
     grid-template-columns: repeat(3, 1fr);
     gap: 10px 6vw;
     width: 84%;
     margin: 26px auto 16px;
   }
-  .da26 .marks .l214,
-  .da26 .marks .artsmark {
+  .da26:where(.accueil) .marks .l214,
+  .da26:where(.accueil) .marks .artsmark {
     width: 65%;
   }
-  .da26 .marks .emmaus {
+  .da26:where(.accueil) .marks .emmaus {
     width: 73%;
   }
-  .da26 .marks .oasislogo {
+  .da26:where(.accueil) .marks .oasislogo {
     width: 77%;
   }
-  .da26 .catalog {
+  .da26:where(.accueil) .catalog {
     margin-bottom: 27px;
     font-size: 15px;
   }
-  .da26 .reel {
+  .da26:where(.accueil) .reel {
     height: calc(var(--t) * 1.24 + 8px);
   }
-  .da26 .controls {
+  .da26:where(.accueil) .controls {
     justify-content: space-between;
     gap: 6px;
     margin: 26px var(--x) 0;
   }
-  .da26 .controls button {
+  .da26:where(.accueil) .controls button {
     width: 44px;
     height: 44px;
   }
-  .da26 .credit {
+  .da26:where(.accueil) .credit {
     width: auto;
   }
-  .da26 .credit h3 {
+  .da26:where(.accueil) .credit h3 {
     font-size: 30px;
   }
-  .da26 .credit p,
-  .da26 .bottom {
+  .da26:where(.accueil) .credit p,
+  .da26:where(.accueil) .bottom {
     font-size: 15px;
   }
-  .da26 .en-grille .reel {
+  .da26:where(.accueil) .en-grille .reel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px 10px;
   }
 }
 @media (max-width: 355px) {
-  .da26 .catalog {
+  .da26:where(.accueil) .catalog {
     font-size: 14px;
   }
 }
 
 /* --- Fiche projet ------------------------------------------------------- */
-.da26 dialog {
+.da26:where(.accueil) dialog {
   width: min(94vw, 1150px);
   max-height: 90dvh;
   margin: auto;
@@ -1200,42 +1202,42 @@
   background: var(--blanc);
   color: var(--prune);
 }
-.da26 dialog::backdrop {
+.da26:where(.accueil) dialog::backdrop {
   background: #260c1ccc;
 }
-.da26 .dtop {
+.da26:where(.accueil) .dtop {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
   margin-bottom: 16px;
 }
-.da26 .dtop h3 {
+.da26:where(.accueil) .dtop h3 {
   font-size: clamp(26px, 2.4vw, 40px);
   text-align: left;
 }
-.da26 .dstory {
+.da26:where(.accueil) .dstory {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 22px;
   text-align: left;
 }
-.da26 .fullimg {
+.da26:where(.accueil) .fullimg {
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.da26 .fullimg > * {
+.da26:where(.accueil) .fullimg > * {
   max-height: 64vh;
   border-radius: 6px;
   object-fit: contain;
 }
-.da26 .fullimg svg {
+.da26:where(.accueil) .fullimg svg {
   width: 100%;
   max-width: min(100%, 47vh);
   aspect-ratio: 3 / 4;
 }
-.da26 .narrative {
+.da26:where(.accueil) .narrative {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1246,199 +1248,199 @@
   background: var(--beurre);
   line-height: 1.32;
 }
-.da26 .narrative h3 {
+.da26:where(.accueil) .narrative h3 {
   margin: 10px 0 16px;
   font-size: clamp(32px, 2.8vw, 52px);
   line-height: 1.035;
   text-wrap: pretty;
 }
-.da26 .narrative p {
+.da26:where(.accueil) .narrative p {
   margin-top: 16px;
 }
-.da26 .narrative span {
+.da26:where(.accueil) .narrative span {
   font-size: clamp(0.95rem, 1.13vw, 1.45rem);
 }
-.da26 .outcome {
+.da26:where(.accueil) .outcome {
   padding-top: 18px;
   border-top: 1px solid currentColor;
   font-variant-numeric: lining-nums;
 }
-.da26 .outcome em {
+.da26:where(.accueil) .outcome em {
   display: block;
   margin-bottom: 0.11em;
   font: italic clamp(40px, 4.5vw, 68px) / 0.98 var(--titre);
 }
-.da26 .photo-seule .dstory {
+.da26:where(.accueil) .photo-seule .dstory {
   display: block;
 }
 @media (max-width: 1050px) {
-  .da26 .narrative {
+  .da26:where(.accueil) .narrative {
     padding: 22px;
   }
 }
 @media (max-width: 760px) {
-  .da26 dialog {
+  .da26:where(.accueil) dialog {
     padding: 12px 18px 22px;
   }
-  .da26 .dtop {
+  .da26:where(.accueil) .dtop {
     margin-bottom: 12px;
   }
-  .da26 .dtop h3 {
+  .da26:where(.accueil) .dtop h3 {
     font-size: 24px;
   }
-  .da26 .dstory {
+  .da26:where(.accueil) .dstory {
     display: block;
   }
-  .da26 .fullimg > * {
+  .da26:where(.accueil) .fullimg > * {
     max-height: 40dvh;
   }
-  .da26 .photo-seule .fullimg > * {
+  .da26:where(.accueil) .photo-seule .fullimg > * {
     max-height: 69dvh;
   }
-  .da26 .narrative {
+  .da26:where(.accueil) .narrative {
     display: block;
     min-height: 0;
     margin-top: 22px;
     padding: 18px;
     border-radius: 13px;
   }
-  .da26 .narrative span {
+  .da26:where(.accueil) .narrative span {
     display: none;
   }
-  .da26 .narrative h3 {
+  .da26:where(.accueil) .narrative h3 {
     margin-top: 0;
     font-size: 31px;
   }
-  .da26 .outcome {
+  .da26:where(.accueil) .outcome {
     margin: 18px 0 0;
   }
 }
 
 /* --- Trois étapes ------------------------------------------------------- */
-.da26 .steps {
+.da26:where(.accueil) .steps {
   margin: var(--space) 0;
   text-align: center;
 }
 /* --- Manifeste ---------------------------------------------------------- */
-.da26 #manifeste {
+.da26:where(.accueil) #manifeste {
   --foyer: var(--beurre);
   margin: var(--space) calc(-1 * var(--x));
   padding: 8vw var(--x);
   text-align: center;
 }
-.da26 #manifeste h2 {
+.da26:where(.accueil) #manifeste h2 {
   max-width: 17em;
   margin-inline: auto;
   font-size: clamp(34px, 4.9vw, 112px);
   line-height: 1.08;
 }
-.da26 #manifeste em {
+.da26:where(.accueil) #manifeste em {
   color: var(--lilas);
 }
-.da26 #manifeste a {
+.da26:where(.accueil) #manifeste a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   margin-top: 3vw;
   color: var(--beurre);
 }
-.da26 #manifeste a:hover {
+.da26:where(.accueil) #manifeste a:hover {
   color: var(--blanc);
 }
 @media (max-width: 760px) {
-  .da26 #manifeste {
+  .da26:where(.accueil) #manifeste {
     padding-block: 64px;
   }
 }
 
 /* --- Travailler ensemble ------------------------------------------------ */
-.da26 .fit {
+.da26:where(.accueil) .fit {
   margin: var(--space) 0;
 }
-.da26 .fit h2 {
+.da26:where(.accueil) .fit h2 {
   max-width: 13em;
   margin: auto;
   text-align: center;
 }
-.da26 .fitgrid {
+.da26:where(.accueil) .fitgrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   margin-top: 44px;
 }
-.da26 .fitgrid > div {
+.da26:where(.accueil) .fitgrid > div {
   padding: 3.5vw 4vw 4vw;
 }
-.da26 .fitgrid > div:first-child {
+.da26:where(.accueil) .fitgrid > div:first-child {
   background: var(--beurre);
 }
-.da26 .fitgrid h3 {
+.da26:where(.accueil) .fitgrid h3 {
   margin-bottom: 16px;
   font-size: clamp(32px, 3.25vw, 70px);
   line-height: 1.08;
 }
-.da26 .fitgrid p {
+.da26:where(.accueil) .fitgrid p {
   max-width: 29em;
   text-wrap: pretty;
 }
 @media (max-width: 760px) {
-  .da26 .fitgrid {
+  .da26:where(.accueil) .fitgrid {
     grid-template-columns: 1fr;
     margin-top: 28px;
   }
-  .da26 .fitgrid > div {
+  .da26:where(.accueil) .fitgrid > div {
     padding: 30px 24px;
   }
 }
 
 /* --- Laetitia ----------------------------------------------------------- */
-.da26 .bio {
+.da26:where(.accueil) .bio {
   display: grid;
   grid-template-columns: 0.94fr 1fr;
   align-items: center;
   gap: 8vw;
   margin: var(--space) 0;
 }
-.da26 .bio > img {
+.da26:where(.accueil) .bio > img {
   aspect-ratio: 4 / 4.7;
   object-fit: cover;
   object-position: 50% 43%;
   border-radius: clamp(18px, 2vw, 32px);
 }
-.da26 .bio p {
+.da26:where(.accueil) .bio p {
   max-width: 29em;
   margin: 20px 0;
 }
-.da26 .facts {
+.da26:where(.accueil) .facts {
   display: flex;
   gap: 3vw;
   margin-top: 3vw;
 }
-.da26 .facts span {
+.da26:where(.accueil) .facts span {
   display: flex;
   flex-direction: column;
   font-size: clamp(15px, 1.05vw, 21px);
 }
-.da26 .facts em {
+.da26:where(.accueil) .facts em {
   font: italic clamp(25px, 2.6vw, 52px) / 1.3 var(--titre);
 }
 @media (max-width: 760px) {
-  .da26 .bio {
+  .da26:where(.accueil) .bio {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .da26 .bio > img {
+  .da26:where(.accueil) .bio > img {
     max-height: 520px;
     aspect-ratio: 4 / 4.5;
     object-position: center 41%;
   }
-  .da26 .facts {
+  .da26:where(.accueil) .facts {
     gap: 6vw;
     margin-top: 22px;
   }
 }
 
 /* --- Témoignages -------------------------------------------------------- */
-.da26 .voices {
+.da26:where(.accueil) .voices {
   margin: var(--space) 0;
   padding: 5.5vw 5vw;
   border-block: 1px solid var(--filet);
@@ -1446,38 +1448,38 @@
   background: var(--lilas);
   text-align: center;
 }
-.da26 .voices h2 {
+.da26:where(.accueil) .voices h2 {
   margin: auto;
   font: 400 clamp(18px, 1.4vw, 27px) / 1.3 var(--texte);
 }
-.da26 .voices h2 em {
+.da26:where(.accueil) .voices h2 em {
   font-style: normal;
 }
-.da26 blockquote {
+.da26:where(.accueil) blockquote {
   max-width: 19em;
   margin: 4vw auto 3vw;
   font: 400 clamp(36px, 4.3vw, 83px) / 1.04 var(--titre);
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
-.da26 .voice figcaption {
+.da26:where(.accueil) .voice figcaption {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 16px;
   text-align: left;
 }
-.da26 .voice img {
+.da26:where(.accueil) .voice img {
   width: 72px;
   height: 72px;
   border-radius: 100%;
   object-fit: cover;
 }
-.da26 .voice small {
+.da26:where(.accueil) .voice small {
   display: block;
   font-size: 0.88em;
 }
-.da26 .pager {
+.da26:where(.accueil) .pager {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1485,68 +1487,68 @@
   margin: 22px 0;
   font-size: 16px;
 }
-.da26 .pager button:hover {
+.da26:where(.accueil) .pager button:hover {
   background: var(--prune);
   color: var(--blanc);
 }
 @media (max-width: 760px) {
-  .da26 .voices {
+  .da26:where(.accueil) .voices {
     padding: 44px 20px;
   }
-  .da26 .voices h2 {
+  .da26:where(.accueil) .voices h2 {
     max-width: 16em;
   }
-  .da26 blockquote {
+  .da26:where(.accueil) blockquote {
     margin: 32px auto;
     font-size: clamp(29px, 7.8vw, 44px);
   }
-  .da26 .voice img {
+  .da26:where(.accueil) .voice img {
     width: 61px;
     height: 61px;
   }
-  .da26 .pager {
+  .da26:where(.accueil) .pager {
     gap: 22px;
     margin: 16px 0;
   }
 }
 
 /* --- Questions ---------------------------------------------------------- */
-.da26 .faq {
+.da26:where(.accueil) .faq {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   align-items: start;
   gap: 6vw;
   margin: var(--space) 0;
 }
-.da26 .faq h2 {
+.da26:where(.accueil) .faq h2 {
   margin-bottom: 0.6em;
   font-size: 5.1vw;
 }
-.da26 .faq details {
+.da26:where(.accueil) .faq details {
   padding: 18px 0;
   border-top: 1px solid var(--filet);
 }
-.da26 .faq summary {
+.da26:where(.accueil) .faq summary {
   gap: 20px;
   line-height: 1.3;
 }
-.da26 .faq details p {
+.da26:where(.accueil) .faq details p {
   max-width: 35em;
   margin: 1em 0.65em 0.25em 0;
 }
 @media (max-width: 760px) {
-  .da26 .faq {
+  .da26:where(.accueil) .faq {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .da26 .faq h2 {
+  .da26:where(.accueil) .faq h2 {
     margin: 0;
     font-size: clamp(38px, 10.2vw, 62px);
   }
 }
 
 /* --- La Voix Off -------------------------------------------------------- */
-.da26 #voix-off {
+.da26:where(.accueil) #voix-off {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   align-items: start;
@@ -1555,49 +1557,49 @@
   padding: 4.7vw 4.5vw;
   background: var(--beurre);
 }
-.da26 #voix-off h2 {
+.da26:where(.accueil) #voix-off h2 {
   font-size: clamp(52px, 6.45vw, 142px);
   letter-spacing: -0.03em;
 }
-.da26 .accroche {
+.da26:where(.accueil) .accroche {
   max-width: 14em;
   margin-top: 26px;
   font: 400 clamp(29px, 2.4vw, 47px) / 1.1 var(--titre);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
-.da26 .extrait > p {
+.da26:where(.accueil) .extrait > p {
   max-width: 27em;
   margin: 6px 0 1.25em;
   text-wrap: pretty;
 }
-.da26 .extrait .pill {
+.da26:where(.accueil) .extrait .pill {
   letter-spacing: inherit;
 }
-.da26 .extrait small {
+.da26:where(.accueil) .extrait small {
   display: block;
   margin-top: 14px;
   font-size: clamp(15px, 1.01vw, 18px);
 }
 /* Le formulaire que déplie le bouton : la maquette n'en montre pas, il reprend
    donc ses filets et ses arrondis. */
-.da26 .abonnement {
+.da26:where(.accueil) .abonnement {
   margin-top: 22px;
   padding-top: 20px;
   border-top: 1px solid #550d2c7d;
 }
-.da26 .abonnement form {
+.da26:where(.accueil) .abonnement form {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px 12px;
 }
-.da26 .abonnement label {
+.da26:where(.accueil) .abonnement label {
   display: grid;
   gap: 6px;
   min-width: 0;
   font-size: 16px;
 }
-.da26 .abonnement input {
+.da26:where(.accueil) .abonnement input {
   width: 100%;
   min-height: 48px;
   padding: 11px 14px;
@@ -1607,45 +1609,45 @@
   color: var(--prune);
   font-size: 16px;
 }
-.da26 .abonnement .pill {
+.da26:where(.accueil) .abonnement .pill {
   justify-self: start;
 }
-.da26 .abonnement .pill:disabled {
+.da26:where(.accueil) .abonnement .pill:disabled {
   opacity: 0.6;
   cursor: progress;
 }
-.da26 .abonnement .erreur {
+.da26:where(.accueil) .abonnement .erreur {
   margin-top: 14px;
   padding-left: 12px;
   border-left: 3px solid var(--framboise);
 }
 @media (max-width: 760px) {
-  .da26 #voix-off {
+  .da26:where(.accueil) #voix-off {
     display: block;
     padding: 36px 23px;
   }
-  .da26 #voix-off h2 {
+  .da26:where(.accueil) #voix-off h2 {
     margin-bottom: 20px;
     font-size: clamp(36px, 11.8vw, 72px);
   }
-  .da26 .accroche {
+  .da26:where(.accueil) .accroche {
     margin: 12px 0 22px;
     font-size: 28px;
   }
-  .da26 .extrait > p {
+  .da26:where(.accueil) .extrait > p {
     max-width: none;
   }
-  .da26 .extrait .pill {
+  .da26:where(.accueil) .extrait .pill {
     padding: 14px 12px;
     font-size: 16px;
   }
-  .da26 .abonnement form {
+  .da26:where(.accueil) .abonnement form {
     grid-template-columns: 1fr;
   }
 }
 
 /* --- Rendez-vous -------------------------------------------------------- */
-.da26 #rdv {
+.da26:where(.accueil) #rdv {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1653,25 +1655,25 @@
   margin: 0 calc(-1 * var(--x));
   padding: 4vw 5vw;
 }
-.da26 #rdv h2 {
+.da26:where(.accueil) #rdv h2 {
   font-size: 11.2vw;
 }
-.da26 #rdv em {
+.da26:where(.accueil) #rdv em {
   color: var(--lilas);
 }
-.da26 #rdv .pill {
+.da26:where(.accueil) #rdv .pill {
   margin-top: 24px;
   border: 0;
   background: var(--beurre);
   color: var(--prune);
 }
 @media (max-width: 760px) {
-  .da26 #rdv {
+  .da26:where(.accueil) #rdv {
     display: block;
     padding: 56px 22px;
     text-align: center;
   }
-  .da26 #rdv h2 {
+  .da26:where(.accueil) #rdv h2 {
     margin-bottom: 26px;
     font-size: 16vw;
   }

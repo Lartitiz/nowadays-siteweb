@@ -34,7 +34,7 @@ const MOTS: MotQuiTombe[] = [
 function FaireEnsemble(){
  const page=useRef<HTMLDivElement>(null);
  useEffect(()=>{ if(page.current) return activerEnsemble(page.current); },[]);
- return <Da26Layout><div id="ensemble" ref={page}>
+ return <Da26Layout page="offre"><div id="ensemble" ref={page}>
 <section className="ouverture">
  <Chute mots={MOTS} label="Ce qu’on met en place ensemble" className="width">
  <div className="intro">
