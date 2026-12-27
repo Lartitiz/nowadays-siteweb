@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { ASSISTANT_URL } from "@/components/da/constants";
 import { LienAccueil } from "./LienAccueil";
 
 export function Da26Footer() {
@@ -43,7 +42,7 @@ export function Da26Footer() {
         <Link to="/guide-storytelling">Le guide storytelling</Link>
         <Link to="/template-branding">Le modèle de branding</Link>
         <Link to="/template-calendrier-editorial">Le calendrier éditorial</Link>
-        <a href={ASSISTANT_URL}>Le modèle de plan de com’</a>
+        <Link to="/plan-communication">Le modèle de plan de com’</Link>
       </div>
       <div className="legal">
         <span>© 2026 Nowadays Agency</span>

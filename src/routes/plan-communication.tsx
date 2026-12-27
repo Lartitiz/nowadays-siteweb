@@ -1,9 +1,179 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { Bande, Duo, typo } from "@/components/da-2026/Briques";
+import { Guide, PourQui } from "@/components/da-2026/Guide";
+import { absoluteUrl } from "@/lib/site";
 
-// Le modèle de plan de com' est une fonctionnalité de L'Assistant Com' : l'adresse mène
-// directement à l'application.
 export const Route = createFileRoute("/plan-communication")({
-  beforeLoad: () => {
-    throw redirect({ href: "https://nowadays-assistant.fr" });
-  },
+  head: () => ({
+    meta: [
+      { title: "Modèle de plan de com' gratuit à remplir | Nowadays" },
+      {
+        name: "description",
+        content:
+          "Reçois gratuitement mon modèle de plan de communication : 32 pages à remplir dans Canva, de tes objectifs à ton calendrier de contenus, avec des exemples.",
+      },
+      { property: "og:title", content: "Modèle de plan de com' gratuit à remplir" },
+      {
+        property: "og:description",
+        content:
+          "Tes objectifs, ta cliente idéale, tes messages, tes canaux et tes contenus dans un seul document. Gratuit, reçu directement par e-mail.",
+      },
+      { property: "og:url", content: absoluteUrl("/plan-communication") },
+      { property: "og:type", content: "article" },
+    ],
+    links: [{ rel: "canonical", href: absoluteUrl("/plan-communication") }],
+  }),
+  component: Page,
 });
+
+const PAGES = [
+  {
+    src: "/guide/plan-de-com-objectifs.webp",
+    alt: "Page du modèle : trois cases à remplir pour tes 3 objectifs prioritaires sur 6 mois, avec un exemple sous chacune.",
+  },
+  {
+    src: "/guide/plan-de-com-messages.webp",
+    alt: "Page du modèle : une phrase à compléter, « je fais, pour, afin de, sans », avec l'exemple d'une créatrice d'alliances.",
+  },
+  {
+    src: "/guide/plan-de-com-calendrier.webp",
+    alt: "Page du modèle : un calendrier Instagram du mois, où chaque contenu est placé selon son rôle.",
+  },
+];
+
+const PARTIES = [
+  {
+    title: "Tes fondations",
+    body: "Ta marque en une phrase, tes 3 objectifs sur 6 mois et ce que tu refuses de faire.",
+  },
+  {
+    title: "Ta cliente idéale",
+    body: "Ses problèmes, ses besoins, son budget, et les endroits où tu peux la trouver.",
+  },
+  {
+    title: "Tes messages clés",
+    body: "Les 3 à 5 messages que tu veux répéter partout, et l'action que tu proposes à la fin.",
+  },
+  {
+    title: "Tes canaux",
+    body: "Instagram, site, newsletter, Pinterest : lesquels sont prioritaires, et combien de temps tu peux vraiment leur donner.",
+  },
+  {
+    title: "Tes 4 grands sujets",
+    body: "Quatre familles de contenus avec des exemples, puis un calendrier du mois pour les placer.",
+  },
+  {
+    title: "Tes modèles",
+    body: "Un endroit où ranger tes modèles de posts et de newsletters, pour ne pas repartir de zéro.",
+  },
+  {
+    title: "Ta liste de tâches",
+    body: "Ce que tu fais chaque semaine du mois, et tous tes outils au même endroit.",
+  },
+  {
+    title: "Tes rituels",
+    body: "Les petites choses à faire régulièrement, pour ne pas te décourager.",
+  },
+];
+
+const AUDIENCE = [
+  {
+    label: "Tu te lances",
+    body: "Tu démarres ton projet et tu veux poser une base solide, sans réinventer ta com' chaque semaine.",
+  },
+  {
+    label: "Tu publies sans trop savoir pourquoi",
+    body: "Tu communiques depuis un moment, et tu as besoin de remettre du sens dans tout ça.",
+  },
+  {
+    label: "Vous êtes plusieurs",
+    body: "Dans une association ou une coopérative, il vous faut un document commun, à mettre à jour ensemble.",
+  },
+];
+
+function Page() {
+  return (
+    <Guide
+      fond="lilas"
+      source="plan-communication"
+      titre={
+        <>
+          Ton plan de com’ <em>à remplir</em>
+        </>
+      }
+      chapo="Tu en as marre de poster « au feeling » sans savoir si ça marche ? Ce modèle de 32 pages t'aide à décider quoi dire, à qui, et où. Tu le remplis dans Canva, à ton rythme."
+      bouton="Recevoir le modèle"
+      note="Gratuit, reçu directement par e-mail."
+      merci="Merci ! Ton plan de com' arrive dans quelques minutes."
+      fin={{
+        titre: (
+          <>
+            Reçois ton plan de com’ <em>maintenant</em>
+          </>
+        ),
+        texte: "Le modèle arrive directement dans ta boîte mail. Bon plan de com', Laetitia.",
+      }}
+    >
+      <Bande>
+        <div className="centre">
+          <h2>
+            Des cases à remplir, <em>et des exemples</em>
+          </h2>
+        </div>
+        <div className="pages-guide">
+          {PAGES.map((page) => (
+            <img
+              key={page.src}
+              src={page.src}
+              alt={typo(page.alt)}
+              width={1200}
+              height={675}
+              loading="lazy"
+            />
+          ))}
+        </div>
+      </Bande>
+      <Bande>
+        <div className="centre">
+          <h2>
+            Ce que tu vas <em>y écrire</em>
+          </h2>
+        </div>
+        <ol className="huit">
+          {PARTIES.map((partie, i) => (
+            <li key={partie.title}>
+              <span aria-hidden="true">{i + 1}</span>
+              <h3>{typo(partie.title)}</h3>
+              <p>{typo(partie.body)}</p>
+            </li>
+          ))}
+        </ol>
+      </Bande>
+      <Duo
+        titre={
+          <>
+            Comment <em>t’en servir&nbsp;?</em>
+          </>
+        }
+      >
+        <p>
+          Ne le remplis pas tout d’un coup. Avance page par page, au fur et à mesure&nbsp;: c’est un
+          outil vivant.
+        </p>
+        <p>
+          Reviens-y ensuite chaque semaine, par exemple en bloquant 30&nbsp;minutes le lundi matin
+          pour consulter ton plan.
+        </p>
+        <p>Et si quelque chose ne fonctionne pas, tu ajustes.</p>
+      </Duo>
+      <PourQui
+        titre={
+          <>
+            Pour qui <em>c’est fait&nbsp;?</em>
+          </>
+        }
+        liste={AUDIENCE}
+      />
+    </Guide>
+  );
+}
