@@ -1,4 +1,5 @@
 import { LienAccueil } from "@/components/da-2026/LienAccueil";
+import { Eventail } from "@/components/accueil/Eventail";
 
 export function Ouverture() {
   return (
@@ -23,6 +24,7 @@ export function Ouverture() {
         <LienAccueil ancre="offres" className="small solid pill">
           Trouver mon accompagnement
         </LienAccueil>
+        <Eventail />
       </section>
 
       <section id="constat" aria-labelledby="fatigue">
