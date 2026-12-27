@@ -17,6 +17,11 @@ import {
   type Reponses,
 } from "@/lib/carnet-invitation";
 import pageCss from "../styles/carnet-invitation.css?url";
+import carnetsPeints from "@/assets/carnet/carnets-peints.webp.asset.json";
+import choixVeste from "@/assets/carnet/choix-veste.webp.asset.json";
+import tiragesMode from "@/assets/carnet/tirages-mode.webp.asset.json";
+import visiteGalerie from "@/assets/carnet/visite-galerie.webp.asset.json";
+import directionArtistique from "@/assets/carnet/direction-artistique.webp.asset.json";
 
 /*
  * Le petit carnet de com' : écrire l'invitation à un atelier ou un événement.
@@ -263,11 +268,23 @@ function Retour({ vers, children }: { vers: Etape | undefined; children: ReactNo
 /* ------------------------------ couverture ------------------------------ */
 
 const PHOTOS = [
-  { src: "lieu-culturel", alt: "La façade d’une école d’art", w: 400, h: 510 },
-  { src: "creatrice-lingerie", alt: "Une créatrice dans son atelier", w: 431, h: 600 },
-  { src: "mode-sacs", alt: "Des sacs tressés portés à l’épaule", w: 560, h: 768 },
-  { src: "artisane-cuir", alt: "Une artisane du cuir et ses outils", w: 460, h: 641 },
-  { src: "marque-soins", alt: "Des flacons de soin", w: 400, h: 510 },
+  { src: carnetsPeints.url, alt: "Carnets peints roses et bleus avec un ruban orange" },
+  {
+    src: choixVeste.url,
+    alt: "Femme de profil en chemise bleue choisissant une veste bordeaux sur un portant",
+  },
+  {
+    src: tiragesMode.url,
+    alt: "Main sur des tirages de mode avec une tenue rouge et une règle jaune",
+  },
+  {
+    src: visiteGalerie.url,
+    alt: "Deux visiteuses dans une galerie devant un tableau bleu et rose",
+  },
+  {
+    src: directionArtistique.url,
+    alt: "Planche de direction artistique avec ordinateur, nuancier mauve et portrait",
+  },
 ];
 
 function Couverture({
@@ -330,10 +347,10 @@ function Couverture({
         {PHOTOS.map((p, i) => (
           <img
             key={p.src}
-            src={`/images/carnet/${p.src}.webp`}
+            src={p.src}
             alt={p.alt}
-            width={p.w}
-            height={p.h}
+            width={556}
+            height={696}
             fetchPriority={i === 2 ? "high" : "auto"}
           />
         ))}
@@ -370,24 +387,21 @@ function Couverture({
         />
         <p className="carnet-note">Je vous envoie le lien par e-mail.</p>
         <div className="carnet-newsletter">
-          <div className="carnet-aparte" id="carnet-newsletter-description">
-            <p className="carnet-citation">
-              « J’en ai déjà parlé trois fois. Je vais finir par les saouler, non ? »
-            </p>
-            <p>
-              Dans ma newsletter, je pars de ces questions qu’on se pose tout bas et je vous propose
-              une idée à essayer.
-            </p>
-          </div>
           <label className="carnet-case">
             <input
               type="checkbox"
+              aria-labelledby="carnet-newsletter-libelle"
               aria-describedby="carnet-newsletter-description"
               checked={newsletter}
               onChange={(e) => setNewsletter(e.target.checked)}
             />
             <span>
-              Je m’abonne à <strong>La Voix Off</strong>
+              <span id="carnet-newsletter-libelle">
+                Je m’abonne à <strong>La Voix Off</strong>
+              </span>
+              <span className="carnet-newsletter-promesse" id="carnet-newsletter-description">
+                Un conseil facile à appliquer pour votre com’.
+              </span>
             </span>
           </label>
         </div>

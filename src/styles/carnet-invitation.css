@@ -264,20 +264,11 @@
   text-align: left;
 }
 
-.carnet-aparte {
-  font-size: 0.9375rem;
+.carnet-newsletter-promesse {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8125rem;
   line-height: 1.4;
-}
-
-.carnet-aparte p + p {
-  margin-top: 4px;
-}
-
-.carnet-citation {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-size: 1.25rem;
-  font-style: italic;
-  line-height: 1.2;
 }
 
 .carnet-case {
