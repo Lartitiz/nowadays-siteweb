@@ -40,7 +40,7 @@ function FaireEnsemble(){
  <div className="intro">
   <img src="/da-2026/ensemble/binome.png" alt="Ta binôme de com’" className="signature" />
   <h1>6 mois pour mettre en place <em>toute ta communication.</em></h1>
-  <p>On construit ta stratégie à deux.</p>
+  <p>Ta stratégie, ton site, tes posts, tes emails&nbsp;: je mets tout en place avec toi.</p>
   <div className="book"><a className="action" href={CALENDLY_BINOME_URL} target="_blank" rel="noopener">Réserver un appel découverte</a><small>450 € TTC par mois (375 € HT)</small></div>
  </div>
  </Chute>

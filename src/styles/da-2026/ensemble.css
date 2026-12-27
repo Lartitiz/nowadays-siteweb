@@ -569,7 +569,7 @@ html:has(.da26 #ensemble #album[open]){overflow:hidden}
 .da26 #ensemble .ouverture .signature{display:block;width:clamp(140px,min(11vw,18svh),210px);margin:0 auto clamp(18px,3svh,36px);mix-blend-mode:multiply}
 .da26 #ensemble .ouverture h1{max-width:none;margin:0 auto;font-size:clamp(44px,min(7.6vw,13.4svh),150px);line-height:.96;text-wrap:balance}
 .da26 #ensemble .ouverture h1 em{display:block}
-.da26 #ensemble .ouverture .intro>p{margin:clamp(18px,3svh,36px) auto 0;font-size:clamp(19px,1.6vw,27px)}
+.da26 #ensemble .ouverture .intro>p{max-width:34em;text-wrap:balance;margin:clamp(18px,3svh,36px) auto 0;font-size:clamp(19px,1.6vw,27px)}
 @media(max-width:760px){
 .da26 #ensemble .ouverture h1{font-size:clamp(42px,13vw,80px)}
 }
