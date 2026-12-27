@@ -13,7 +13,7 @@ type Exemple = {
 } & (
   | { fenetre: Fenetre }
   | { site: string }
-  | { etude: "/etudes/sea-shepherd" | "/etudes/emmaus-defi" }
+  | { etude: "/etudes/sea-shepherd" | "/etudes/ressources" }
   | { etude: "/etudes/atelier-des-lunettes" | "/etudes/clip-it" | "/etudes/ensad" }
   | { ancre: string }
 );
@@ -154,6 +154,13 @@ const MISSIONS: { nom: string; texte: string; exemples: Exemple[] }[] = [
       "J’écris, je mets en page et je publie. Je cherche aussi les créateurs et créatrices qui ont une vraie raison de parler de vous.",
     exemples: [
       {
+        nom: "Un compte Instagram",
+        qui: "Ressources, un traiteur durable à Paris.",
+        action: "Lire l’étude de cas",
+        visuel: <Photo src="/da-2026/deleguer/ressources-instagram.jpg" taille={[1000, 888]} />,
+        etude: "/etudes/ressources",
+      },
+      {
         nom: "Un carrousel",
         qui: "La Voix Naissante, le compte de Cindy.",
         action: "Faire défiler le carrousel",
@@ -166,13 +173,6 @@ const MISSIONS: { nom: string; texte: string; exemples: Exemple[] }[] = [
         action: "Lire l’étude de cas",
         visuel: <Photo src="/da-2026/accueil/zclip.jpeg" taille={[768, 409]} />,
         etude: "/etudes/clip-it",
-      },
-      {
-        nom: "Un atelier avec l’équipe",
-        qui: "Emmaüs Défi, une demi-journée pour apprendre à se raconter sur les réseaux.",
-        action: "Lire l’étude de cas",
-        visuel: <Photo src="/da-2026/accueil/zemmaus.jpeg" taille={[768, 512]} />,
-        etude: "/etudes/emmaus-defi",
       },
     ],
   },
