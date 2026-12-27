@@ -45,25 +45,25 @@ const data: CaseStudyData = {
     {
       title: "Community management : cap sur les réseaux sociaux",
       paragraphs: [
-        "Nous avons pris les commandes des comptes Twitter et LinkedIn d'Okahina Wave. Le but : créer une voix et engager des conversations autour de l'innovation, du surf et de l'écologie.",
+        "J'ai pris les commandes des comptes Twitter et LinkedIn d'Okahina Wave. Le but : créer une voix et engager des conversations autour de l'innovation, du surf et de l'écologie.",
       ],
     },
     {
       title: "Gestion du blog : raconter leur histoire",
       paragraphs: [
-        "Nous avons animé leur blog avec des articles sur l'impact environnemental, les innovations technologiques et l'avenir du surf durable.",
+        "J'ai animé leur blog avec des articles sur l'impact environnemental, les innovations technologiques et l'avenir du surf durable.",
       ],
     },
     {
       title: "Interview d'influenceurs surf : donner la parole aux pros",
       paragraphs: [
-        "Pour renforcer leur crédibilité et leur impact, nous avons collaboré avec des personnalités reconnues dans le milieu du surf.",
+        "Pour renforcer leur crédibilité et leur impact, j'ai collaboré avec des personnalités reconnues dans le milieu du surf.",
       ],
     },
     {
       title: "Optimisation du site web",
       paragraphs: [
-        "Nous avons revu leur site web pour le rendre plus intuitif, rapide et visuellement cohérent avec leur vision.",
+        "J'ai revu leur site web pour le rendre plus intuitif, rapide et visuellement cohérent avec leur vision.",
       ],
     },
   ],

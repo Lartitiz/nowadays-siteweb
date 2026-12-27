@@ -45,7 +45,7 @@ const data: CaseStudyData = {
     {
       title: "Un atelier de personal branding",
       paragraphs: [
-        "En une demi-journée, nous avons accompagné les communicants d'Emmaüs Défi à développer leur personal branding. L'objectif : leur apprendre à incarner les valeurs de l'organisation de manière authentique et engageante.",
+        "En une demi-journée, j'ai accompagné les communicants d'Emmaüs Défi à développer leur personal branding. L'objectif : leur apprendre à incarner les valeurs de l'organisation de manière authentique et engageante.",
       ],
     },
     {

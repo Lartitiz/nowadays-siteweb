@@ -51,7 +51,7 @@ const data: CaseStudyData = {
     {
       title: "Une collaboration avec Anetha, figure incontournable de la techno",
       paragraphs: [
-        "Pour faire résonner la robe phare de Religion, nous avons collaboré avec Anetha, l'une des DJs les plus influentes de la scène techno européenne. Pourquoi elle ? Parce que son univers, entre énergie brute et sophistication, reflète parfaitement l'ADN de la marque.",
+        "Pour faire résonner la robe phare de Religion, j'ai collaboré avec Anetha, l'une des DJs les plus influentes de la scène techno européenne. Pourquoi elle ? Parce que son univers, entre énergie brute et sophistication, reflète parfaitement l'ADN de la marque.",
       ],
       images: [{ src: imgEvt.url, alt: "Soirée Religion x Anetha" }],
     },

@@ -53,7 +53,7 @@ const data: CaseStudyData = {
     {
       title: "Des réseaux sociaux bien taillés",
       paragraphs: [
-        "Nous avons pris en main les comptes Instagram, Twitter, Facebook et Pinterest. Avec des interactions aussi nettes qu'un bon coup de tondeuse et une présence constante pour peigner le quotidien des hommes, on a misé sur la simplicité (avec un brin d'humour).",
+        "J'ai pris en main les comptes Instagram, Twitter, Facebook et Pinterest. Avec des interactions aussi nettes qu'un bon coup de tondeuse et une présence constante pour peigner le quotidien des hommes, j'ai misé sur la simplicité (avec un brin d'humour).",
       ],
       images: [
         { src: ig1.url, alt: "Instagram Jean Belgueule" },
@@ -66,19 +66,19 @@ const data: CaseStudyData = {
     {
       title: "Création de contenu",
       paragraphs: [
-        "Nous avons mis en scène les produits de la marque dans un contexte urbain (street art) grâce à un shooting photo pensé pour les réseaux sociaux.",
+        "J'ai mis en scène les produits de la marque dans un contexte urbain (street art) grâce à un shooting photo pensé pour les réseaux sociaux.",
       ],
     },
     {
       title: "Des ambassadeurs qui en ont sous le menton",
       paragraphs: [
-        "Nous avons collaboré avec des micro-influenceurs loin des paillettes et des clichés. Ces partenariats ont permis de créer des contenus partagés avec leurs communautés et en phase avec les valeurs de la marque.",
+        "J'ai collaboré avec des micro-influenceurs loin des paillettes et des clichés. Ces partenariats ont permis de créer des contenus partagés avec leurs communautés et en phase avec les valeurs de la marque.",
       ],
     },
     {
       title: "Des événements pas barbants",
       paragraphs: [
-        "Parce que rien ne vaut un bon moment avec sa communauté, nous avons organisé 3 événements exclusifs, rassemblant 200 personnes autour des produits et de l'univers Jean Belgueule.",
+        "Parce que rien ne vaut un bon moment avec sa communauté, j'ai organisé 3 événements exclusifs, rassemblant 200 personnes autour des produits et de l'univers Jean Belgueule.",
       ],
     },
   ],

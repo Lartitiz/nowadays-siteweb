@@ -187,8 +187,8 @@ export function EnBref() {
             Pas de fausse rareté, pas de compte à rebours agressif, pas de message qui culpabilise.
             Une communication juste montre ses limites, explique, contextualise. J’ai écrit tout ça
             noir sur blanc (les méthodes, les refus, et mes propres limites) dans{" "}
-            <Link to="/demarche-ethique">ma démarche plus éthique et mon manifeste</Link>. C’est
-            aussi là que j’explique d’où vient le nom «&nbsp;Nowadays&nbsp;».
+            <Link to="/demarche-ethique">ma démarche plus éthique</Link>. C’est aussi là que
+            j’explique d’où vient le nom «&nbsp;Nowadays&nbsp;».
           </dd>
         </div>
       </dl>

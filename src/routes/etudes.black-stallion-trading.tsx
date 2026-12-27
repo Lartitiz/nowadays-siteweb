@@ -63,21 +63,21 @@ const data: CaseStudyData = {
     {
       title: "Une identité graphique taillée sur mesure",
       paragraphs: [
-        "Parce que dans la mode, le style, c'est tout. Nous avons créé une charte graphique adaptée à l'identité du showroom, histoire que la marque ait son propre « It factor » sur tous les supports.",
+        "Parce que dans la mode, le style, c'est tout. J'ai créé une charte graphique adaptée à l'identité du showroom, histoire que la marque ait son propre « It factor » sur tous les supports.",
       ],
       images: [{ src: imgSite.url, alt: "Site web Black Stallion Trading" }],
     },
     {
       title: "Un site web vitrine digne d'une invitation VIP",
       paragraphs: [
-        "Nous avons conçu et géré un site web vitrine pour présenter la marque sous son meilleur jour, avec un design épuré, une navigation intuitive et des visuels à faire pâlir les plus grandes enseignes.",
+        "J'ai conçu et géré un site web vitrine pour présenter la marque sous son meilleur jour, avec un design épuré, une navigation intuitive et des visuels à faire pâlir les plus grandes enseignes.",
       ],
       images: [{ src: imgMobile.url, alt: "Site mobile Black Stallion Trading" }],
     },
     {
       title: "Un Community Management ultra-connecté",
       paragraphs: [
-        "Instagram, Facebook, Twitter… Nous avons fait en sorte que la marque soit là où il faut, quand il faut. Avec des contenus engageants, des stories de style et des interactions, nous avons transformé les followers en ambassadeurs.",
+        "Instagram, Facebook, Twitter… J'ai fait en sorte que la marque soit là où il faut, quand il faut. Avec des contenus engageants, des stories de style et des interactions, j'ai transformé les followers en ambassadeurs.",
       ],
       images: [
         { src: ig1.url, alt: "Feed Instagram Black Stallion Trading" },
@@ -92,13 +92,13 @@ const data: CaseStudyData = {
     {
       title: "Un blog lifestyle, parce que la mode, c'est aussi un art de vivre",
       paragraphs: [
-        "Pour enrichir l'univers de la marque, nous avons lancé un blog lifestyle : conseils mode, coulisses du showroom, inspirations new-yorkaises… Nous avons également optimisé le référencement de la marque ; parce qu'être bien habillé, c'est bien, mais être bien référencé, c'est encore mieux.",
+        "Pour enrichir l'univers de la marque, j'ai lancé un blog lifestyle : conseils mode, coulisses du showroom, inspirations new-yorkaises… J'ai également optimisé le référencement de la marque ; parce qu'être bien habillé, c'est bien, mais être bien référencé, c'est encore mieux.",
       ],
     },
     {
       title: "Des influenceurs en invités de choix",
       paragraphs: [
-        "Nous avons organisé des interviews d'influenceurs, qui ont partagé leur expérience avec le showroom et renforcé sa visibilité auprès de leur communauté.",
+        "J'ai organisé des interviews d'influenceurs, qui ont partagé leur expérience avec le showroom et renforcé sa visibilité auprès de leur communauté.",
       ],
     },
   ],

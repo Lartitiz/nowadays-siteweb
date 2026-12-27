@@ -48,7 +48,7 @@ const data: CaseStudyData = {
     "Découvrez la campagne de communication digitale (branding, site web, social media). Vous souhaitez vous développer sur le web ?",
   context: {
     paragraphs: [
-      "Emmanuelle Riboud avait tout d'un laboratoire d'innovation en cuisine durable, mais communiquait encore comme un traiteur de quartier. En 4 mois, nous avons repositionné Ressources Green de A à Z : stratégie de marque, personal branding, formation complète de l'équipe.",
+      "Emmanuelle Riboud avait tout d'un laboratoire d'innovation en cuisine durable, mais communiquait encore comme un traiteur de quartier. En 4 mois, j'ai repositionné Ressources Green de A à Z : stratégie de marque, personal branding, formation complète de l'équipe.",
       "Résultat : une fondatrice qui ose enfin incarner sa marque, un message clair, et les outils pour passer à l'échelle en toute autonomie.",
       "Ressources Green, c'est l'histoire d'Emmanuelle Riboud, cheffe écoresponsable passionnée par la transmission d'une cuisine durable. Une cuisine qui relie l'alimentation à l'humain, qui questionne nos pratiques, qui forme et qui transforme.",
     ],
@@ -70,7 +70,7 @@ const data: CaseStudyData = {
     {
       title: "La stratégie : un repositionnement qui change tout",
       paragraphs: [
-        "Nous avons conçu une stratégie en 2 axes, pensée pour refléter enfin ce qu'ils étaient vraiment :",
+        "J'ai conçu une stratégie en 2 axes, pensée pour refléter enfin ce qu'ils étaient vraiment :",
         "Axe 1 · Repositionnement de marque : de « traiteur bio » à « laboratoire pour la transmission d'une cuisine durable ».",
         "Axe 2 · Personal branding : faire d'Emmanuelle la porte-parole visible de la cuisine durable.",
       ],

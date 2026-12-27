@@ -38,7 +38,7 @@ const data: CaseStudyData = {
   context: {
     paragraphs: [
       "Elvezia avait un énorme potentiel, mais un problème de fond : une marque invisible et mal comprise. La communication était centrée sur un seul produit au lieu d'une vision globale, l'identité visuelle était incohérente, et la force de vente manquait d'outils pour défendre un prix premium.",
-      "En clair : une boîte avec un produit exceptionnel, racontée de manière trop pauvre. Notre travail : passer d'un discours produit à une marque incarnée et stratégique.",
+      "En clair : une boîte avec un produit exceptionnel, racontée de manière trop pauvre. Mon travail : passer d'un discours produit à une marque incarnée et stratégique.",
     ],
   },
   solutionsTitle: "La méthode en 6 étapes",

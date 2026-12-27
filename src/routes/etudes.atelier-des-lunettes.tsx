@@ -45,7 +45,7 @@ const data: CaseStudyData = {
     {
       title: "Une stratégie qui voit loin sur les réseaux sociaux",
       paragraphs: [
-        "Nous avons optimisé et développé leur présence sur Instagram, Facebook et LinkedIn avec des calendriers éditoriaux soignés, pensés pour refléter leur univers créatif et leur savoir-faire.",
+        "J'ai optimisé et développé leur présence sur Instagram, Facebook et LinkedIn avec des calendriers éditoriaux soignés, pensés pour refléter leur univers créatif et leur savoir-faire.",
       ],
     },
     {

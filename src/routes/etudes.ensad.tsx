@@ -59,8 +59,8 @@ const data: CaseStudyData = {
     {
       title: "Stratégie de micro-influence",
       paragraphs: [
-        "Plutôt que de viser les stars des réseaux, nous avons misé sur des influenceurs culturels et locaux, ceux qui savent vraiment parler au bon public.",
-        "Et comme rien ne vaut un réseau bien activé, nous avons formé les acteurs de l'événement (étudiant·es, professeur·es, organisateurs) pour qu'ils passent en mode ambassadeurs.",
+        "Plutôt que de viser les stars des réseaux, j'ai misé sur des influenceurs culturels et locaux, ceux qui savent vraiment parler au bon public.",
+        "Et comme rien ne vaut un réseau bien activé, j'ai formé les acteurs de l'événement (étudiant·es, professeur·es, organisateurs) pour qu'ils passent en mode ambassadeurs.",
       ],
     },
     {

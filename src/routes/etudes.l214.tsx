@@ -38,7 +38,7 @@ const data: CaseStudyData = {
   context: {
     paragraphs: [
       "Quand L214 veut faire bouger les géants de l'agroalimentaire (Le Gaulois, Marie, Maître Coq…), il faut une stratégie à la hauteur de l'urgence.",
-      "Nous avions en ligne de mire le géant agroalimentaire, le groupe LDC. Derrière leurs étiquettes : des poulets génétiquement modifiés incapables de supporter leur propre poids, et l'absence totale de lumière naturelle.",
+      "En ligne de mire : le géant agroalimentaire, le groupe LDC. Derrière leurs étiquettes : des poulets génétiquement modifiés incapables de supporter leur propre poids, et l'absence totale de lumière naturelle.",
       "L'objectif était de les pousser à signer l'European Chicken Commitment : un pacte qui établit des normes éthiques pour l'élevage de poulets.",
     ],
   },
@@ -46,14 +46,14 @@ const data: CaseStudyData = {
     {
       title: "La stratégie : la puissance des microréseaux",
       paragraphs: [
-        "Lorsque L214 nous a approchés, nous avons suggéré une nouvelle tactique : mobiliser des micro-influenceurs. Nous croyons au pouvoir des microréseaux.",
-        "Puis une action choc a été conçue : installer un camion immersif, en plein Paris, sur l'avenue de la République. Objectif : reproduire les conditions d'élevage intensif. Des scènes dures à regarder, mais impossible à ignorer.",
+        "Lorsque L214 m'a approchée, j'ai suggéré une nouvelle tactique : mobiliser des micro-influenceurs. Je crois au pouvoir des microréseaux.",
+        "Puis une action choc a été conçue : installer un camion immersif, en plein Paris, place de la République. Objectif : reproduire les conditions d'élevage intensif. Des scènes dures à regarder, mais impossible à ignorer.",
       ],
     },
     {
       title: "L'exécution",
       paragraphs: [
-        "Nous avons contacté une cinquantaine d'influenceurs choisis avec soin : TikTok, Twitch, YouTube, Instagram. Nombreux ont répondu à l'appel pour cette campagne en pro-bono.",
+        "J'ai contacté une cinquantaine d'influenceurs choisis avec soin : TikTok, Twitch, YouTube, Instagram. Nombreux ont répondu à l'appel pour cette campagne en pro-bono.",
         "Les micro-influenceurs, présents sur place, ont relayé en direct. Près d'un demi-million de personnes ont vu la campagne.",
       ],
     },

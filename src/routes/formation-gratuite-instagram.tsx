@@ -131,7 +131,7 @@ function Page() {
       }
       chapo="Établis toute ta stratégie Instagram grâce à ce guide, pensé pour les créatrices, artisanes et marques qui veulent communiquer avec sens."
       bouton="Recevoir le guide"
-      note="5 modules, environ 90 minutes. Plus de 200 créatrices et projets engagés l'ont déjà téléchargé."
+      note="5 modules, environ 90 minutes."
       merci="Merci ! Ton guide arrive dans quelques minutes."
       expediteur="Laetitia de Nowadays"
       fin={{

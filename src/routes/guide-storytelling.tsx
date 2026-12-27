@@ -140,7 +140,7 @@ function Page() {
       }
       chapo="Écris l'histoire de ta marque en 5 étapes, avec la méthode que j'utilise avec mes clientes pour transformer un message flou en récit qui résonne."
       bouton="Recevoir le guide"
-      note="5 étapes, canevas inclus. Plus de 200 marques engagées ont déjà structuré leur récit avec."
+      note="5 étapes, canevas inclus."
       merci="Merci ! Ton guide arrive dans quelques minutes."
       expediteur="Nowadays Agency"
       fin={{
