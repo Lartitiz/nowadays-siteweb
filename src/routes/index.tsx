@@ -1,23 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { absoluteUrl } from "@/lib/site";
 
-import { DaLayout } from "@/components/da/DaLayout";
-import { HomeHero } from "@/components/home/HomeHero";
-import { HomePreuve } from "@/components/home/HomePreuve";
-import { HomeConstat } from "@/components/home/HomeConstat";
-import { HomeManifeste } from "@/components/home/HomeManifeste";
-import { HomeConcretement } from "@/components/home/HomeConcretement";
-import { HomeOffres } from "@/components/home/HomeOffres";
-import { HomeEtapes } from "@/components/home/HomeEtapes";
-import { HomeResultats } from "@/components/home/HomeResultats";
-import { HomeDifferences } from "@/components/home/HomeDifferences";
-import { HomePourQui } from "@/components/home/HomePourQui";
-import { HomeObjections } from "@/components/home/HomeObjections";
-import { HomeLaetitia } from "@/components/home/HomeLaetitia";
-import { HomeTemoignages } from "@/components/home/HomeTemoignages";
-import { HomeMegaphone } from "@/components/home/HomeMegaphone";
-import { HomePresse } from "@/components/home/HomePresse";
-import { HomeCtaFinal } from "@/components/home/HomeCtaFinal";
+import { Da26Layout } from "@/components/da-2026/Da26Layout";
+import { Ouverture } from "@/components/accueil/Ouverture";
+import { Orientation } from "@/components/accueil/Orientation";
+import { Travail } from "@/components/accueil/Travail";
+import { Galerie } from "@/components/accueil/Galerie";
+import { Etapes } from "@/components/accueil/Etapes";
+import { Manifeste } from "@/components/accueil/Manifeste";
+import { Laetitia } from "@/components/accueil/Laetitia";
+import { Temoignages } from "@/components/accueil/Temoignages";
+import { Questions } from "@/components/accueil/Questions";
+import { VoixOff } from "@/components/accueil/VoixOff";
+import { Presse } from "@/components/accueil/Presse";
+import socleCss from "../styles/da-2026/socle.css?url";
+import accueilCss from "../styles/da-2026/accueil.css?url";
 
 const TITRE = "Agence de communication engagée et responsable | Nowadays";
 
@@ -50,9 +47,23 @@ export const Route = createFileRoute("/")({
       },
       { name: "twitter:image", content: OG_IMAGE },
     ],
-    // Polices et feuille du design system sont désormais chargées pour tout le
-    // site depuis __root.tsx : elles servent aussi aux pages converties.
-    links: [{ rel: "canonical", href: absoluteUrl("/") }],
+    links: [
+      { rel: "canonical", href: absoluteUrl("/") },
+      // Direction artistique 2026, chargée sur cette page seulement.
+      ...[
+        "instrument-serif-latin-400-normal",
+        "instrument-serif-latin-400-italic",
+        "hanken-grotesk-latin-400-normal",
+      ].map((police) => ({
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: `/da-2026/polices/${police}.woff2`,
+        crossOrigin: "anonymous" as const,
+      })),
+      { rel: "stylesheet", href: socleCss },
+      { rel: "stylesheet", href: accueilCss },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -94,28 +105,22 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// La home passe par DaLayout, le gabarit du design system (en-tête, pied de
-// page et classe .nowadays-da). Les pages pas encore converties gardent
-// SiteLayout, inchangé.
+// L'accueil est la première page en direction artistique 2026 (<Da26Layout>).
+// Toutes les autres gardent <DaLayout> et design-system.css, inchangés.
 function Index() {
   return (
-    <DaLayout className="page-accueil">
-      <HomeHero />
-      <HomePreuve />
-      <HomeConstat />
-      <HomeOffres />
-      <HomeManifeste />
-      <HomeConcretement />
-      <HomeEtapes />
-      <HomeResultats />
-      <HomeDifferences />
-      <HomePourQui />
-      <HomeObjections />
-      <HomeLaetitia />
-      <HomeTemoignages />
-      <HomeMegaphone />
-      <HomePresse />
-      <HomeCtaFinal />
-    </DaLayout>
+    <Da26Layout>
+      <Ouverture />
+      <Orientation />
+      <Travail />
+      <Galerie />
+      <Etapes />
+      <Manifeste />
+      <Laetitia />
+      <Temoignages />
+      <Questions />
+      <VoixOff />
+      <Presse />
+    </Da26Layout>
   );
 }

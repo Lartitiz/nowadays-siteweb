@@ -1,0 +1,1432 @@
+/*
+ * Sections de la page d'accueil, direction artistique 2026.
+ * S'appuie sur socle.css (jetons, typographie, boutons), toujours sous .da26.
+ * L'ordre suit celui de la page ; chaque section garde ses points de rupture
+ * juste sous elle.
+ */
+
+/* --- Ouverture ---------------------------------------------------------- */
+.da26 .hero {
+  padding-block: clamp(68px, 7vw, 144px) clamp(92px, 10.5vw, 220px);
+  text-align: center;
+}
+.da26 .hero h1 {
+  font-size: clamp(64px, 8.35vw, 184px);
+  line-height: 0.98;
+}
+.da26 .hero p {
+  max-width: 30em;
+  margin: 2.3vw auto 1.65vw;
+  font-size: clamp(18px, 1.49vw, 25px);
+  line-height: 1.38;
+  text-wrap: balance;
+}
+.da26 .hero .who {
+  max-width: 100%;
+  margin: 0 auto 2.2vw;
+  font-size: clamp(16px, 1.23vw, 22px);
+}
+.da26 .hero .pill {
+  margin-top: 7px;
+}
+@media (max-width: 760px) {
+  .da26 .hero {
+    padding-block: 53px 82px;
+  }
+  .da26 .hero h1 {
+    font-size: 10.85vw;
+    line-height: 1.04;
+  }
+  .da26 .hero p {
+    max-width: 25em;
+    margin: 26px auto 22px;
+    font-size: 17px;
+  }
+  .da26 .hero .who {
+    max-width: 22em;
+    margin-bottom: 26px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 355px) {
+  .da26 .hero h1 {
+    font-size: 10.6vw;
+  }
+}
+
+/* --- Constat ------------------------------------------------------------ */
+.da26 #constat {
+  padding-top: 5vw;
+  border-top: 1px solid var(--prune);
+}
+.da26 #constat h2 {
+  text-align: center;
+}
+.da26 #constat dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4.4vw;
+  margin: 4.7vw 0 0;
+}
+.da26 #constat dt {
+  font: 400 clamp(32px, 3vw, 74px) / 1.07 var(--titre);
+  letter-spacing: -0.02em;
+}
+.da26 #constat dd {
+  max-width: 23em;
+  margin: 16px 0 0;
+  text-wrap: pretty;
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .da26 #constat dl {
+    gap: 26px;
+  }
+}
+@media (max-width: 760px) {
+  .da26 #constat {
+    padding-top: 50px;
+  }
+  .da26 #constat h2 {
+    text-align: left;
+    text-wrap: pretty;
+  }
+  .da26 #constat h2 br {
+    display: none;
+  }
+  .da26 #constat dl {
+    display: block;
+    margin-top: 30px;
+  }
+  .da26 #constat dl div {
+    padding: 19px 0 21px;
+    border-top: 1px solid var(--filet);
+  }
+  .da26 #constat dt {
+    font-size: 30px;
+  }
+  .da26 #constat dd {
+    margin-top: 7px;
+  }
+}
+
+/* --- Questionnaire d'orientation ---------------------------------------- */
+.da26 #offres {
+  margin: 1vw 0 var(--space);
+}
+.da26 .stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: clamp(660px, 57vw, 1140px);
+  margin: auto;
+  padding: 6.4vw 4.2vw 3.7vw 1.8vw;
+}
+.da26 .stack {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  scroll-margin-block: 25px;
+}
+.da26 .stack::before,
+.da26 .sheet {
+  border-radius: clamp(20px, 2.4vw, 70px);
+}
+/* La carte du dessous, qui dépasse, avec sa perforation. */
+.da26 .stack::before {
+  --perforation: radial-gradient(circle at 94% 7%, white 0 1.1vw, transparent 1.12vw);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--perforation), var(--prune);
+  transform: translate(3.2%, -2%) rotate(5deg);
+}
+.da26 .sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  padding: 3.3vw 4.1vw;
+  background: var(--beurre);
+  font-size: clamp(17px, 1.32vw, 23px);
+  line-height: 1.28;
+  transform: rotate(-3deg);
+}
+.da26 .sheet::before {
+  content: "";
+  position: absolute;
+  top: 6%;
+  right: 5.5%;
+  width: 2.1vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--blanc);
+}
+.da26 .sheet h2 {
+  margin-bottom: 0.5em;
+  font-size: clamp(48px, 4.2vw, 86px);
+  line-height: 0.98;
+  outline: none;
+}
+.da26 .sheet button {
+  letter-spacing: inherit;
+}
+.da26 .answers > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.55em;
+  width: 100%;
+  min-height: 58px;
+  padding: 0.86em 0;
+  border-top: 1px solid rgb(85 13 44 / 0.5);
+  text-align: left;
+  text-decoration: none;
+}
+.da26 .answers > *::after {
+  content: "";
+  flex: 0 0 0.76em;
+  height: 0.76em;
+  border-top: 1.45px solid currentColor;
+  border-right: 1.45px solid currentColor;
+  background: linear-gradient(
+    to bottom right,
+    transparent 44%,
+    currentColor 45% 55%,
+    transparent 56%
+  );
+  font: 1.26em/1 Arial;
+}
+.da26 .answers > *:hover {
+  background: #ffffff33;
+}
+.da26 .sheet .back,
+.da26 .alt button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.da26 .sheet .back {
+  align-self: flex-start;
+  margin-top: 0.8em;
+  font-size: clamp(0.88rem, 1.1vw, 1.45rem);
+}
+.da26 .alt button {
+  font-size: clamp(14px, 1.05vw, 19px);
+}
+.da26 .sheet .back:hover,
+.da26 .alt button:hover {
+  text-decoration-color: var(--framboise);
+}
+.da26 .alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: 1.1em;
+}
+.da26 .sheet.result {
+  align-items: flex-start;
+}
+.da26 .sheet.result h2 {
+  margin: 0.48em 0 0.42em;
+  line-height: 1.04;
+}
+.da26 .result > span {
+  display: block;
+  font-size: clamp(16px, 1.3vw, 23px);
+}
+.da26 .result .cost {
+  margin: 1.3em 0;
+  font-variant-numeric: lining-nums;
+}
+.da26 .cost small {
+  display: inline-block;
+  font-size: 0.87em;
+}
+.da26 .stack[data-face="ensemble"] .sheet {
+  background: var(--lilas);
+}
+.da26 .stack[data-face="deleguer"]::before {
+  background: var(--perforation), var(--lilas);
+}
+.da26 .stack[data-face="deleguer"] .sheet {
+  --foyer: var(--beurre);
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .stack[data-face="deleguer"] .pill {
+  background: var(--beurre);
+  border-color: transparent;
+  color: var(--prune);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .da26 .stack .sheet {
+    animation: da26-carte 0.24s ease-out;
+  }
+  @keyframes da26-carte {
+    from {
+      opacity: 0.42;
+      clip-path: inset(0 0 12% 0 round 2vw);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 round 2vw);
+    }
+  }
+}
+@media (max-width: 1050px) {
+  .da26 .sheet {
+    padding: 42px;
+  }
+  .da26 .answers > * {
+    gap: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .da26 #offres {
+    margin: 0 0 66px;
+  }
+  .da26 .stage {
+    align-items: end;
+    max-width: 480px;
+    padding: 38px 15px 20px 10px;
+  }
+  .da26 .stack::before {
+    --perforation: none;
+    transform: translate(1%, -3%) rotate(3deg);
+  }
+  .da26 .stack[data-face="deleguer"]::before {
+    --perforation: radial-gradient(circle at 94% 7%, white 0 1.1vw, transparent 1.12vw);
+  }
+  .da26 .sheet {
+    padding: 36px 23px 26px;
+    font-size: 16px;
+    transform: rotate(-1.65deg);
+  }
+  .da26 .sheet::before {
+    top: 4.8vw;
+    right: 4.8vw;
+    width: 4.8vw;
+  }
+  .da26 .sheet h2 {
+    font-size: clamp(34px, 8.9vw, 54px);
+  }
+  .da26 .sheet.result {
+    padding: 32px 22px 18px;
+  }
+  .da26 .sheet.result h2 {
+    font-size: clamp(31px, 8.6vw, 48px);
+  }
+  .da26 .cost small {
+    font-size: 14px;
+  }
+  .da26 .sheet .pill {
+    padding: 12px 14px;
+    font-size: 0.96rem;
+  }
+  .da26 .alt {
+    gap: 6px;
+  }
+}
+
+/* --- Ce qu'on fait ensemble --------------------------------------------- */
+.da26 #travail {
+  margin: var(--space) 0;
+}
+.da26 #travail h2 {
+  text-align: center;
+}
+.da26 .geme {
+  max-width: 30em;
+  margin: 24px auto 4vw;
+  font-size: clamp(18px, 1.52vw, 28px);
+  text-align: center;
+  text-wrap: balance;
+}
+.da26 .spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-block: 1px solid;
+}
+.da26 .spread article {
+  padding: 3.7vw 5vw 4vw 0;
+}
+.da26 .spread article + article {
+  padding: 3.7vw 1vw 4vw 5vw;
+  border-left: 1px solid;
+}
+.da26 .spread h3 {
+  margin-bottom: 0.45em;
+  font-size: clamp(42px, 4.4vw, 86px);
+  line-height: 1.03;
+  letter-spacing: -0.024em;
+  text-wrap: pretty;
+}
+.da26 .spread p {
+  max-width: 31em;
+  margin-top: 1em;
+  text-wrap: pretty;
+}
+.da26 .proof {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3vw;
+  padding: 2.2vw 3vw;
+  background: var(--beurre);
+}
+.da26 .proof p {
+  max-width: 24em;
+  font: 400 clamp(28px, 2.4vw, 50px) / 1.1 var(--titre);
+  text-wrap: balance;
+}
+.da26 .proof .pill {
+  padding: 12px 20px;
+}
+@media (max-width: 760px) {
+  .da26 #travail {
+    margin: 68px 0;
+  }
+  .da26 .geme {
+    margin: 19px auto 30px;
+  }
+  .da26 .spread {
+    display: block;
+  }
+  .da26 .spread article,
+  .da26 .spread article + article {
+    padding: 30px 0;
+    border: 0;
+  }
+  .da26 .spread article + article {
+    border-top: 1px solid var(--filet);
+  }
+  .da26 .spread h3 {
+    font-size: 36px;
+  }
+  .da26 .spread p {
+    margin-top: 13px;
+  }
+  .da26 .proof {
+    display: block;
+    padding: 28px 22px;
+  }
+  .da26 .proof p {
+    margin-bottom: 22px;
+    font-size: 28px;
+    text-wrap: pretty;
+  }
+}
+
+/* --- Projets ------------------------------------------------------------ */
+.da26 .gallery {
+  --t: clamp(234px, 24vw, 520px);
+  overflow: hidden;
+  margin: 0 calc(-1 * var(--x));
+  padding: clamp(52px, 5.4vw, 112px) 0 4vw;
+  border-block: 1px solid var(--filet);
+  background: var(--blanc);
+  text-align: center;
+}
+.da26 .gallery h2 {
+  font-size: clamp(48px, 5.8vw, 130px);
+}
+.da26 .marks {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr 0.94fr 1.4fr 1.25fr 1fr;
+  gap: 3.85vw;
+  place-items: center;
+  width: min(82%, 1390px);
+  margin: 2.4vw auto 1.4vw;
+}
+/* Les logos fournis en couleur sont repeints en prune par un filtre SVG. */
+.da26 .marks img {
+  filter: url("#da26-encre");
+}
+.da26 .marks .l214 {
+  width: 92%;
+}
+.da26 .marks .artsmark {
+  width: 96%;
+}
+.da26 .marks .emmaus {
+  width: 88%;
+}
+.da26 .marks .notaires {
+  font: 400 clamp(17px, 1.75vw, 34px) / 1.02 var(--titre);
+  letter-spacing: -0.017em;
+  text-wrap: balance;
+}
+.da26 .marks .ywc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 3.35;
+}
+.da26 .marks .ywc img {
+  flex: none;
+  width: 98%;
+}
+.da26 .catalog {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 2.8vw;
+}
+.da26 .catalog button,
+.da26 .bottom button,
+.da26 .bottom a,
+.da26 .pager button,
+.da26 .fermer {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.da26 .catalog button:hover,
+.da26 .bottom button:hover,
+.da26 .bottom a:hover,
+.da26 .fermer:hover {
+  text-decoration-color: var(--framboise);
+}
+.da26 .reel {
+  position: relative;
+  height: calc(var(--t) * 1.24 + 6px);
+  touch-action: pan-y;
+  user-select: none;
+}
+.da26 .reel:focus-visible {
+  outline-offset: -3px;
+}
+.da26 .folio {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: var(--t);
+  border-radius: 14px;
+  text-decoration: none;
+  transform: translateX(calc(-50% + var(--shift))) scale(var(--scale));
+  transition: transform 0.42s cubic-bezier(0.15, 0.73, 0.28, 1);
+}
+.da26 .art {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1 / 1.24;
+  border-radius: inherit;
+  background: var(--blanc);
+  pointer-events: none;
+}
+.da26 .art img {
+  height: 100%;
+  object-fit: cover;
+}
+/* Projet dont la photo reste à fournir : son nom, en grand, sur un aplat. */
+.da26 .sans-photo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 10%;
+  background: var(--lilas);
+  color: var(--prune);
+  font: italic 400 clamp(34px, 3.6vw, 76px) / 1 var(--titre);
+  letter-spacing: -0.017em;
+  text-align: center;
+  text-wrap: balance;
+}
+/* Sur les côtés du carrousel, le nom serait coupé : l'aplat reste nu. */
+.da26 .gallery:not(.en-grille) .folio[aria-current="false"] .sans-photo {
+  color: transparent;
+}
+.da26 .cap {
+  display: none;
+}
+.da26 .controls,
+.da26 .bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.da26 .controls {
+  gap: clamp(24px, 4vw, 75px);
+  margin-top: 32px;
+}
+.da26 .controls button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.da26 .controls button::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+  transform: translateX(-2px) rotate(45deg);
+}
+.da26 .controls .precedent::before {
+  transform: translateX(2px) rotate(-135deg);
+}
+.da26 .credit {
+  width: clamp(285px, 30vw, 580px);
+}
+.da26 .credit h3 {
+  font-size: clamp(32px, 3.25vw, 70px);
+}
+.da26 .credit p {
+  margin-top: 6px;
+}
+.da26 .bottom {
+  gap: 20px;
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: clamp(16px, 1.1vw, 22px);
+}
+.da26 .compteur {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+/* « en-grille » et non « grid » : ce nom-là est une classe Tailwind. */
+.da26 .en-grille .reel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 18px;
+  align-items: start;
+  height: auto;
+  padding: 0 var(--x);
+}
+.da26 .en-grille .folio {
+  position: static;
+  width: 100%;
+  text-align: left;
+  transform: none;
+  transition: none;
+}
+.da26 .en-grille .cap {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.da26 .en-grille .folio:hover .cap {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.da26 .en-grille .case-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.da26 .en-grille .controls,
+.da26 .en-grille .bottom {
+  display: none;
+}
+@media (max-width: 760px) {
+  .da26 .gallery {
+    --t: min(53vw, 288px);
+    padding: 56px 0 48px;
+  }
+  .da26 .gallery h2 {
+    max-width: 8em;
+    margin: auto;
+    font-size: clamp(38px, 10.2vw, 62px);
+  }
+  .da26 .marks {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 6vw;
+    width: 84%;
+    margin: 26px auto 16px;
+  }
+  .da26 .marks .l214,
+  .da26 .marks .artsmark {
+    width: 65%;
+  }
+  .da26 .marks .emmaus {
+    width: 73%;
+  }
+  .da26 .marks .oasislogo {
+    width: 77%;
+  }
+  .da26 .catalog {
+    margin-bottom: 27px;
+    font-size: 15px;
+  }
+  .da26 .reel {
+    height: calc(var(--t) * 1.24 + 8px);
+  }
+  .da26 .controls {
+    justify-content: space-between;
+    gap: 6px;
+    margin: 26px var(--x) 0;
+  }
+  .da26 .controls button {
+    width: 44px;
+    height: 44px;
+  }
+  .da26 .credit {
+    width: auto;
+  }
+  .da26 .credit h3 {
+    font-size: 30px;
+  }
+  .da26 .credit p,
+  .da26 .bottom {
+    font-size: 15px;
+  }
+  .da26 .en-grille .reel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 10px;
+  }
+}
+@media (max-width: 355px) {
+  .da26 .catalog {
+    font-size: 14px;
+  }
+  .da26 .marks .notaires {
+    font-size: 15px;
+  }
+}
+
+/* --- Fiche projet ------------------------------------------------------- */
+.da26 dialog {
+  width: min(94vw, 1150px);
+  max-width: none;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 24px 32px 32px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--blanc);
+  color: var(--prune);
+}
+.da26 dialog::backdrop {
+  background: #260c1ccc;
+}
+.da26 .dtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+.da26 .dtop h3 {
+  font-size: clamp(26px, 2.4vw, 40px);
+  text-align: left;
+}
+.da26 .dstory {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  text-align: left;
+}
+.da26 .fullimg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.da26 .fullimg > * {
+  max-height: 64vh;
+  border-radius: 6px;
+  object-fit: contain;
+}
+.da26 .fullimg .sans-photo {
+  width: min(100%, 47vh);
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+.da26 .narrative {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  min-height: 290px;
+  padding: 32px;
+  border-radius: clamp(10px, 1.4vw, 27px);
+  background: var(--beurre);
+  line-height: 1.32;
+}
+.da26 .narrative h3 {
+  margin: 10px 0 16px;
+  font-size: clamp(32px, 2.8vw, 52px);
+  line-height: 1.035;
+  text-wrap: pretty;
+}
+.da26 .narrative p {
+  margin-top: 16px;
+}
+.da26 .narrative span {
+  font-size: clamp(0.95rem, 1.13vw, 1.45rem);
+}
+.da26 .outcome {
+  padding-top: 18px;
+  border-top: 1px solid currentColor;
+  font-variant-numeric: lining-nums;
+}
+.da26 .outcome em {
+  display: block;
+  margin-bottom: 0.11em;
+  font: italic clamp(40px, 4.5vw, 68px) / 0.98 var(--titre);
+}
+.da26 .photo-seule .dstory {
+  display: block;
+}
+@media (max-width: 1050px) {
+  .da26 .narrative {
+    padding: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .da26 dialog {
+    padding: 12px 18px 22px;
+  }
+  .da26 .dtop {
+    margin-bottom: 12px;
+  }
+  .da26 .dtop h3 {
+    font-size: 24px;
+  }
+  .da26 .dstory {
+    display: block;
+  }
+  .da26 .fullimg > * {
+    max-height: 40dvh;
+  }
+  .da26 .photo-seule .fullimg > * {
+    max-height: 69dvh;
+  }
+  .da26 .narrative {
+    display: block;
+    min-height: 0;
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 13px;
+  }
+  .da26 .narrative span {
+    display: none;
+  }
+  .da26 .narrative h3 {
+    margin-top: 0;
+    font-size: 31px;
+  }
+  .da26 .outcome {
+    margin: 18px 0 0;
+  }
+}
+
+/* --- Trois étapes ------------------------------------------------------- */
+.da26 .steps {
+  margin: var(--space) 0;
+  text-align: center;
+}
+.da26 .tickets {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+  margin: 56px 0 40px;
+  padding: 0;
+  border-radius: 18px;
+  outline: 1px solid var(--filet);
+  list-style: none;
+  text-align: left;
+}
+/* Les encoches de billet, en haut puis en bas des deux pointillés. */
+.da26 .tickets::before,
+.da26 .tickets::after {
+  --cut: radial-gradient(circle, #fff 0 15px, transparent 16px);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background:
+    var(--cut) calc(33.333% - 6px) -18px / 36px 36px no-repeat,
+    var(--cut) calc(66.667% + 6px) -18px / 36px 36px no-repeat;
+  pointer-events: none;
+}
+.da26 .tickets::after {
+  transform: rotate(180deg);
+}
+.da26 .tickets li {
+  position: relative;
+  padding: 2.7vw 2.55vw 3.3vw;
+  background: var(--beurre);
+}
+.da26 .tickets li:nth-child(2) {
+  border-inline: 1px dashed #550d2c99;
+  background: var(--blanc);
+}
+.da26 .tickets li:last-child {
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .tickets li div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3vw;
+  padding-bottom: 1.75vw;
+  border-bottom: 1px solid;
+}
+.da26 .tickets span {
+  font: italic 400 clamp(64px, 6.3vw, 128px) / 1 var(--titre);
+  letter-spacing: -0.04em;
+}
+.da26 .tickets small {
+  font-size: clamp(15px, 1.21vw, 21px);
+}
+.da26 .tickets h3 {
+  margin-bottom: 18px;
+  font-size: clamp(32px, 3vw, 60px);
+  line-height: 1.04;
+}
+.da26 .tickets p {
+  text-wrap: pretty;
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .da26 .tickets li div {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .da26 .tickets small {
+    width: 100%;
+  }
+  .da26 .tickets h3 {
+    font-size: 3.3vw;
+  }
+}
+@media (max-width: 760px) {
+  .da26 .tickets {
+    display: block;
+    max-width: 440px;
+    margin: 32px auto;
+  }
+  .da26 .tickets::before,
+  .da26 .tickets::after {
+    display: none;
+  }
+  .da26 .tickets li {
+    padding: 27px 28px 34px;
+  }
+  .da26 .tickets li:nth-child(2) {
+    border-inline: 0;
+    border-block: 1px dashed #550d2c99;
+  }
+  .da26 .tickets li:nth-child(2)::after {
+    content: "";
+    position: absolute;
+    inset: -1px 0;
+    background:
+      radial-gradient(circle at 0 0, white 0 10px, transparent 11px),
+      radial-gradient(circle at 100% 0, white 0 10px, transparent 11px),
+      radial-gradient(circle at 0 100%, white 0 10px, transparent 11px),
+      radial-gradient(circle at 100% 100%, white 0 10px, transparent 11px);
+    pointer-events: none;
+  }
+  .da26 .tickets li div {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+  }
+  .da26 .tickets span {
+    font-size: 50px;
+  }
+  .da26 .tickets h3 {
+    margin-bottom: 13px;
+  }
+}
+
+/* --- Manifeste ---------------------------------------------------------- */
+.da26 #manifeste {
+  margin: var(--space) calc(-1 * var(--x));
+  padding: 6vw var(--x) 7vw;
+}
+.da26 #manifeste h2 {
+  font-size: clamp(50px, 5.35vw, 125px);
+}
+.da26 #manifeste em {
+  color: var(--lilas);
+}
+.da26 .editorial {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 10vw;
+  margin-top: 3.5vw;
+  padding-top: 4.3vw;
+  border-top: 1px solid rgb(222 210 250 / 0.53);
+}
+.da26 .editorial .quote {
+  font: 400 clamp(42px, 3.8vw, 95px) / 1.08 var(--titre);
+  letter-spacing: -0.024em;
+  text-wrap: pretty;
+}
+.da26 .editorial h3 {
+  margin-bottom: 10px;
+  font-size: clamp(31px, 2.5vw, 68px);
+  line-height: 1.14;
+}
+.da26 .editorial div p {
+  max-width: 27em;
+  margin-bottom: 26px;
+  text-wrap: pretty;
+}
+.da26 .editorial a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--beurre);
+}
+.da26 .editorial a:hover {
+  color: var(--blanc);
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .da26 .editorial {
+    gap: 6vw;
+  }
+}
+@media (max-width: 760px) {
+  .da26 #manifeste {
+    padding-block: 50px;
+  }
+  .da26 #manifeste h2 {
+    font-size: clamp(38px, 10.2vw, 62px);
+  }
+  .da26 .editorial {
+    display: block;
+    margin-top: 26px;
+    padding-top: 28px;
+  }
+  .da26 .editorial .quote {
+    margin-bottom: 35px;
+    font-size: 32px;
+  }
+  .da26 .editorial h3 {
+    font-size: 28px;
+  }
+}
+
+/* --- La bonne collaboration --------------------------------------------- */
+.da26 .fit {
+  margin: var(--space) 0;
+}
+.da26 .fit h2 {
+  max-width: 13em;
+  margin: auto;
+  text-align: center;
+}
+.da26 .fitgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 44px;
+}
+.da26 .fitgrid > div {
+  padding: 3.5vw 4vw 4vw;
+}
+.da26 .fitgrid > div:first-child {
+  background: var(--beurre);
+}
+.da26 .fitgrid h3 {
+  margin-bottom: 16px;
+  font-size: clamp(32px, 3.25vw, 70px);
+  line-height: 1.08;
+}
+.da26 .fitgrid p {
+  max-width: 29em;
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  .da26 .fitgrid {
+    grid-template-columns: 1fr;
+    margin-top: 28px;
+  }
+  .da26 .fitgrid > div {
+    padding: 30px 24px;
+  }
+}
+
+/* --- Laetitia ----------------------------------------------------------- */
+.da26 .bio {
+  display: grid;
+  grid-template-columns: 0.94fr 1fr;
+  align-items: center;
+  gap: 8vw;
+  margin: var(--space) 0;
+}
+.da26 .bio > img {
+  aspect-ratio: 4 / 4.7;
+  object-fit: cover;
+  object-position: 50% 43%;
+}
+.da26 .bio p {
+  max-width: 29em;
+  margin: 20px 0;
+}
+.da26 .facts {
+  display: flex;
+  gap: 3vw;
+  margin-top: 3vw;
+}
+.da26 .facts span {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(15px, 1.05vw, 21px);
+}
+.da26 .facts em {
+  font: italic clamp(25px, 2.6vw, 52px) / 1.3 var(--titre);
+}
+@media (max-width: 760px) {
+  .da26 .bio {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .da26 .bio > img {
+    max-height: 520px;
+    aspect-ratio: 4 / 4.5;
+    object-position: center 41%;
+  }
+  .da26 .facts {
+    gap: 6vw;
+    margin-top: 22px;
+  }
+}
+
+/* --- Témoignages -------------------------------------------------------- */
+.da26 .voices {
+  margin: var(--space) 0;
+  padding: 5.5vw 5vw;
+  border-block: 1px solid var(--filet);
+  border-radius: 12px;
+  background: var(--lilas);
+  text-align: center;
+}
+.da26 .voices h2 {
+  margin: auto;
+  font: 400 clamp(18px, 1.4vw, 27px) / 1.3 var(--texte);
+}
+.da26 .voices h2 em {
+  font-style: normal;
+}
+.da26 blockquote {
+  max-width: 19em;
+  margin: 4vw auto 3vw;
+  font: 400 clamp(36px, 4.3vw, 83px) / 1.04 var(--titre);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.da26 .voice figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: left;
+}
+.da26 .voice img {
+  width: 72px;
+  height: 72px;
+  border-radius: 100%;
+  object-fit: cover;
+}
+.da26 .voice small {
+  display: block;
+  font-size: 0.88em;
+}
+.da26 .pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 2vw, 48px);
+  margin: 22px 0;
+  font-size: 16px;
+}
+.da26 .pager button:hover {
+  background: var(--prune);
+  color: var(--blanc);
+}
+@media (max-width: 760px) {
+  .da26 .voices {
+    padding: 44px 20px;
+  }
+  .da26 .voices h2 {
+    max-width: 16em;
+  }
+  .da26 blockquote {
+    margin: 32px auto;
+    font-size: clamp(29px, 7.8vw, 44px);
+  }
+  .da26 .voice img {
+    width: 61px;
+    height: 61px;
+  }
+  .da26 .pager {
+    gap: 22px;
+    margin: 16px 0;
+  }
+}
+
+/* --- Questions ---------------------------------------------------------- */
+.da26 .faq {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: start;
+  gap: 6vw;
+  margin: var(--space) 0;
+}
+.da26 .faq h2 {
+  margin-bottom: 0.6em;
+  font-size: 5.1vw;
+}
+.da26 .faq details {
+  padding: 18px 0;
+  border-top: 1px solid var(--filet);
+}
+.da26 .faq summary {
+  gap: 20px;
+  line-height: 1.3;
+}
+.da26 .faq details p {
+  max-width: 35em;
+  margin: 1em 0.65em 0.25em 0;
+}
+@media (max-width: 760px) {
+  .da26 .faq {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .da26 .faq h2 {
+    margin: 0;
+    font-size: clamp(38px, 10.2vw, 62px);
+  }
+}
+
+/* --- La Voix Off -------------------------------------------------------- */
+.da26 #voix-off {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: start;
+  gap: 5vw;
+  margin: var(--space) 0;
+  padding: 4.7vw 4.5vw;
+  background: var(--beurre);
+}
+.da26 #voix-off h2 {
+  font-size: clamp(52px, 6.45vw, 142px);
+  letter-spacing: -0.03em;
+}
+.da26 .accroche {
+  max-width: 14em;
+  margin-top: 26px;
+  font: 400 clamp(29px, 2.4vw, 47px) / 1.1 var(--titre);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.da26 .extrait > p {
+  max-width: 27em;
+  margin: 6px 0 1.25em;
+  text-wrap: pretty;
+}
+.da26 .extrait details {
+  margin-bottom: 26px;
+  border-block: 1px solid #550d2c7d;
+}
+.da26 .extrait summary {
+  min-height: 60px;
+  padding: 14px 0;
+  font-size: clamp(21px, 1.65vw, 38px);
+  line-height: 1.1;
+}
+.da26 .extrait details p {
+  max-width: 28em;
+  margin: 6px 0 20px;
+}
+.da26 .extrait .pill {
+  letter-spacing: inherit;
+}
+.da26 .extrait small {
+  display: block;
+  margin-top: 14px;
+  font-size: clamp(15px, 1.01vw, 18px);
+}
+/* Le formulaire que déplie le bouton : la maquette n'en montre pas, il reprend
+   donc ses filets et ses arrondis. */
+.da26 .abonnement {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #550d2c7d;
+}
+.da26 .abonnement form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+}
+.da26 .abonnement label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 16px;
+}
+.da26 .abonnement input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--prune);
+  border-radius: 8px;
+  background: var(--blanc);
+  color: var(--prune);
+  font-size: 16px;
+}
+.da26 .abonnement .pill {
+  justify-self: start;
+}
+.da26 .abonnement .pill:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.da26 .abonnement .erreur {
+  margin-top: 14px;
+  padding-left: 12px;
+  border-left: 3px solid var(--framboise);
+}
+@media (max-width: 760px) {
+  .da26 #voix-off {
+    display: block;
+    padding: 36px 23px;
+  }
+  .da26 #voix-off h2 {
+    margin-bottom: 20px;
+    font-size: clamp(36px, 11.8vw, 72px);
+  }
+  .da26 .accroche {
+    margin: 12px 0 22px;
+    font-size: 28px;
+  }
+  .da26 .extrait > p {
+    max-width: none;
+  }
+  .da26 .extrait .pill {
+    padding: 14px 12px;
+    font-size: 16px;
+  }
+  .da26 .abonnement form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Presse ------------------------------------------------------------- */
+.da26 .media {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2vw;
+  margin: var(--space) 0;
+}
+.da26 .media h2 {
+  font-size: 3.8vw;
+}
+.da26 .media a {
+  display: grid;
+  grid-template-rows: 46px auto;
+  align-items: center;
+  justify-items: center;
+  gap: 16px;
+  min-width: 0;
+  font-size: clamp(15px, 1.14vw, 21px);
+  text-align: center;
+}
+/* Les logos de presse fournis sont aplatis : chaque proportion est corrigée. */
+.da26 .media img {
+  max-width: 100%;
+  object-fit: fill;
+}
+.da26 .media a:nth-of-type(1) img {
+  width: 109px;
+  aspect-ratio: 3.26;
+}
+.da26 .media a:nth-of-type(2) img {
+  width: 161px;
+  aspect-ratio: 4.08;
+}
+.da26 .media a:nth-of-type(3) img {
+  width: 136px;
+  aspect-ratio: 3.53;
+}
+@media (max-width: 1050px) {
+  .da26 .media {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .da26 .media h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 16px;
+    font-size: 44px;
+    text-align: center;
+  }
+}
+@media (max-width: 760px) {
+  .da26 .media {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 16px;
+  }
+  .da26 .media h2 {
+    font-size: clamp(38px, 10.2vw, 62px);
+  }
+  .da26 .media a {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 65px;
+    text-align: right;
+  }
+  .da26 .media img {
+    max-width: 35vw;
+  }
+}
+
+/* --- Rendez-vous -------------------------------------------------------- */
+.da26 #rdv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin: 0 calc(-1 * var(--x));
+  padding: 4vw 5vw;
+}
+.da26 #rdv h2 {
+  font-size: 11.2vw;
+}
+.da26 #rdv em {
+  color: var(--lilas);
+}
+.da26 #rdv .pill {
+  margin-top: 24px;
+  border: 0;
+  background: var(--beurre);
+  color: var(--prune);
+}
+@media (max-width: 760px) {
+  .da26 #rdv {
+    display: block;
+    padding: 56px 22px;
+    text-align: center;
+  }
+  .da26 #rdv h2 {
+    margin-bottom: 26px;
+    font-size: 16vw;
+  }
+}

@@ -1,0 +1,416 @@
+/*
+ * Nowadays Agency, direction artistique 2026 : le socle réutilisable.
+ *
+ * Tout est scopé sous .da26, la classe posée par <Da26Layout>. Sans elle, rien
+ * ici n'a d'effet : les pages encore habillées par .nowadays-da (design-system.css)
+ * ne bougent pas. Appliquée à l'accueil seul pour l'instant ; pour l'étendre,
+ * une page passe sur <Da26Layout> et charge cette feuille dans son head().
+ *
+ * Contenu : polices, jetons, remise à plat de Tailwind, typographie, boutons,
+ * en-tête, pied de page. Les sections de l'accueil sont dans accueil.css.
+ */
+
+@font-face {
+  font-family: Instrument;
+  src: url("/da-2026/polices/instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Instrument;
+  src: url("/da-2026/polices/instrument-serif-latin-400-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Hanken;
+  src: url("/da-2026/polices/hanken-grotesk-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* --- Jetons ------------------------------------------------------------- */
+.da26 {
+  --blanc: #ffffff;
+  --prune: #550d2c;
+  --lilas: #ded2fa;
+  --beurre: #f9f4b9;
+  /* Toute petite touche seulement : soulignement au survol, message d'erreur. */
+  --framboise: #fb3d80;
+  --filet: rgb(85 13 44 / 0.26);
+  --titre: Instrument, Georgia, serif;
+  --texte: Hanken, Arial, sans-serif;
+  /* Marge latérale de page et respiration entre deux sections. */
+  --x: clamp(24px, 5.55vw, 124px);
+  --space: clamp(72px, 9vw, 168px);
+
+  background: var(--blanc);
+  color: var(--prune);
+  font: 400 clamp(17px, 1.25vw, 22px) / 1.43 var(--texte);
+  letter-spacing: -0.025em;
+  font-synthesis: none;
+  -webkit-font-smoothing: auto;
+}
+@media (max-width: 1050px) {
+  .da26 {
+    --x: 4vw;
+  }
+}
+@media (max-width: 760px) {
+  .da26 {
+    --x: 5.25vw;
+    --space: 78px;
+  }
+}
+
+html:has(.da26) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 18px;
+}
+html:has(.da26 dialog[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.da26) {
+    scroll-behavior: auto;
+  }
+  .da26 *,
+  .da26 *::before,
+  .da26 *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.da26 ::selection {
+  color: var(--prune);
+  background: var(--beurre);
+}
+
+/* --- Remise à plat ------------------------------------------------------ */
+/* styles.css colore les titres et les <em> et met les h3 en gras pour tout le
+   site ; Tailwind borne les images et réduit les <small>. On neutralise ici. */
+.da26 [hidden] {
+  display: none !important;
+}
+.da26 ::before,
+.da26 ::after {
+  box-sizing: content-box;
+}
+.da26 h1,
+.da26 h2,
+.da26 h3 {
+  margin: 0;
+  color: inherit;
+  font: 400 1em/1 var(--titre);
+  letter-spacing: -0.017em;
+  text-wrap: balance;
+}
+.da26 h1 {
+  letter-spacing: -0.022em;
+}
+.da26 h1 em {
+  letter-spacing: -0.017em;
+}
+.da26 h2 {
+  font-size: clamp(48px, 5.2vw, 116px);
+  line-height: 1.02;
+}
+.da26 em {
+  color: inherit;
+}
+.da26 small {
+  font-size: smaller;
+}
+.da26 img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+.da26 button {
+  letter-spacing: normal;
+  cursor: pointer;
+}
+.da26 a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.19em;
+}
+.da26 summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  list-style: none;
+  cursor: pointer;
+}
+.da26 summary::-webkit-details-marker {
+  display: none;
+}
+.da26 summary::after {
+  content: "+";
+  font-size: 1.3em;
+  line-height: 1;
+}
+.da26 details[open] > summary::after {
+  content: "−";
+}
+.da26 a:focus-visible,
+.da26 summary:focus-visible,
+.da26 button:focus-visible,
+.da26 input:focus-visible,
+.da26 .reel:focus-visible {
+  outline: 3px solid var(--foyer, var(--prune));
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .da26 h2 {
+    font-size: clamp(38px, 10.2vw, 62px);
+  }
+}
+
+/* --- Briques ------------------------------------------------------------ */
+.da26 .wrap {
+  margin-inline: var(--x);
+}
+.da26 .small,
+.da26 header,
+.da26 footer {
+  font-size: clamp(1rem, 1.2vw, 1.35rem);
+  line-height: 1.28;
+}
+.da26 .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 13px 22px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  line-height: 1.05;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.22s,
+    color 0.22s;
+}
+.da26 .solid,
+.da26 .pill:hover {
+  background: var(--prune);
+  border-color: var(--prune);
+  color: var(--blanc);
+}
+.da26 .skip {
+  position: absolute;
+  top: -200px;
+  left: 2em;
+  z-index: 15;
+  background: var(--blanc);
+}
+.da26 .skip:focus {
+  top: 2em;
+}
+/* Grain de papier : à poser sur un bloc coloré. */
+.da26 .fibre {
+  position: relative;
+  isolation: isolate;
+}
+.da26 .fibre::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: url("/da-2026/motifs/fibre.svg");
+  opacity: 0.085;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+/* Fond prune : le contour de focus passe au beurre pour rester visible. */
+.da26 .sur-prune {
+  --foyer: var(--beurre);
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .vichy {
+  --s: 8px;
+  height: calc(var(--s) * 2);
+  background: repeating-conic-gradient(var(--prune) 0% 25%, var(--blanc) 0% 50%) 0 0 /
+    calc(var(--s) * 1.25) calc(var(--s) * 2);
+}
+
+/* --- En-tête ------------------------------------------------------------ */
+.da26 header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 24px 0;
+  background: var(--blanc);
+}
+.da26 header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.da26 header .pill {
+  justify-self: end;
+  min-height: 46px;
+  border: 0;
+}
+.da26 .brand {
+  display: block;
+  width: clamp(138px, 12vw, 211px);
+}
+.da26 nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.4vw, 55px);
+}
+.da26 nav a {
+  text-decoration: none;
+}
+.da26 nav a:hover {
+  text-decoration: underline;
+}
+.da26 .menu-bouton {
+  display: none;
+}
+@media (min-width: 761px) and (max-width: 970px) {
+  .da26 header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+  }
+  .da26 nav {
+    gap: 15px;
+  }
+  .da26 .brand {
+    width: 125px;
+  }
+}
+@media (max-width: 760px) {
+  .da26 header {
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    padding: 16px 0;
+    font-size: 0.96rem;
+  }
+  .da26 header .brand {
+    width: 28vw;
+  }
+  .da26 header .pill {
+    min-height: 44px;
+    padding: 8px 11px;
+    font-size: 15px;
+  }
+  .da26 .menu-bouton {
+    display: block;
+    min-height: 44px;
+    padding: 0.35em 0 0.35em 0.2em;
+  }
+  .da26 nav {
+    display: none;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 0;
+    font-size: 1.2rem;
+  }
+  .da26 nav.on {
+    display: flex;
+  }
+  .da26 nav a {
+    padding: 0.55em 0;
+  }
+}
+@media (max-width: 355px) {
+  .da26 header {
+    gap: 4px;
+  }
+  .da26 header .pill {
+    padding: 7px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 350px) {
+  .da26 header {
+    font-size: 0.875rem;
+  }
+}
+
+/* --- Pied de page ------------------------------------------------------- */
+.da26 footer {
+  display: grid;
+  grid-template-columns: 1.28fr 0.96fr 0.86fr 1.15fr;
+  align-items: start;
+  gap: 4vw;
+  padding: 64px 0 28px;
+  font-size: clamp(16px, 1.12vw, 22px);
+}
+.da26 footer h3 {
+  margin-bottom: 22px;
+  font-size: clamp(26px, 2.1vw, 44px);
+  text-wrap: pretty;
+}
+.da26 footer p {
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+.da26 footer a {
+  display: block;
+  padding: 7px 0;
+  text-decoration: none;
+}
+.da26 footer a:hover {
+  text-decoration: underline;
+}
+.da26 footer .brand {
+  margin-bottom: 20px;
+}
+.da26 .legal {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: 0.95em;
+}
+@media (max-width: 1050px) {
+  .da26 footer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .da26 footer {
+    gap: 32px 16px;
+    padding-top: 40px;
+  }
+  .da26 footer > div:first-child,
+  .da26 footer > div:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+  .da26 footer h3 {
+    margin-bottom: 12px;
+    font-size: 26px;
+  }
+  .da26 footer p {
+    max-width: 26em;
+  }
+  .da26 footer a {
+    min-height: 44px;
+    padding: 11px 0;
+  }
+  .da26 footer .brand {
+    width: 145px;
+  }
+  .da26 .legal {
+    gap: 4px 14px;
+  }
+  .da26 .legal span {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+}
