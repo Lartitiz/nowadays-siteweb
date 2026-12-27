@@ -369,14 +369,28 @@ function Couverture({
           aria-hidden="true"
         />
         <p className="carnet-note">Je vous envoie le lien par e-mail.</p>
-        <label className="carnet-case">
-          <input
-            type="checkbox"
-            checked={newsletter}
-            onChange={(e) => setNewsletter(e.target.checked)}
-          />
-          <span>Je souhaite aussi recevoir Le Mégaphone, la newsletter de Nowadays.</span>
-        </label>
+        <div className="carnet-newsletter">
+          <div className="carnet-aparte" id="carnet-newsletter-description">
+            <p className="carnet-citation">
+              « J’en ai déjà parlé trois fois. Je vais finir par les saouler, non ? »
+            </p>
+            <p>
+              Dans ma newsletter, je pars de ces questions qu’on se pose tout bas et je vous propose
+              une idée à essayer.
+            </p>
+          </div>
+          <label className="carnet-case">
+            <input
+              type="checkbox"
+              aria-describedby="carnet-newsletter-description"
+              checked={newsletter}
+              onChange={(e) => setNewsletter(e.target.checked)}
+            />
+            <span>
+              Je m’abonne à <strong>La Voix Off</strong>
+            </span>
+          </label>
+        </div>
         {erreur && (
           <p className="carnet-erreur" role="alert">
             {erreur}
@@ -444,7 +458,7 @@ function ApercuMail({ newsletter }: { newsletter: boolean }) {
       </article>
       {newsletter && (
         <p className="carnet-note">
-          Vous avez coché Le Mégaphone : en mode brouillon, personne n’est inscrit·e.
+          Vous avez choisi La Voix Off. En mode brouillon, aucune inscription n’est enregistrée.
         </p>
       )}
     </>
@@ -462,8 +476,11 @@ function MailEnvoye({ newsletter }: { newsletter: boolean }) {
       </p>
       {newsletter && (
         <p className="carnet-note">
-          Si vous vous étiez désinscrit·e du Mégaphone, je ne vous réinscris pas : écrivez-moi à
-          laetitia@nowadaysagency.com.
+          Si vous vous étiez désinscrit·e de La Voix Off, je ne vous réinscris pas automatiquement.{" "}
+          <a className="carnet-contact" href="mailto:laetitia@nowadaysagency.com">
+            Écrivez-moi
+          </a>
+          .
         </p>
       )}
       <Retour vers={undefined}>Retour</Retour>

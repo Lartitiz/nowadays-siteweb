@@ -258,6 +258,28 @@
   margin-top: 6px;
 }
 
+.carnet-newsletter {
+  width: 100%;
+  margin-top: 8px;
+  text-align: left;
+}
+
+.carnet-aparte {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.carnet-aparte p + p {
+  margin-top: 4px;
+}
+
+.carnet-citation {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.2;
+}
+
 .carnet-case {
   display: flex;
   align-items: flex-start;
@@ -270,11 +292,20 @@
   cursor: pointer;
 }
 
+.carnet-case strong {
+  font-weight: 700;
+}
+
 .carnet-case input {
   flex: none;
   width: 22px;
   height: 22px;
   accent-color: var(--prune);
+}
+
+.carnet-contact {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .carnet-erreur {
