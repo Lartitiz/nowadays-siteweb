@@ -33,22 +33,15 @@ export function VoixOff() {
         <h2>
           La <em>Voix Off</em>
         </h2>
-        <p className="accroche">Ma newsletter pour donner envie sans vendre votre âme.</p>
+        <p className="accroche">
+          Un e-mail par semaine avec des conseils pour faire grandir votre compte Instagram.
+        </p>
       </div>
       <div className="extrait">
         <p>
-          Chaque mois, je vous raconte une histoire, on décortique ce qui donne envie et je vous
-          glisse une idée à essayer dans votre com’.
+          Vous saurez quoi raconter dans vos posts, comment écrire une première phrase qu’on a envie
+          de lire, et quels conseils arrêter de suivre.
         </p>
-        <details>
-          <summary>Un avant-goût&nbsp;?</summary>
-          <p>Tapez votre nom dans Google. Vous auriez envie de travailler avec vous&nbsp;?</p>
-          <p>
-            Essayez de lire le premier résultat à voix haute. Si vous devez ajouter «&nbsp;En fait,
-            ce que je fais, c’est…&nbsp;», notez la suite. Vous tenez peut-être la première phrase
-            de votre site.
-          </p>
-        </details>
         <button
           type="button"
           className="small pill solid"
@@ -58,7 +51,7 @@ export function VoixOff() {
         >
           Je m’abonne à La Voix Off
         </button>
-        <small>Gratuit. Déjà plus de 2&nbsp;800 projets abonnés.</small>
+        <small>Gratuit. Déjà plus de 2&nbsp;800 personnes la reçoivent.</small>
 
         <div id="abonnement" className="abonnement" hidden={!ouvert}>
           {sent ? (
@@ -85,7 +78,9 @@ export function VoixOff() {
               {error}
             </p>
           )}
-          <small>Une fois par mois, désinscription en un clic. Votre e-mail ne sert qu’à ça.</small>
+          <small>
+            Une fois par semaine, désinscription en un clic. Votre e-mail ne sert qu’à ça.
+          </small>
         </div>
       </div>
     </section>

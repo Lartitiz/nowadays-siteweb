@@ -201,7 +201,6 @@ export function Travail() {
           <h3>
             Je commence <em>par vous écouter.</em>
           </h3>
-          <p className="question">Que proposez-vous, à qui et pourquoi vous choisir&nbsp;?</p>
           <p>
             Je cherche ce qui rend votre projet désirable, les mots pour le raconter et les
             personnes à qui en parler.
