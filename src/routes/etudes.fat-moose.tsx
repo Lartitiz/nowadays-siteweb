@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DaLayout } from "@/components/da/DaLayout";
-import { CtaFinal } from "@/components/da/CtaFinal";
-import { VichyBand } from "@/components/da/VichyBand";
+import { Da26Layout } from "@/components/da-2026/Da26Layout";
+import photo from "@/assets/etudes/fat-moose.jpg.asset.json";
 import { CaseStudy, type CaseStudyData } from "@/components/site/CaseStudy";
 import logo from "@/assets/etudes/fat-moose/Fat-Moose-clothing.webp.asset.json";
 import ig1 from "@/assets/etudes/fat-moose/Capture-d-e-cran-2017-12-04-a-18.30.17.png.asset.json";
@@ -47,8 +46,13 @@ export const Route = createFileRoute("/etudes/fat-moose")({
 const data: CaseStudyData = {
   brand: "Fat Moose",
   logo: { src: logo.url, alt: "Fat Moose Clothing" },
+  photo: {
+    src: photo.url,
+    alt: "Un homme en parka et bonnet, debout derrière un vélo posé au sol, dans un bâtiment industriel couvert de graffitis.",
+  },
   title: "Lancement d'une marque de mode : Fat Moose",
-  subtitle: "Assurer le lancement de la marque streetwear avec une stratégie de communication globale",
+  subtitle:
+    "Assurer le lancement de la marque streetwear avec une stratégie de communication globale",
   context: {
     paragraphs: [
       "L'objectif était simple : gagner en visibilité sur le digital et construire une communauté engagée sur les réseaux sociaux.",
@@ -167,10 +171,8 @@ const data: CaseStudyData = {
 
 function Page() {
   return (
-    <DaLayout>
+    <Da26Layout>
       <CaseStudy data={data} />
-      <VichyBand />
-      <CtaFinal />
-    </DaLayout>
+    </Da26Layout>
   );
 }

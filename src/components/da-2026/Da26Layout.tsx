@@ -5,8 +5,7 @@ import { Da26Footer } from "./Da26Footer";
 // Gabarit de la direction artistique 2026 : en-tête, contenu, vichy, pied de page.
 //
 // Il pose la classe .da26, dont dépendent toutes les règles de
-// src/styles/da-2026/socle.css. Une page qui l'adopte charge cette feuille dans
-// son head() et n'utilise plus <DaLayout>, qui a son propre en-tête.
+// src/styles/da-2026/ (socle.css et pages.css sont chargées par __root.tsx).
 export function Da26Layout({ children }: { children: ReactNode }) {
   return (
     <div className="da26" id="haut">

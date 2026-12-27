@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DaLayout } from "@/components/da/DaLayout";
-import { CtaFinal } from "@/components/da/CtaFinal";
-import { VichyBand } from "@/components/da/VichyBand";
+import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { CaseStudy, type CaseStudyData } from "@/components/site/CaseStudy";
 import cover from "@/assets/etudes-pro/atelier-des-lunettes.webp.asset.json";
 import { absoluteUrl } from "@/lib/site";
@@ -82,10 +80,8 @@ const data: CaseStudyData = {
 
 function Page() {
   return (
-    <DaLayout>
+    <Da26Layout>
       <CaseStudy data={data} />
-      <VichyBand />
-      <CtaFinal />
-    </DaLayout>
+    </Da26Layout>
   );
 }

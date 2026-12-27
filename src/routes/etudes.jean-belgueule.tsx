@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DaLayout } from "@/components/da/DaLayout";
-import { CtaFinal } from "@/components/da/CtaFinal";
-import { VichyBand } from "@/components/da/VichyBand";
+import { Da26Layout } from "@/components/da-2026/Da26Layout";
+import photo from "@/assets/etudes/jean-belgueule.jpg.asset.json";
 import { CaseStudy, type CaseStudyData } from "@/components/site/CaseStudy";
 import logo from "@/assets/etudes/jean-belgueule/logo-jbg-jean-belgueule.jpg.asset.json";
 import ig1 from "@/assets/etudes/jean-belgueule/instagram-jean-belgueule-case-study.webp.asset.json";
@@ -16,12 +15,14 @@ export const Route = createFileRoute("/etudes/jean-belgueule")({
       { title: "Jean Belgueule | Étude de cas | Nowadays" },
       {
         name: "description",
-        content: "Communication digitale pour Jean Belgueule, cosmétique bio pour hommes : identité de marque, contenus social media et prise de parole sur le soin au masculin.",
+        content:
+          "Communication digitale pour Jean Belgueule, cosmétique bio pour hommes : identité de marque, contenus social media et prise de parole sur le soin au masculin.",
       },
       { property: "og:title", content: "Jean Belgueule | Étude de cas | Nowadays" },
       {
         property: "og:description",
-        content: "Communication digitale pour Jean Belgueule, cosmétique bio pour hommes : identité de marque, contenus social media et prise de parole sur le soin au masculin.",
+        content:
+          "Communication digitale pour Jean Belgueule, cosmétique bio pour hommes : identité de marque, contenus social media et prise de parole sur le soin au masculin.",
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: absoluteUrl("/etudes/jean-belgueule") },
@@ -36,6 +37,10 @@ export const Route = createFileRoute("/etudes/jean-belgueule")({
 const data: CaseStudyData = {
   brand: "Jean Belgueule",
   logo: { src: logo.url, alt: "Jean Belgueule" },
+  photo: {
+    src: photo.url,
+    alt: "Deux tubes de crème Jean Belgueule, l’un rouge et l’autre bleu, devant un mur de graffitis.",
+  },
   title: "Communication digitale pour cosmétique bio : Jean Belgueule",
   subtitle: "Comment se faire connaître sur le web pour une marque de cosmétiques pour hommes ?",
   context: {
@@ -88,10 +93,8 @@ const data: CaseStudyData = {
 
 function Page() {
   return (
-    <DaLayout>
+    <Da26Layout>
       <CaseStudy data={data} />
-      <VichyBand />
-      <CtaFinal />
-    </DaLayout>
+    </Da26Layout>
   );
 }

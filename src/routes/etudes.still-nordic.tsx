@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DaLayout } from "@/components/da/DaLayout";
-import { CtaFinal } from "@/components/da/CtaFinal";
-import { VichyBand } from "@/components/da/VichyBand";
+import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { CaseStudy, type CaseStudyData } from "@/components/site/CaseStudy";
 import logo from "@/assets/etudes/still-nordic/still-nordic.jpg.asset.json";
 import ig1 from "@/assets/etudes/still-nordic/still_nordic_instagram_take_over_Nowadays_agency.webp.asset.json";
@@ -20,12 +18,14 @@ export const Route = createFileRoute("/etudes/still-nordic")({
       { title: "Still Nordic | Étude de cas | Nowadays" },
       {
         name: "description",
-        content: "Social media et branding pour Still Nordic, sacs en cuir au design scandinave : direction artistique, ligne éditoriale et contenus pour installer la marque.",
+        content:
+          "Social media et branding pour Still Nordic, sacs en cuir au design scandinave : direction artistique, ligne éditoriale et contenus pour installer la marque.",
       },
       { property: "og:title", content: "Still Nordic | Étude de cas | Nowadays" },
       {
         property: "og:description",
-        content: "Social media et branding pour Still Nordic, sacs en cuir au design scandinave : direction artistique, ligne éditoriale et contenus pour installer la marque.",
+        content:
+          "Social media et branding pour Still Nordic, sacs en cuir au design scandinave : direction artistique, ligne éditoriale et contenus pour installer la marque.",
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: absoluteUrl("/etudes/still-nordic") },
@@ -116,10 +116,8 @@ const data: CaseStudyData = {
 
 function Page() {
   return (
-    <DaLayout>
+    <Da26Layout>
       <CaseStudy data={data} />
-      <VichyBand />
-      <CtaFinal />
-    </DaLayout>
+    </Da26Layout>
   );
 }

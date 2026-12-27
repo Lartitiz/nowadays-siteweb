@@ -23,17 +23,41 @@ const FAMILIES = {
     // Court, pour le fil d'Ariane : « Accueil › Études de cas › L214 ».
     breadcrumbLabel: "Études de cas",
     offerPath: "/cooperative-asso",
-    offerLabel: "Déléguez votre com'",
+    offerLabel: "Ton Agency de Com’",
     entries: [
-      { path: "/etudes/ensad", brand: "École des Arts Décoratifs", teaser: "Réseaux sociaux, emailing et micro-influence" },
+      {
+        path: "/etudes/ensad",
+        brand: "École des Arts Décoratifs",
+        teaser: "Réseaux sociaux, emailing et micro-influence",
+      },
       { path: "/etudes/sea-shepherd", brand: "Sea Shepherd", teaser: "Stratégie social media" },
       { path: "/etudes/emmaus-defi", brand: "Emmaüs Défi", teaser: "Atelier de personal branding" },
-      { path: "/etudes/clip-it", brand: "Clip It", teaser: "Un jeu engagé qui trouve sa voix digitale" },
+      {
+        path: "/etudes/clip-it",
+        brand: "Clip It",
+        teaser: "Un jeu engagé qui trouve sa voix digitale",
+      },
       { path: "/etudes/l214", brand: "L214", teaser: "Mobiliser avec la micro-influence" },
-      { path: "/etudes/cooperative-oasis", brand: "Coopérative Oasis", teaser: "Donner de la voix à un écosystème d'écolieux" },
-      { path: "/etudes/okahina-wave", brand: "Okahina Wave", teaser: "Lancer une start-up écoresponsable" },
-      { path: "/etudes/atelier-des-lunettes", brand: "L'Atelier des Lunettes", teaser: "Communication et marketing digital" },
-      { path: "/etudes/elvezia", brand: "Elvezia", teaser: "D'un distributeur à une marque premium incarnée" },
+      {
+        path: "/etudes/cooperative-oasis",
+        brand: "Coopérative Oasis",
+        teaser: "Donner de la voix à un écosystème d'écolieux",
+      },
+      {
+        path: "/etudes/okahina-wave",
+        brand: "Okahina Wave",
+        teaser: "Lancer une start-up écoresponsable",
+      },
+      {
+        path: "/etudes/atelier-des-lunettes",
+        brand: "L'Atelier des Lunettes",
+        teaser: "Communication et marketing digital",
+      },
+      {
+        path: "/etudes/elvezia",
+        brand: "Elvezia",
+        teaser: "D'un distributeur à une marque premium incarnée",
+      },
     ],
   },
   creatrices: {
@@ -41,17 +65,45 @@ const FAMILIES = {
     listingLabel: "Toutes les créatrices accompagnées",
     breadcrumbLabel: "Créatrices éthiques",
     offerPath: "/accompagnement-communication",
-    offerLabel: "Ta binôme de com'",
+    offerLabel: "Ta Binôme de Com’",
     entries: [
-      { path: "/etudes/black-stallion-trading", brand: "Black Stallion Trading", teaser: "Notoriété d'un showroom à New York" },
+      {
+        path: "/etudes/black-stallion-trading",
+        brand: "Black Stallion Trading",
+        teaser: "Notoriété d'un showroom à New York",
+      },
       { path: "/etudes/fat-moose", brand: "Fat Moose", teaser: "Lancement d'une marque de mode" },
-      { path: "/etudes/ressources", brand: "Ressources", teaser: "Branding, site web et social media" },
-      { path: "/etudes/jean-belgueule", brand: "Jean Belgueule", teaser: "Communication digitale pour la cosmétique bio" },
-      { path: "/etudes/religion-clothing", brand: "Religion Clothing", teaser: "Lancement de produit et partenariats" },
+      {
+        path: "/etudes/ressources",
+        brand: "Ressources",
+        teaser: "Branding, site web et social media",
+      },
+      {
+        path: "/etudes/jean-belgueule",
+        brand: "Jean Belgueule",
+        teaser: "Communication digitale pour la cosmétique bio",
+      },
+      {
+        path: "/etudes/religion-clothing",
+        brand: "Religion Clothing",
+        teaser: "Lancement de produit et partenariats",
+      },
       { path: "/etudes/still-nordic", brand: "Still Nordic", teaser: "Social media et branding" },
-      { path: "/etudes/my-pilates-world", brand: "My Pilates World", teaser: "Une stratégie digitale musclée" },
-      { path: "/etudes/flanelle", brand: "Flanelle", teaser: "D'atelier artisanal à marque désirable" },
-      { path: "/etudes/ombeline-mares", brand: "Ombeline Mares", teaser: "D'une activité de création à une marque de joaillerie" },
+      {
+        path: "/etudes/my-pilates-world",
+        brand: "My Pilates World",
+        teaser: "Une stratégie digitale musclée",
+      },
+      {
+        path: "/etudes/flanelle",
+        brand: "Flanelle",
+        teaser: "D'atelier artisanal à marque désirable",
+      },
+      {
+        path: "/etudes/ombeline-mares",
+        brand: "Ombeline Mares",
+        teaser: "D'une activité de création à une marque de joaillerie",
+      },
     ],
   },
 } as const;

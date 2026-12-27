@@ -72,7 +72,7 @@ export const Route = createFileRoute("/")({
           "@type": "ProfessionalService",
           name: "Nowadays Agency",
           description:
-            "Agence de communication engagée et responsable, qui vise une communication plus éthique, pour les créatrices, associations, coopératives et PME à impact.",
+            "Agence de communication indépendante et engagée, spécialisée dans l'art de vivre et la culture.",
           url: absoluteUrl("/"),
           email: "laetitia@nowadaysagency.com",
           telephone: "+33614133921",
@@ -105,8 +105,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// L'accueil est la première page en direction artistique 2026 (<Da26Layout>).
-// Toutes les autres gardent <DaLayout> et design-system.css, inchangés.
 function Index() {
   return (
     <Da26Layout>

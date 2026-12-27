@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DaLayout } from "@/components/da/DaLayout";
-import { CtaFinal } from "@/components/da/CtaFinal";
-import { VichyBand } from "@/components/da/VichyBand";
+import { Da26Layout } from "@/components/da-2026/Da26Layout";
+import photo from "@/assets/etudes/ressources.png.asset.json";
 import { CaseStudy, type CaseStudyData } from "@/components/site/CaseStudy";
 import logo from "@/assets/etudes/ressources/logo.png.asset.json";
 import imgUnnamed from "@/assets/etudes/ressources/unnamed.jpg.asset.json";
@@ -40,6 +39,10 @@ export const Route = createFileRoute("/etudes/ressources")({
 const data: CaseStudyData = {
   brand: "Ressources Green",
   logo: { src: logo.url, alt: "Ressources Green" },
+  photo: {
+    src: photo.url,
+    alt: "Deux chefs devant la vitrine de leur boutique à Paris, sous un néon « Ressources ».",
+  },
   title: "Quand un traiteur bio et durable devient un laboratoire d'idées",
   subtitle:
     "Découvrez la campagne de communication digitale (branding, site web, social media). Vous souhaitez vous développer sur le web ?",
@@ -120,10 +123,8 @@ const data: CaseStudyData = {
 
 function Page() {
   return (
-    <DaLayout>
+    <Da26Layout>
       <CaseStudy data={data} />
-      <VichyBand />
-      <CtaFinal />
-    </DaLayout>
+    </Da26Layout>
   );
 }

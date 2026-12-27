@@ -1,10 +1,8 @@
 /*
  * Nowadays Agency, direction artistique 2026 : le socle réutilisable.
  *
- * Tout est scopé sous .da26, la classe posée par <Da26Layout>. Sans elle, rien
- * ici n'a d'effet : les pages encore habillées par .nowadays-da (design-system.css)
- * ne bougent pas. Appliquée à l'accueil seul pour l'instant ; pour l'étendre,
- * une page passe sur <Da26Layout> et charge cette feuille dans son head().
+ * Tout est scopé sous .da26, la classe posée par <Da26Layout>, qui habille toutes
+ * les pages sauf /carnet/invitation. Chargée pour tout le site par __root.tsx.
  *
  * Contenu : polices, jetons, remise à plat de Tailwind, typographie, boutons,
  * en-tête, pied de page. Les sections de l'accueil sont dans accueil.css.
@@ -400,6 +398,11 @@ html:has(.da26 dialog[open]) {
   font-size: 0.95em;
 }
 @media (max-width: 1050px) {
+  .da26 footer a:not(.brand) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
   .da26 footer {
     grid-template-columns: 1fr 1fr;
   }
