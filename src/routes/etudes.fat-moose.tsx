@@ -63,7 +63,7 @@ const data: CaseStudyData = {
     {
       title: "Les réseaux sociaux comme terrain de jeu",
       paragraphs: [
-        "On a pris les rênes des comptes Instagram, Facebook, Tumblr, et même Soundcloud.",
+        "J'ai pris les rênes des comptes Instagram, Facebook, Tumblr, et même Soundcloud.",
         "Stories, posts lifestyle et playlists urbaines ont permis d'ancrer la marque dans la culture street.",
       ],
       images: [
@@ -80,32 +80,32 @@ const data: CaseStudyData = {
       title: "Le blog #wearefatmoose",
       paragraphs: [
         "Un blog lifestyle, vitrine parfaite de l'univers Fatmoose.",
-        "On y a parlé mode, art de rue, nouvelles tendances et sujets de contre-culture.",
+        "J'y ai parlé mode, art de rue, nouvelles tendances et sujets de contre-culture.",
       ],
       images: [{ src: imgTumblr.url, alt: "Blog Tumblr Fat Moose" }],
     },
     {
       title: "Du street art XXL",
       paragraphs: [
-        "On est donc retournés à la source avec une campagne d'affichage sauvage qui a donné un nouveau souffle à l'espace urbain. Des visuels percutants sur des murs choisis stratégiquement.",
+        "Je suis donc retournée à la source avec une campagne d'affichage sauvage qui a donné un nouveau souffle à l'espace urbain. Des visuels percutants sur des murs choisis stratégiquement.",
       ],
     },
     {
       title: "Influence marketing",
       paragraphs: [
-        "On a activé 15 influenceurs, triés sur le volet, pour incarner les valeurs de Fatmoose et toucher une audience ciblée. Des collaborations authentiques, pensées pour générer de l'engagement et du reach.",
+        "J'ai activé 15 influenceurs, triés sur le volet, pour incarner les valeurs de Fatmoose et toucher une audience ciblée. Des collaborations authentiques, pensées pour générer de l'engagement et du reach.",
       ],
     },
     {
       title: "Shootings et vidéos produits avec drone",
       paragraphs: [
-        "Pour montrer le streetwear sous un nouvel angle (littéralement), on a organisé des shootings et tournages en drone dans les rues de Paris.",
+        "Pour montrer le streetwear sous un nouvel angle (littéralement), j'ai organisé des shootings et tournages en drone dans les rues de Paris.",
       ],
     },
     {
       title: "Quand Fatmoose croque la nature à pleines dents avec des partenariats décalés",
       paragraphs: [
-        "Pour aller encore plus loin, on a noué des partenariats avec des boissons énergisantes bio et des barres chocolatées à base de farine d'insectes pour souligner l'identité outdoor de Fatmoose.",
+        "Pour aller encore plus loin, j'ai noué des partenariats avec des boissons énergisantes bio et des barres chocolatées à base de farine d'insectes pour souligner l'identité outdoor de Fatmoose.",
       ],
     },
   ],

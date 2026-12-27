@@ -628,7 +628,7 @@ function FeuilleDeRoute() {
       </h2>
       <div className="lignes">
         <article>
-          <h3>D’ici la fin 2026</h3>
+          <h3>En 2026</h3>
           <ul>
             <li>Fait&nbsp;: page publiée en août 2026, et tenue à jour.</li>
             <li>
@@ -768,8 +768,8 @@ function Page() {
         <p>
           Parce que Nowadays signifie «&nbsp;de nos jours&nbsp;». Pas pour coller à une tendance ni
           pour surfer sur un effet de mode, mais pour affirmer ce qui compte vraiment&nbsp;:
-          construire des projets engagés avec éthique, qui respectent le vivant et participent à un
-          avenir plus juste.
+          construire des projets engagés, qui respectent le vivant et participent à un avenir plus
+          juste.
         </p>
       </Duo>
       <Charte />

@@ -53,7 +53,7 @@ const data: CaseStudyData = {
     {
       title: "Donner vie aux réseaux sociaux",
       paragraphs: [
-        "Instagram, Facebook… Nous avons optimisé chaque plateforme pour refléter l'ADN minimaliste de Still Nordic. Au menu : des visuels épurés, une charte éditoriale cohérente et une stratégie d'engagement et d'interaction. Le tout pensé pour que chaque post parle autant aux fans de design qu'aux accros du cuir.",
+        "Instagram, Facebook… J'ai optimisé chaque plateforme pour refléter l'ADN minimaliste de Still Nordic. Au menu : des visuels épurés, une charte éditoriale cohérente et une stratégie d'engagement et d'interaction. Le tout pensé pour que chaque post parle autant aux fans de design qu'aux accros du cuir.",
       ],
       images: [
         { src: ig1.url, alt: "Instagram Still Nordic" },
@@ -68,7 +68,7 @@ const data: CaseStudyData = {
     {
       title: "Lancer le site e-commerce",
       paragraphs: [
-        "Pour vendre en ligne, nous avons travaillé sur le lancement d'un site e-commerce. Navigation fluide, visuels immersifs et mise en avant des produits phares : tout a été conçu pour séduire et convertir.",
+        "Pour vendre en ligne, j'ai travaillé sur le lancement d'un site e-commerce. Navigation fluide, visuels immersifs et mise en avant des produits phares : tout a été conçu pour séduire et convertir.",
       ],
     },
     {
@@ -80,7 +80,7 @@ const data: CaseStudyData = {
     {
       title: "Activer des influenceurs triés sur le volet",
       paragraphs: [
-        "On a collaboré avec des influenceurs lifestyle et mode, alignés avec les valeurs de la marque. Résultat : des collaborations qui ont permis à Still Nordic de rayonner auprès d'audiences qualifiées, sans jamais forcer le message.",
+        "J'ai collaboré avec des influenceurs lifestyle et mode, alignés avec les valeurs de la marque. Résultat : des collaborations qui ont permis à Still Nordic de rayonner auprès d'audiences qualifiées, sans jamais forcer le message.",
       ],
     },
   ],

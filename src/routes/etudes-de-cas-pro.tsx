@@ -14,7 +14,7 @@ export const Route = createFileRoute("/etudes-de-cas-pro")({
       {
         name: "description",
         content:
-          "Une sélection de projets créatifs et engagés (Associations, ONG, start-up et entreprises responsables et éthiques) que j’ai accompagnés avec passion.",
+          "Une sélection de projets créatifs et engagés (Associations, ONG, start-up et entreprises responsables) que j’ai accompagnés avec passion.",
       },
       {
         property: "og:title",
@@ -88,7 +88,7 @@ const PROJECTS: Projet[] = [
     image: ensad.url,
     alt: "Bâtiment moderne avec un grand panneau blanc affichant le nom 'École Nationale Supérieure des Arts Décoratifs' à Paris.",
     description:
-      "Pour attirer du monde à l’exposition de Gérard Baudoin, on a coordonné réseaux sociaux, emailing ciblé et micro-influence : 700 visiteurs en une semaine, 5 articles et plus de 100 clics vers l’événement.",
+      "Pour attirer du monde à l’exposition de Gérard Baudoin, j’ai coordonné réseaux sociaux, emailing ciblé et micro-influence : 700 visiteurs en une semaine, 5 articles et plus de 100 clics vers l’événement.",
     slug: "ensad",
   },
   {
@@ -104,7 +104,7 @@ const PROJECTS: Projet[] = [
     image: decathlonQuechua.url,
     alt: "Deux personnes portent des sandales de randonnée vert foncé sur un sentier de terre, avec des montagnes en arrière-plan.",
     description:
-      "Dans leur révolution circulaire (seconde main, réparation, location, recyclage), nous avons créé une campagne accessible pour expliquer l’initiative.",
+      "Dans leur révolution circulaire (seconde main, réparation, location, recyclage), j’ai créé une campagne accessible pour expliquer l’initiative.",
   },
   {
     name: "Emmaüs Défi",
@@ -119,7 +119,7 @@ const PROJECTS: Projet[] = [
     image: clipIt.url,
     alt: "Deux enfants jouant avec des jouets de construction en plastique colorés sur un sol en bois.",
     description:
-      "Jeu créatif à base de bouchons upcyclés : l’upcycling transforme la matière sans gaspillage et réduit les émissions de CO₂. Nous avons aidé à raconter cette aventure ludique et écologique (SEO et Instagram).",
+      "Jeu créatif à base de bouchons upcyclés : l’upcycling transforme la matière sans gaspillage et réduit les émissions de CO₂. J’ai aidé à raconter cette aventure ludique et écologique (SEO et Instagram).",
     slug: "clip-it",
   },
   {
@@ -151,7 +151,7 @@ const PROJECTS: Projet[] = [
     image: studyCo.url,
     alt: "Groupe de quatre personnes souriantes posant devant deux sapins de Noël en ville.",
     description:
-      "Plateforme qui digitalise l’onboarding des étudiant·es pour 20 % de conversion en plus et 260 h de demandes en moins dans les écoles. Nous avons structuré leur marque et leur communication autour de ces atouts.",
+      "Plateforme qui digitalise l’onboarding des étudiant·es pour 20 % de conversion en plus et 260 h de demandes en moins dans les écoles. J’ai structuré leur marque et leur communication autour de ces atouts.",
     externalUrl: "https://studynco.com/",
   },
   {
@@ -159,7 +159,7 @@ const PROJECTS: Projet[] = [
     image: mira.url,
     alt: "Huiles de beauté naturelles en flacons avec pipettes, marque Mira, avec un bâton de lèvres et le texte 'VIRAL', fond beige.",
     description:
-      "Huiles naturelles, non raffinées, récoltées en France et à Madagascar, avec une production française et une transparence totale. Nous avons structuré leur stratégie de marque pour mettre en avant leurs valeurs (biodiversité, emballages réutilisables).",
+      "Huiles naturelles, non raffinées, récoltées en France et à Madagascar, avec une production française et une transparence totale. J’ai structuré leur stratégie de marque pour mettre en avant leurs valeurs (biodiversité, emballages réutilisables).",
     externalUrl: "https://mymira.fr/",
   },
   {
@@ -167,7 +167,7 @@ const PROJECTS: Projet[] = [
     image: blackStallion.url,
     alt: "Groupe de cinq personnes assises autour d’une table de bureau avec des ordinateurs, dans une salle lumineuse.",
     description:
-      "Une marque-showroom qui revendique le luxe conscient. Pour elle, nous avons imaginé une stratégie digitale complète, de l’identité visuelle à l’influence, afin d’accroître sa notoriété et créer une communauté engagée.",
+      "Une marque-showroom qui revendique le luxe conscient. Pour elle, j’ai imaginé une stratégie digitale complète, de l’identité visuelle à l’influence, afin d’accroître sa notoriété et créer une communauté engagée.",
     slug: "black-stallion-trading",
   },
   {
@@ -175,7 +175,7 @@ const PROJECTS: Projet[] = [
     image: ressources.url,
     alt: "Deux chefs posent devant la vitrine d’une boutique de restauration à Paris, avec un néon 'Ressources' au-dessus d’eux.",
     description:
-      "Changer la cantine pour changer le monde. Cette initiative repense l’alimentation scolaire avec du bon sens, du goût et beaucoup d’amour du vivant. Ensemble, nous avons posé les bases d’une stratégie de marque et de communication.",
+      "Changer la cantine pour changer le monde. Cette initiative repense l’alimentation scolaire avec du bon sens, du goût et beaucoup d’amour du vivant. Ensemble, on a posé les bases d’une stratégie de marque et de communication.",
     slug: "ressources",
   },
   {
@@ -183,7 +183,7 @@ const PROJECTS: Projet[] = [
     image: weSlow.url,
     alt: "Illustration de plusieurs jambes portant des pantalons colorés et des chaussures, tenant une bannière jaune avec le nom 'WESLOW'.",
     description:
-      "Accélérateur de marques de mode écoresponsables, WeSlow soutient une nouvelle génération de créateur·ices engagé·es. Nous avons animé un atelier pour structurer leur plan de communication et clarifier leur stratégie de visibilité.",
+      "Accélérateur de marques de mode écoresponsables, WeSlow soutient une nouvelle génération de créateur·ices engagé·es. J’ai animé un atelier pour structurer leur plan de communication et clarifier leur stratégie de visibilité.",
     externalUrl: "https://www.instagram.com/weslow.fr/",
   },
   {
@@ -191,7 +191,7 @@ const PROJECTS: Projet[] = [
     image: jeanBelgueule.url,
     alt: "Deux tubes de crème de Jean Belgueule, l’un rouge et l’autre bleu, posés sur une surface colorée devant un fond de graffiti.",
     description:
-      "Une marque de soins pour hommes qui assume la simplicité et l’éco-responsabilité. Nous l’avons accompagnée pour structurer leur présence digitale et construire une image cohérente et sensible : storytelling, identité visuelle et calendrier social media.",
+      "Une marque de soins pour hommes qui assume la simplicité et l’éco-responsabilité. Je l’ai accompagnée pour structurer sa présence digitale et construire une image cohérente et sensible : storytelling, identité visuelle et calendrier social media.",
     slug: "jean-belgueule",
   },
   {
@@ -199,7 +199,7 @@ const PROJECTS: Projet[] = [
     image: essentialOilSupplies.url,
     alt: "Deux petits flacons en verre avec bouchons en liège contenant des huiles essentielles, avec des fleurs de prairie en arrière-plan.",
     description:
-      "L’e-shop des passionné·es d’aromathérapie : accessoires et contenus pour créer ses propres remèdes. Notre mission ? Gérer la stratégie de leur compte Instagram et fédérer une communauté autour du DIY et des bienfaits des huiles essentielles.",
+      "L’e-shop des passionné·es d’aromathérapie : accessoires et contenus pour créer ses propres remèdes. Ma mission ? Gérer la stratégie de leur compte Instagram et fédérer une communauté autour du DIY et des bienfaits des huiles essentielles.",
     externalUrl: "https://eu.eosupplies.com/?shpxid=7615bb2f-a8cb-4f18-9c95-7a1be7f0605b",
   },
   {
@@ -207,7 +207,7 @@ const PROJECTS: Projet[] = [
     image: brunoZana.url,
     alt: "Groupe de personnes dans un café, équipées de lunettes et d’instruments optiques, faisant des expériences liées à la vision.",
     description:
-      "Opticien indépendant à Paris, il sélectionne des lunettes de créateurs et accompagne ses clients avec soin. Nous avons retravaillé son branding et sa stratégie de communication : site élégant, manifeste de marque et contenus pédagogiques.",
+      "Opticien indépendant à Paris, il sélectionne des lunettes de créateurs et accompagne ses clients avec soin. J’ai retravaillé son branding et sa stratégie de communication : site élégant, manifeste de marque et contenus pédagogiques.",
     externalUrl: "https://www.brunozanaopticiens.com/",
   },
   {
@@ -215,7 +215,7 @@ const PROJECTS: Projet[] = [
     image: atelierDesLunettes.url,
     alt: "Groupe de sept jeunes adultes posant ensemble dans une pièce avec des étagères à lunettes en arrière-plan.",
     description:
-      "Boutique de lunettes de créateurs qui voulait franchir un cap. Nous avons renforcé sa présence sur Instagram, Facebook et LinkedIn, refondu son site web et rédigé un manifeste pour mettre en lumière ses valeurs. Résultat ? +46 % de portée sur les réseaux, première page SEO et +2 000 abonné·es.",
+      "Boutique de lunettes de créateurs qui voulait franchir un cap. J’ai renforcé sa présence sur Instagram, Facebook et LinkedIn, refondu son site web et rédigé un manifeste pour mettre en lumière ses valeurs. Résultat ? +46 % de portée sur les réseaux, première page SEO et +2 000 abonné·es.",
     slug: "atelier-des-lunettes",
   },
   {
@@ -223,7 +223,7 @@ const PROJECTS: Projet[] = [
     image: myPilatesWorld.url,
     alt: "Trois femmes assises sur des marches extérieures, souriant et riant, partageant un moment convivial.",
     description:
-      "Plateforme bien-être née du désir de proposer l’expérience du studio à la maison. Sa fondatrice, ancienne danseuse, partage passion et expertise via des cours en ligne. Nous avons élaboré une stratégie globale : positionnement, réseaux sociaux, email marketing et création de contenus.",
+      "Plateforme bien-être née du désir de proposer l’expérience du studio à la maison. Sa fondatrice, ancienne danseuse, partage passion et expertise via des cours en ligne. J’ai élaboré une stratégie globale : positionnement, réseaux sociaux, email marketing et création de contenus.",
     slug: "my-pilates-world",
   },
   {
@@ -231,7 +231,7 @@ const PROJECTS: Projet[] = [
     image: belle.url,
     alt: "Galerie de neuf portraits de femmes de différentes origines ethniques sur un fond rose clair.",
     description:
-      "Cosmétiques bio, vegan et fabriqués en France. Leur mission : révéler la beauté naturelle avec des soins visage certifiés. Nous les avons aidés à travailler leur branding et leur stratégie Instagram pour incarner une beauté éthique et désirable.",
+      "Cosmétiques bio, vegan et fabriqués en France. Leur mission : révéler la beauté naturelle avec des soins visage certifiés. Je les ai aidés à travailler leur branding et leur stratégie Instagram pour incarner une beauté plus éthique et désirable.",
     externalUrl: "https://www.instagram.com/belle._paris/",
   },
   {
@@ -239,7 +239,7 @@ const PROJECTS: Projet[] = [
     image: roseDonald.url,
     alt: "Salon de coiffure avec deux chaises, deux miroirs ronds, un vase de fleurs au centre et des décorations murales.",
     description:
-      "Maison capillaire nichée dans un passage du Marais, elle propose des rituels de soin performants et sur-mesure, inspirée par la nature et les fleurs. Nous avons structuré sa stratégie de marque et sa présence en ligne (site web, Insta, Influence…).",
+      "Maison capillaire nichée dans un passage du Marais, elle propose des rituels de soin performants et sur-mesure, inspirée par la nature et les fleurs. J’ai structuré sa stratégie de marque et sa présence en ligne (site web, Insta, Influence…).",
     externalUrl: "https://www.instagram.com/rosedonaldparis/?hl=fr",
   },
   {
@@ -247,7 +247,7 @@ const PROJECTS: Projet[] = [
     image: elvezia.url,
     alt: "Chocolats Elvezia mis en scène dans une nature morte gourmande.",
     description:
-      "Elvezia vendait du chocolat. On en a fait une marque. Repositionnement stratégique, identité visuelle et outils de vente pour le partenaire premium des artisans de bouche.",
+      "Elvezia vendait du chocolat. Ensemble, on en a fait une marque. Repositionnement stratégique, identité visuelle et outils de vente pour le partenaire premium des artisans de bouche.",
     slug: "elvezia",
   },
   {
@@ -255,7 +255,7 @@ const PROJECTS: Projet[] = [
     image: laProchaineAire.url,
     alt: "Tiers-lieu La prochaine aire installé dans une ancienne maison éclusière au bord de l’Yonne.",
     description:
-      "Tiers-lieu associatif installé dans une ancienne maison éclusière, au bord de l’Yonne. Nous avons accompagné le lancement de sa communication (storytelling, relations presse, Instagram), avec des retombées presse et plusieurs posts devenus viraux.",
+      "Tiers-lieu associatif installé dans une ancienne maison éclusière, au bord de l’Yonne. J’ai accompagné le lancement de sa communication (storytelling, relations presse, Instagram), avec des retombées presse et plusieurs posts devenus viraux.",
     externalUrl: "https://linktr.ee/la_prochaine_aire",
   },
 ];
