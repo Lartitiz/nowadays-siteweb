@@ -26,6 +26,10 @@ export function Laetitia() {
           marketing. Fédérer une communauté, inspirer des changements concrets et bâtir un impact
           durable.
         </p>
+        <p>
+          Et c’est moi qui m’occupe de votre projet, de notre premier appel jusqu’au bilan. Quand la
+          mission le demande, je fais appel à des indépendant·es de confiance.
+        </p>
         <Link className="small" to="/a-propos">
           En savoir plus sur mon parcours
         </Link>

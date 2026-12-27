@@ -20,7 +20,22 @@ const CARTES: Carte[] = [
   { genre: "photo", nom: "Okahina Wave", image: "okahina-wave" },
 ];
 
-const MEDIAS = ["L’ADN", "Le Bonbon", "Maddyness", "e-marketing.fr"];
+const MEDIAS: { nom: string; href?: string }[] = [
+  {
+    nom: "L’ADN",
+    href: "https://www.ladn.eu/adn-business/experts-metiers/marketing/marketing-strategique/future-of-influence/comment-reussir-programme-dambassadeurs-marque/",
+  },
+  {
+    nom: "Le Bonbon",
+    href: "https://www.lebonbon.fr/paris/loisirs/marche-ecolo-nowadays-market-jardin-21/",
+  },
+  // Adresse de l'article à retrouver : le nom reste du texte en attendant.
+  { nom: "Maddyness" },
+  {
+    nom: "e-marketing.fr",
+    href: "https://www.e-marketing.fr/Thematique/academie-1078/webreportage-10162/Laetitia-Mattioli-Fondatrice-nowadays-Agency-330712.htm",
+  },
+];
 
 // Les cartes en éventail du haut de l'accueil : projets, chiffres et presse.
 // Sur téléphone et tablette, l'éventail devient une rangée qu'on fait glisser,
@@ -73,9 +88,15 @@ export function Eventail() {
                 La presse <em>en parle.</em>
               </p>
               <p className="medias">
-                {MEDIAS.map((m) => (
-                  <span key={m}>{m}</span>
-                ))}
+                {MEDIAS.map(({ nom, href }) =>
+                  href ? (
+                    <a key={nom} href={href} aria-label={`Lire l’article de ${nom}`}>
+                      {nom}
+                    </a>
+                  ) : (
+                    <span key={nom}>{nom}</span>
+                  ),
+                )}
               </p>
             </>
           )}

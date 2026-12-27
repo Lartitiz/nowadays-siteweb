@@ -5,19 +5,15 @@ export function Ouverture() {
   return (
     <>
       <section className="hero">
-        <p className="who">
-          Agence de communication indépendante et engagée
-          <br />
-          Art de vivre &amp; culture
-        </p>
         <h1>
           Gagner en visibilité
           <br />
           <em>sans vendre votre âme.</em>
         </h1>
         <p>
-          Vous portez un projet plus doux pour le monde&nbsp;? Votre com’ mérite mieux que «&nbsp;je
-          posterai lundi&nbsp;» (on est jeudi).
+          Nowadays est une agence de communication indépendante et engagée, spécialisée dans l’art
+          de vivre et la culture. Votre com’ mérite mieux que «&nbsp;je posterai lundi&nbsp;» (on
+          est jeudi).
           <br />
           On s’y met ensemble, ou je m’en occupe pour vous&nbsp;?
         </p>
@@ -32,18 +28,30 @@ export function Ouverture() {
           Fatigué·e du marketing agressif
           <br /> et des injonctions&nbsp;? <em>Moi aussi.</em>
         </h2>
+        <p className="conviction">
+          Pour moi, la communication, ce&nbsp;n’est qu’une histoire d’empathie.
+        </p>
         <dl>
           <div>
-            <dt>Dans la vraie vie</dt>
-            <dd>Vous postez quand vous pouvez, entre deux urgences.</dd>
+            <dt>Je ne manipule pas</dt>
+            <dd>
+              Manipuler, c’est faire arriver quelqu’un à une fin dont il n’a pas conscience. Donc
+              pas de fausse urgence, ni de «&nbsp;dernières places&nbsp;» quand il en reste vingt.
+            </dd>
           </div>
           <div>
-            <dt>Dans l’équipe</dt>
-            <dd>Personne n’a vraiment le temps de s’occuper de la com’.</dd>
+            <dt>Je demande avant</dt>
+            <dd>
+              Quand on écrit à quelqu’un pour lui proposer votre projet, on lui demande d’abord si
+              ça l’intéresse. Et on s’arrête à trois relances.
+            </dd>
           </div>
           <div>
-            <dt>Et le plan de com’&nbsp;?</dt>
-            <dd>Il a fini dans un Google Doc que personne n’a rouvert.</dd>
+            <dt>Je crois à la beauté</dt>
+            <dd>
+              C’est elle qui donne envie de changer. Je refuse de choisir entre l’esthétique et
+              l’éthique.
+            </dd>
           </div>
         </dl>
       </section>
