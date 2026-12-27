@@ -1,996 +1,234 @@
-import type { CSSProperties, ReactNode } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { DaLayout } from "@/components/da/DaLayout";
-import { Pill } from "@/components/da/Pill";
-import { PageHero } from "@/components/da/PageHero";
-import { VichyBand } from "@/components/da/VichyBand";
-import { Section } from "@/components/da/Section";
-import { PostIt } from "@/components/da/PostIt";
-import { CardPointillee } from "@/components/da/CardPointillee";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import logoAtelierTiket from "@/assets/clients-accompagnement/atelier-tiket.png.asset.json";
-import logoIkigai from "@/assets/clients-accompagnement/ikigai.png.asset.json";
-import logoBoomBoomDance from "@/assets/clients-accompagnement/boom-boom-dance.png.asset.json";
-import logoHopla from "@/assets/clients-accompagnement/hopla.png.asset.json";
-import logoNapperon from "@/assets/clients-accompagnement/napperon.png.asset.json";
+import { useEffect, useRef } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { CALENDLY_BINOME_URL } from "@/lib/links";
-import photoLaetitia from "@/assets/laetitia-binome.jpeg.asset.json";
 import { absoluteUrl } from "@/lib/site";
-import { imageSize } from "@/lib/image-sizes";
+import { activerEnsemble } from "@/components/ensemble/interactions";
+import socle from "../styles/da-2026/socle.css?url";
+import ensemble from "../styles/da-2026/ensemble.css?url";
 
-const CALENDLY = CALENDLY_BINOME_URL;
-
+const title = "Ta binôme de com’ | Accompagnement 6 mois | Nowadays";
+const description = "6 mois pour mettre en place toute ta communication. Stratégie, site, réseaux sociaux, emailing, prospection et presse avec Laetitia. 450 € TTC par mois.";
 export const Route = createFileRoute("/accompagnement-communication")({
-  head: () => ({
-    meta: [
-      { title: "Ta binôme de com' | Accompagnement 6 mois | Nowadays" },
-      {
-        name: "description",
-        content:
-          "Accompagnement communication 6 mois pour solopreneur·es engagé·es. On construit ta stratégie, on crée tes premiers contenus, on met tout en place. Ensemble. 325 € HT/mois (390 € TTC).",
-      },
-      {
-        property: "og:title",
-        content: "Ta binôme de com' | Accompagnement 6 mois",
-      },
-      {
-        property: "og:description",
-        content: "Deviens visible sans vendre ton âme. 325 € HT/mois (390 € TTC) pendant 6 mois.",
-      },
-    ],
-    links: [{ rel: "canonical", href: absoluteUrl("/accompagnement-communication") }],
-  }),
-  component: Page,
+ head: () => ({
+   meta: [
+     {title}, {name:"description",content:description},
+     {property:"og:title",content:title}, {property:"og:description",content:description},
+   ],
+   links: [
+     {rel:"canonical",href:absoluteUrl("/accompagnement-communication")},
+     {rel:"stylesheet",href:socle}, {rel:"stylesheet",href:ensemble},
+   ],
+ }),
+ component: FaireEnsemble,
 });
 
-/* ------------------------------ helpers ------------------------------ */
+function FaireEnsemble(){
+ const page=useRef<HTMLDivElement>(null);
+ useEffect(()=>{ if(page.current) return activerEnsemble(page.current); },[]);
+ return <Da26Layout><div id="ensemble" ref={page}>
+<section className="width opening">
+ <div className="intro">
+  <img src="/da-2026/ensemble/binome.png" alt="Ta binôme de com’" className="signature" />
+  <h1>6 mois pour mettre en place <em>toute ta communication.</em></h1>
+  <p>On construit ta stratégie à deux. Je crée ton site, j’écris tes posts et je programme tes emails pour t’aider à vendre.</p>
+  <p className="terms"><span>Accompagnement individuel</span><span><span>450</span> € TTC par mois (<span>375</span> € HT)</span></p>
+  <div className="book"><a className="action" href={CALENDLY_BINOME_URL} target="_blank" rel="noopener">Réserver un appel découverte</a><small>30 minutes, gratuites et sans engagement.</small></div>
+  <a className="textlink voir" href="#dossiers">Voir avec quoi tu repars</a>
+ </div>
+ <figure className="portrait"><img src="/da-2026/ensemble/photo7.webp" width="1260" height="1889" fetchPriority="high" alt="Laetitia Mattioli, ordinateur sur les genoux, dans une prairie" /></figure>
+</section>
+<section className="width references" aria-label="Quelques références">
+ <h2>On a fait équipe.</h2>
+ <div className="marks"><img className="tiket" src="/da-2026/ensemble/atelier-tiket.webp" alt="Atelier Tiket" /><img className="boom" src="/da-2026/ensemble/boom-boom-dance.webp" alt="Boom Boom Dance" /><img className="iki" src="/da-2026/ensemble/ikigai.webp" alt="Cap sur Ikigaï" /><img className="hopla" src="/da-2026/ensemble/hopla.webp" alt="Hopla Studio" /><img className="nap" src="/da-2026/ensemble/napperon.webp" alt="Napperon" /></div>
+</section>
+<section className="space classeur" id="dossiers" aria-labelledby="sommaire"><div className="width folio">
+ <div className="index">
+ <h2 id="sommaire">Dans six mois, <em>tu repars avec quoi ?</em></h2>
+ <p>On choisit tes priorités. Chaque mois, on regarde ce qui t’apporte des demandes et des ventes. Et on ajuste.</p>
+ <nav aria-label="Sommaire des réalisations">
+ <a href="#strategie">Ta stratégie et ton identité visuelle</a>
+ <a href="#site">Ton site créé ou mis à jour</a>
+ <a href="#reseaux">Tes posts Instagram et LinkedIn publiés</a>
+ <a href="#emails">Ta newsletter et tes emails automatisés</a>
+ <a href="#prospection">Ta prospection lancée</a>
+ <a href="#presse">Tes premiers messages envoyés à la presse</a>
+ </nav>
+ <div className="pages" hidden><button type="button" aria-label="Fiche précédente">←</button><output>1 / 6</output><button type="button" aria-label="Fiche suivante">→</button></div></div>
+ <div className="pile">
+ <article id="strategie" className="feuille beurre">
+  <span className="patte">Stratégie</span>
+  <div className="papier">
+  <h3>Ton identité visuelle et <em>ton plan de com’.</em></h3>
+  <p>On cherche ce qui donne envie de choisir ton offre. Je crée ta palette, je choisis tes typos et je prépare ton plan de com’. Tu sais quoi publier, où et quand.</p>
+  <button className="extraits charte" type="button" aria-haspopup="dialog" data-titre="Lumilace · Identité visuelle" aria-label="Feuilleter la charte de Lumilace"><span className="planches">
+    <img src="/da-2026/ensemble/lum1.png" loading="lazy" alt="Couverture de la charte Lumilace, détail d’une lampe allumée" />
+    <img src="/da-2026/ensemble/lum9.png" loading="lazy" alt="La palette de Lumilace, chaux, nuit, écru, brun et plomb" />
+    <img src="/da-2026/ensemble/lum5.png" loading="lazy" alt="Direction photo, les ombres, le luminaire et le geste à l’atelier" />
+    <img src="/da-2026/ensemble/lum6.png" loading="lazy" alt="Déclinaisons du logo sur fond clair et foncé" />
+    <img src="/da-2026/ensemble/lum10.png" loading="lazy" alt="Proportions dans la palette, dominante chaux et écru" />
+   </span><span className="feuilleter">Feuilleter la charte de Lumilace</span></button></div>
+ </article>
+ <article id="site" className="feuille lilas">
+  <span className="patte">Site internet</span><div className="papier">
+  <h3>Ton site <em>prêt à vendre.</em></h3>
+  <p>Je crée ton site ou je reprends tes pages. J’écris, je mets en page et on vérifie ensemble qu’on peut facilement acheter, réserver ou demander un devis.</p>
+  <a className="capture" href="https://gotrashy.fr/" target="_blank" rel="noopener" aria-label="Ouvrir le site de Gotrashy"><div className="ecran"><div className="cadre"><iframe src="/da-2026/ensemble/gotrashy.html" sandbox="" loading="lazy" tabIndex={-1} aria-hidden="true" title="Maquette de l’accueil de Gotrashy"></iframe></div></div><span>Voir le site de Margot, directrice artistique ↗</span></a>
+  </div>
+ </article>
+ <article id="reseaux" className="feuille prune">
+  <span className="patte">Instagram et LinkedIn</span><div className="papier">
+  <h3>Tes posts publiés <em>et tes modèles prêts.</em></h3>
+  <p>Je crée les visuels et j’écris les textes. On les adapte à Instagram et à LinkedIn, puis on publie. Tu gardes tous les modèles pour la suite.</p>
+  <button className="extraits insta" type="button" aria-haspopup="dialog" data-titre="La Voix Naissante · Extraits du carrousel de Cindy" aria-label="Voir le carrousel de Cindy · La Voix Naissante"><span className="planches">
+    <img src="/da-2026/ensemble/cyn1.png" loading="lazy" alt="Je sais ce que ça fait de ne pas être crue." />
+    <img src="/da-2026/ensemble/cyn6.png" loading="lazy" alt="Des mamans à qui on répond que ça va passer, j’en croise beaucoup." />
+    <img src="/da-2026/ensemble/cyn7.png" loading="lazy" alt="Elles finissent par se taire en pensant qu’elles exagèrent." />
+    <img src="/da-2026/ensemble/cyn8.png" loading="lazy" alt="Portrait de Cindy. C’est pour ça que je fais ce que je fais." />
+    <img src="/da-2026/ensemble/cyn9.png" loading="lazy" alt="Cindy accompagne les mamans après la naissance à domicile autour de Treillières." />
+    <img src="/da-2026/ensemble/cyn10.png" loading="lazy" alt="Elle écoute les mères et les aide à trouver les mots pour exprimer leurs inquiétudes." />
+    <img src="/da-2026/ensemble/cyn11.png" loading="lazy" alt="Si tu as l’impression de parler sans être entendue, tu peux m’écrire." />
+   </span><span className="feuilleter">Voir le carrousel de Cindy · La Voix Naissante</span></button></div>
+ </article>
+ <article id="emails" className="feuille beurre">
+  <span className="patte">Emailing</span><div className="papier">
+  <h3>Ta newsletter envoyée. <em>Tes emails programmés.</em></h3>
+  <p>J’écris ta newsletter, je crée ta page d’inscription et je programme tes emails de bienvenue. On s’inscrit pour tester ce que tes abonné·es vont recevoir.</p>
+  <a className="capture" href="https://omflowher.com/lettres/" target="_blank" rel="noopener">
+   <div className="ecran"><img src="/da-2026/ensemble/Boussole.jpg" width="1567" height="780" alt="Retrouver ta boussole, la lettre hebdomadaire de Nora" loading="lazy" /></div>
+   <span>Voir la page d’inscription de Nora ↗</span>
+  </a></div>
+ </article>
+ <article id="prospection" className="feuille lilas">
+  <span className="patte">Prospection</span><div className="papier">
+  <h3>Des contacts qualifiés, <em>des messages déjà envoyés.</em></h3>
+  <p>Je repère les personnes à qui proposer ton travail. On personnalise les premiers messages et on les envoie. Tu gardes le fichier de suivi et les prochaines dates de relance.</p>
+  <div className="fiche-pro"><small>Pour Margot, directrice artistique</small><p>Un message pour chaque projet.</p>
+  <div>Un groupe qui prépare son album</div><div>Une pochette à montrer en exemple</div><div>Une date pour reprendre contact</div></div>
+  </div>
+ </article>
+ <article id="presse" className="feuille beurre">
+  <span className="patte">Relations presse</span><div className="papier">
+  <h3>Tes premiers sujets <em>proposés aux médias.</em></h3>
+  <p>On cherche ce qui, dans ton actualité, peut intéresser une rédaction. J’écris ton communiqué, je le mets en page et on l’envoie aux journalistes qui couvrent ton sujet.</p>
+  <button className="extraits communiques" type="button" aria-haspopup="dialog" data-titre="Maquettes de communiqués de presse" aria-label="Voir les maquettes pour ENSCO et Old Soul Finds"><span className="planches">
+    <img src="/da-2026/ensemble/cpens.png" loading="lazy" alt="ENSCO, lancement du coussin de méditation deux-en-un" />
+    <img src="/da-2026/ensemble/cpcawa.png" loading="lazy" alt="Old Soul Finds, l’upcycling version VHS" />
+   </span><span className="feuilleter">Voir les maquettes pour ENSCO et Old Soul Finds</span></button></div>
+ </article>
+ </div>
+</div></section>
+<section className="width space sixmois" id="deroule">
+ <div className="en-tete"><h2>Nos 6 mois <em>ensemble.</em></h2>
+ <p className="exemple">Voici un exemple.</p>
+ <p>On adapte le calendrier à tes priorités. Si ton site est déjà prêt et que tu veux décrocher de nouveaux contrats, on commence par la prospection.</p></div>
+ <div className="planning"><div className="reliure" aria-hidden="true"></div>
+ <ol>
+ <li><span>Mois 1</span><h3>On remet tout à plat.</h3><p>On décortique tes ventes et les retours de tes client·es. Qu’est-ce qui leur donne envie ? Qu’est-ce qui les fait hésiter ?</p></li>
+ <li><span>Mois 2</span><h3>Ton plan de com’ est prêt.</h3><p>Je prépare ton calendrier de publication. Tu sais quoi raconter, à qui, où et quand. On se répartit le travail.</p></li>
+ <li><span>Mois 3</span><h3>Ton site est à jour.</h3><p>J’écris et je mets en page. On publie, puis on teste tout le parcours, de la première visite à la commande.</p></li>
+ <li><span>Mois 4</span><h3>Tes posts sont en ligne.</h3><p>Je prépare les textes et les visuels. On publie sur Instagram ou LinkedIn et on regarde ce qui déclenche des demandes.</p></li>
+ <li><span>Mois 5</span><h3>On lance ta prospection.</h3><p>Je repère les bonnes personnes et je prépare les messages. On envoie les premiers et on cale les relances.</p></li>
+ <li><span>Mois 6</span><h3>Tes emails partent.</h3><p>On lance ta séquence d’emails ou on contacte la presse. Puis on regarde ce qui t’a aidé à vendre et on prépare la suite.</p></li>
+ </ol></div>
+ <div className="rythmes">
+ <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="28" height="24" rx="5"/><path d="M32 20l11-6v20l-11-6"/></svg><div><h3>6 visios de 2 h</h3><p>On ouvre tes outils et on travaille à deux, en direct.</p></div></div>
+ <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 36V10q0-2 2-2h30q2 0 2 2v26M3 36h42l-4 5H7zM14 16h20m-20 6h13m-13 6h8"/></svg><div><h3>Entre deux visios</h3><p>J’avance de mon côté sur ton site, tes contenus et tes campagnes.</p></div></div>
+ <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a18 18 0 1 1-9 34L5 43l3-12A18 18 0 0 1 24 5Z"/><path d="M15 23h.6m8 0h.6m8 0h.6" strokeWidth="4"/></svg><div><h3>Sur WhatsApp</h3><p>Je te réponds sous 24 à 48 h, du lundi au jeudi.</p></div></div>
+ </div>
+</section>
+<section className="width space budget" id="budget">
+<div className="en-tete"><h2>Tu délègues tout <em>ou on le fait ensemble ?</em></h2><p>Avec moi, tu paies une seule mensualité de <strong><span>450</span> € TTC</strong>, même quand on avance sur plusieurs sujets le même mois.</p></div>
+<div className="table-wrap">
+<table className="tableprix"><thead>
+<tr><th scope="col">Sur six mois</th><th scope="col">Tu délègues tout<small>Exemple de budget en agence</small></th><th scope="col">On le fait ensemble<small>Une seule mensualité pour le tout</small></th></tr></thead>
+<tbody>
+<tr><th scope="row">Identité visuelle</th><td>2 500 € HT</td><td><span>450</span> € <small>TTC / mois</small></td></tr>
+<tr><th scope="row">Réseaux sociaux<small>Agence · 900 € × 6 mois</small></th><td>5 400 € HT</td><td><span>450</span> € <small>TTC / mois</small></td></tr>
+<tr><th scope="row">Création de site internet</th><td>5 000 € HT</td><td><span>450</span> € <small>TTC / mois</small></td></tr>
+<tr><th scope="row">Emailing et automatisations</th><td>1 500 € HT</td><td><span>450</span> € <small>TTC / mois</small></td></tr>
+<tr><th scope="row">Relations presse<small>Agence · 1 mois</small></th><td>1 500 € HT</td><td><span>450</span> € <small>TTC / mois</small></td></tr></tbody>
+<tfoot>
+<tr><th scope="row">Total sur 6 mois</th><td>15 900 € HT<small>Budget simulé</small></td><td><span>2 250</span> € HT<small>Soit <span>2 700</span> € TTC</small></td></tr></tfoot></table></div>
+<div className="hypotheses"><p>Ta stratégie de vente et ta prospection sont aussi comprises dans les <span>450</span> € TTC par mois. On choisit ensemble ce qu’on crée, ce que je prends en charge et ce que tu fais de ton côté.</p>
+<details><summary>D’où viennent les montants ?</summary><div>Les cinq tarifs d’agence sont des exemples de prestations achetées séparément. En binôme, tu participes à la réalisation. Le nombre de pages, de visuels et de contenus dépend de ton projet. Chaque agence fixe son devis selon la mission. Tu peux consulter les fourchettes de La Fabrique du Net pour <a href="https://www.lafabriquedunet.fr/agences/pages/agences-community-management/tarifs" target="_blank" rel="noopener">les réseaux sociaux</a>, <a href="https://www.lafabriquedunet.fr/agences/pages/agences-site-internet/tarifs" target="_blank" rel="noopener">un site</a> et <a href="https://www.lafabriquedunet.fr/agences/pages/agences-relations-presse/tarifs" target="_blank" rel="noopener">les relations presse</a>.</div></details></div>
+<div id="rdv" className="prix"><div><h3><span>450</span> € TTC <em>par mois</em></h3>
+<p>Soit <span>375</span> € HT par mois pendant six mois. Le tarif inclut mon travail entre les séances, nos six visios, le suivi WhatsApp et L’Assistant Com’ Premium.</p>
+<p>De ton côté, prévois trois à quatre heures par semaine.</p>
+</div><div className="book"><a className="action" href={CALENDLY_BINOME_URL} target="_blank" rel="noopener">Réserver un appel découverte</a><small>30 minutes, gratuites et sans engagement.</small><a className="textlink" href="#arret">Voir les conditions de pause et d’arrêt</a></div></div></section><section className="width author space" id="laetitia">
+ <div className="bio">
+ <h2>Ta binôme,<br />c’est <em>moi.</em></h2>
+ <p>Je m’appelle Laetitia Mattioli. De notre premier appel jusqu’au bilan, c’est moi que tu retrouveras en visio.</p>
+ <p>J’ai fondé Nowadays, une agence de communication engagée et responsable. En plus de dix ans de marketing digital, j’ai accompagné plus de 150 projets.</p>
+ <p>J’enseigne aussi la communication, notamment à l’École des Arts Décoratifs de Paris, au CESACOM et à l’ISCPA.</p>
+ <a href="/a-propos" className="textlink">En savoir plus sur mon parcours</a>
+ </div>
+ <img src="/da-2026/ensemble/photo23.webp" width="1260" height="1889" loading="lazy" alt="Laetitia Mattioli, accoudée à une chaise près des fleurs" />
+</section>
+<section className="width intention start">
+ <h2>Pourquoi j’ai créé<br /> <em>cet accompagnement</em></h2>
+ <div className="copy"><p>Quand on t’a appris que parler de soi, c’était prétentieux, et que vendre, c’était manipuler, forcément, ça complique un peu les choses le jour où il faut annoncer le prix de ton travail.</p>
+ <p>Ce que j’ai envie de changer, c’est ça. Qu’on puisse parler de ce qu’on fait, en vivre et se sentir bien avec la façon dont on le vend.</p>
+ <p className="line">Quand on peut vivre de son métier, on a aussi un peu plus de liberté pour choisir avec qui on travaille, comment, et à quelles conditions.</p></div>
+</section>
+<section className="width histoires space" id="histoires">
+ <div className="coul"><h2>Je t’emmène dans les coulisses <em>de quatre binômes.</em></h2></div>
+<div className="vitrines">
+<article className="vitrine" id="tanakim">
+ <a className="vue" href="https://tanakim.fr/" aria-label="Voir le site · Tana Kim" target="_blank" rel="noopener"><div className="fenetre"><div className="barre"><span aria-hidden="true">•••</span>Tana Kim · Accueil</div><img src="/da-2026/ensemble/Tana.jpg" alt="Accueil de Tana Kim" loading="lazy" /></div></a>
+ <div className="legende"><small>Nathalie · Art et mode</small><h3>Une œuvre qu’on porte <em>avant de l’accrocher.</em></h3><p>Une toile devient une jupe et un sac, puis quatre tableaux. Avec Nathalie, j’ai construit la page d’accueil autour de cette transformation. On découvre chaque étape en images, du chevalet à la pièce portée.</p><a className="textlink" target="_blank" rel="noopener" href="https://tanakim.fr/">Voir le site de Tana Kim ↗</a></div></article>
+<article className="vitrine" id="lumilace">
+ <a className="vue" href="https://claude.ai/artifact/4uzy1PhkcZmM6oupXR8gh1" aria-label="Voir les six maquettes · Lumilace" target="_blank" rel="noopener"><div className="fenetre"><div className="barre"><span aria-hidden="true">•••</span>Lumilace · Maquette</div><img src="/da-2026/ensemble/Lumilace.jpg" alt="Accueil de Lumilace" loading="lazy" /></div></a>
+ <div className="legende"><small>Matthieu · Création de luminaires</small><h3>Et si on <em>allumait la lampe ?</em></h3><p>Pour choisir un luminaire, j’ai envie de voir la lumière qu’il fera chez moi. J’ai imaginé six pages pour Matthieu. Dès qu’on arrive sur l’accueil, la lampe s’allume et ses ombres se dessinent sur le mur.</p><a className="textlink" target="_blank" rel="noopener" href="https://claude.ai/artifact/4uzy1PhkcZmM6oupXR8gh1">Voir les six maquettes de Lumilace ↗</a></div></article>
+<article className="vitrine" id="margot">
+ <a className="vue" href="https://gotrashy.fr/" aria-label="Voir le site · Gotrashy" target="_blank" rel="noopener"><div className="fenetre"><div className="barre"><span aria-hidden="true">•••</span>Gotrashy · Maquette</div><div className="cadre"><iframe src="/da-2026/ensemble/gotrashy.html" sandbox="" loading="lazy" tabIndex={-1} aria-hidden="true" title="Maquette du site de Gotrashy"></iframe></div></div></a>
+ <div className="legende"><small>Margot · Direction artistique</small><h3>Son site est devenu <em>son portfolio.</em></h3><p>J’ai refait son site WordPress, des textes à l’intégration. Les artistes y découvrent ses collages et ses photos argentiques. Quand Margot contacte un groupe, elle peut lui montrer une pochette proche de son univers.</p><a className="textlink" target="_blank" rel="noopener" href="https://gotrashy.fr/">Voir le site de Gotrashy ↗</a></div></article>
+<article className="vitrine" id="nora">
+ <a className="vue" href="https://omflowher.com/" aria-label="Voir le site de Nora · OmFlowHer" target="_blank" rel="noopener"><div className="fenetre"><div className="barre"><span aria-hidden="true">•••</span>OmFlowHer · Accueil</div><img src="/da-2026/ensemble/OmFlowHer.jpg" width="1567" height="780" alt="Page d’accueil du site de Nora Raya" loading="lazy" /></div></a>
+ <div className="legende"><small>Nora Raya · OmFlowHer</small><h3>Trois publics, <em>un seul site.</em></h3><p>Nora accompagne des femmes en transition, des entrepreneur·es et des équipes. J’ai créé son site de A à Z. Dès l’accueil, chacun·e peut choisir son chemin. Et pour faire connaissance avant de prendre rendez-vous, on peut s’inscrire à ses lettres.</p><a className="textlink" target="_blank" rel="noopener" href="https://omflowher.com/">Voir le site de Nora ↗</a></div></article></div></section>
+<section className="pellicule" id="projets" aria-label="Projets accompagnés">
+<h2>Les projets <em>accompagnés.</em></h2>
+<div className="ruban" role="group" aria-label="Parcourir les photos des projets">
+<button className="tirage" data-nom="Tana Kim" data-metier="Art et mode" aria-label="Tana Kim" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/tk3.jpg" /><span>Tana Kim</span></button><span hidden><a href="#tanakim">Découvrir le projet</a></span>
+<button className="tirage" data-nom="Lumilace" data-metier="Création de luminaires" aria-label="Lumilace" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/lu6524.jpg" /><span>Lumilace</span></button><span hidden><a href="#lumilace">Découvrir le projet</a></span>
+<button className="tirage" data-nom="Gotrashy" data-metier="Direction artistique" aria-label="Gotrashy" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/merle2.webp" /><span>Gotrashy</span></button><span hidden><a href="#margot">Découvrir le projet</a></span>
+<button className="tirage" data-nom="OmFlowHer" data-metier="Nora Raya · Médiatrice des passages" aria-label="OmFlowHer" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/nora.jpg" /><span>OmFlowHer</span></button><span hidden><a href="#nora">Découvrir le projet</a></span>
+<button className="tirage" data-nom="Napperon" data-metier="Lingerie upcyclée" aria-label="Napperon" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/znap.jpeg" /><span>Napperon</span></button><span hidden><p>On a posé les fondations de sa marque, de son positionnement à sa stratégie de communication.</p></span>
+<button className="tirage" data-nom="Boom Boom Dance" data-metier="Danse avec bébé, en post-partum" aria-label="Boom Boom Dance" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/zdance.jpeg" /><span>Boom Boom Dance</span></button><span hidden><p>On a structuré sa communication, de ce qu’elle raconte aux contenus qu’elle publie.</p></span>
+<button className="tirage" data-nom="Sophie Brillouet" data-metier="Sculpture de coquillages" aria-label="Sophie Brillouet" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/zsophie.jpeg" /><span>Sophie Brillouet</span></button><span hidden><p>On a travaillé sur la façon de faire connaître son univers sans le trahir.</p></span>
+<button className="tirage" data-nom="Mazeh Paris" data-metier="Upcycling textile" aria-label="Mazeh Paris" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/zmazeh.jpeg" /><span>Mazeh Paris</span></button><span hidden></span>
+<button className="tirage" data-nom="Atelier Tiket" data-metier="Mode durable" aria-label="Atelier Tiket" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/ztiket.jpeg" /><span>Atelier Tiket</span></button><span hidden></span>
+<button className="tirage" data-nom="Hopla Studio" data-metier="Design culinaire" aria-label="Hopla Studio" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/zhopla.jpeg" /><span>Hopla Studio</span></button><span hidden></span>
+<button className="tirage" data-nom="La Slow Fashionitude" data-metier="Plateforme de mode responsable" aria-label="La Slow Fashionitude" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/slow-fashionitude.jpg" /><span>La Slow Fashionitude</span></button><span hidden></span>
+<button className="tirage" data-nom="Inti Personal Shopper" data-metier="Conseil en style" aria-label="Inti Personal Shopper" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/inti-personal-shopper.jpeg" /><span>Inti Personal Shopper</span></button><span hidden></span>
+<button className="tirage" data-nom="L’école des femmes de Massoba" data-metier="Accompagnement sur mesure" aria-label="L’école des femmes de Massoba" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/ecole-massoba.jpeg" /><span>L’école des femmes de Massoba</span></button><span hidden></span>
+<button className="tirage" data-nom="Yza Handmade" data-metier="Vestiaire marocain" aria-label="Yza Handmade" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/zyza.jpeg" /><span>Yza Handmade</span></button><span hidden></span>
+<button className="tirage" data-nom="Comme un ruban d’étoile" data-metier="Bijoux en fil d’argent" aria-label="Comme un ruban d’étoile" type="button"><img draggable="false" alt="" loading="lazy" src="/da-2026/ensemble/zetoile.jpeg" /><span>Comme un ruban d’étoile</span></button><span hidden></span></div><div className="boutons"><button type="button" aria-label="Projet précédent">←</button><div aria-live="polite"><h3></h3><p></p><div className="suite"></div></div><button type="button" aria-label="Projet suivant">→</button></div>
+<button className="tous" type="button" aria-expanded="false">Voir les 15 projets</button></section>
+<figure className="ink avis"><div className="width"><blockquote>« travail <em>exceptionnel</em><br /> et <em>sous-coté</em> »</blockquote><figcaption>Extrait du témoignage d’une formatrice après six mois en binôme</figcaption></div></figure><section className="width questions start space"><h2>Tu as des <em>questions ?</em></h2><div className="answers">
+<details><summary>Concrètement, comment ça se passe quand je m’inscris ?</summary><div>On commence par un appel découverte de 30 minutes. On parle de tes offres, de tes ventes et de ce que tu veux changer. Je te propose une première répartition du travail. Si on décide d’avancer ensemble, on fixe le calendrier de nos six séances à l’atelier de lancement.</div></details>
+<details><summary>Qu’est-ce que tu fais quand on n’est pas en visio ?</summary><div>Je travaille directement sur ton site, tes contenus, tes emails et tes prises de contact. Tu me donnes tes exemples, tes photos et les questions qu’on te pose. Tu gardes la main sur ce qui part en ton nom. <a href="#dossiers">Voir les réalisations</a>.</div></details>
+<details><summary>Est-ce qu’on refait tout mon site et mon identité visuelle ?</summary><div>Je peux créer ton identité visuelle et ton site ou reprendre ce qui existe déjà. On regarde ensemble ce qui est utile, du choix des couleurs au nombre de pages. Un logo sur mesure, le montage vidéo et les achats publicitaires ne sont pas inclus d’office. On détaille ensemble ce qui est prévu dans ta proposition avant de commencer.</div></details>
+<details><summary>Pourquoi le paiement est-il étalé sur six mois ?</summary><div>Pour te permettre de répartir le coût de l’accompagnement, même quand les séances sont plus rapprochées au début. Le tarif couvre aussi le temps que je consacre à ton projet entre nos rendez-vous.</div></details>
+<details id="arret"><summary>Je peux arrêter quand je veux ?</summary><div>Oui. L’accompagnement est pensé sur six mois parce que c’est le temps qu’il faut pour que ta com’ tourne vraiment, mais tu n’es enfermé·e nulle part : tu me préviens par écrit et on arrête les mensualités suivantes. Le mois commencé reste dû, forcément. Seule nuance : une fois que je t’ai remis ta stratégie (les documents prévus dans ta proposition), l’accompagnement compte au minimum trois mensualités en tout, parce que le plus gros du travail est déjà fait. Tu peux aussi faire une pause, jusqu’à deux mois en tout. Le détail est dans mes <a className="underline hover:text-bordeaux" href="/cgv">conditions générales de vente</a>. Et si ta situation change en cours de route, dis-le-moi tôt : on trouvera une solution ensemble.</div></details>
+<details><summary>Comment on sait si ma communication fonctionne ?</summary><div>On choisit les chiffres qui comptent pour toi. Par exemple, les demandes reçues, les devis envoyés et les ventes réalisées. On fait le point chaque mois. Si les visites augmentent et que personne ne te contacte, on regarde ensemble ce qui coince sur la page, dans l’offre ou au moment de réserver.</div></details>
+<details><summary>Et si ça ne marche pas pour moi ?</summary><div>Tu as peut-être déjà payé une formation que tu n’as jamais finie. Je ne vais pas te promettre des résultats : personne ne peut le faire honnêtement. Ce que je peux te promettre, c’est ce que je livre, et quand je le livre. Et on commence par 30 minutes gratuites où je te dis franchement si je peux t’aider.</div></details>
+<details><summary>J’ai déjà suivi des formations en com’ et ça n’a rien donné. En quoi c’est différent ?</summary><div>En visio, on ouvre tes outils. Si on travaille sur ta page de vente, on repart du texte que j’ai préparé, on le corrige à deux et on le met en ligne. Tu vois comment je fais et tu peux reprendre la main.</div></details>
+<details><summary>Et si je préfère que quelqu’un fasse tout à ma place ?</summary><div>Oui, tu peux aussi me confier une mission avec Ton Agency de Com’. Le budget démarre à 1 250 € HT (1 500 € TTC) pour l’ensemble de la mission, avec un paiement échelonnable. On regarde ensemble ce que tu as envie de me confier et ce que tu veux garder en main. <a href="/cooperative-asso">Découvrir l’offre Déléguer</a></div></details>
+<details><summary>À qui s’adresse cet accompagnement, exactement ?</summary><div>Tu accompagnes, tu formes, tu crées ou tu diriges un studio. Tu as déjà une clientèle et tu veux développer une partie précise de ton activité. On peut travailler ensemble si tu as envie de rester impliqué·e dans ta communication et de savoir la faire évoluer ensuite.</div></details>
+<details><summary>Combien de temps ça me prend chaque semaine ?</summary><div>Une demi-journée par semaine, 3 à 4 heures en dehors de nos rendez-vous, un peu plus les premiers mois. C’est voulu : à la fin, tu sais faire seul·e. Ce que chacune porte, on le décide ensemble au démarrage.</div></details>
+<details><summary>Dois-je avoir déjà un plan de communication avant de démarrer ?</summary><div>Tu peux venir avec un site qui date, des mails déjà écrits ou quelques idées sur un carnet. On trie ce qui mérite d’être gardé et je construis ton plan à partir de là.</div></details>
+<details><summary>Ce qu’on crée, ça reste à moi ?</summary><div>Oui, tout : tes modèles, ton plan, tes textes, tes maquettes. Et tu gardes ton accès à L’Assistant Com’, mon outil d’aide à la création de contenus, tant que tu gardes ton compte.</div></details></div></section>
+<section className="final"><div className="width"><h2>On s’y met <em>à deux ?</em></h2>
+<p>Ton site, ta newsletter, ta prospection… Qu’est-ce que tu repousses depuis des mois ? En 30 minutes, on choisit par quoi commencer et je te dis ce que je peux prendre en charge.</p>
+<div className="book"><a className="action" href={CALENDLY_BINOME_URL} target="_blank" rel="noopener">Je réserve mes 30 minutes</a><small>Appel gratuit et sans engagement.</small></div></div></section>
 
-function CtaButton({ children = "Réserver un appel découverte" }: { children?: React.ReactNode }) {
-  return (
-    <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-      {children}
-    </a>
-  );
-}
-
-
-function Temoin({
-  variante,
-  qui,
-  role,
-  children,
-  className = "",
-}: {
-  variante: "t1" | "t2" | "t3";
-  qui: string;
-  role: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={`bn-temoin bn-temoin--${variante} ${className}`.trim()}>
-      {children}
-      <p className="bn-qui">
-        <b>{qui}</b> <span>· {role}</span>
-      </p>
-    </div>
-  );
-}
-
-/* ============================== sections ============================== */
-
-function HeroAccompagnement() {
-  return (
-    <PageHero
-      vichy="jaune"
-      logo={{
-        src: "/images/offres/logo-ta-binome-de-com.png",
-        alt: "Ta binôme de com'",
-        width: 250,
-      }}
-      titre={
-        <>
-          Tu fais un travail <em>magnifique</em>. Mais personne ne le{" "}
-          <span className="surligne">voit</span>.
-        </>
-      }
-      chapo={
-        <>
-          Ta communication te prend la tête ? On la fait ensemble, en visio, toi et moi : on construit ta
-          stratégie, on crée tes premiers contenus, on met tout en place. Tu n'es plus seul·e.
-        </>
-      }
-      mention="325 € HT par mois (390 € TTC), pendant six mois."
-      ctaHref={CALENDLY}
-      photo={{
-        src: "/images/home/laetitia-fauteuil.jpg",
-        alt: "Portrait de Laetitia, fondatrice de Nowadays",
-        position: "60% 40%",
-        positionMobile: "62% 38%",
-      }}
-    />
-
-  );
-}
-
-function ClientsBand() {
-  const clients = [
-    { name: "Atelier Tiket", logo: logoAtelierTiket.url, alt: "Atelier Tiket" },
-    { name: "Cap sur Ikigaï", logo: logoIkigai.url, alt: "Cap sur Ikigaï" },
-    { name: "Boom Boom Dance", logo: logoBoomBoomDance.url, alt: "Boom Boom Dance" },
-    { name: "Hopla Studio", logo: logoHopla.url, alt: "Hopla Studio" },
-    { name: "Napperon", logo: logoNapperon.url, alt: "Napperon" },
-  ];
-
-  return (
-    <section className="bg-rose-pale">
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        <p className="text-center text-xs font-bold uppercase tracking-[0.08em] text-gris-chaud">
-          Ils·elles m'ont fait confiance
-        </p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
-          {clients.map((c) => (
-            <div key={c.name} className="flex h-16 items-center justify-center">
-              <img
-                src={c.logo}
-                {...imageSize(c.logo)}
-                alt={c.alt}
-                className="max-h-16 w-auto object-contain opacity-90"
-                loading="lazy"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function DouleurSection() {
-  return (
-    <Section className="bn-centre">
-      <h2 style={{ maxWidth: "16em" }}>
-        Ce que tu proposes est beau et responsable. 
-        Il est temps qu'on le voie.
-      </h2>
-      <p className="lead">Sauf que pour l'instant, tu es seul·e face à ta com'. Et ça se sent.</p>
-      <Temoin variante="t1" qui="Violaine" role="Cap sur Ikigaï">
-        <blockquote>
-          « Je me suis rendu compte que j'avais même plus de page contact, tellement je réfléchissais
-          toute seule à vide. »
-        </blockquote>
-      </Temoin>
-    </Section>
-  );
-}
-
-function ConvergenceSection() {
-  return (
-    <Section fond="rose" className="bn-relative">
-      <h2 style={{ textAlign: "center", marginInline: "auto" }}>Souvent, tu es seul·e au moment d'appliquer.</h2>
-
-      <div className="bn-conv">
-        <div className="bn-gauche3">
-          <div className="bn-deja">
-            <b>Un·e coach qui te donne des mantras</b>
-            <span>Tu ressors motivé·e. Et lundi matin, il faut quand même écrire le post.</span>
-            <span className="bn-seule">…et tu te retrouves seul·e.</span>
-          </div>
-          <div className="bn-deja">
-            <b>Une formation de 47 vidéos</b>
-            <span>Que tu regardes à 23 h, en te disant que tu appliqueras plus tard.</span>
-            <span className="bn-seule">…et tu te retrouves seul·e.</span>
-          </div>
-          <div className="bn-deja">
-            <b>Un plan dans un Google Doc</b>
-            <span>Très bien fait, d'ailleurs. Jamais rouvert depuis mars.</span>
-            <span className="bn-seule">…et tu te retrouves seul·e.</span>
-          </div>
-        </div>
-        <div className="bn-milieu">
-          <svg viewBox="0 0 130 340" fill="none" preserveAspectRatio="none" aria-hidden="true">
-            <path
-              d="M 8 58 C 60 58 70 150 118 166"
-              stroke="#FFA7C6"
-              strokeWidth="2.5"
-              strokeDasharray="7 7"
-            />
-            <path
-              d="M 8 170 C 55 170 70 170 118 170"
-              stroke="#FFA7C6"
-              strokeWidth="2.5"
-              strokeDasharray="7 7"
-            />
-            <path
-              d="M 8 282 C 60 282 70 190 118 174"
-              stroke="#FFA7C6"
-              strokeWidth="2.5"
-              strokeDasharray="7 7"
-            />
-            <path
-              d="M 106 160 l 14 10 l -14 10"
-              stroke="#FF7A33"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              fill="none"
-            />
-          </svg>
-        </div>
-        <div>
-          <div className="bn-binome">
-            
-            <p className="bn-binome-titre">
-              Je deviens ta binôme de communication. On met tout en place ensemble.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <p className="bn-chute bn-chute--grand">
-        Le problème, ça n'a jamais été toi.
-        <br />
-       <em>C'est que tu es seul·e face à ta communication.</em>
-      </p>
-    </Section>
-  );
-}
-
-function BesoinsSection() {
-  return (
-    <Section>
-      <div className="bn-duo2">
-        <div>
-          <h2>Ce dont tu as besoin, en vrai.</h2>
-          <p className="lead">Tu l'as sûrement déjà listé. 
-            Un mardi soir, probablement.</p>
-        </div>
-        <div className="bn-postits bn-relative">
-          <PostIt titre="LE SITE" couleur="rose-doux" className="bn-postit-1">
-            « J'ai besoin d'un site qui donne envie. »
-          </PostIt>
-          <PostIt titre="LES RÉSEAUX" couleur="jaune" className="bn-postit-2">
-            « Il faut que mes réseaux tournent. »
-          </PostIt>
-          <PostIt titre="LA NEWSLETTER" couleur="rose" className="bn-postit-3">
-            « Il me faudrait une newsletter, non ? »
-          </PostIt>
-          <PostIt titre="LA PRESSE" couleur="rose-doux" className="bn-postit-4">
-            « Et la presse, ça serait bien aussi. »
-          </PostIt>
-        </div>
-      </div>
-    </Section>
-  );
-}
-
-function PhraseVichySection() {
-  return (
-    <div className="vichy bn-vichy-phrase">
-      <div className="bn-carte">
-        <p className="bn-avant">En vrai, tu n'as pas besoin de quatre prestataires.</p>
-        <p className="bn-phrase">
-          Tu as besoin que ta com' tourne, 
-          <span className="surligne">dans son ensemble.</span>
-          <br />
-          <em>Et de quelqu'un qui la fait avec toi.</em>
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function ReparsSection() {
-  const lignes = [
-    <>
-      <b>Ta marque, posée</b> : pourquoi on te choisit toi.
-    </>,
-    <>
-      <b>Ton plan des six mois, écrit</b>, avec tes vingt premiers posts.
-    </>,
-    <>
-      <b>Tes réseaux qui tournent</b>, avec tes modèles prêts à remplir pour la suite.
-    </>,
-    <>
-      <b>Les pages clés de ton site</b>, réécrites et mises en ligne ensemble.
-    </>,
-    <>
-      <b>Ta newsletter qui part</b>, et tes emails automatiques avec.
-    </>,
-    <>
-      <b>Ta presse et tes partenariats, lancés.</b>
-    </>,
-  ];
-  return (
-    <Section>
-      <div className="bn-entete">
-        <div>
-          <h2>
-            Dans six mois, ta communication tourne.
-          </h2>
-          <p className="lead">Voilà ce qui existe à la fin, concrètement.</p>
-        </div>
-        <div className="bn-sticker">
-          Fait.
-          <br />
-          Pas « à faire ».
-        </div>
-      </div>
-      <div className="bn-repars">
-        {lignes.map((ligne, i) => (
-          <div className="bn-rrow" key={i}>
-            <span className="bn-ck">✓</span>
-            <span>{ligne}</span>
-          </div>
-        ))}
-        <div className="bn-rrow bn-rrow--toi">
-          <span className="bn-ck">✓</span>
-          <span>
-            <b>Et toi, qui sais faire. Tu ne dépends plus de personne.</b>
-          </span>
-        </div>
-      </div>
-      <p className="bn-chute">
-        Et surtout : tu n'auras rien fait de tout ça <span className="surligne">seul·e</span>.
-      </p>
-      <div className="bn-cta">
-        <p className="bn-amorce">On regarde ensemble ce qui manque à ta com' ?</p>
-        <CtaButton>Réserver un appel découverte</CtaButton>
-        <p className="page-hero-mini">30 minutes, gratuites, sans engagement.</p>
-      </div>
-    </Section>
-  );
-}
-
-function SixMoisSection() {
-  return (
-    <Section fond="rose">
-      <div style={{ textAlign: "center" }}>
-        <Pill ton="framboise">Comment on s'y prend</Pill>
-        <h2 style={{ marginTop: 18 }}>
-          On pose le gros au début.
-          <br />
-          Ensuite, on fait ensemble.
-        </h2>
-      </div>
-
-      <div className="bn-chart">
-        <div className="bn-mois">
-          <div className="bn-stack" style={{ height: "100%" }}>
-            <div className="bn-seg bn-seg--moi" style={{ flex: 1 }}>
-              Je pose tout :<br />
-              l'état des lieux, ta marque
-            </div>
-          </div>
-          <div className="bn-mlab">1</div>
-        </div>
-        <div className="bn-mois">
-          <div className="bn-stack" style={{ height: "92%" }}>
-            <div className="bn-seg bn-seg--moi" style={{ flex: 1 }}>
-              Ton plan des six mois, tes vingt premiers posts
-            </div>
-          </div>
-          <div className="bn-mlab">2</div>
-        </div>
-        <div className="bn-mois">
-          <div className="bn-stack" style={{ height: "58%" }}>
-            <div className="bn-seg bn-seg--toi" style={{ flex: 1 }}>
-              Tu publies
-            </div>
-            <div className="bn-seg bn-seg--moi" style={{ flex: 1.2 }}>
-              Je construis
-            </div>
-          </div>
-          <div className="bn-mlab">3</div>
-        </div>
-        <div className="bn-mois">
-          <div className="bn-stack" style={{ height: "58%" }}>
-            <div className="bn-seg bn-seg--toi" style={{ flex: 1.1 }}>
-              Tu publies
-            </div>
-            <div className="bn-seg bn-seg--moi" style={{ flex: 1.1 }}>
-              Je construis
-            </div>
-          </div>
-          <div className="bn-mlab">4</div>
-        </div>
-        <div className="bn-mois">
-          <div className="bn-stack" style={{ height: "58%" }}>
-            <div className="bn-seg bn-seg--toi" style={{ flex: 1.2 }}>
-              Tu publies
-            </div>
-            <div className="bn-seg bn-seg--moi" style={{ flex: 1 }}>
-              J'ajuste
-            </div>
-          </div>
-          <div className="bn-mlab">5</div>
-        </div>
-        <div className="bn-mois">
-          <div className="bn-stack" style={{ height: "58%" }}>
-            <div className="bn-seg bn-seg--toi" style={{ flex: 1.4 }}>
-              Tu pilotes
-            </div>
-            <div className="bn-seg bn-seg--moi" style={{ flex: 0.8 }}>
-              Je veille
-            </div>
-          </div>
-          <div className="bn-mlab">6</div>
-        </div>
-      </div>
-
-
-      <div className="bn-legend">
-        <span>
-          <span className="bn-dot" style={{ background: "var(--framboise)" }} />
-          ce que je fais
-        </span>
-        <span>
-          <span className="bn-dot" style={{ background: "var(--jaune)" }} />
-          ce que tu fais, avec moi
-        </span>
-      </div>
-      <p className="bn-caveat">
-        Ce que je construis et ce que tu portes, on le décide au démarrage, selon tes objectifs.
-      </p>
-
-      <Temoin variante="t2" qui="Nora" role="accompagne des dirigeant·es à trouver leur vision">
-        <blockquote>
-          « Je sens que tu me comprends. Et maintenant je sais qu'on est à deux dessus. »
-        </blockquote>
-      </Temoin>
-    </Section>
-  );
-}
-
-function ManifesteSection() {
-  return (
-    <section className="section bn-manif">
-      <div className="wrap">
-        <Pill ton="jaune">Pourquoi j'ai créé cet accompagnement</Pill>
-        <h2 style={{ marginTop: 18 }}>
-          J'ai créé cet accompagnement pour les personnes qui créent des projets magnifiques, mais qui restent invisibles.
-        </h2>
-        <div className="bn-manif-corps">
-          <div>
-            <p>Invisibles, pas parce que le travail n'est pas bon.&nbsp;&nbsp;<br />
-            Parce qu'on leur a appris que :</p>
-            <ul className="bn-manif-trois">
-              <li>parler de soi, c'est être prétentieux·se ;</li>
-              <li>vendre, c'est manipuler ;</li>
-              <li>le marketing, c'est l'ennemi de l'authenticité.</li>
-            </ul>
-            <p style={{ marginTop: 22 }}>C'est ça que je veux changer. Dans le beau et dans la joie.</p>
-            <p className="bn-manif-fin">
-              Une créatrice ou un créateur qui vit de son métier, c'est une personne de moins qui subit un travail
-              qu'elle n'a pas choisi.
-            </p>
-          </div>
-          <div>
-            <svg
-              className="bn-manif-mega"
-              viewBox="0 0 340 260"
-              aria-hidden="true"
-              style={{ marginTop: 30 }}
-            >
-              <rect
-                x="150"
-                y="170"
-                width="34"
-                height="70"
-                rx="14"
-                fill="#FFE561"
-                transform="rotate(18 167 205)"
-              />
-              <polygon points="40,110 210,70 210,170 40,145" fill="#FB3D80" />
-              <ellipse cx="215" cy="120" rx="26" ry="52" fill="#FF7A33" />
-              <rect
-                x="258"
-                y="52"
-                width="64"
-                height="16"
-                rx="8"
-                fill="#FFE561"
-                transform="rotate(-18 290 60)"
-              />
-              <rect x="266" y="110" width="60" height="16" rx="8" fill="#FFE561" />
-              <rect
-                x="258"
-                y="168"
-                width="56"
-                height="16"
-                rx="8"
-                fill="#FFE561"
-                transform="rotate(16 286 176)"
-              />
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function EnchanteeSection() {
-  return (
-    <Section fond="rose">
-      <div className="bn-enchantee">
-        <div className="bn-enchantee-photo">
-          <img
-            src={photoLaetitia.url}
-            width={1276}
-            height={1920}
-            alt="Laetitia Mattioli à son bureau, souriante derrière son ordinateur"
-            loading="lazy"
-          />
-        </div>
-        <div>
-          <h2>Enchantée, moi c'est Laetitia Mattioli.</h2>
-          <p className="lead">Ta binôme, c'est moi. Celle qui sera dans la visio avec toi.</p>
-          <div className="bn-idcards">
-            <div className="bn-c">
-              <div className="bn-num">01</div>
-              <p>
-                <b>+10 ans</b> de marketing digital, <b>+150 projets accompagnés</b>.
-              </p>
-            </div>
-            <div className="bn-c">
-              <div className="bn-num">02</div>
-              <p>
-                Des cours à l'<b>ENSAD Paris</b>, au <b>CESACOM</b> et à l'<b>ISCPA</b>, des formations
-                au <b>Bureau de la mode et du design</b>, une conférence et des ateliers pour{" "}
-                <b>PSL</b> (ENS, Mines).
-              </p>
-            </div>
-            <div className="bn-c">
-              <div className="bn-num">03</div>
-              <p>
-                Fondatrice de <b>Nowadays</b>, agence de communication engagée et responsable.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </Section>
-  );
-}
-
-function ComparatifSection() {
-  return (
-    <Section>
-      <h2 className="text-center">Tu veux déléguer. Regardons ce que ça coûte vraiment.</h2>
-      <p className="lead text-center">Les mêmes cinq chantiers. D'un côté quelqu'un les fait à ta place, de l'autre on les fait ensemble.</p>
-
-      <div className="bn-duo">
-        <div className="bn-pan bn-pan--a">
-          <div className="bn-tete">
-            <div className="bn-t">Si tu délègues tout</div>
-            <div className="bn-st">Cinq prestataires, cinq devis</div>
-          </div>
-          <div className="bn-corps">
-            <div className="bn-li">
-              <span className="bn-nom">Ton image de marque</span>
-              <span className="bn-val">2 500 €</span>
-            </div>
-            <div className="bn-li">
-              <span className="bn-nom">Tes réseaux sociaux</span>
-              <span className="bn-val">5 400 €</span>
-            </div>
-            <div className="bn-li">
-              <span className="bn-nom">Les pages clés de ton site</span>
-              <span className="bn-val">5 000 €</span>
-            </div>
-            <div className="bn-li">
-              <span className="bn-nom">Ta newsletter et tes emails</span>
-              <span className="bn-val">1 500 €</span>
-            </div>
-            <div className="bn-li">
-              <span className="bn-nom">Ta presse</span>
-              <span className="bn-val">
-                1 500 €{" "}
-                <small style={{ fontSize: "0.6em", fontWeight: 400, letterSpacing: 0 }}>pour un mois</small>
-              </span>
-            </div>
-            <div className="bn-li bn-li--qual">
-              <span className="bn-nom">Qui suit ton projet en entier</span>
-              <span className="bn-neg">Personne</span>
-            </div>
-            <div className="bn-li bn-li--qual">
-              <span className="bn-nom">À la fin, tu sais faire</span>
-              <span className="bn-neg">Non</span>
-            </div>
-            <div className="bn-tot">
-              <span className="bn-lab">TOTAL</span>
-              <span className="bn-gros">15 900 €</span>
-            </div>
-            <div className="bn-jauge">
-              <i style={{ width: "100%" }} />
-            </div>
-          </div>
-        </div>
-        <div className="bn-pan bn-pan--b">
-          <div className="bn-tete">
-            <div className="bn-t">Ta binôme de com'</div>
-            <div className="bn-st">Une seule personne, six mois</div>
-          </div>
-          <div className="bn-corps">
-            <div className="bn-li">
-              <span className="bn-nom">Ton image de marque</span>
-              <span className="bn-inc">✓ compris</span>
-            </div>
-            <div className="bn-li">
-              <span className="bn-nom">Tes réseaux sociaux</span>
-              <span className="bn-inc">✓ compris</span>
-            </div>
-            <div className="bn-li">
-              <span className="bn-nom">Les pages clés de ton site</span>
-              <span className="bn-inc">✓ compris</span>
-            </div>
-            <div className="bn-li">
-              <span className="bn-nom">Ta newsletter et tes emails</span>
-              <span className="bn-inc">✓ compris</span>
-            </div>
-            <div className="bn-li">
-              <span className="bn-nom">Ta presse</span>
-              <span className="bn-inc">✓ compris</span>
-            </div>
-            <div className="bn-li bn-li--qual">
-              <span className="bn-nom">Qui suit ton projet en entier</span>
-              <span className="bn-inc">Moi</span>
-            </div>
-            <div className="bn-li bn-li--qual">
-              <span className="bn-nom">À la fin, tu sais faire</span>
-              <span className="bn-inc">Oui</span>
-            </div>
-            <div className="bn-tot">
-              <span className="bn-lab">TOTAL</span>
-              <span className="bn-gros">
-                1 950 € HT
-                <small style={{ display: "block", fontSize: "0.4em", lineHeight: 1.4 }}>
-                  soit 2 340 € TTC
-                </small>
-              </span>
-            </div>
-            <div className="bn-jauge">
-              <i style={{ width: "12%" }} />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <p className="bn-methode">
-        Estimations basses par chantier, d'après les tarifs relevés par La Fabrique du Net (2026), hors taxes quand c'est précisé.
-      </p>
-      <p className="bn-chute" style={{ textAlign: "center" }}>
-        Plus de huit fois moins cher, parce qu'on le fait <span className="surligne">ensemble</span>.
-      </p>
-
-      <Temoin
-        variante="t3"
-        qui="Armelle"
-        role="infusions pour les femmes qui souffrent de troubles ovariens"
-      >
-        <blockquote>
-          « Ton accompagnement m'a vraiment aidée à clarifier les choses, surtout au niveau du
-          positionnement. »
-        </blockquote>
-      </Temoin>
-    </Section>
-  );
-}
-
-function PrixSection() {
-  return (
-    <Section fond="rose" id="rdv">
-      <div style={{ textAlign: "center" }}>
-        <Pill>Le prix</Pill>
-      </div>
-      <div className="bn-prixbloc">
-        <div className="bn-gros">
-          325 € HT par mois,
-          <br />
-          pendant six mois.
-        </div>
-        <div className="bn-sous">
-          Soit 390 € TTC par mois : 1 950 € HT (2 340 € TTC) pour les six mois.
-        </div>
-        <div className="bn-sous">
-          Un paiement étalé, pas un abonnement. Et tu peux arrêter en cours de route, je l'explique
-          dans les questions plus bas.
-        </div>
-      </div>
-
-      <Temoin
-        variante="t2"
-        qui="Péline"
-        role="coach sportive spécialisée SOPK"
-        className="mx-auto"
-      >
-        <p className="bn-constat">
-          Dès le deuxième mois, Péline avait récupéré ce qu'elle avait investi, avec les client·es
-          signé·es entre-temps.
-        </p>
-      </Temoin>
-
-      <div className="bn-cta">
-        <p className="bn-amorce">Pour que je devienne ta binôme de com'.</p>
-        <CtaButton>Réserver un appel découverte</CtaButton>
-        <p className="page-hero-mini">30 minutes, gratuites, sans engagement.</p>
-      </div>
-    </Section>
-  );
-}
-
-const PROJETS_LARGES = [
-  {
-    image: "/projets/napperon.webp",
-    alt: "Napperon",
-    nom: "Napperon",
-    q: "Lingerie upcyclée",
-    a: "On a posé son positionnement, sa stratégie et les fondations de sa marque.",
-  },
-  {
-    image: "/projets/boom-boom-dance.webp",
-    alt: "Boom Boom Dance",
-    nom: "Boom Boom Dance",
-    q: "Cours de danse avec bébé, post-partum",
-    a: "On a structuré toute sa communication, de ce qu'elle raconte à ses contenus.",
-  },
-  {
-    image: "/projets/sophie-brillouet.webp",
-    alt: "Sophie Brillouet",
-    nom: "Sophie Brillouet",
-    q: "Sculptrice de coquillages, artisane d'art",
-    a: "On a rendu visible un univers singulier, sans le trahir.",
-  },
-];
-
-const PROJETS_COMPACTS = [
-  { image: "/projets/mazeh-paris.webp", alt: "Mazeh Paris", nom: "Mazeh Paris", q: "Atelier d'upcycling textile" },
-  { image: "/projets/atelier-tiket.webp", alt: "Atelier Tiket", nom: "Atelier Tiket", q: "Mode durable" },
-  { image: "/projets/hopla-studio.webp", alt: "Hopla Studio", nom: "Hopla Studio", q: "Design culinaire" },
-  {
-    image: "/projets/la-slow-fashionitude.webp",
-    alt: "La Slow Fashionitude",
-    nom: "La Slow Fashionitude",
-    q: "Plateforme slow fashion",
-  },
-  {
-    image: "/projets/inti-personal-shopper.webp",
-    alt: "Inti Personal Shopper",
-    nom: "Inti Personal Shopper",
-    q: "Personal shopper éco-responsable",
-  },
-  {
-    image: "/projets/ecole-femmes-massoba.webp",
-    alt: "L'école des femmes de Massoba",
-    nom: "L'école des femmes de Massoba",
-    q: "Accompagnement sur mesure",
-  },
-  {
-    image: "/projets/yza-handmade.webp",
-    alt: "Yza Handmade",
-    nom: "Yza Handmade",
-    q: "Vestiaire marocain fabriqué localement",
-  },
-  { image: "/projets/peline-coach-sopk.webp", alt: "Péline", nom: "Péline", q: "Coach sportive spécialisée SOPK" },
-  {
-    image: "/projets/comme-un-ruban-detoile.webp",
-    alt: "Comme un ruban d'étoile",
-    nom: "Comme un ruban d'étoile",
-    q: "Bijoux au fil d'argent",
-  },
-];
-
-function ProjetsSection() {
-  return (
-    <Section>
-      <h2 className="text-center">Ils·elles sont passé·es par là avant toi.</h2>
-      <p className="lead text-center">
-        Des créateur·rices, des artisan·es, des accompagnant·es. Voilà ce qu'on a construit ensemble.
-      </p>
-
-      <div className="bn-cas1">
-        {PROJETS_LARGES.map((p) => (
-          <div className="bn-c" key={p.nom}>
-            <div className="bn-im">
-              <img src={p.image} {...imageSize(p.image)} alt={p.alt} loading="lazy" />
-            </div>
-            <div className="bn-tx">
-              <div className="bn-n">{p.nom}</div>
-              <div className="bn-q">{p.q}</div>
-              <div className="bn-a">{p.a}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="bn-cas2">
-        {PROJETS_COMPACTS.map((p) => (
-          <div className="bn-c" key={p.nom}>
-            <div className="bn-im">
-              <img src={p.image} {...imageSize(p.image)} alt={p.alt} loading="lazy" />
-            </div>
-            <div>
-              <div className="bn-n">{p.nom}</div>
-              <div className="bn-q">{p.q}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <p className="bn-caslien">
-        Envie du détail ?{" "}
-        <Link to="/creatrices-ethiques">Les études de cas complètes sont là.</Link>
-      </p>
-      <div className="bn-cta">
-        <p className="bn-amorce">Et si le prochain projet, c'était le tien ?</p>
-        <CtaButton>Réserver un appel découverte</CtaButton>
-        <p className="page-hero-mini">30 minutes, gratuites, sans engagement.</p>
-      </div>
-    </Section>
-  );
-}
-
-function AutoQualifSection() {
-  return (
-    <Section fond="rose">
-      <h2 className="text-center">Avant qu'on se parle, soyons honnêtes tou·tes les deux.</h2>
-      <div className="audience-grid">
-        <CardPointillee titre="C'est pour toi si…" ton="rose">
-          <ul>
-            <li>
-              Tu travailles seul·e et tu vends quelque chose de beau et de responsable : mode,
-              beauté, artisanat, bien-être, déco, food.
-            </li>
-            <li>Ton travail est bon, et ça ne se sait pas encore.</li>
-            <li>Tu veux des choses faites, pas des choses à faire.</li>
-            <li>Tu peux dégager une demi-journée par semaine (3 à 4 heures).</li>
-            <li>Tu veux savoir faire après, sans dépendre de personne.</li>
-          </ul>
-        </CardPointillee>
-        <CardPointillee titre="Ce n'est pas le moment si…" ton="gris">
-          <ul>
-            <li>Tu attends que ça décolle en trois semaines.</li>
-            <li>
-              Ta trésorerie tient sur un ou deux mois. On en reparle quand ce sera plus calme.
-            </li>
-            <li>Tu cherches des recettes miracles.</li>
-            <li>
-              Tu veux que quelqu'un fasse tout, sans toi. Ça existe :{" "}
-              <Link to="/cooperative-asso" className="underline hover:text-bordeaux">
-                Ton Agency de Com'
-              </Link>.
-            </li>
-          </ul>
-        </CardPointillee>
-      </div>
-    </Section>
-  );
-}
-
-function FaqSection() {
-  const faqs = [
-    {
-      q: "Concrètement, comment ça se passe quand je m'inscris ?",
-      a: "On commence par un appel découverte de 30 minutes, gratuit et sans engagement. Si ça matche, on démarre par deux heures en visio où tu me racontes tout. Ensuite je bosse de mon côté : l'état des lieux de ta com', ton positionnement, ton plan des six mois, et on se retrouve pour que je te présente tout. À partir du mois 3, on passe à la pratique : une visio de 2 h par mois où on fait ensemble, et entre deux je relis, je corrige et je te réponds sur WhatsApp, du lundi au jeudi, sous 48 h.",
-    },
-    {
-      q: "Est-ce que tu fais vraiment pour moi, ou tu me donnes juste des conseils ?",
-      a: "Les deux, et pas au même moment. Sur les mois 1 et 2, je construis : ta marque, ton plan, tes modèles, tes vingt premiers posts. C'est du fait pour toi. Sur les mois 3 à 6, on fait ensemble en visio : je prends la main, tu vois comment je travaille, tu participes. Et entre les sessions, je te relis, je te valide, je te débloque.",
-    },
-    {
-      q: "Pourquoi 325 € HT par mois, et pas un prix en une fois ?",
-      a: "Parce que c'est plus tenable pour une trésorerie de solopreneur·euse. À savoir quand même : le gros du travail est concentré sur les deux premiers mois, là où je construis tout. Les mensualités suivantes paient l'application, le suivi et la disponibilité.",
-    },
-    {
-      q: "Je peux arrêter quand je veux ?",
-      a: (
-        <>
-          Oui. L'accompagnement est pensé sur six mois parce que c'est le temps qu'il faut pour que ta com' tourne vraiment, mais tu n'es enfermé·e nulle part : tu me préviens par écrit et on arrête les mensualités suivantes. Le mois commencé reste dû, forcément. Seule nuance : une fois que je t'ai remis ta stratégie (les documents prévus dans ta proposition), l'accompagnement compte au minimum trois mensualités en tout, parce que le plus gros du travail est déjà fait. Tu peux aussi faire une pause, jusqu'à deux mois en tout. Le détail est dans mes{" "}
-          <Link to="/cgv" className="underline hover:text-bordeaux">
-            conditions générales de vente
-          </Link>
-          . Et si ta situation change en cours de route, dis-le-moi tôt : on trouvera une solution ensemble.
-        </>
-      ),
-    },
-    {
-      q: "Et si ça ne marche pas pour moi ?",
-      a: "Tu as peut-être déjà payé une formation que tu n'as jamais finie. Je ne vais pas te promettre des résultats : personne ne peut le faire honnêtement. Ce que je peux te promettre, c'est ce que je livre, et quand je le livre. Et on commence par 30 minutes gratuites où je te dis franchement si je peux t'aider.",
-    },
-    {
-      q: "J'ai déjà suivi des formations en com' et ça n'a rien donné. En quoi c'est différent ?",
-      a: "On ne reste pas dans la théorie. Tu ne regardes pas des vidéos seul·e à 23 h : tu as quelqu'un en face de toi qui travaille sur ton projet, avec tes contraintes et tes valeurs. Et tu repars chaque mois avec des choses faites, pas des choses à faire.",
-    },
-    {
-      q: "Et si je préfère que quelqu'un fasse tout à ma place ?",
-      a: "Ça existe, et je le fais aussi : c'est Ton Agency de Com', à partir de 1 250 € HT (1 500 € TTC) en budget global de mission, échelonnable. Mais pour un projet qui démarre, c'est rarement le bon moment : tout déléguer, c'est autour de 15 900 € sur six mois, et tu n'apprends rien au passage. Dis-le-moi à l'appel, on regardera ce qui est juste pour toi.",
-    },
-    {
-      q: "À qui s'adresse cet accompagnement, exactement ?",
-      a: "Aux personnes qui travaillent seules et vendent quelque chose de beau et de responsable : mode, beauté, artisanat, bien-être, déco, food, sport, culture, accompagnement. Que tu vendes des produits ou des services, le besoin est le même : être visible sans trahir tes valeurs.",
-    },
-    {
-      q: "Combien de temps ça me prend chaque semaine ?",
-      a: "Une demi-journée par semaine, 3 à 4 heures en dehors de nos rendez-vous, un peu plus les premiers mois. C'est voulu : à la fin, tu sais faire seul·e. Ce que chacune porte, on le décide ensemble au démarrage.",
-    },
-    {
-      q: "Dois-je avoir déjà un plan de communication avant de démarrer ?",
-      a: "Non. C'est justement ce qu'on construit sur les deux premiers mois. Tu peux arriver de zéro, c'est prévu.",
-    },
-    {
-      q: "Ce qu'on crée, ça reste à moi ?",
-      a: "Oui, tout : tes modèles, ton plan, tes textes, tes maquettes. Et tu gardes ton accès à L'Assistant Com', mon outil d'aide à la création de contenus, tant que tu gardes ton compte.",
-    },
-  ];
-  return (
-    <Section fond="rose">
-      <h2 className="text-center">Tu as des questions ?</h2>
-      <Accordion type="single" collapsible className="mt-12 space-y-3">
-        {faqs.map((f, i) => (
-          <AccordionItem
-            key={i}
-            value={`item-${i}`}
-            className="rounded-carte border border-rose-doux bg-white px-6"
-          >
-            <AccordionTrigger className="py-6 text-left font-courant text-lg font-semibold text-encre hover:no-underline md:text-xl">
-              {f.q}
-            </AccordionTrigger>
-            <AccordionContent className="pb-6 text-sm text-encre">{f.a}</AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
-    </Section>
-  );
-}
-
-function CtaFinalAccompagnement() {
-  return (
-    <section className="final-cta centre">
-      <div className="wrap">
-        <h2>Prêt·e à devenir visible ?</h2>
-        <p>
-          On en parle 30 minutes, sans engagement. Tu repars avec une vision claire, que tu
-          démarres avec moi ou pas.
-        </p>
-        <div className="actions">
-          <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn-plum">
-            Réserver un appel découverte
-          </a>
-        </div>
-        <span className="cta-note">30 minutes, gratuites, sans engagement.</span>
-      </div>
-    </section>
-  );
-}
-
-/* ================================ page ================================ */
-
-function Page() {
-  return (
-    <DaLayout className="page-binome" calendlyUrl={CALENDLY}>
-      <HeroAccompagnement />
-      <ClientsBand />
-      <DouleurSection />
-      <ConvergenceSection />
-      <BesoinsSection />
-      <PhraseVichySection />
-      <ReparsSection />
-      <SixMoisSection />
-      <ManifesteSection />
-      <EnchanteeSection />
-      <ComparatifSection />
-      <PrixSection />
-      <ProjetsSection />
-      <AutoQualifSection />
-      <FaqSection />
-      <VichyBand />
-      <CtaFinalAccompagnement />
-    </DaLayout>
-  );
+<dialog id="album" aria-labelledby="titre-album">
+ <div className="visionneuse">
+  <div className="titre-vue"><strong id="titre-album"></strong><button type="button" aria-label="Fermer" autoFocus>×</button></div>
+  <img alt="" />
+  <div className="tourner"><button type="button" aria-label="Page précédente">←</button><output aria-live="polite"></output><button type="button" aria-label="Page suivante">→</button></div>
+ </div>
+</dialog>
+ </div></Da26Layout>;
 }

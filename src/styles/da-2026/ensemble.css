@@ -1,0 +1,557 @@
+/* Mise en page spécifique à Faire ensemble. */
+.da26 #principal.wrap:has(> #ensemble){margin-inline:0;width:100%;max-width:none;padding:0}
+.da26 #ensemble{font-family:var(--texte);font-synthesis:weight}
+.da26 #ensemble *{box-sizing:border-box;min-width:0}
+.da26 #ensemble :where(h1,h2,h3,h4,p,ol,ul,blockquote,figure){margin:0}
+.da26 #ensemble :where(img,svg){max-width:100%;height:auto;display:block}
+.da26 #ensemble img{width:auto;max-width:100%}
+.da26 #ensemble h1 em{letter-spacing:inherit}
+.da26 #ensemble a{color:inherit;text-decoration:none}
+.da26 #ensemble a:hover{text-decoration:underline;text-underline-offset:.18em}
+.da26 #ensemble button{color:inherit;background:none;border:0;cursor:pointer;font:inherit;padding:1px 6px}
+.da26 #ensemble summary{cursor:pointer}
+.da26 #ensemble iframe{border:0}
+.da26 #ensemble .extraits{white-space:normal}
+.da26 #ensemble #album:not([open]){display:none}
+html:has(.da26 #ensemble){scroll-padding-top:0;scroll-behavior:auto}
+.da26 #ensemble{--room:clamp(72px,8.5vw,160px);--serif:Instrument,Georgia,serif}
+.da26 #ensemble{background:var(--blanc);color:var(--prune);font-size:clamp(17px,1.32vw,22px);line-height:1.45;letter-spacing:-.012em}
+.da26 #ensemble :focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.da26 #ensemble .width{width:min(89%,1552px);margin-inline:auto}
+.da26 #ensemble .action{background:var(--prune);color:white;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:8px;text-align:center;line-height:1.22}
+.da26 #ensemble .action:hover{background:var(--beurre);color:var(--prune);text-decoration:none}
+.da26 #ensemble h1, .da26 #ensemble h2, .da26 #ensemble h3, .da26 #ensemble blockquote, .da26 #ensemble .line, .da26 #ensemble .rate, .da26 #ensemble dt{font:400 1em/1.04 var(--serif);letter-spacing:-.026em;text-wrap:pretty}
+.da26 #ensemble h2{font-size:clamp(48px,5.25vw,100px)}
+.da26 #ensemble h3, .da26 #ensemble dt{font-size:clamp(30px,2.7vw,52px)}
+.da26 #ensemble p, .da26 #ensemble dd{text-wrap:pretty}
+.da26 #ensemble p+p{margin-top:1em}
+.da26 #ensemble .space{margin-block:var(--room)}
+.da26 #ensemble .opening{display:grid;grid-template-columns:1.24fr 1fr;gap:6%;align-items:center;padding:clamp(24px,3vw,64px) 0 clamp(40px,4vw,80px)}
+.da26 #ensemble .signature{width:clamp(150px,13vw,230px);margin-bottom:clamp(24px,2.4vw,48px)}
+.da26 #ensemble h1{font-size:clamp(60px,6.35vw,126px);line-height:.98;letter-spacing:-.036em}
+.da26 #ensemble .intro>p{max-width:42ch;font-size:clamp(18px,1.5vw,25px);margin-top:1.4em}
+.da26 #ensemble .intro .terms{font-size:clamp(16px,1.22vw,21px);margin-top:1.25em}
+.da26 #ensemble .book{display:inline-flex;flex-direction:column;align-items:center;gap:10px;margin-top:24px;max-width:100%}
+.da26 #ensemble .book small, .da26 #ensemble .note, .da26 #ensemble figcaption, .da26 #ensemble .schedule span, .da26 #ensemble .featured span, .da26 #ensemble .other span{font-size:clamp(14px,1.1vw,18px);line-height:1.35}
+.da26 #ensemble .portrait img, .da26 #ensemble .journal>img, .da26 #ensemble .author>img{width:100%;height:auto;object-fit:cover;border-radius:12px}
+.da26 #ensemble .portrait img{aspect-ratio:4/5.15;object-position:50% 43%}
+.da26 #ensemble .references{display:flex;align-items:center;justify-content:space-between;border-block:1px solid var(--filet);padding:24px 1%;gap:5%}
+.da26 #ensemble .references h2{flex:none;font-size:clamp(28px,2.7vw,52px);font-style:italic}
+.da26 #ensemble .marks{display:flex;align-items:center;justify-content:space-between;flex:1}
+.da26 #ensemble .marks img{width:14%;aspect-ratio:1;object-fit:contain}
+.da26 #ensemble .marks .tiket, .da26 #ensemble .marks .iki{width:9.5%}
+.da26 #ensemble .marks .boom, .da26 #ensemble .marks .hopla{width:16%}
+.da26 #ensemble .marks .nap{width:16%;clip-path:inset(5% 5% 5% 5%);filter:invert(1);mix-blend-mode:multiply}
+.da26 #ensemble .marks .hopla{margin-top:1%}
+.da26 #ensemble .start, .da26 #ensemble .journal, .da26 #ensemble .author{display:grid;grid-template-columns: .94fr 1fr;gap:8%;align-items:start}
+.da26 #ensemble .copy{max-width:47ch;font-size:clamp(19px,1.6vw,27px);line-height:1.43}
+.da26 #ensemble .testimony{text-align:center;background:var(--lilas);border-radius:12px;padding:clamp(40px,5vw,96px) 6%}
+.da26 #ensemble blockquote{font-size:clamp(34px,3.55vw,72px);max-width:34ch;margin:auto;text-wrap:balance;line-height:1.11}
+.da26 #ensemble figure>figcaption, .da26 #ensemble .ink figcaption{margin-top:24px}
+.da26 #ensemble .heading, .da26 #ensemble .projects{text-align:center}
+.da26 #ensemble .heading p{margin:16px auto 0;max-width:44ch;font-size:1.1em}
+.da26 #ensemble .heading, .da26 #ensemble .projects h2{margin-bottom:clamp(36px,4.6vw,84px)}
+.da26 #ensemble summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding:16px 0;line-height:1.25}
+.da26 #ensemble summary::-webkit-details-marker{display:none}
+.da26 #ensemble summary:after{content:'+';font:400 1.4em/1 Hanken;flex:none}
+.da26 #ensemble details[open] summary:after{content:'−'}
+.da26 #ensemble summary:hover, .da26 #ensemble .textlink:hover, .da26 #ensemble .note a:hover, .da26 #ensemble .answers a:hover{text-decoration:underline;text-underline-offset:.22em;text-decoration-color:var(--framboise)}
+.da26 #ensemble .featured, .da26 #ensemble .other{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
+.da26 #ensemble .projects img{width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:10px}
+.da26 #ensemble .projects figcaption{margin-top:20px;font-size:1em}
+.da26 #ensemble .projects figcaption span{display:block;margin:6px 0 12px}
+.da26 #ensemble .more{margin:40px 0 24px;border-block:1px solid var(--filet)}
+.da26 #ensemble .more summary{justify-content:center}
+.da26 #ensemble .more:not([open]) span+span, .da26 #ensemble .more[open] summary span:first-child{display:none}
+.da26 #ensemble .other{grid-template-columns:repeat(4,1fr);margin:24px 0}
+.da26 #ensemble .other h3{font-size:clamp(26px,2.2vw,40px)}
+.da26 #ensemble .other img[src*="zhopla"]{object-fit:contain}
+.da26 #ensemble .other img[src*="zmazeh"]{object-position:12% center}
+.da26 #ensemble .other img[src*="massoba"]{object-position:45% center}
+.da26 #ensemble .textlink, .da26 #ensemble .note a, .da26 #ensemble .answers a{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.da26 #ensemble .textlink{display:inline-block;padding-block:10px}
+.da26 #ensemble .ink{padding:var(--room) 0;text-align:center;background:var(--prune);color:white}
+.da26 #ensemble .ink blockquote{font-size:clamp(44px,5.4vw,108px);max-width:22ch;line-height:1.04}
+.da26 #ensemble .ink em{color:var(--beurre)}
+.da26 #ensemble .author{align-items:center;grid-template-columns:1fr .85fr;gap:10%}
+.da26 #ensemble .author>img{aspect-ratio:1/1.09;object-position:center 36%}
+.da26 #ensemble .bio p{max-width:43ch}
+.da26 #ensemble .bio h2{margin-bottom:32px}
+.da26 #ensemble .bio .textlink{margin-top:20px}
+.da26 #ensemble .intention{border-block:1px solid var(--filet);padding-block:calc(.8 * var(--room))}
+.da26 #ensemble .intention h2{font-size:clamp(42px,4.65vw,92px)}
+.da26 #ensemble .line{font-size:clamp(29px,2.55vw,52px);line-height:1.13;font-style:italic}
+.da26 #ensemble .offers{display:grid;grid-template-columns:1.1fr 1fr;gap:4%;align-items:center}
+.da26 #ensemble .offers article{padding:clamp(28px,4vw,80px)}
+.da26 #ensemble .offers article:first-child{background:var(--beurre);border-radius:12px}
+.da26 #ensemble .offers h3{font-size:clamp(38px,3.6vw,72px);margin-bottom:24px}
+.da26 #ensemble .offers .textlink{margin-top:16px}
+.da26 #ensemble .rate{font-size:clamp(34px,3vw,64px);margin-top:24px}
+.da26 #ensemble .offers .action:hover, .da26 #ensemble .final .action:hover{background:white}
+.da26 #ensemble .honest{text-align:center;max-width:68ch;margin:40px auto 0;text-wrap:balance}
+.da26 #ensemble .plain{background:white;padding:calc(var(--room)*.75) 0;border-block:1px solid var(--filet);border-radius:0}
+.da26 #ensemble .questions h2{max-width:8ch}
+.da26 #ensemble .answers details{border-bottom:1px solid var(--filet);scroll-margin-top:24px}
+.da26 #ensemble .answers summary{font-size:1.12em;padding:22px 0}
+.da26 #ensemble .answers details:first-child summary{padding-top:0}
+.da26 #ensemble .answers details>div{padding-bottom:24px;max-width:52ch}
+.da26 #ensemble .final{text-align:center;padding:var(--room) 0;background:var(--prune);color:white}
+.da26 #ensemble .final h2{max-width:18ch;margin:auto;font-size:clamp(56px,7vw,144px);text-wrap:balance}
+.da26 #ensemble .final p{margin:24px auto 12px;max-width:42ch}
+.da26 #ensemble .final .action{color:var(--prune);background:var(--beurre)}
+@media(min-width:761px) and (max-width:1050px){.da26 #ensemble .width{width:92%}
+.da26 #ensemble .opening{gap:4%}
+.da26 #ensemble h1{font-size:6.35vw}
+.da26 #ensemble .start, .da26 #ensemble .journal, .da26 #ensemble .author{gap:5%}
+.da26 #ensemble .journal>img{align-self:start;position:sticky;top:32px}
+.da26 #ensemble .offers{gap:1%}
+.da26 #ensemble .offers article{padding:24px}
+.da26 #ensemble .other{gap:16px}
+.da26 #ensemble .featured{gap:16px}
+.da26 #ensemble .portrait img{aspect-ratio:2/3}
+
+}
+@media(max-width:760px){.da26 #ensemble .width{width:89%}
+.da26 #ensemble .opening, .da26 #ensemble .start, .da26 #ensemble .author, .da26 #ensemble .journal, .da26 #ensemble .offers{display:flex;flex-direction:column;gap:32px}
+.da26 #ensemble .opening{padding-top:32px;text-align:center;gap:36px}
+.da26 #ensemble .signature{margin:0 auto 24px;width:144px}
+.da26 #ensemble h1{font-size:clamp(43px,11.3vw,72px);max-width:16ch;margin:auto;text-wrap:balance;line-height:1.01}
+.da26 #ensemble h2{font-size:clamp(42px,10.6vw,62px)}
+.da26 #ensemble .intro>p{margin:24px auto 0;text-wrap:pretty}
+.da26 #ensemble .intro .terms{max-width:24ch;margin-top:20px;text-wrap:balance}
+.da26 #ensemble .portrait, .da26 #ensemble .portrait img{width:100%}
+.da26 #ensemble .portrait img{aspect-ratio:1/.98;object-position:center 39%}
+.da26 #ensemble .references{display:block;text-align:center;padding:24px 0 12px}
+.da26 #ensemble .marks{justify-content:center;flex-wrap:wrap;gap:0 10%;max-width:460px;margin:8px auto 0}
+.da26 #ensemble .marks .tiket, .da26 #ensemble .marks .iki{width:17%}
+.da26 #ensemble .marks .hopla, .da26 #ensemble .marks .boom, .da26 #ensemble .marks .nap{width:26%}
+.da26 #ensemble .testimony{padding:40px 6%}
+.da26 #ensemble .testimony blockquote{font-size:clamp(29px,7.8vw,42px)}
+.da26 #ensemble .plain{padding:48px 0}
+.da26 #ensemble .journal>img{aspect-ratio:1.16;object-position:50% 55%}
+.da26 #ensemble .featured{grid-template-columns:1fr;gap:36px}
+.da26 #ensemble .featured img{aspect-ratio:1.15}
+.da26 #ensemble .featured figcaption{margin-top:14px}
+.da26 #ensemble .other{grid-template-columns:1fr 1fr;gap:24px 12px}
+.da26 #ensemble .other h3{font-size:25px}
+.da26 #ensemble .other figcaption{margin-top:12px}
+.da26 #ensemble .other figcaption span{margin:6px 0 0}
+.da26 #ensemble .author img{order:-1;aspect-ratio:1/1.08}
+.da26 #ensemble .offers article{padding:28px 20px}
+.da26 #ensemble .offers article+article{padding:12px 0 0}
+.da26 #ensemble .offers .book{display:flex;text-align:center}
+.da26 #ensemble .offers .action{width:100%;padding-inline:10px}
+.da26 #ensemble .questions h2{max-width:none}
+.da26 #ensemble .answers summary{font-size:18px}
+.da26 #ensemble .schedule{width:100%}
+.da26 #ensemble .copy{font-size:18px}
+.da26 #ensemble .honest{text-align:left}
+
+}
+.da26 #ensemble .terms>span+span:before{content:' · '}
+@media(min-width:761px){.da26 #ensemble .signature{margin-left:clamp(-31px,-1.7vw,-19px)}
+}
+@media(max-width:760px){.da26 #ensemble .terms>span{display:block}
+.da26 #ensemble .terms>span+span:before{content:none}
+.da26 #ensemble .portrait img{object-position:center 25%}
+.da26 #ensemble .intention h2{font-size:clamp(35px,10.4vw,62px)}
+.da26 #ensemble .other h3{overflow-wrap:anywhere}
+
+}
+@media(max-width:355px){.da26 #ensemble h1{font-size:39px}
+}
+.da26 #ensemble .opening h1{font-size:clamp(48px,5.48vw,98px);text-wrap:balance}
+.da26 #ensemble .intro>p{margin-top:1.05em;max-width:45ch}
+.da26 #ensemble .signature{margin-bottom:20px}
+.da26 #ensemble .voir{display:block;width:fit-content;font-size:.92em;margin-top:8px}
+.da26 #ensemble .folio{scroll-margin:32px}
+.da26 #ensemble .opening h1{font-size:clamp(54px,5.65vw,105px);max-width:16ch}
+.da26 #ensemble .opening{padding-top:2vw}
+.da26 #ensemble .intro>p{max-width:39ch}
+.da26 #ensemble .intro .terms{max-width:100%}
+.da26 #ensemble .index h2, .da26 #ensemble .en-tete h2, .da26 #ensemble .coul h2, .da26 #ensemble .projet h3, .da26 #ensemble .duorecit h3, .da26 #ensemble .papier h3{text-wrap:balance}
+.da26 #ensemble .folio{display:grid;grid-template-columns:34% 60%;gap:6%;align-items:start}
+.da26 #ensemble .index{position:sticky;top:7vh;padding-top:1.55em}
+.da26 #ensemble .index h2{font-size:clamp(46px,4.6vw,82px)}
+.da26 #ensemble .index p{margin-block:1.25em;max-width:37ch}
+/* Le sommaire est un <nav> : on annule la mise en ligne du menu (.da26 nav, socle). */
+.da26 #ensemble .index nav{display:block;align-items:normal;padding:0}
+.da26 #ensemble .index a{display:flex;align-items:center;gap:.75em;border-top:1px solid var(--filet);padding:.7em .1em;line-height:1.2}
+.da26 #ensemble .index a:before{content:'';flex:none;width:.65em;height:.65em;border:1px solid;border-radius:50%}
+.da26 #ensemble .index a[aria-current]:before{background:var(--framboise);border-color:var(--framboise)}
+.da26 #ensemble .index a[aria-current]{font-weight:bold}
+.da26 #ensemble .index a:hover{background:var(--beurre);text-decoration:none}
+.da26 #ensemble .pile{position:relative}
+.da26 #ensemble .feuille{--fond:var(--beurre);--enc:var(--prune);color:var(--enc);position:relative;scroll-margin-top:6vh;filter:drop-shadow(0 -3px 6px #550d2c0a)}
+.da26 #ensemble .lilas{--fond:var(--lilas)}
+.da26 #ensemble .prune{--fond:var(--prune);--enc:var(--blanc)}
+.da26 #ensemble .feuille+.feuille{margin-top:30px}
+.da26 #ensemble .patte{background:var(--fond);font-size:max(.84em,14px);display:block;width:fit-content;padding:.8em 2em .5em 1.65em;border-radius:14px 15px 0 0;position:relative}
+.da26 #ensemble .patte:after{position:absolute;height:100%;width:2.2em;left:calc(100% - 1.05em);bottom:0;background:inherit;content:'';transform:skewX(32deg);border-radius:0 12px 0 0}
+.da26 #ensemble .papier{background:var(--fond);margin-top:-1px;padding:clamp(26px,3vw,54px) 7%;border-radius:0 16px 16px 16px;display:grid;align-content:center;gap:1em}
+.da26 #ensemble .papier h3{font-size:clamp(37px,3.8vw,72px);max-width:24ch}
+.da26 #ensemble .papier>p{max-width:53ch}
+.da26 #ensemble .papier small, .da26 #ensemble .projet small, .da26 #ensemble .duorecit small{font-size:max(14px,.83em);display:block}
+.da26 #ensemble .plan-exemple, .da26 #ensemble .fiche-pro, .da26 #ensemble .courrier{background:white;color:var(--prune);padding:1.25em 1.5em;margin:.65em auto;width:95%;box-shadow:0 7px 21px #550d2c14;transform:rotate(-1.6deg)}
+.da26 #ensemble .plan-exemple small, .da26 #ensemble .fiche-pro small{margin-bottom:1em}
+.da26 #ensemble .plan-exemple>div, .da26 #ensemble .fiche-pro>div{border-top:1px solid var(--filet);padding:.65em 0;display:grid;grid-template-columns:32% auto;gap:.6em;align-items:center;font-size:.95em}
+.da26 #ensemble .plan-exemple i{font:italic 400 1.55em/1.1 var(--serif)}
+.da26 #ensemble .plan-exemple div:last-child, .da26 #ensemble .fiche-pro div:last-child{padding-bottom:0}
+.da26 #ensemble .capture{display:block;text-align:center}
+.da26 #ensemble .capture>span{display:inline-block;font-size:max(14px,.87em);text-decoration:underline;text-underline-offset:.2em;margin-top:1em}
+.da26 #ensemble .cadre{position:relative;overflow:hidden;width:100%;aspect-ratio:1380/880;pointer-events:none}
+.da26 #ensemble .cadre iframe{border:none;display:block;width:1380px;height:880px;max-width:none;transform-origin:0 0;position:absolute;inset:0}
+.da26 #ensemble .ecran{margin:auto;max-width:100%;border-radius:9px;overflow:hidden;background:white;box-shadow:0 6px 20px #330d241c;text-align:left}
+.da26 #ensemble .ecran:before{content:'•••';padding-left:12px;line-height:21px;letter-spacing:3px}
+.da26 #ensemble .tirages{display:flex;justify-content:center;gap:2%;margin:1em 0 .2em;container-type:inline-size}
+.da26 #ensemble .tirages div{flex:1;aspect-ratio:4/5;padding:2.1cqw;background:var(--beurre);color:var(--prune);transform:rotate(-5deg);display:flex;flex-direction:column;justify-content:space-between}
+.da26 #ensemble .tirages div:nth-child(2){transform:translateY(-1.6cqw);background:var(--lilas)}
+.da26 #ensemble .tirages div:last-child{transform:rotate(5deg);background:white}
+.da26 #ensemble .tirages small{font-size:2.6cqw}
+.da26 #ensemble .tirages i{font:400 5.3cqw/1 var(--serif);letter-spacing:-.03em}
+.da26 #ensemble .tirages div:nth-child(2) i{font-style:italic}
+.da26 #ensemble .fiche-pro{transform:rotate(1.7deg)}
+.da26 #ensemble .fiche-pro p, .da26 #ensemble .courrier p{font:400 1.85em/1.1 var(--serif);margin-bottom:.55em}
+.da26 #ensemble .fiche-pro>div{display:flex;gap:1em;padding:.35em 0}
+.da26 #ensemble .fiche-pro b{font:italic 400 1.7em/1.2 var(--serif)}
+.da26 #ensemble .courrier{transform:none;text-align:center;padding:1.6em}
+.da26 #ensemble .enveloppes{display:flex;gap:2%;margin-bottom:1.7em}
+.da26 #ensemble .enveloppes i{flex:1;aspect-ratio:1.43;position:relative;border:1px solid var(--prune);background:white;transform:rotate(-5deg)}
+.da26 #ensemble .enveloppes i:before, .da26 #ensemble .enveloppes i:after{content:'';position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 62%);background:var(--prune)}
+.da26 #ensemble .enveloppes i:after{top:-1.6px;background:var(--beurre)}
+.da26 #ensemble .enveloppes i:nth-child(2n){transform:rotate(5deg)}
+.da26 #ensemble .enveloppes i:nth-child(2n):after{background:var(--lilas)}
+.da26 #ensemble .enveloppes i:last-child{background:var(--prune)}
+.da26 #ensemble .dossier-rp{display:grid;grid-template-columns:38% auto;align-items:center;gap:4%;margin-top:.65em}
+.da26 #ensemble .dossier-rp img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 65%;transform:rotate(-5deg);border:6px solid white}
+.da26 #ensemble .dossier-rp>div{background:white;margin-left:-13%;z-index:1;padding:1em}
+.da26 #ensemble .dossier-rp i{display:block;font:italic 400 1.35em/1.16 var(--serif);border-top:1px solid var(--filet);padding-top:.3em;margin-top:.35em}
+@media(min-width:861px) and (min-height:755px){.da26 #ensemble .feuille{position:sticky;top:4vh}
+.da26 #ensemble .feuille+.feuille{margin-top:clamp(36px,6vh,92px)}
+.da26 #ensemble .papier{min-height:clamp(530px,65vh,820px);padding-top:2.1vw;padding-bottom:2.1vw}
+.da26 #ensemble .ecran{max-width:min(100%,48vh)}
+
+}
+@media(min-width:1560px) and (max-height:940px){.da26 #ensemble .feuille, .da26 #ensemble .index{position:relative;top:0}
+}
+@media(max-height:754px){.da26 #ensemble .index{position:relative;top:auto}
+}
+.da26 #ensemble .en-tete{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:8%;margin-bottom:2.6em}
+.da26 #ensemble .en-tete p{max-width:44ch;font-size:1.08em}
+.da26 #ensemble .planning{border:1px solid var(--filet);border-radius:12px;box-shadow:0 7px 0 -2px white,0 8px 0 -2px var(--filet),0 20px 36px #550d2c09}
+.da26 #ensemble .reliure{height:36px;border-radius:10px 10px 0 0;background:var(--prune);position:relative}
+.da26 #ensemble .reliure:after{content:'';position:absolute;top:-8px;left:4%;width:92%;height:25px;background:repeating-linear-gradient(90deg,white 0 5px,transparent 5px 5%);filter:drop-shadow(1px 1px 1px #550d2c99)}
+.da26 #ensemble .planning ol{display:grid;grid-template-columns:repeat(3,1fr);padding:0;list-style:none}
+.da26 #ensemble .planning li{padding:clamp(23px,2.4vw,46px);border-right:1px solid var(--filet)}
+.da26 #ensemble .planning li:nth-child(3n){border-right:0}
+.da26 #ensemble .planning li:nth-child(n+4){border-top:1px solid var(--filet)}
+.da26 #ensemble .planning li>span{font-size:.88em;display:inline-block;padding:3px 10px;background:var(--beurre);transform:rotate(-3deg)}
+.da26 #ensemble .planning li:nth-child(even)>span{background:var(--lilas);transform:rotate(2deg)}
+.da26 #ensemble .planning h3{font-size:clamp(29px,2.6vw,50px);margin:.6em 0 .45em}
+.da26 #ensemble .planning p+p{margin-top:.45em}
+.da26 #ensemble .rythme{margin:2em auto 0;max-width:62ch;text-align:center;text-wrap:balance}
+.da26 #ensemble .budget{padding-top:calc(.75 * var(--room));border-top:1px solid var(--filet)}
+.da26 #ensemble .comparatif{display:grid;grid-template-columns:1fr 1fr;gap:2%}
+.da26 #ensemble .comparatif>div{border:1px solid var(--filet);border-radius:12px;padding:clamp(24px,3vw,50px)}
+.da26 #ensemble .comparatif>div.binome{background:var(--beurre);border-color:transparent}
+.da26 #ensemble .comparatif h3{font-size:clamp(36px,3.5vw,66px);margin-bottom:.25em}
+.da26 #ensemble .comparatif dl, .da26 #ensemble .comparatif ul{margin:1.6em 0;padding:0;list-style:none;border-top:1px solid var(--filet)}
+.da26 #ensemble .comparatif dl>div, .da26 #ensemble .comparatif li{min-height:3.1em;padding:.7em 0;display:flex;gap:6px;align-items:center;justify-content:space-between;line-height:1.3;border-bottom:1px solid var(--filet)}
+.da26 #ensemble .comparatif dd{margin:0;white-space:nowrap}
+.da26 #ensemble .comparatif small{margin-left:5px;font-size:max(14px,.82em)}
+.da26 #ensemble .somme, .da26 #ensemble .prix h3{font:400 clamp(43px,4.3vw,82px)/1 var(--serif);letter-spacing:-.025em}
+.da26 #ensemble .somme+p{margin-top:.5em}
+.da26 #ensemble .hypotheses{margin:1.6em auto 0;max-width:80ch;font-size:max(16px,.9em)}
+.da26 #ensemble .hypotheses summary{justify-content:flex-start;padding:12px 0;text-decoration:underline;text-underline-offset:.23em}
+.da26 #ensemble .hypotheses a{text-decoration:underline}
+.da26 #ensemble .prix{margin-top:2em;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:4%;gap:6%;background:var(--prune);color:white;border-radius:12px;scroll-margin:20px}
+.da26 #ensemble .prix h3{margin-bottom:.5em}
+.da26 #ensemble .prix .action{background:var(--beurre);color:var(--prune)}
+.da26 #ensemble .prix .action:hover{background:white}
+.da26 #ensemble .prix .book{margin:0;text-align:center}
+.da26 #ensemble .prix .textlink{font-size:max(15px,.85em)}
+.da26 #ensemble .coul{max-width:24em;text-align:center;margin:0 auto 2.4em;font-size:1.65em}
+.da26 #ensemble .projet, .da26 #ensemble .duorecit{display:grid;grid-template-columns:1.05fr 1fr;gap:7%;align-items:center;margin-bottom:4em;scroll-margin-top:6vh}
+.da26 #ensemble .projet h3, .da26 #ensemble .duorecit h3{font-size:clamp(35px,3.4vw,62px);margin:.32em 0 .55em}
+.da26 #ensemble .projet .textlink{margin-top:1em}
+.da26 #ensemble .photos{display:flex;align-items:center;padding:4% 2% 5%}
+.da26 #ensemble .photos img{width:54%;height:auto;transform:rotate(-5deg);border:6px solid white;box-shadow:0 4px 14px #550d2c23}
+.da26 #ensemble .photos img+img{transform:rotate(6deg);margin:7% 0 0 -8%}
+.da26 #ensemble .images-margot small{text-align:center;margin-top:1em}
+.da26 #ensemble .studio{grid-column:2;grid-row:1;display:block;background:var(--lilas);padding:7%;border-radius:9px}
+.da26 #ensemble .studio img{width:100%}
+.da26 #ensemble .duorecit{border-block:1px solid var(--filet);padding-block:3em;align-items:start;margin-bottom:1em}
+.da26 #ensemble .histoires .more{border-top:0;margin-top:12px}
+.da26 #ensemble .histoires .other img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.da26 #ensemble .histoires .other figcaption{margin-top:14px}
+.da26 #ensemble .histoires .other figcaption p{display:none}
+.da26 #ensemble .histoires .other figcaption span{display:block;margin-top:6px}
+.da26 #ensemble .avis blockquote{font-size:clamp(42px,6vw,100px)}
+.da26 #ensemble .avis figcaption{font-size:1em}
+@media(max-width:1040px){.da26 #ensemble .intro .terms>span{display:block}
+.da26 #ensemble .intro .terms>span+span:before{content:none}
+.da26 #ensemble .opening h1{font-size:5.7vw}
+.da26 #ensemble .papier{padding:26px}
+.da26 #ensemble .comparatif small{display:block;margin-left:0}
+.da26 #ensemble .comparatif dl>div, .da26 #ensemble .comparatif li{min-height:4em}
+.da26 #ensemble .planning ol{grid-template-columns:repeat(2,1fr)}
+.da26 #ensemble .planning li:nth-child(3n){border-right:1px solid var(--filet)}
+.da26 #ensemble .planning li:nth-child(2n){border-right:0}
+.da26 #ensemble .planning li:nth-child(n+3){border-top:1px solid var(--filet)}
+
+}
+@media(max-width:860px){.da26 #ensemble .folio{display:block}
+.da26 #ensemble .index{position:static;padding:0;margin-bottom:30px}
+.da26 #ensemble .index h2, .da26 #ensemble .index p{max-width:100%}
+.da26 #ensemble .index h2{font-size:clamp(38px,8.5vw,56px)}
+.da26 #ensemble .index nav{display:grid;grid-template-columns:1fr 1fr;gap:0 4%;font-size:16px}
+.da26 #ensemble .index a:before{background:var(--prune);border-radius:0;width:6px;height:1.5px}
+.da26 #ensemble .index a[aria-current]{font-weight:400}
+.da26 #ensemble .index a[aria-current]:before{background:var(--prune);border-color:var(--prune)}
+.da26 #ensemble .papier, .da26 #ensemble .feuille{position:static}
+.da26 #ensemble .ecran{max-width:480px}
+.da26 #ensemble .en-tete{grid-template-columns:1fr;gap:16px;margin-bottom:2em}
+.da26 #ensemble .en-tete p{font-size:1em}
+.da26 #ensemble .prix{grid-template-columns:1fr;gap:28px;padding:30px}
+.da26 #ensemble .comparatif>div{padding:20px}
+
+}
+@media(max-width:760px){.da26 #ensemble .opening{padding-top:30px}
+.da26 #ensemble .opening h1{font-size:clamp(38px,11vw,65px)}
+.da26 #ensemble .voir{margin:6px auto 0}
+.da26 #ensemble .intro .terms{max-width:none}
+.da26 #ensemble .planning li{padding:19px}
+.da26 #ensemble .projet, .da26 #ensemble .duorecit{display:flex;flex-direction:column;gap:28px;align-items:stretch;margin-bottom:42px}
+.da26 #ensemble .duorecit{padding-block:2em}
+.da26 #ensemble .coul{margin-bottom:1.25em}
+.da26 #ensemble .projet .textlink{margin-top:.5em}
+.da26 #ensemble .comparatif{display:block}
+.da26 #ensemble .comparatif>div+div{margin-top:20px}
+.da26 #ensemble .comparatif dl>div, .da26 #ensemble .comparatif li{min-height:0}
+
+}
+@media(max-width:540px){.da26 #ensemble .feuille+.feuille{margin-top:26px}
+.da26 #ensemble .papier{padding:22px 18px;font-size:16px;gap:16px}
+.da26 #ensemble .papier h3{font-size:clamp(30px,8.5vw,42px)}
+.da26 #ensemble .plan-exemple, .da26 #ensemble .fiche-pro, .da26 #ensemble .courrier{padding:16px 12px;width:100%}
+.da26 #ensemble .plan-exemple>div{grid-template-columns:34% 1fr;font-size:16px}
+.da26 #ensemble .plan-exemple i{font-size:1.28em}
+.da26 #ensemble .tirages{margin:.5em 0;gap:0}
+.da26 #ensemble .tirages small{font-size:10px}
+.da26 #ensemble .tirages i{font-size:clamp(14px,4.2vw,20px)}
+.da26 #ensemble .tirages div{padding:6px;min-height:139px}
+.da26 #ensemble .tirages div:last-child{transform:rotate(3deg)}
+.da26 #ensemble .tirages div:first-child{transform:rotate(-3deg)}
+.da26 #ensemble .dossier-rp{gap:0;grid-template-columns:33% auto}
+.da26 #ensemble .dossier-rp i{font-size:1.14em}
+.da26 #ensemble .dossier-rp>div{padding:12px}
+.da26 #ensemble .planning ol{display:block}
+.da26 #ensemble .planning li:nth-child(n){border:0;border-bottom:1px solid var(--filet);padding:20px}
+.da26 #ensemble .planning li:last-child{border-bottom:0}
+.da26 #ensemble .planning li>span{float:right;margin:4px 0 6px 14px}
+.da26 #ensemble .planning h3{margin-top:0}
+.da26 #ensemble .planning p+p{margin-top:.3em}
+.da26 #ensemble .reliure{height:25px}
+.da26 #ensemble .reliure:after{height:20px}
+.da26 #ensemble .prix{padding:25px 20px}
+.da26 #ensemble .prix .action{padding:13px 10px}
+.da26 #ensemble .prix h3{font-size:36px}
+.da26 #ensemble .prix .textlink{font-size:15px}
+.da26 #ensemble .comparatif>div{padding:21px 16px}
+.da26 #ensemble .comparatif h3{font-size:34px}
+.da26 #ensemble .comparatif dl, .da26 #ensemble .comparatif ul{margin:1em 0}
+.da26 #ensemble .index nav{display:block}
+
+}
+@media(prefers-reduced-motion:reduce){.da26 #ensemble .feuille, .da26 #ensemble .index{position:static}
+}
+@media print{.da26 #ensemble .feuille, .da26 #ensemble .index{position:static}
+.da26 #ensemble .feuille, .da26 #ensemble .planning li, .da26 #ensemble .projet{break-inside:avoid}
+}
+.da26 #ensemble .comparatif dt{font:inherit;letter-spacing:inherit}
+.da26 #ensemble #histoires, .da26 #ensemble #deroule, .da26 #ensemble #margot, .da26 #ensemble #nora{scroll-margin:5vh}
+.da26 #ensemble .feuille{scroll-margin-top:4vh}
+@media(min-width:861px) and (min-height:755px){.da26 #ensemble .feuille{background:var(--blanc);border-radius:14px}
+.da26 #ensemble .index{top:4vh}
+.da26 #ensemble .index a{font-size:clamp(16px,1.25vw,23px)}
+
+}
+.da26 #ensemble .classeur .index, .da26 #ensemble .classeur .feuille{position:relative;top:auto}
+.da26 #ensemble .classeur .feuille{background:transparent}
+.da26 #ensemble .classeur .pages[hidden], .da26 #ensemble .pellicule [hidden]{display:none}
+.da26 #ensemble .fixe .folio{position:sticky;top:0;height:100svh;align-items:center}
+.da26 #ensemble .fixe .index{padding:0}
+.da26 #ensemble .fixe .pile{display:grid;min-width:0}
+.da26 #ensemble .fixe .feuille{grid-area:1/1;display:flex;flex-direction:column;min-width:0;margin:0;visibility:hidden;opacity:0;pointer-events:none;transform:translateX(-2.2%);transition:opacity .16s,transform .28s,visibility 0s .28s;filter:none}
+.da26 #ensemble .fixe .feuille.choisie{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition-delay:0s;z-index:1}
+.da26 #ensemble .fixe .choisie~.feuille{transform:translateX(2.2%)}
+.da26 #ensemble .fixe .papier{flex:1;min-height:64svh;padding-block:min(3.2svh,2.4vw);gap:min(1em,2svh);align-content:center}
+.da26 #ensemble .fixe .ecran{max-width:min(100%,47svh)}
+.da26 #ensemble .fixe .papier h3{font-size:clamp(34px,min(3.8vw,5.55svh),67px)}
+.da26 #ensemble .fixe .index h2{font-size:clamp(38px,min(4.6vw,7.1svh),78px)}
+.da26 #ensemble .fixe .index p{margin-block:1em}
+.da26 #ensemble .fixe .index a{padding:.68em .1em}
+.da26 #ensemble .pages, .da26 #ensemble .boutons{display:flex;align-items:center;gap:1em}
+.da26 #ensemble .pages{margin-top:1.2em}
+.da26 #ensemble .pages button, .da26 #ensemble .boutons button{width:44px;height:44px;flex-shrink:0;border-radius:50%;border:1px solid var(--filet);font:400 23px/1 Arial,sans-serif;cursor:pointer;background:transparent;color:inherit}
+.da26 #ensemble .pages button:disabled{opacity:.35;cursor:default}
+.da26 #ensemble .pages button:enabled:hover, .da26 #ensemble .boutons button:hover{background:var(--prune);color:white}
+.da26 #ensemble .pages output{min-width:3em;font-size:16px;text-align:center}
+.da26 #ensemble .fiche-pro>div{border-top:1px solid var(--filet)}
+@media(min-width:861px) and (max-height:810px),(min-width:1400px) and (max-height:965px){.da26 #ensemble .fixe .papier{font-size:clamp(16px,1.14vw,19px);padding:22px 6%;gap:13px}
+.da26 #ensemble .fixe .tirages{width:min(100%,65svh);margin-inline:auto}
+.da26 #ensemble .fixe .dossier-rp{width:min(100%,66svh);margin:auto}
+.da26 #ensemble .fixe .index p{font-size:17px}
+.da26 #ensemble .fixe .index a{font-size:16px;padding:.56em .1em}
+.da26 #ensemble .fixe .plan-exemple, .da26 #ensemble .fixe .courrier, .da26 #ensemble .fixe .fiche-pro{margin:.4em auto;padding:1em}
+
+}
+@media(max-width:860px){.da26 #ensemble .fixe .folio{display:flex;justify-content:center;flex-direction:column;gap:1.8svh;max-width:560px}
+.da26 #ensemble .fixe .index{display:flex;flex-direction:column;align-items:center;width:100%}
+.da26 #ensemble .fixe .index h2{font-size:clamp(31px,4.7svh,45px);text-align:center;max-width:16ch}
+.da26 #ensemble .fixe .index nav, .da26 #ensemble .fixe .index p{display:none}
+.da26 #ensemble .fixe .pages{margin-top:1svh}
+.da26 #ensemble .pages button{width:39px;height:39px}
+.da26 #ensemble .fixe .pile{width:100%}
+.da26 #ensemble .fixe .papier{padding:20px;gap:14px;min-height:53svh;font-size:16px;line-height:1.35}
+.da26 #ensemble .fixe .papier h3{font-size:clamp(26px,3.8svh,38px)}
+.da26 #ensemble .fixe .patte{padding:.55em 1.5em}
+.da26 #ensemble .fixe .ecran{max-width:min(100%,39svh)}
+.da26 #ensemble .fixe .tirages{width:min(100%,44svh);margin:.35em auto}
+.da26 #ensemble .fixe .tirages div{min-height:0}
+.da26 #ensemble .fixe .dossier-rp{width:min(100%,47svh);margin:auto}
+.da26 #ensemble .fixe .courrier, .da26 #ensemble .fixe .plan-exemple, .da26 #ensemble .fixe .fiche-pro{padding:13px;margin:6px auto}
+.da26 #ensemble .fixe .plan-exemple>div{padding-block:.52em}
+.da26 #ensemble .fixe .plan-exemple>div, .da26 #ensemble .fixe .fiche-pro, .da26 #ensemble .fixe .courrier{font-size:15px}
+.da26 #ensemble .fixe .capture>span{margin-top:10px}
+
+}
+@media(max-width:860px) and (max-height:750px){.da26 #ensemble .fixe .papier{padding:15px;gap:10px;font-size:15px}
+.da26 #ensemble .fixe .plan-exemple>div{padding-block:.35em}
+.da26 #ensemble .fixe .tirages{width:min(100%,40svh)}
+.da26 #ensemble .fixe .papier small{font-size:13px}
+
+}
+.da26 #ensemble .rythmes{display:grid;grid-template-columns:repeat(3,1fr);margin:2.5em 0;gap:3%}
+.da26 #ensemble .rythmes>div{display:flex;align-items:flex-start;gap:1em}
+.da26 #ensemble .rythmes h3{font-size:clamp(27px,2.25vw,48px);margin-bottom:10px}
+.da26 #ensemble .rythmes svg{flex:none;width:clamp(38px,3.6vw,66px);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.da26 #ensemble .rythmes p{max-width:30ch}
+.da26 #ensemble .tableprix{width:100%;border-spacing:0;border-collapse:separate;table-layout:fixed;color:inherit;text-align:center}
+.da26 #ensemble .tableprix th, .da26 #ensemble .tableprix td{width:33.333%;padding:1.1em 1em;border-bottom:1px solid var(--filet);font-weight:400;line-height:1.15;vertical-align:middle}
+.da26 #ensemble .tableprix tr>:first-child{text-align:left;padding-left:0}
+.da26 #ensemble .tableprix tr>:last-child{background:var(--beurre)}
+.da26 #ensemble .tableprix thead th:last-child{border-radius:14px 14px 0 0}
+.da26 #ensemble .tableprix tfoot td:last-child{border-radius:0 0 14px 14px}
+.da26 #ensemble .tableprix small{display:block;font:400 clamp(14px,1.12vw,20px)/1.3 Hanken,Arial,sans-serif;letter-spacing:normal;margin-top:.4em}
+.da26 #ensemble .tableprix thead th, .da26 #ensemble .tableprix tfoot tr>*{font:400 clamp(31px,3.1vw,65px)/1.08 var(--serif);letter-spacing:-.03em;padding:.7em .35em}
+.da26 #ensemble .tableprix tbody th{font-size:1.14em}
+.da26 #ensemble .tableprix tbody td{font-size:1.16em;font-variant-numeric:tabular-nums}
+.da26 #ensemble .tableprix tbody td:last-child{font-weight:bold}
+.da26 #ensemble .tableprix tbody td small{display:inline}
+.da26 #ensemble .tableprix tfoot tr>*{border-bottom:0}
+.da26 #ensemble .hypotheses{max-width:100%;border-top:1px solid var(--filet);padding-top:1em}
+@media(max-width:860px){.da26 #ensemble .rythmes{grid-template-columns:1fr;gap:26px}
+.da26 #ensemble .rythmes p{max-width:none}
+.da26 #ensemble .tableprix tr>*{padding:16px 5px}
+.da26 #ensemble .tableprix thead th, .da26 #ensemble .tableprix tfoot tr>*{font-size:clamp(21px,4.8vw,29px);padding:15px 4px;overflow-wrap:anywhere}
+.da26 #ensemble .tableprix tbody th, .da26 #ensemble .tableprix tbody td{font-size:clamp(15px,2.4vw,18px);overflow-wrap:anywhere;hyphens:auto}
+.da26 #ensemble .tableprix small{font-size:13px}
+.da26 #ensemble .tableprix tbody td small{display:block}
+.da26 #ensemble .tableprix thead th small{display:none}
+.da26 #ensemble .tableprix tr>:first-child{width:38%}
+.da26 #ensemble .tableprix tr>:not(:first-child){width:31%}
+
+}
+.da26 #ensemble .vitrines{display:grid;grid-template-columns:1fr 1fr;gap:4.7em 4%;row-gap:4.7em}
+.da26 #ensemble .vitrine{min-width:0;scroll-margin-top:6vh}
+.da26 #ensemble .vue{display:grid;place-items:center;aspect-ratio:1.4;background:var(--lilas);border-radius:13px;overflow:hidden;padding:5.5%}
+.da26 #ensemble .fenetre{width:100%;overflow:hidden;box-shadow:0 8px 26px #40092222;border-radius:7px;background:white;transition:transform .35s}
+.da26 #ensemble .vue:hover .fenetre{transform:scale(1.035)}
+.da26 #ensemble .fenetre>img{display:block;width:100%;height:auto}
+.da26 #ensemble .barre{font-size:clamp(11px,.98vw,17px);padding:.5em 1em;text-align:center;position:relative;background:white}
+.da26 #ensemble .barre span{position:absolute;left:1em;letter-spacing:3px}
+.da26 #ensemble #lumilace .vue, .da26 #ensemble #margot .vue{background:var(--beurre)}
+.da26 #ensemble #margot .fenetre{width:94%}
+.da26 #ensemble .legende{margin-top:1.5em}
+.da26 #ensemble .legende h3{margin:.33em 0 .4em;font-size:clamp(33px,3.05vw,62px)}
+.da26 #ensemble .legende p{max-width:53ch}
+.da26 #ensemble .legende .textlink{margin-top:1em}
+.da26 #ensemble .pellicule{--size:clamp(225px,24vw,480px);padding:clamp(44px,5vw,98px) 0;background:var(--lilas);text-align:center;overflow:hidden}
+.da26 #ensemble .ruban{position:relative;touch-action:pan-y;height:calc(var(--size)*1.24 + 6px);margin:2.5em auto 2em;user-select:none}
+.da26 #ensemble .tirage{position:absolute;top:3px;left:50%;width:var(--size);background:transparent;border:0;padding:0;cursor:pointer;color:inherit;transform:translateX(calc(-50% + var(--shift))) scale(var(--scale));transition:transform .4s cubic-bezier(.22,.62,.22,1)}
+.da26 #ensemble .tirage img{display:block;width:100%;aspect-ratio:1/1.24;object-fit:cover;border-radius:12px;pointer-events:none;background:white}
+.da26 #ensemble .tirage span{display:none}
+.da26 #ensemble .tirage[data-nom="Hopla Studio"] img{object-fit:contain}
+.da26 #ensemble .tirage[data-nom="Mazeh Paris"] img{object-position:12% center}
+.da26 #ensemble .tirage[aria-current="true"] img{box-shadow:0 3px 20px #38071b25}
+.da26 #ensemble .boutons{margin:auto;justify-content:center;align-items:flex-start}
+.da26 #ensemble .boutons>div{width:min(44vw,32em)}
+.da26 #ensemble .boutons p{margin-top:.4em}
+.da26 #ensemble .boutons h3{font-size:clamp(30px,3.7vw,68px)}
+.da26 #ensemble .suite a, .da26 #ensemble .tous{display:inline-block;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.25em;background:transparent;border:0;margin-top:.8em}
+.da26 #ensemble .tous{margin-top:1.75em;font-size:16px}
+.da26 #ensemble .grille .ruban{display:grid;width:min(89%,1552px);grid-template-columns:repeat(5,1fr);gap:26px 18px;height:auto;align-items:start}
+.da26 #ensemble .grille .tirage{width:100%;position:static;transform:none;text-align:left}
+.da26 #ensemble .grille .tirage span{display:block;margin-top:8px;font:400 17px/1.25 Hanken,Arial,sans-serif}
+.da26 #ensemble .grille .tous{margin-top:0}
+@media(max-width:760px){.da26 #ensemble .vitrines{grid-template-columns:auto;gap:3.3em}
+.da26 #ensemble .pellicule{--size:min(54vw,295px)}
+.da26 #ensemble .grille .ruban{grid-template-columns:repeat(2,1fr);gap:22px 10px}
+.da26 #ensemble .boutons>div{width:56vw}
+.da26 #ensemble .boutons{gap:10px}
+.da26 #ensemble .ruban{margin-block:2em 1.6em}
+.da26 #ensemble .legende{margin-top:1.15em}
+}
+@media(prefers-reduced-motion:reduce){.da26 #ensemble .fixe .feuille, .da26 #ensemble .tirage, .da26 #ensemble .fenetre{transition:none}
+}
+@media print{.da26 #ensemble .classeur.fixe{height:auto!important}
+.da26 #ensemble .fixe .folio, .da26 #ensemble .fixe .pile{height:auto;position:static;display:block}
+.da26 #ensemble .fixe .pile .feuille{opacity:1;visibility:visible;transform:none;margin-top:1em}
+.da26 #ensemble .fixe .pages{display:none}
+}
+.da26 #ensemble .sixmois .en-tete{display:flex;align-items:center;text-align:center;flex-direction:column;gap:12px}
+.da26 #ensemble .sixmois .en-tete p{max-width:60ch;margin:0;text-wrap:balance}
+.da26 #ensemble .sixmois .en-tete .exemple{font:italic 400 clamp(29px,2.4vw,47px)/1.07 var(--serif);margin-top:.18em}
+.da26 #ensemble .ecran>img{display:block;width:100%;height:auto}
+.da26 #ensemble #emails .ecran{max-width:min(100%,55svh)}
+.da26 #ensemble .extraits{display:grid;justify-items:center;gap:12px;width:100%;background:none;color:inherit;font:inherit;cursor:zoom-in;border:none;padding:0}
+.da26 #ensemble .feuilleter{text-decoration:underline;text-underline-offset:.2em;font-size:max(14px,.87em);text-wrap:balance}
+.da26 #ensemble .planches{width:100%;display:flex;justify-content:center;align-items:center;height:min(27svh,20vw,336px);isolation:isolate}
+.da26 #ensemble .planches img{display:block;height:86%;width:auto;min-width:0;max-width:44%;object-fit:contain;filter:drop-shadow(0 5px 6px #26051730);transform:rotate(-5deg);transition:transform .28s}
+.da26 #ensemble .planches img:nth-child(2){transform:rotate(5deg);margin-left:-3%;position:relative;top:3%}
+.da26 #ensemble .planches img:nth-child(n+3){display:none}
+.da26 #ensemble .charte .planches img{height:92%;max-width:54%}
+.da26 #ensemble .charte .planches img:first-child{z-index:2;transform:translateY(-3%) rotate(-5deg)}
+.da26 #ensemble .charte .planches img:nth-child(2){margin-left:-12%;transform:translateY(4%) rotate(5deg)}
+.da26 #ensemble .insta .planches img{max-width:34%;height:85%}
+.da26 #ensemble .insta .planches img:first-child{order:2;transform:none;height:96%;z-index:2;margin:0 -4%}
+.da26 #ensemble .insta .planches img:nth-child(2){order:1;margin:0;transform:rotate(-7deg)}
+.da26 #ensemble .insta .planches img:nth-child(4){display:block;order:3;transform:translateY(4%) rotate(7deg)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.da26 #ensemble .extraits:hover .planches img:first-child{transform:translateY(-3%) rotate(-8deg)}
+.da26 #ensemble .insta:hover .planches img:first-child{transform:translateY(-3%) scale(1.05)}
+.da26 #ensemble .charte:hover .planches img:nth-child(2){transform:translate(3%,5%) rotate(7deg)}
+
+}
+@media(max-width:860px){.da26 #ensemble .planches{height:min(22svh,50vw)}
+.da26 #ensemble .charte .planches{height:min(19svh,35vw)}
+.da26 #ensemble #emails .ecran{max-width:min(100%,37svh)}
+.da26 #ensemble .extraits{gap:9px}
+
+}
+@media(max-height:750px) and (max-width:860px){.da26 #ensemble .planches{height:min(19svh,45vw)}
+.da26 #ensemble .feuilleter{font-size:13px}
+
+}
+html:has(.da26 #ensemble #album[open]){overflow:hidden}
+.da26 #ensemble #album{padding:0;margin:auto;max-width:95vw;max-height:96svh;background:var(--blanc);color:var(--prune);border:0;border-radius:12px}
+.da26 #ensemble #album::backdrop{background:#260516cc}
+.da26 #ensemble .visionneuse{padding:14px clamp(12px,2vw,28px);display:grid;gap:12px;justify-items:center}
+.da26 #ensemble .visionneuse>img{max-width:100%;width:min(var(--largeur,540px),85vw);height:auto;max-height:calc(95svh - 150px);object-fit:contain}
+.da26 #ensemble .visionneuse:has(img[src*="lum"]){--largeur:880px}
+.da26 #ensemble .titre-vue, .da26 #ensemble .tourner{display:flex;align-items:center;gap:12px;font-size:clamp(15px,1.3vw,20px)}
+.da26 #ensemble .titre-vue{justify-content:space-between;width:100%;line-height:1.2}
+.da26 #ensemble .tourner output{min-width:6ch;text-align:center}
+.da26 #ensemble .visionneuse button{background:transparent;color:inherit;border:1px solid var(--filet);border-radius:50%;width:42px;height:42px;flex-shrink:0;cursor:pointer;font:24px/1 Arial}
+.da26 #ensemble .visionneuse button:hover{background:var(--beurre)}
+
