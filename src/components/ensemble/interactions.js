@@ -1,7 +1,6 @@
 // Interactions locales au montage de la route. Le contenu reste lisible sans JS.
 export function activerEnsemble(root) {
  const controle=new AbortController(), observateurs=[];
- let frame=0;
  const ecouter=(cible,nom,fn,opts={})=>cible.addEventListener(nom,fn,{...opts,signal:controle.signal});
 function revealTerms(){
  if(location.hash!=='#arret')return;
@@ -14,58 +13,43 @@ ecouter(window,'hashchange',revealTerms);
 ecouter(root.querySelector('a[href="#arret"]'),'click',()=>{root.querySelector('#arret').open=true});
 revealTerms();
 
-const dossier=root.querySelector('#dossiers'), scene=dossier.querySelector('.folio');
+// Les six fiches se choisissent au clic, au clavier ou au doigt. La page défile
+// normalement : le défilement ne change jamais de fiche (retour du 27/12/2026).
+const dossier=root.querySelector('#dossiers'), pile=dossier.querySelector('.pile');
 const liens=[...dossier.querySelectorAll('nav a')],fiches=liens.map(a=>root.querySelector(a.hash));
 const commandes=dossier.querySelector('.pages'),[avant,apres]=commandes.querySelectorAll('button');
-let fixe=false,actif=-1,pas=0;
+let actif=0;
 function montrer(n){
- if(n===actif)return;
+ if(n<0||n>=fiches.length)return;
  actif=n;
  fiches.forEach((f,i)=>{
    f.classList.toggle('choisie',n===i);
-   f.inert=fixe && n!==i;
-   if(n===i)liens[i].setAttribute('aria-current','location');
+   f.inert=n!==i;
+   if(n===i)liens[i].setAttribute('aria-current','true');
    else liens[i].removeAttribute('aria-current');
  });
  commandes.querySelector('output').textContent=(n+1)+' / '+fiches.length;
  avant.disabled=n===0;apres.disabled=n===fiches.length-1;
 }
-function suivre(){
- const y=dossier.getBoundingClientRect().top;
- let n=0;
- if(fixe)n=Math.min(fiches.length-1,Math.max(0,Math.round(-y/pas)));
- else fiches.forEach((f,i)=>{if(f.getBoundingClientRect().top<innerHeight*.45)n=i});
- montrer(n);
+function suivreAdresse(){
+ const n=liens.findIndex(l=>l.hash===location.hash);
+ if(n<0)return;
+ montrer(n);dossier.scrollIntoView({block:'start'});
 }
-function aller(n){
- if(n<0||n>=fiches.length)return;
- if(fixe)window.scrollBy({top:dossier.getBoundingClientRect().top+n*pas,behavior:'instant'});
- else fiches[n].scrollIntoView({block:'start'});
- montrer(n);
-}
-const cible=()=>liens.findIndex(l=>l.hash===location.hash);
-function regler(){
- actif=-1;
- dossier.classList.add('fixe');commandes.hidden=false;
- const hauteur=scene.clientHeight;
- pas=Math.round(hauteur*.66);
- fixe=hauteur>0 && scene.scrollHeight<=hauteur+2 && scene.querySelector('.pile').offsetHeight<=hauteur*.99 && scene.querySelector('.index').offsetHeight<=hauteur*.99 && scene.getBoundingClientRect().width>290;
- dossier.classList.toggle('fixe',fixe);
- dossier.style.height=fixe?(hauteur+pas*(fiches.length-1))+'px':'';
- commandes.hidden=!fixe;
- suivre();
-}
-liens.forEach((l,i)=>ecouter(l,'click',e=>{if(fixe&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();aller(i)}}));
-avant.onclick=()=>aller(actif-1);apres.onclick=()=>aller(actif+1);
-ecouter(dossier,'keydown',e=>{if(!fixe||!['ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();aller(actif+(e.key==='ArrowRight'?1:-1));liens[actif].focus({preventScroll:true})});
-let attente=false;
-ecouter(window,'scroll',()=>{if(!attente){attente=true;frame=requestAnimationFrame(()=>{suivre();attente=false})}},{passive:true});
-let w=innerWidth,h=innerHeight;
-ecouter(window,'resize',()=>{if(w===innerWidth && Math.abs(h-innerHeight)<125 && w<860)return;w=innerWidth;h=innerHeight;regler()});
-ecouter(window,'hashchange',()=>{if(cible()>=0)aller(cible())});
-regler();
-document.fonts.ready.then(()=>{if(controle.signal.aborted)return;regler();if(cible()>=0)aller(cible())});
-ecouter(window,'load',()=>{if(cible()>=0)aller(cible())});
+liens.forEach((l,i)=>ecouter(l,'click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();montrer(i)}}));
+ecouter(avant,'click',()=>montrer(actif-1));ecouter(apres,'click',()=>montrer(actif+1));
+ecouter(dossier,'keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();montrer(actif+(e.key==='ArrowRight'?1:-1));liens[actif].focus({preventScroll:true})});
+let doigt=null;
+ecouter(pile,'touchstart',e=>{doigt=e.touches.length===1?e.touches[0]:null},{passive:true});
+ecouter(pile,'touchend',e=>{
+ if(!doigt)return;
+ const dx=e.changedTouches[0].clientX-doigt.clientX,dy=e.changedTouches[0].clientY-doigt.clientY;
+ doigt=null;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)montrer(actif-Math.sign(dx));
+},{passive:true});
+dossier.classList.add('onglets');commandes.hidden=false;
+montrer(0);suivreAdresse();
+ecouter(window,'hashchange',suivreAdresse);
 root.querySelectorAll('.cadre').forEach(el=>{
  const adapter=()=>el.querySelector('iframe').style.transform='scale('+(el.clientWidth/1380)+')';
  const obs=new ResizeObserver(adapter);obs.observe(el);observateurs.push(obs);adapter();
@@ -148,7 +132,6 @@ planche.ontouchend=e=>{
 
  return ()=>{
   controle.abort();
-  cancelAnimationFrame(frame);
   observateurs.forEach(o=>o.disconnect());
   if(album.open)album.close();
  };

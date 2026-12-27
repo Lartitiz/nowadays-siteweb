@@ -371,7 +371,8 @@ html:has(.da26 #ensemble){scroll-padding-top:0;scroll-behavior:auto}
 .da26 #ensemble .index nav{display:block}
 
 }
-@media(prefers-reduced-motion:reduce){.da26 #ensemble .feuille, .da26 #ensemble .index{position:static}
+@media(prefers-reduced-motion:reduce){.da26 #ensemble .onglets .feuille{transition:none}
+.da26 #ensemble .feuille, .da26 #ensemble .index{position:static}
 }
 @media print{.da26 #ensemble .feuille, .da26 #ensemble .index{position:static}
 .da26 #ensemble .feuille, .da26 #ensemble .planning li, .da26 #ensemble .projet{break-inside:avoid}
@@ -387,18 +388,20 @@ html:has(.da26 #ensemble){scroll-padding-top:0;scroll-behavior:auto}
 .da26 #ensemble .classeur .index, .da26 #ensemble .classeur .feuille{position:relative;top:auto}
 .da26 #ensemble .classeur .feuille{background:transparent}
 .da26 #ensemble .classeur .pages[hidden], .da26 #ensemble .pellicule [hidden]{display:none}
-.da26 #ensemble .fixe .folio{position:sticky;top:0;height:100svh;align-items:center}
-.da26 #ensemble .fixe .index{padding:0}
-.da26 #ensemble .fixe .pile{display:grid;min-width:0}
-.da26 #ensemble .fixe .feuille{grid-area:1/1;display:flex;flex-direction:column;min-width:0;margin:0;visibility:hidden;opacity:0;pointer-events:none;transform:translateX(-2.2%);transition:opacity .16s,transform .28s,visibility 0s .28s;filter:none}
-.da26 #ensemble .fixe .feuille.choisie{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition-delay:0s;z-index:1}
-.da26 #ensemble .fixe .choisie~.feuille{transform:translateX(2.2%)}
-.da26 #ensemble .fixe .papier{flex:1;min-height:64svh;padding-block:min(3.2svh,2.4vw);gap:min(1em,2svh);align-content:center}
-.da26 #ensemble .fixe .ecran{max-width:min(100%,47svh)}
-.da26 #ensemble .fixe .papier h3{font-size:clamp(34px,min(3.8vw,5.55svh),67px)}
-.da26 #ensemble .fixe .index h2{font-size:clamp(38px,min(4.6vw,7.1svh),78px)}
-.da26 #ensemble .fixe .index p{margin-block:1em}
-.da26 #ensemble .fixe .index a{padding:.68em .1em}
+.da26 #ensemble .onglets .folio{align-items:center}
+.da26 #ensemble .onglets .index{padding:0}
+.da26 #ensemble .classeur{scroll-margin-top:4vh}
+/* Sans pan-y, glisser vers la droite fait revenir à la page précédente sur Android. */
+.da26 #ensemble .onglets .pile{display:grid;min-width:0;touch-action:pan-y pinch-zoom}
+.da26 #ensemble .onglets .feuille{grid-area:1/1;display:flex;flex-direction:column;min-width:0;margin:0;visibility:hidden;opacity:0;pointer-events:none;transform:translateX(-2.2%);transition:opacity .16s,transform .28s,visibility 0s .28s;filter:none}
+.da26 #ensemble .onglets .feuille.choisie{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition-delay:0s;z-index:1}
+.da26 #ensemble .onglets .choisie~.feuille{transform:translateX(2.2%)}
+.da26 #ensemble .onglets .papier{flex:1;min-height:min(64svh,620px);padding-block:min(3.2svh,2.4vw);gap:min(1em,2svh);align-content:center}
+.da26 #ensemble .onglets .ecran{max-width:min(100%,47svh)}
+.da26 #ensemble .onglets .papier h3{font-size:clamp(34px,min(3.8vw,5.55svh),67px)}
+.da26 #ensemble .onglets .index h2{font-size:clamp(38px,min(4.6vw,7.1svh),78px)}
+.da26 #ensemble .onglets .index p{margin-block:1em}
+.da26 #ensemble .onglets .index a{padding:.68em .1em}
 .da26 #ensemble .pages, .da26 #ensemble .boutons{display:flex;align-items:center;gap:1em}
 .da26 #ensemble .pages{margin-top:1.2em}
 .da26 #ensemble .pages button, .da26 #ensemble .boutons button{width:44px;height:44px;flex-shrink:0;border-radius:50%;border:1px solid var(--filet);font:400 23px/1 Arial,sans-serif;cursor:pointer;background:transparent;color:inherit}
@@ -406,38 +409,38 @@ html:has(.da26 #ensemble){scroll-padding-top:0;scroll-behavior:auto}
 .da26 #ensemble .pages button:enabled:hover, .da26 #ensemble .boutons button:hover{background:var(--prune);color:white}
 .da26 #ensemble .pages output{min-width:3em;font-size:16px;text-align:center}
 .da26 #ensemble .fiche-pro>div{border-top:1px solid var(--filet)}
-@media(min-width:861px) and (max-height:810px),(min-width:1400px) and (max-height:965px){.da26 #ensemble .fixe .papier{font-size:clamp(16px,1.14vw,19px);padding:22px 6%;gap:13px}
-.da26 #ensemble .fixe .tirages{width:min(100%,65svh);margin-inline:auto}
-.da26 #ensemble .fixe .dossier-rp{width:min(100%,66svh);margin:auto}
-.da26 #ensemble .fixe .index p{font-size:17px}
-.da26 #ensemble .fixe .index a{font-size:16px;padding:.56em .1em}
-.da26 #ensemble .fixe .plan-exemple, .da26 #ensemble .fixe .courrier, .da26 #ensemble .fixe .fiche-pro{margin:.4em auto;padding:1em}
+@media(min-width:861px) and (max-height:810px),(min-width:1400px) and (max-height:965px){.da26 #ensemble .onglets .papier{font-size:clamp(16px,1.14vw,19px);padding:22px 6%;gap:13px}
+.da26 #ensemble .onglets .tirages{width:min(100%,65svh);margin-inline:auto}
+.da26 #ensemble .onglets .dossier-rp{width:min(100%,66svh);margin:auto}
+.da26 #ensemble .onglets .index p{font-size:17px}
+.da26 #ensemble .onglets .index a{font-size:16px;padding:.56em .1em}
+.da26 #ensemble .onglets .plan-exemple, .da26 #ensemble .onglets .courrier, .da26 #ensemble .onglets .fiche-pro{margin:.4em auto;padding:1em}
 
 }
-@media(max-width:860px){.da26 #ensemble .fixe .folio{display:flex;justify-content:center;flex-direction:column;gap:1.8svh;max-width:560px}
-.da26 #ensemble .fixe .index{display:flex;flex-direction:column;align-items:center;width:100%}
-.da26 #ensemble .fixe .index h2{font-size:clamp(31px,4.7svh,45px);text-align:center;max-width:16ch}
-.da26 #ensemble .fixe .index nav, .da26 #ensemble .fixe .index p{display:none}
-.da26 #ensemble .fixe .pages{margin-top:1svh}
-.da26 #ensemble .pages button{width:39px;height:39px}
-.da26 #ensemble .fixe .pile{width:100%}
-.da26 #ensemble .fixe .papier{padding:20px;gap:14px;min-height:53svh;font-size:16px;line-height:1.35}
-.da26 #ensemble .fixe .papier h3{font-size:clamp(26px,3.8svh,38px)}
-.da26 #ensemble .fixe .patte{padding:.55em 1.5em}
-.da26 #ensemble .fixe .ecran{max-width:min(100%,39svh)}
-.da26 #ensemble .fixe .tirages{width:min(100%,44svh);margin:.35em auto}
-.da26 #ensemble .fixe .tirages div{min-height:0}
-.da26 #ensemble .fixe .dossier-rp{width:min(100%,47svh);margin:auto}
-.da26 #ensemble .fixe .courrier, .da26 #ensemble .fixe .plan-exemple, .da26 #ensemble .fixe .fiche-pro{padding:13px;margin:6px auto}
-.da26 #ensemble .fixe .plan-exemple>div{padding-block:.52em}
-.da26 #ensemble .fixe .plan-exemple>div, .da26 #ensemble .fixe .fiche-pro, .da26 #ensemble .fixe .courrier{font-size:15px}
-.da26 #ensemble .fixe .capture>span{margin-top:10px}
+@media(max-width:860px){.da26 #ensemble .onglets .folio{display:flex;justify-content:center;flex-direction:column;gap:1.8svh;max-width:560px}
+.da26 #ensemble .onglets .index{display:flex;flex-direction:column;align-items:center;width:100%}
+.da26 #ensemble .onglets .index h2{font-size:clamp(31px,4.7svh,45px);text-align:center;max-width:16ch}
+.da26 #ensemble .onglets .index nav{display:none}
+.da26 #ensemble .onglets .index p{text-align:center;margin-block:.7em .3em}
+.da26 #ensemble .onglets .pages{margin-top:1svh}
+.da26 #ensemble .onglets .pile{width:100%}
+.da26 #ensemble .onglets .papier{padding:20px;gap:14px;min-height:min(53svh,460px);font-size:16px;line-height:1.35}
+.da26 #ensemble .onglets .papier h3{font-size:clamp(26px,3.8svh,38px)}
+.da26 #ensemble .onglets .patte{padding:.55em 1.5em}
+.da26 #ensemble .onglets .ecran{max-width:min(100%,39svh)}
+.da26 #ensemble .onglets .tirages{width:min(100%,44svh);margin:.35em auto}
+.da26 #ensemble .onglets .tirages div{min-height:0}
+.da26 #ensemble .onglets .dossier-rp{width:min(100%,47svh);margin:auto}
+.da26 #ensemble .onglets .courrier, .da26 #ensemble .onglets .plan-exemple, .da26 #ensemble .onglets .fiche-pro{padding:13px;margin:6px auto}
+.da26 #ensemble .onglets .plan-exemple>div{padding-block:.52em}
+.da26 #ensemble .onglets .plan-exemple>div, .da26 #ensemble .onglets .fiche-pro, .da26 #ensemble .onglets .courrier{font-size:15px}
+.da26 #ensemble .onglets .capture>span{margin-top:10px}
 
 }
-@media(max-width:860px) and (max-height:750px){.da26 #ensemble .fixe .papier{padding:15px;gap:10px;font-size:15px}
-.da26 #ensemble .fixe .plan-exemple>div{padding-block:.35em}
-.da26 #ensemble .fixe .tirages{width:min(100%,40svh)}
-.da26 #ensemble .fixe .papier small{font-size:13px}
+@media(max-width:860px) and (max-height:750px){.da26 #ensemble .onglets .papier{padding:15px;gap:10px;font-size:15px}
+.da26 #ensemble .onglets .plan-exemple>div{padding-block:.35em}
+.da26 #ensemble .onglets .tirages{width:min(100%,40svh)}
+.da26 #ensemble .onglets .papier small{font-size:13px}
 
 }
 .da26 #ensemble .rythmes{display:grid;grid-template-columns:repeat(3,1fr);margin:2.5em 0;gap:3%}
@@ -511,12 +514,11 @@ html:has(.da26 #ensemble){scroll-padding-top:0;scroll-behavior:auto}
 .da26 #ensemble .ruban{margin-block:2em 1.6em}
 .da26 #ensemble .legende{margin-top:1.15em}
 }
-@media(prefers-reduced-motion:reduce){.da26 #ensemble .fixe .feuille, .da26 #ensemble .tirage, .da26 #ensemble .fenetre{transition:none}
+@media(prefers-reduced-motion:reduce){.da26 #ensemble .onglets .feuille, .da26 #ensemble .tirage, .da26 #ensemble .fenetre{transition:none}
 }
-@media print{.da26 #ensemble .classeur.fixe{height:auto!important}
-.da26 #ensemble .fixe .folio, .da26 #ensemble .fixe .pile{height:auto;position:static;display:block}
-.da26 #ensemble .fixe .pile .feuille{opacity:1;visibility:visible;transform:none;margin-top:1em}
-.da26 #ensemble .fixe .pages{display:none}
+@media print{.da26 #ensemble .onglets .folio, .da26 #ensemble .onglets .pile{height:auto;position:static;display:block}
+.da26 #ensemble .onglets .pile .feuille{opacity:1;visibility:visible;transform:none;margin-top:1em}
+.da26 #ensemble .onglets .pages{display:none}
 }
 .da26 #ensemble .sixmois .en-tete{display:flex;align-items:center;text-align:center;flex-direction:column;gap:12px}
 .da26 #ensemble .sixmois .en-tete p{max-width:60ch;margin:0;text-wrap:balance}
