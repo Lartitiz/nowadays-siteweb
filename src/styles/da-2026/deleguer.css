@@ -16,7 +16,7 @@
   --jaune: #ffed9c;
   overflow-x: clip;
 }
-#deleguer :where(p, ul, dl, dd, figure, blockquote) {
+#deleguer :where(p, ul, ol, dl, dd, figure, blockquote) {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -209,181 +209,281 @@
   text-wrap: balance;
 }
 
-/* --- Ce que je prends en charge ----------------------------------------- */
-#deleguer .missions ul {
+/* --- Ce que je prends en charge : chaque bande s'ouvre sur des exemples --- */
+#deleguer .missions > ul {
   margin-top: clamp(36px, 4vw, 72px);
 }
-#deleguer .missions li {
+#deleguer .missions details {
+  --contraste: var(--lilas);
   background: var(--rose);
-  transition: padding 0.35s;
+  interpolate-size: allow-keywords;
 }
-#deleguer .missions li:nth-child(2) {
+#deleguer .missions > ul > li:nth-child(2) details {
+  --contraste: var(--rose);
+  --foyer: var(--beurre);
   background: var(--prune);
   color: var(--blanc);
 }
-#deleguer .missions li:nth-child(3) {
+#deleguer .missions > ul > li:nth-child(3) details {
+  --contraste: var(--rose);
   background: var(--beurre);
 }
-#deleguer .missions li:nth-child(4) {
+#deleguer .missions > ul > li:nth-child(4) details {
+  --contraste: var(--jaune);
   background: var(--lilas);
 }
-#deleguer .missions li:nth-child(5) {
+#deleguer .missions > ul > li:nth-child(5) details {
   background: var(--jaune);
 }
-#deleguer .missions li .wrap {
+#deleguer .missions details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.5s cubic-bezier(0.3, 0.7, 0.2, 1),
+    content-visibility 0.5s allow-discrete;
+}
+#deleguer .missions details[open]::details-content {
+  height: auto;
+}
+#deleguer .missions summary {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
   gap: 6vw;
   align-items: center;
-  padding-block: clamp(22px, 2.2vw, 44px);
+  padding: clamp(22px, 2.2vw, 44px) var(--x);
+  cursor: pointer;
+  list-style: none;
   transition: padding 0.35s;
+}
+#deleguer .missions summary::after,
+#deleguer .missions summary::-webkit-details-marker {
+  display: none;
+}
+#deleguer .missions summary:focus-visible {
+  outline-offset: -6px;
 }
 #deleguer .missions h3 {
   font-size: clamp(36px, 4.4vw, 96px);
   line-height: 1;
   transition: transform 0.35s;
 }
+#deleguer .missions summary span {
+  display: block;
+}
+#deleguer .bascule,
+#deleguer .exemples .action {
+  margin-top: 0.5em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.19em;
+}
+#deleguer .missions details[open] .ouvrir,
+#deleguer .missions details:not([open]) .fermer {
+  display: none;
+}
+#deleguer .missions details[open] h3 {
+  font-style: italic;
+}
 @media (hover: hover) {
-  #deleguer .missions li:hover .wrap {
+  #deleguer .missions details:not([open]) summary:hover {
     padding-block: clamp(38px, 4vw, 78px);
   }
-  #deleguer .missions li:hover h3 {
+  #deleguer .missions summary:hover h3 {
     font-style: italic;
     transform: translateX(1.4vw);
   }
 }
-#deleguer .apart {
-  margin-inline: var(--x);
-  padding-top: 22px;
-  font-size: 1rem;
-}
-
-/* --- Les réalisations à ouvrir -------------------------------------------- */
-#deleguer .realisations {
-  padding-top: var(--space);
-}
-#deleguer .realisations ul {
+#deleguer .exemples {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: clamp(36px, 4vw, 72px);
+  gap: clamp(16px, 1.8vw, 36px);
+  padding: clamp(10px, 1vw, 20px) var(--x) clamp(40px, 4vw, 80px);
 }
-#deleguer .realisations li > * {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+#deleguer .exemples.deux {
+  grid-template-columns: 1.5fr 1fr;
+}
+#deleguer .exemples li {
+  min-width: 0;
+}
+#deleguer .exemples li > * {
+  display: block;
   width: 100%;
-  height: clamp(400px, 33vw, 640px);
-  padding: clamp(20px, 1.8vw, 36px);
-  overflow: hidden;
+  padding: 0;
   border: 0;
-  border-radius: 14px;
-  background: var(--lilas);
+  background: none;
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
   text-align: left;
   text-decoration: none;
 }
-#deleguer .realisations li:nth-child(2) > * {
-  background: var(--jaune);
+#deleguer .exemples li > * > span {
+  display: block;
 }
-#deleguer .realisations li:nth-child(3) > * {
-  background: var(--rose);
+#deleguer .exemples strong {
+  display: block;
+  margin-top: 0.55em;
+  font: 400 clamp(28px, 2.3vw, 48px) / 1.08 var(--titre);
 }
-#deleguer .realisations li:nth-child(4) > * {
-  background: var(--prune);
-  color: var(--blanc);
+#deleguer .exemples .qui {
+  margin-top: 0.3em;
+  line-height: 1.35;
+  text-wrap: pretty;
 }
-#deleguer .realisations li:nth-child(5) > * {
-  background: var(--rose);
+#deleguer .visuel {
+  display: block;
+  position: relative;
+  height: clamp(230px, 22vw, 430px);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--contraste);
+  color: var(--prune);
 }
-#deleguer .realisations li:nth-child(6) > * {
-  background: var(--beurre);
+#deleguer .visuel img {
+  transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
-#deleguer .realisations strong {
-  font: 400 clamp(32px, 2.9vw, 60px) / 1.05 var(--titre);
-}
-#deleguer .realisations .qui {
-  margin-top: 0.4em;
-  line-height: 1.3;
-}
-#deleguer .realisations .action {
-  margin-top: 0.5em;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.19em;
-}
-#deleguer .apercu {
-  position: absolute;
-  inset: auto 0 0;
-  height: 56%;
-}
-#deleguer .apercu img {
-  position: absolute;
-  height: auto;
-  border-radius: 6px;
-  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+#deleguer .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 #deleguer .ecran img {
-  top: 6%;
-  left: clamp(20px, 1.8vw, 36px);
-  width: 128%;
+  width: auto;
+  min-width: 100%;
+  height: 100%;
   max-width: none;
+  object-fit: cover;
+  object-position: top;
 }
 #deleguer .pages img {
-  top: 8%;
-  left: 27%;
-  width: 46%;
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  width: auto;
+  height: 92%;
+  border-radius: 6px;
+  translate: -50% 0;
 }
 #deleguer .pages img:nth-child(1) {
   z-index: 2;
 }
 #deleguer .pages img:nth-child(2) {
   z-index: 1;
-  transform: translateX(26%) rotate(7deg);
+  transform: translateX(34%) rotate(7deg);
 }
 #deleguer .pages img:nth-child(3) {
-  transform: translateX(-26%) rotate(-7deg);
+  transform: translateX(-34%) rotate(-7deg);
 }
 #deleguer .pages img:nth-child(1):nth-last-child(2) {
-  transform: translateX(-26%) rotate(-3deg);
+  transform: translateX(-32%) rotate(-4deg);
 }
-/* Les planches en largeur prennent plus de place que les pages en hauteur. */
-#deleguer .pages img[width="596"] {
-  top: 14%;
-  left: 17%;
-  width: 66%;
+/* Un mot en grand, quand il n'y a rien à photographier. */
+#deleguer .mots {
+  display: grid;
+  place-content: center;
+  background: var(--prune);
+  color: var(--blanc);
+  font: italic 400 clamp(44px, 4.3vw, 92px) / 0.98 var(--titre);
+  text-align: center;
 }
-#deleguer .pages img[width="596"]:nth-child(2) {
-  transform: translate(6%, 26%) rotate(5deg);
-}
-#deleguer .pages img[width="596"]:nth-child(3) {
-  transform: translate(-6%, 46%) rotate(-5deg);
+#deleguer .mots.petits {
+  font-size: clamp(34px, 3vw, 64px);
+  line-height: 1.12;
 }
 @media (hover: hover) {
-  #deleguer .realisations li > :hover .ecran img {
-    transform: translateX(-20%);
+  #deleguer .exemples li > :hover .photo img {
+    transform: scale(1.04);
   }
-  #deleguer .realisations li > :hover .pages img:nth-child(1) {
-    transform: translateY(-5%);
+  #deleguer .exemples li > :hover .ecran img {
+    transform: translateX(-18%);
   }
-  #deleguer .realisations li > :hover .pages img:nth-child(2) {
-    transform: translateX(54%) rotate(11deg);
+  #deleguer .deux li > :hover .ecran img {
+    transform: scale(1.04);
   }
-  #deleguer .realisations li > :hover .pages img:nth-child(3) {
-    transform: translateX(-54%) rotate(-11deg);
+  #deleguer .exemples li > :hover .pages img:nth-child(1) {
+    transform: translateY(-4%);
   }
-  #deleguer .realisations li > :hover .pages img:nth-child(1):nth-last-child(2) {
-    transform: translate(-50%, -3%) rotate(-7deg);
+  #deleguer .exemples li > :hover .pages img:nth-child(2) {
+    transform: translateX(62%) rotate(11deg);
   }
-  #deleguer .realisations li > :hover .pages img[width="596"]:nth-child(2) {
-    transform: translate(14%, 40%) rotate(8deg);
+  #deleguer .exemples li > :hover .pages img:nth-child(3) {
+    transform: translateX(-62%) rotate(-11deg);
   }
-  #deleguer .realisations li > :hover .pages img[width="596"]:nth-child(3) {
-    transform: translate(-14%, 66%) rotate(-8deg);
+  #deleguer .exemples li > :hover .pages img:nth-child(1):nth-last-child(2) {
+    transform: translateX(-52%) rotate(-7deg);
   }
+}
+
+/* Le plan d'exemple : tout est en em, pour servir en vignette et en grand. */
+#deleguer .calendrier {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.6em 1.8em;
+  background: var(--blanc);
+  color: var(--prune);
+  font-size: clamp(9px, 0.95vw, 18px);
+}
+#deleguer .calendrier > span {
+  display: grid;
+  grid-template-columns: 7.4em 1fr;
+  align-items: center;
+  padding: 0.42em 0;
+  border-top: 1px solid var(--filet);
+}
+#deleguer .calendrier > span:first-child {
+  border: 0;
+}
+#deleguer .piste {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.35em;
+}
+#deleguer .piste i {
+  overflow: hidden;
+  padding: 0.75em 0.7em;
+  border-radius: 0.5em;
+  background: var(--teinte, none);
+  color: inherit;
+  font-style: normal;
+  line-height: 1.15;
+}
+#deleguer .calendrier .mois i {
+  padding: 0 0 0.2em;
+  font: 400 1.35em/1.1 var(--titre);
+}
+#deleguer .calendrier > span:nth-child(2) {
+  --teinte: var(--rose);
+}
+#deleguer .calendrier > span:nth-child(3) {
+  --teinte: var(--jaune);
+}
+#deleguer .calendrier > span:nth-child(4) {
+  --teinte: var(--lilas);
+}
+#deleguer .calendrier > span:nth-child(5) {
+  --teinte: var(--beurre);
+}
+#deleguer .vue .calendrier {
+  width: min(960px, 86vw);
+  height: auto;
+  border-radius: 0;
+  font-size: clamp(9px, 2.1vw, 17px);
+}
+#deleguer .apart {
+  margin-inline: var(--x);
+  padding-top: 22px;
+  font-size: 1rem;
+}
+#deleguer .apart button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
 }
 #deleguer dialog {
   max-width: 94vw;
@@ -434,52 +534,79 @@
   background: var(--jaune);
 }
 
-/* --- Trois questions ---------------------------------------------------- */
-#deleguer .questions {
+/* --- Le déroulé d'une mission --------------------------------------------- */
+#deleguer .deroule {
   padding-block: var(--space);
 }
-#deleguer .questions ul {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-block: clamp(48px, 5vw, 90px) clamp(48px, 4.4vw, 80px);
-  padding-inline: 1vw;
+#deleguer .situations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px clamp(22px, 3vw, 60px);
+  margin-top: clamp(32px, 3.4vw, 64px);
 }
-#deleguer .questions li {
+#deleguer .situations button {
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 clamp(30px, 2.9vw, 60px) / 1.1 var(--titre);
+  letter-spacing: -0.017em;
+  text-align: left;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.16em;
+  transition: text-decoration-color 0.22s;
+}
+#deleguer .situations button:hover,
+#deleguer .situations button[aria-pressed="true"] {
+  text-decoration-color: currentColor;
+}
+#deleguer .situations button[aria-pressed="true"] {
+  font-style: italic;
+}
+#deleguer .temps {
+  --teinte: var(--jaune);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-block: clamp(22px, 2.2vw, 44px) clamp(32px, 3vw, 56px);
+}
+#deleguer .temps.dons {
+  --teinte: var(--lilas);
+}
+#deleguer .temps.lancement {
+  --teinte: var(--rose);
+}
+#deleguer .temps li {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
-  min-height: clamp(380px, 31vw, 590px);
-  padding: clamp(24px, 2.4vw, 46px);
-  border-radius: 16px;
-  background: var(--lilas);
-  transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+  border-radius: 14px;
+  background: var(--teinte);
+  transition: background 0.5s;
 }
-#deleguer .questions li:nth-child(1) {
-  transform: rotate(-3deg) translateX(1.2vw);
+#deleguer .temps li > div {
+  flex: 1;
+  padding: clamp(20px, 1.8vw, 36px);
 }
-#deleguer .questions li:nth-child(2) {
-  z-index: 1;
-  background: var(--prune);
-  color: var(--blanc);
-  transform: rotate(1.2deg) translateY(-10px);
+#deleguer .temps h3 {
+  margin-bottom: 0.7em;
+  font-size: clamp(30px, 2.5vw, 52px);
 }
-#deleguer .questions li:nth-child(3) {
-  background: var(--jaune);
-  transform: rotate(3.4deg) translateX(-1.2vw);
+#deleguer .temps .besoin {
+  margin: 0 8px 8px;
+  padding: clamp(14px, 1.2vw, 26px);
+  border-radius: 8px;
+  background: var(--blanc);
 }
-#deleguer .questions h3 {
-  font-size: clamp(34px, 3.1vw, 66px);
-  line-height: 1.02;
+#deleguer .temps small {
+  display: block;
+  margin-bottom: 0.25em;
+  font: italic 400 max(24px, 1.3em) / 1.1 var(--titre);
 }
-@media (hover: hover) {
-  #deleguer .questions li:hover {
-    z-index: 2;
-    transform: rotate(0) translateY(-14px);
+@media (min-width: 1051px) {
+  #deleguer .temps .besoin {
+    min-height: 6.6em;
   }
-}
-#deleguer .questions .reserver {
-  justify-content: center;
 }
 
 /* --- Le devis ------------------------------------------------------------ */
@@ -803,9 +930,6 @@
 
 /* --- Tablette et téléphone -------------------------------------------------- */
 @media (max-width: 1050px) {
-  #deleguer .realisations ul {
-    grid-template-columns: 1fr 1fr;
-  }
   #deleguer .projets ul {
     flex-direction: column;
     height: auto;
@@ -825,24 +949,8 @@
   #deleguer .devis > .wrap {
     grid-template-columns: 1fr;
   }
-  #deleguer .questions ul {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    max-width: 640px;
-    margin-inline: auto;
-    padding: 0;
-  }
-  #deleguer .questions li {
-    min-height: 0;
-  }
-  #deleguer .questions li:nth-child(1) {
-    transform: rotate(-1.4deg);
-  }
-  #deleguer .questions li:nth-child(2) {
-    transform: rotate(0.9deg);
-  }
-  #deleguer .questions li:nth-child(3) {
-    transform: rotate(-0.8deg);
+  #deleguer .temps {
+    grid-template-columns: 1fr 1fr;
   }
 }
 @media (min-width: 641px) and (max-width: 1050px) {
@@ -852,7 +960,7 @@
 }
 @media (max-width: 760px) {
   #deleguer .tete,
-  #deleguer .missions li .wrap,
+  #deleguer .missions summary,
   #deleguer .budget > .wrap,
   #deleguer .projets figure,
   #deleguer .laetitia,
@@ -861,13 +969,31 @@
   #deleguer .fin > .wrap {
     grid-template-columns: 1fr;
   }
-  #deleguer .realisations ul {
+  #deleguer .exemples,
+  #deleguer .exemples.deux {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  /* Le nom du canal passe au-dessus de sa ligne : le plan reste lisible. */
+  #deleguer .missions .calendrier {
+    height: auto;
+    padding: 1.2em 1em;
+    font-size: 12px;
+  }
+  #deleguer .calendrier > span {
+    grid-template-columns: 1fr;
+    gap: 0.3em;
+  }
+  #deleguer .calendrier .piste:not(.mois) i {
+    padding-inline: 0.5em;
+  }
+  #deleguer .calendrier .mois i {
+    font-size: 1.2em;
+  }
+  #deleguer .temps {
     grid-template-columns: 1fr;
   }
-  #deleguer .realisations li > * {
-    height: 390px;
-  }
-  #deleguer .missions li .wrap {
+  #deleguer .missions summary {
     gap: 10px;
   }
   #deleguer .references {

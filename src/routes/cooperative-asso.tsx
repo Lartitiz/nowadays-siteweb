@@ -3,16 +3,15 @@ import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { Ouverture } from "@/components/deleguer/Ouverture";
 import { Listes } from "@/components/deleguer/Listes";
 import { Devis } from "@/components/deleguer/Devis";
-import { Realisations } from "@/components/deleguer/Realisations";
+import { Deroule } from "@/components/deleguer/Deroule";
+import { Missions } from "@/components/deleguer/Missions";
 import {
   Accord,
   Budget,
   Faq,
   Fin,
   Laetitia,
-  Missions,
   Projets,
-  Questions,
   References,
 } from "@/components/deleguer/Sections";
 import { absoluteUrl } from "@/lib/site";
@@ -50,8 +49,7 @@ function Deleguer() {
         <References />
         <Listes />
         <Missions />
-        <Realisations />
-        <Questions />
+        <Deroule />
         <Devis />
         <Budget />
         <Projets />
