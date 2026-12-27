@@ -20,9 +20,9 @@ export function Manifeste() {
           <div>
             <h3>Oui, si…</h3>
             <p>
-              Votre projet touche à l’art de vivre ou à la culture, et vous y croyez à fond. On
-              partage les mêmes valeurs, et vous avez envie de changer un peu le monde avec
-              du&nbsp;beau.
+              Votre projet touche à l’art de vivre, à la culture ou à une cause qui compte pour
+              vous, et vous y croyez à fond. On partage les mêmes valeurs, et vous avez envie de
+              changer un peu le monde avec du&nbsp;beau.
             </p>
           </div>
           <div>
