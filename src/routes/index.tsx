@@ -12,7 +12,7 @@ import { Laetitia } from "@/components/accueil/Laetitia";
 import { Temoignages } from "@/components/accueil/Temoignages";
 import { Questions } from "@/components/accueil/Questions";
 import { VoixOff } from "@/components/accueil/VoixOff";
-import { Presse } from "@/components/accueil/Presse";
+import { RendezVous } from "@/components/accueil/RendezVous";
 import socleCss from "../styles/da-2026/socle.css?url";
 import accueilCss from "../styles/da-2026/accueil.css?url";
 
@@ -120,7 +120,7 @@ function Index() {
       <Temoignages />
       <Questions />
       <VoixOff />
-      <Presse />
+      <RendezVous />
     </Da26Layout>
   );
 }

@@ -252,8 +252,13 @@ html:has(.da26 dialog[open]) {
   align-items: center;
   min-height: 44px;
 }
-.da26 header .pill {
+.da26 .droite {
+  display: flex;
+  align-items: center;
   justify-self: end;
+  gap: clamp(16px, 2.4vw, 55px);
+}
+.da26 header .pill {
   min-height: 46px;
   border: 0;
 }
@@ -266,10 +271,15 @@ html:has(.da26 dialog[open]) {
   align-items: center;
   gap: clamp(20px, 2.4vw, 55px);
 }
-.da26 nav a {
+.da26 nav a,
+.da26 .droite a {
   text-decoration: none;
 }
-.da26 nav a:hover {
+.da26 nav .menu-seul {
+  display: none;
+}
+.da26 nav a:hover,
+.da26 .droite a:not(.pill):hover {
   text-decoration: underline;
 }
 .da26 .menu-bouton {
@@ -277,8 +287,6 @@ html:has(.da26 dialog[open]) {
 }
 @media (min-width: 761px) and (max-width: 970px) {
   .da26 header {
-    display: flex;
-    justify-content: space-between;
     font-size: 0.95rem;
   }
   .da26 nav {
@@ -303,7 +311,17 @@ html:has(.da26 dialog[open]) {
     padding: 8px 11px;
     font-size: 15px;
   }
+  .da26 .brand {
+    grid-area: 1 / 1;
+  }
+  .da26 .droite {
+    grid-area: 1 / 2;
+  }
+  .da26 .droite a:not(.pill) {
+    display: none;
+  }
   .da26 .menu-bouton {
+    grid-area: 1 / 3;
     display: block;
     min-height: 44px;
     padding: 0.35em 0 0.35em 0.2em;
@@ -320,6 +338,9 @@ html:has(.da26 dialog[open]) {
   }
   .da26 nav.on {
     display: flex;
+  }
+  .da26 nav .menu-seul {
+    display: inline-flex;
   }
   .da26 nav a {
     padding: 0.55em 0;

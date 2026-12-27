@@ -3,33 +3,20 @@ import { useState } from "react";
 const TEMOIGNAGES = [
   {
     citation:
-      "[…] j’ai l’impression d’avoir eu un déclic pour trouver quoi et comment publier\u00a0!",
-    source: "Programme Academy",
-  },
-  {
-    citation: "[…] une prise de confiance en moi, et donc de mes tarifs.",
-    source: "Abigail Sia",
+      "Les actions mises en place se sont rapidement traduites par une prise de confiance en moi, et donc de mes tarifs.",
+    nom: "Abigail Sia",
     role: "Styliste et directrice artistique",
     photo: "/da-2026/accueil/abigail.png",
   },
   {
-    citation:
-      "J’ai appliqué les conseils […] pour la newsletter et les messages personnalisés sur insta et ça a permis aux clientes de revenir […]",
-    source: "Retour après un accompagnement",
-  },
-  {
     citation: "[…] une grande capacité d’écoute […]",
-    source: "Emmanuelle Riboud",
+    nom: "Emmanuelle Riboud",
     role: "Cheffe et fondatrice de Ressources",
     photo: "/da-2026/accueil/emmanuelle.png",
   },
   {
-    citation: "Je poste des stories, je fais vivre la marque, et je reçois beaucoup de retours.",
-    source: "Programme Academy",
-  },
-  {
     citation: "[…] un excellent état d’esprit, très positif.",
-    source: "Laurent Hequily",
+    nom: "Laurent Hequily",
     role: "Fondateur d’Okahina Wave",
     photo: "/da-2026/accueil/laurent.png",
   },
@@ -50,17 +37,11 @@ export function Temoignages() {
           <figure key={t.citation} className="voice" hidden={i !== index}>
             <blockquote>«&nbsp;{t.citation}&nbsp;»</blockquote>
             <figcaption>
-              {t.photo ? (
-                <>
-                  <img src={t.photo} width={260} height={260} loading="lazy" alt="" />
-                  <span>
-                    {t.source}
-                    <small>{t.role}</small>
-                  </span>
-                </>
-              ) : (
-                t.source
-              )}
+              <img src={t.photo} width={260} height={260} loading="lazy" alt="" />
+              <span>
+                {t.nom}
+                <small>{t.role}</small>
+              </span>
             </figcaption>
           </figure>
         ))}

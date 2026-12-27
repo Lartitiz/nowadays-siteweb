@@ -19,9 +19,6 @@ export function Da26Header() {
 
   return (
     <header className="wrap">
-      <LienAccueil ancre="haut" className="brand">
-        <img src="/da-2026/nowadays.jpg" width={356} height={121} alt="Nowadays Agency, accueil" />
-      </LienAccueil>
       <nav
         id="menu"
         aria-label="Navigation principale"
@@ -30,12 +27,20 @@ export function Da26Header() {
       >
         <Link to="/accompagnement-communication">Faire ensemble</Link>
         <Link to="/cooperative-asso">Déléguer</Link>
-        <LienAccueil ancre="projets">Projets</LienAccueil>
-        <Link to="/a-propos">À propos</Link>
+        {/* Sur ordinateur, « À propos » est à droite du logo : voir plus bas. */}
+        <Link to="/a-propos" className="menu-seul">
+          À propos
+        </Link>
       </nav>
-      <LienAccueil ancre="rdv" className="pill solid">
-        On en parle ?
+      <LienAccueil ancre="haut" className="brand">
+        <img src="/da-2026/nowadays.jpg" width={356} height={121} alt="Nowadays Agency, accueil" />
       </LienAccueil>
+      <div className="droite">
+        <Link to="/a-propos">À propos</Link>
+        <LienAccueil ancre="rdv" className="pill solid">
+          On en parle ?
+        </LienAccueil>
+      </div>
       <button
         ref={bouton}
         type="button"
