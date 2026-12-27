@@ -1,0 +1,735 @@
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+
+import { demanderCarnet, lireModeCarnet } from "@/lib/carnet.functions";
+import {
+  BOUTON_MAIL,
+  composerInvitation,
+  ETAPES,
+  ideesInvitation,
+  ideesPour,
+  OBJET_MAIL,
+  REPONSES_VIDES,
+  TEXTE_MAIL,
+  type Champ,
+  type Etape,
+  type Reponses,
+} from "@/lib/carnet-invitation";
+import pageCss from "../styles/carnet-invitation.css?url";
+
+/*
+ * Le petit carnet de com' : écrire l'invitation à un atelier ou un événement.
+ * Un écran = une valeur de `?etape=`, pour que le bouton retour du téléphone
+ * fonctionne. Page en test : aucun lien vers elle sur le site, noindex, absente
+ * du sitemap.
+ */
+
+const TITRE = "Le petit carnet de com’ · Nowadays Agency";
+const DESCRIPTION =
+  "Comment donner envie de venir à votre atelier ou à votre événement ? Quatre questions pour écrire votre invitation.";
+
+export const Route = createFileRoute("/carnet/invitation")({
+  validateSearch: (brut: Record<string, unknown>): { etape?: Etape } => {
+    const etape = ETAPES.find((e) => e === brut["etape"]);
+    return etape ? { etape } : {};
+  },
+  loader: () => lireModeCarnet(),
+  staleTime: 5 * 60 * 1000,
+  head: () => ({
+    meta: [
+      { title: TITRE },
+      { name: "description", content: DESCRIPTION },
+      { name: "robots", content: "noindex, nofollow" },
+      { property: "og:title", content: TITRE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "stylesheet", href: pageCss }],
+  }),
+  component: Page,
+  errorComponent: () => (
+    <Incident texte="Le carnet ne s’est pas ouvert. Rechargez la page dans un instant." />
+  ),
+  notFoundComponent: () => <Incident texte="Cette page du carnet n’existe pas." />,
+});
+
+function Incident({ texte }: { texte: string }) {
+  return (
+    <main className="carnet" data-fond="rose">
+      <div className="carnet-ecran">
+        <h1 className="carnet-question">{texte}</h1>
+        <a className="carnet-bouton" href="/carnet/invitation">
+          Revenir au carnet
+        </a>
+      </div>
+    </main>
+  );
+}
+
+/* ------------------------------ brouillon ------------------------------ */
+
+interface Carnet {
+  reponses: Reponses;
+  /** null tant que la personne n'a pas retouché l'invitation elle-même. */
+  invitation: string | null;
+  /** Réponses d'où part la version retouchée, pour voir si elles ont changé. */
+  base: string;
+}
+
+const CARNET_VIDE: Carnet = { reponses: REPONSES_VIDES, invitation: null, base: "" };
+const CLE = "nowadays-carnet-invitation";
+
+function relire(): Carnet | null {
+  try {
+    const lu = JSON.parse(sessionStorage.getItem(CLE) ?? "null") as Partial<Carnet> | null;
+    if (!lu) return null;
+    return { ...CARNET_VIDE, ...lu, reponses: { ...REPONSES_VIDES, ...lu.reponses } };
+  } catch {
+    return null;
+  }
+}
+
+/** Le brouillon vit dans l'onglet (jamais l'e-mail) : il survit à un rechargement. */
+function useCarnet() {
+  const [carnet, setCarnet] = useState<Carnet>(CARNET_VIDE);
+  const [relu, setRelu] = useState(false);
+  useEffect(() => {
+    const garde = relire();
+    if (garde) setCarnet(garde);
+    setRelu(true);
+  }, []);
+  useEffect(() => {
+    if (!relu) return;
+    try {
+      sessionStorage.setItem(CLE, JSON.stringify(carnet));
+    } catch {
+      /* stockage refusé : le carnet reste en mémoire */
+    }
+  }, [carnet, relu]);
+  return [carnet, setCarnet] as const;
+}
+
+/* ------------------------------ parcours ------------------------------ */
+
+const FONDS: Record<Etape | "couverture", "rose" | "beurre" | "lilas"> = {
+  couverture: "rose",
+  exemple: "beurre",
+  mail: "lilas",
+  titre: "rose",
+  apres: "beurre",
+  pourquoi: "lilas",
+  surplace: "rose",
+  invitation: "beurre",
+  suite: "lilas",
+};
+
+interface Question {
+  champ: Champ;
+  question: string;
+  aide: string;
+  precedent: Etape | undefined;
+  suivant: Etape;
+  numero: number;
+}
+
+const QUESTIONS: Record<Champ, Question> = {
+  titre: {
+    champ: "titre",
+    question: "Vous organisez quoi ?",
+    aide: "Quelques mots suffisent.",
+    precedent: undefined,
+    suivant: "apres",
+    numero: 0,
+  },
+  apres: {
+    champ: "apres",
+    question: "Quelques jours après, que se passe-t-il ?",
+    aide: "Racontez une petite scène à la personne que vous invitez.",
+    precedent: "titre",
+    suivant: "pourquoi",
+    numero: 1,
+  },
+  pourquoi: {
+    champ: "pourquoi",
+    question: "Pourquoi ce moment compte autant ?",
+    aide: "Dites ce que ça change pour elle.",
+    precedent: "apres",
+    suivant: "surplace",
+    numero: 2,
+  },
+  surplace: {
+    champ: "surplace",
+    question: "Et sur place, vous proposez quoi ?",
+    aide: "Ce qu’on apporte, ce qu’on fait ensemble.",
+    precedent: "pourquoi",
+    suivant: "invitation",
+    numero: 3,
+  },
+};
+
+function Page() {
+  const { envoiActif, jeton } = Route.useLoaderData();
+  const { etape } = Route.useSearch();
+  const [carnet, setCarnet] = useCarnet();
+  // L'e-mail ne vit qu'en mémoire, le temps de regarder l'exemple et revenir.
+  const [email, setEmail] = useState("");
+  const [newsletter, setNewsletter] = useState(false);
+  const ecran = useRef<HTMLDivElement>(null);
+  const precedente = useRef(etape);
+
+  // Au changement d'écran, on remonte et on donne la main au nouveau titre.
+  useEffect(() => {
+    if (precedente.current === etape) return;
+    precedente.current = etape;
+    window.scrollTo(0, 0);
+    ecran.current?.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
+  }, [etape]);
+
+  let contenu: ReactNode;
+  switch (etape) {
+    case "exemple":
+      contenu = <Exemple />;
+      break;
+    case "mail":
+      contenu = envoiActif ? (
+        <MailEnvoye newsletter={newsletter} />
+      ) : (
+        <ApercuMail newsletter={newsletter} />
+      );
+      break;
+    case "titre":
+    case "apres":
+    case "pourquoi":
+    case "surplace":
+      contenu = (
+        <EcranQuestion
+          {...QUESTIONS[etape]}
+          reponses={carnet.reponses}
+          changer={(valeur) =>
+            setCarnet((c) => ({ ...c, reponses: { ...c.reponses, [etape]: valeur } }))
+          }
+        />
+      );
+      break;
+    case "invitation":
+      contenu = <Invitation carnet={carnet} setCarnet={setCarnet} />;
+      break;
+    case "suite":
+      contenu = <Suite />;
+      break;
+    default:
+      contenu = (
+        <Couverture
+          envoiActif={envoiActif}
+          jeton={jeton}
+          email={email}
+          setEmail={setEmail}
+          newsletter={newsletter}
+          setNewsletter={setNewsletter}
+        />
+      );
+  }
+
+  return (
+    <main className="carnet" data-fond={FONDS[etape ?? "couverture"]}>
+      <header className="carnet-haut">
+        <Link to="/" className="carnet-logo">
+          <img src="/images/logo-nowadays.png" width={900} height={295} alt="Nowadays Agency" />
+        </Link>
+        {!etape && (
+          <Link to="/carnet/invitation" search={{ etape: "exemple" }} className="carnet-lien">
+            Voir un exemple
+          </Link>
+        )}
+        {etape && !envoiActif && <span className="carnet-mode">Mode brouillon</span>}
+      </header>
+      <div className="carnet-ecran" ref={ecran} key={etape ?? "couverture"}>
+        {contenu}
+      </div>
+    </main>
+  );
+}
+
+function Retour({ vers, children }: { vers: Etape | undefined; children: ReactNode }) {
+  return (
+    <Link to="/carnet/invitation" search={vers ? { etape: vers } : {}} className="carnet-lien">
+      {children}
+    </Link>
+  );
+}
+
+/* ------------------------------ couverture ------------------------------ */
+
+const PHOTOS = [
+  { src: "lieu-culturel", alt: "La façade d’une école d’art", w: 400, h: 510 },
+  { src: "creatrice-lingerie", alt: "Une créatrice dans son atelier", w: 431, h: 600 },
+  { src: "mode-sacs", alt: "Des sacs tressés portés à l’épaule", w: 560, h: 768 },
+  { src: "artisane-cuir", alt: "Une artisane du cuir et ses outils", w: 460, h: 641 },
+  { src: "marque-soins", alt: "Des flacons de soin", w: 400, h: 510 },
+];
+
+function Couverture({
+  envoiActif,
+  jeton,
+  email,
+  setEmail,
+  newsletter,
+  setNewsletter,
+}: {
+  envoiActif: boolean;
+  jeton: string;
+  email: string;
+  setEmail: (v: string) => void;
+  newsletter: boolean;
+  setNewsletter: (v: boolean) => void;
+}) {
+  const pret = useHydrated();
+  const demander = useServerFn(demanderCarnet);
+  const naviguer = Route.useNavigate();
+  const piege = useRef<HTMLInputElement>(null);
+  const [envoi, setEnvoi] = useState(false);
+  const [erreur, setErreur] = useState("");
+
+  async function valider(e: FormEvent) {
+    e.preventDefault();
+    if (envoi) return;
+    setErreur("");
+    if (envoiActif) {
+      setEnvoi(true);
+      try {
+        const site = piege.current?.value ?? "";
+        const res = await demander({ data: { email, newsletter, jeton, site } });
+        if (res.etat !== "envoye") {
+          setErreur(
+            res.etat === "expire"
+              ? "Cette page est ouverte depuis longtemps. Rechargez-la, puis réessayez."
+              : "Le lien n’est pas parti. Réessayez dans un instant.",
+          );
+          return;
+        }
+      } catch {
+        setErreur("Le lien n’est pas parti. Réessayez dans un instant.");
+        return;
+      } finally {
+        setEnvoi(false);
+      }
+    }
+    // En simulation, l'adresse est effacée ici sans avoir quitté cette page.
+    setEmail("");
+    void naviguer({ to: "/carnet/invitation", search: { etape: "mail" } });
+  }
+
+  return (
+    <div className="carnet-couverture">
+      <h1 tabIndex={-1}>
+        Le petit carnet <em>de com’</em>
+      </h1>
+      <div className="carnet-frise">
+        {PHOTOS.map((p, i) => (
+          <img
+            key={p.src}
+            src={`/images/carnet/${p.src}.webp`}
+            alt={p.alt}
+            width={p.w}
+            height={p.h}
+            fetchPriority={i === 2 ? "high" : "auto"}
+          />
+        ))}
+      </div>
+      <p className="carnet-promesse">
+        Comment donner envie de venir à votre atelier ou à votre événement ?
+      </p>
+
+      {/* Pas d'attribut `name` sur l'e-mail : même sans JavaScript, l'adresse
+          ne peut pas finir dans l'URL. */}
+      <form className="carnet-form" onSubmit={(e) => void valider(e)}>
+        <div className="carnet-ligne">
+          <input
+            type="email"
+            aria-label="Votre e-mail"
+            placeholder="Votre e-mail"
+            autoComplete="email"
+            maxLength={254}
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <button className="carnet-bouton" type="submit" disabled={!pret || envoi}>
+            {envoi ? "Envoi…" : "Recevoir le carnet"}
+          </button>
+        </div>
+        <input
+          ref={piege}
+          className="carnet-piege"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
+        <p className="carnet-note">Je vous envoie le lien par e-mail.</p>
+        <label className="carnet-case">
+          <input
+            type="checkbox"
+            checked={newsletter}
+            onChange={(e) => setNewsletter(e.target.checked)}
+          />
+          <span>Je souhaite aussi recevoir Le Mégaphone, la newsletter de Nowadays.</span>
+        </label>
+        {erreur && (
+          <p className="carnet-erreur" role="alert">
+            {erreur}
+          </p>
+        )}
+      </form>
+      <p className="carnet-pied">
+        {!envoiActif && (
+          <>
+            <strong>Mode brouillon :</strong> aucun e-mail ne part, votre adresse n’est pas
+            conservée.{" "}
+          </>
+        )}
+        <Link to="/mentions-legales" hash="donnees">
+          Confidentialité
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+/* ------------------------------ exemple ------------------------------ */
+
+function Exemple() {
+  return (
+    <>
+      <h1 className="sr-only" tabIndex={-1}>
+        Un exemple, avant et après
+      </h1>
+      <div className="carnet-avant">
+        <h2>Avant</h2>
+        <p>Atelier de cuisine végétale. Apprenez à remplacer la viande dans les lasagnes.</p>
+      </div>
+      <div className="carnet-apres">
+        <h2>Après</h2>
+        <p>
+          Qui aura la dernière part dimanche ? Apportez votre recette de lasagnes. On la végétalise
+          ensemble. Écrivez-moi pour réserver.
+        </p>
+      </div>
+      <Link to="/carnet/invitation" search={{}} className="carnet-bouton">
+        Retour au carnet
+      </Link>
+    </>
+  );
+}
+
+/* ------------------------------ e-mail ------------------------------ */
+
+function ApercuMail({ newsletter }: { newsletter: boolean }) {
+  return (
+    <>
+      <p className="carnet-note">
+        Voici l’e-mail que vous recevriez. En mode brouillon, rien n’est parti.
+      </p>
+      <article className="carnet-mail">
+        <p className="carnet-expediteur">Laetitia de Nowadays</p>
+        <h1 tabIndex={-1}>{OBJET_MAIL}</h1>
+        <p>Bonjour,</p>
+        <p>{TEXTE_MAIL}</p>
+        <Link to="/carnet/invitation" search={{ etape: "titre" }} className="carnet-bouton">
+          {BOUTON_MAIL}
+        </Link>
+        <p>Laetitia</p>
+      </article>
+      {newsletter && (
+        <p className="carnet-note">
+          Vous avez coché Le Mégaphone : en mode brouillon, personne n’est inscrit·e.
+        </p>
+      )}
+    </>
+  );
+}
+
+function MailEnvoye({ newsletter }: { newsletter: boolean }) {
+  return (
+    <>
+      <h1 className="carnet-question" tabIndex={-1}>
+        Le lien est dans votre boîte mail.
+      </h1>
+      <p className="carnet-aide">
+        Cherchez « {OBJET_MAIL} ». S’il n’arrive pas, regardez dans les indésirables.
+      </p>
+      {newsletter && (
+        <p className="carnet-note">
+          Si vous vous étiez désinscrit·e du Mégaphone, je ne vous réinscris pas : écrivez-moi à
+          laetitia@nowadaysagency.com.
+        </p>
+      )}
+      <Retour vers={undefined}>Retour</Retour>
+    </>
+  );
+}
+
+/* ------------------------------ questions ------------------------------ */
+
+function Progression({ numero }: { numero: number }) {
+  if (numero === 0) return <p className="carnet-etape">Pour commencer</p>;
+  return (
+    <div
+      className="carnet-progression"
+      role="progressbar"
+      aria-label="Progression"
+      aria-valuemin={1}
+      aria-valuemax={4}
+      aria-valuenow={numero}
+    >
+      <span className="carnet-etape">{numero} sur 4</span>
+      {[1, 2, 3, 4].map((n) => (
+        <i key={n} data-fait={n <= numero} />
+      ))}
+    </div>
+  );
+}
+
+/** Une suggestion à la fois. La prendre n'efface jamais le texte sans retour possible. */
+function UneIdee({
+  idees,
+  valeur,
+  changer,
+}: {
+  idees: string[];
+  valeur: string;
+  changer: (v: string) => void;
+}) {
+  const [rang, setRang] = useState<number | null>(null);
+  const [ancien, setAncien] = useState<string | null>(null);
+
+  if (rang === null) {
+    return (
+      <div className="carnet-idee">
+        <button type="button" className="carnet-lien" onClick={() => setRang(0)}>
+          Une idée ?
+        </button>
+        {ancien !== null && (
+          <button
+            type="button"
+            className="carnet-lien"
+            onClick={() => {
+              changer(ancien);
+              setAncien(null);
+            }}
+          >
+            Reprendre mon texte
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  const idee = idees[rang % idees.length] ?? "";
+  return (
+    <div className="carnet-idee carnet-idee-ouverte">
+      <p aria-live="polite">{idee}</p>
+      <button
+        type="button"
+        className="carnet-lien"
+        onClick={() => {
+          setAncien(valeur.trim() && valeur !== idee ? valeur : null);
+          changer(idee);
+          setRang(null);
+        }}
+      >
+        Prendre cette idée
+      </button>
+      <button type="button" className="carnet-lien" onClick={() => setRang(rang + 1)}>
+        Une autre
+      </button>
+    </div>
+  );
+}
+
+function EcranQuestion({
+  champ,
+  question,
+  aide,
+  precedent,
+  suivant,
+  numero,
+  reponses,
+  changer,
+}: Question & { reponses: Reponses; changer: (v: string) => void }) {
+  const naviguer = Route.useNavigate();
+  const pret = useHydrated();
+  const valeur = reponses[champ];
+
+  function continuer(e: FormEvent) {
+    e.preventDefault();
+    void naviguer({ to: "/carnet/invitation", search: { etape: suivant } });
+  }
+
+  return (
+    <form className="carnet-etape-form" onSubmit={continuer}>
+      <Progression numero={numero} />
+      <h1 className="carnet-question" id="question" tabIndex={-1}>
+        {question}
+      </h1>
+      <p className="carnet-aide" id="aide">
+        {aide}
+      </p>
+      {champ === "titre" ? (
+        <input
+          className="carnet-champ"
+          type="text"
+          aria-labelledby="question"
+          aria-describedby="aide"
+          maxLength={120}
+          required
+          disabled={!pret}
+          value={valeur}
+          onChange={(e) => changer(e.target.value)}
+        />
+      ) : (
+        <textarea
+          className="carnet-champ"
+          aria-labelledby="question"
+          aria-describedby="aide"
+          rows={4}
+          maxLength={600}
+          disabled={!pret}
+          value={valeur}
+          onChange={(e) => changer(e.target.value)}
+        />
+      )}
+      <UneIdee idees={ideesPour(champ, reponses.titre)} valeur={valeur} changer={changer} />
+      <div className="carnet-bas">
+        <Retour vers={precedent}>Retour</Retour>
+        <button className="carnet-bouton" type="submit" disabled={!pret}>
+          Continuer
+        </button>
+      </div>
+    </form>
+  );
+}
+
+/* ------------------------------ invitation ------------------------------ */
+
+function Invitation({
+  carnet,
+  setCarnet,
+}: {
+  carnet: Carnet;
+  setCarnet: (maj: (c: Carnet) => Carnet) => void;
+}) {
+  const pret = useHydrated();
+  const champ = useRef<HTMLTextAreaElement>(null);
+  const [message, setMessage] = useState("");
+  const composee = composerInvitation(carnet.reponses);
+  const texte = carnet.invitation ?? composee;
+  const reponsesChangees = carnet.invitation !== null && carnet.base !== composee;
+
+  function changer(valeur: string) {
+    setMessage("");
+    setCarnet((c) => ({ ...c, invitation: valeur, base: composee }));
+  }
+
+  async function copier() {
+    try {
+      await navigator.clipboard.writeText(texte);
+      setMessage("Invitation copiée.");
+    } catch {
+      champ.current?.select();
+      setMessage("Le texte est sélectionné : copiez-le depuis votre clavier.");
+    }
+  }
+
+  function telecharger() {
+    // Le BOM évite les accents abîmés dans certains lecteurs de texte.
+    const url = URL.createObjectURL(
+      new Blob(["\ufeff", texte], { type: "text/plain;charset=utf-8" }),
+    );
+    const lien = document.createElement("a");
+    lien.href = url;
+    lien.download = "mon-invitation.txt";
+    document.body.appendChild(lien);
+    lien.click();
+    lien.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30_000);
+    setMessage("Invitation téléchargée.");
+  }
+
+  return (
+    <div className="carnet-etape-form">
+      <Progression numero={4} />
+      <h1 className="carnet-question" id="question" tabIndex={-1}>
+        On leur écrit quoi ?
+      </h1>
+      <textarea
+        ref={champ}
+        className="carnet-champ carnet-champ-long"
+        aria-labelledby="question"
+        rows={9}
+        disabled={!pret}
+        value={texte}
+        onChange={(e) => changer(e.target.value)}
+      />
+      {reponsesChangees && (
+        <button
+          type="button"
+          className="carnet-lien"
+          onClick={() => setCarnet((c) => ({ ...c, invitation: null, base: "" }))}
+        >
+          Refaire avec mes nouvelles réponses
+        </button>
+      )}
+      <UneIdee idees={ideesInvitation(carnet.reponses)} valeur={texte} changer={changer} />
+      <div className="carnet-actions">
+        <button className="carnet-bouton" type="button" onClick={() => void copier()}>
+          Copier
+        </button>
+        <button className="carnet-bouton carnet-bouton-clair" type="button" onClick={telecharger}>
+          Télécharger
+        </button>
+      </div>
+      <p className="carnet-note" role="status">
+        {message}
+      </p>
+      <div className="carnet-bas">
+        <Retour vers="surplace">Retour</Retour>
+        <Link
+          to="/carnet/invitation"
+          search={{ etape: "suite" }}
+          className="carnet-bouton carnet-bouton-clair"
+        >
+          Et pour la suite ?
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------ suite ------------------------------ */
+
+function Suite() {
+  return (
+    <>
+      <h1 className="carnet-question" tabIndex={-1}>
+        Votre invitation est prête. Vous l’envoyez à qui ?
+      </h1>
+      <div className="carnet-texte">
+        <p>
+          Vous avez peut-être déjà une newsletter, un compte Instagram et trois idées de
+          partenariats. Et vous vous demandez par quoi commencer.
+        </p>
+        <p>
+          Avec Ta Binôme de Com’, je travaille avec vous pendant six mois. On choisit les personnes
+          à qui parler, on écrit vos premiers contenus et on organise la suite ensemble.
+        </p>
+      </div>
+      <Link to="/accompagnement-communication" className="carnet-bouton">
+        Découvrir Ta Binôme de Com’
+      </Link>
+      <Retour vers="invitation">Revenir à mon invitation</Retour>
+    </>
+  );
+}

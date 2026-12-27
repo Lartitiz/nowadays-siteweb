@@ -31,6 +31,7 @@ import { Route as TemplateCalendrierEditorialRouteImport } from './routes/templa
 import { Route as ApiRecapHebdoRouteImport } from './routes/api.recap-hebdo'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as CarnetInvitationRouteImport } from './routes/carnet.invitation'
 import { Route as EtudesAtelierDesLunettesRouteImport } from './routes/etudes.atelier-des-lunettes'
 import { Route as EtudesBlackStallionTradingRouteImport } from './routes/etudes.black-stallion-trading'
 import { Route as EtudesClipItRouteImport } from './routes/etudes.clip-it'
@@ -163,6 +164,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CarnetInvitationRoute = CarnetInvitationRouteImport.update({
+  id: '/carnet/invitation',
+  path: '/carnet/invitation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EtudesAtelierDesLunettesRoute =
   EtudesAtelierDesLunettesRouteImport.update({
     id: '/etudes/atelier-des-lunettes',
@@ -278,6 +284,7 @@ export interface FileRoutesByFullPath {
   '/template-calendrier-editorial': typeof TemplateCalendrierEditorialRoute
   '/api/recap-hebdo': typeof ApiRecapHebdoRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/carnet/invitation': typeof CarnetInvitationRoute
   '/etudes/atelier-des-lunettes': typeof EtudesAtelierDesLunettesRoute
   '/etudes/black-stallion-trading': typeof EtudesBlackStallionTradingRoute
   '/etudes/clip-it': typeof EtudesClipItRoute
@@ -320,6 +327,7 @@ export interface FileRoutesByTo {
   '/template-calendrier-editorial': typeof TemplateCalendrierEditorialRoute
   '/api/recap-hebdo': typeof ApiRecapHebdoRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/carnet/invitation': typeof CarnetInvitationRoute
   '/etudes/atelier-des-lunettes': typeof EtudesAtelierDesLunettesRoute
   '/etudes/black-stallion-trading': typeof EtudesBlackStallionTradingRoute
   '/etudes/clip-it': typeof EtudesClipItRoute
@@ -363,6 +371,7 @@ export interface FileRoutesById {
   '/template-calendrier-editorial': typeof TemplateCalendrierEditorialRoute
   '/api/recap-hebdo': typeof ApiRecapHebdoRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/carnet/invitation': typeof CarnetInvitationRoute
   '/etudes/atelier-des-lunettes': typeof EtudesAtelierDesLunettesRoute
   '/etudes/black-stallion-trading': typeof EtudesBlackStallionTradingRoute
   '/etudes/clip-it': typeof EtudesClipItRoute
@@ -407,6 +416,7 @@ export interface FileRouteTypes {
     | '/template-calendrier-editorial'
     | '/api/recap-hebdo'
     | '/blog/$slug'
+    | '/carnet/invitation'
     | '/etudes/atelier-des-lunettes'
     | '/etudes/black-stallion-trading'
     | '/etudes/clip-it'
@@ -449,6 +459,7 @@ export interface FileRouteTypes {
     | '/template-calendrier-editorial'
     | '/api/recap-hebdo'
     | '/blog/$slug'
+    | '/carnet/invitation'
     | '/etudes/atelier-des-lunettes'
     | '/etudes/black-stallion-trading'
     | '/etudes/clip-it'
@@ -491,6 +502,7 @@ export interface FileRouteTypes {
     | '/template-calendrier-editorial'
     | '/api/recap-hebdo'
     | '/blog/$slug'
+    | '/carnet/invitation'
     | '/etudes/atelier-des-lunettes'
     | '/etudes/black-stallion-trading'
     | '/etudes/clip-it'
@@ -534,6 +546,7 @@ export interface RootRouteChildren {
   TemplateCalendrierEditorialRoute: typeof TemplateCalendrierEditorialRoute
   ApiRecapHebdoRoute: typeof ApiRecapHebdoRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  CarnetInvitationRoute: typeof CarnetInvitationRoute
   EtudesAtelierDesLunettesRoute: typeof EtudesAtelierDesLunettesRoute
   EtudesBlackStallionTradingRoute: typeof EtudesBlackStallionTradingRoute
   EtudesClipItRoute: typeof EtudesClipItRoute
@@ -711,6 +724,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/carnet/invitation': {
+      id: '/carnet/invitation'
+      path: '/carnet/invitation'
+      fullPath: '/carnet/invitation'
+      preLoaderRoute: typeof CarnetInvitationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/etudes/atelier-des-lunettes': {
       id: '/etudes/atelier-des-lunettes'
       path: '/etudes/atelier-des-lunettes'
@@ -862,6 +882,7 @@ const rootRouteChildren: RootRouteChildren = {
   TemplateCalendrierEditorialRoute: TemplateCalendrierEditorialRoute,
   ApiRecapHebdoRoute: ApiRecapHebdoRoute,
   BlogSlugRoute: BlogSlugRoute,
+  CarnetInvitationRoute: CarnetInvitationRoute,
   EtudesAtelierDesLunettesRoute: EtudesAtelierDesLunettesRoute,
   EtudesBlackStallionTradingRoute: EtudesBlackStallionTradingRoute,
   EtudesClipItRoute: EtudesClipItRoute,

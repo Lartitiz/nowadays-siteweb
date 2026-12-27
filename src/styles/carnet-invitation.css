@@ -1,0 +1,495 @@
+/*
+ * /carnet/invitation. Tout est scopé sous .carnet : aucune autre page n'est
+ * touchée. Couleurs propres au carnet, choisies par Laetitia.
+ */
+
+.carnet {
+  --prune: #550d2c;
+  --rose: #ffdae8;
+  --beurre: #faf4b9;
+  --lilas: #efc6ff;
+  --papier: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 0 20px 20px;
+  overflow-x: clip;
+  background: var(--rose);
+  color: var(--prune);
+  font-family: "Hanken Grotesk", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.carnet[data-fond="beurre"] {
+  background: var(--beurre);
+}
+
+.carnet[data-fond="lilas"] {
+  background: var(--lilas);
+}
+
+.carnet h1,
+.carnet h2,
+.carnet em {
+  color: inherit;
+}
+
+.carnet h1:focus {
+  outline: none;
+}
+
+.carnet :is(a, button, input, textarea):focus-visible {
+  outline: 3px solid var(--prune);
+  outline-offset: 3px;
+}
+
+/* ---------- haut de page ---------- */
+
+.carnet-haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  min-height: 64px;
+}
+
+.carnet-logo img {
+  width: 122px;
+  height: auto;
+  margin-left: -5px;
+}
+
+.carnet-mode {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.carnet-lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+
+.carnet-lien:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- gabarit d'un écran ---------- */
+
+.carnet-ecran {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  animation: carnet-page 0.28s ease-out;
+}
+
+@keyframes carnet-page {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carnet-ecran {
+    animation: none;
+  }
+}
+
+.carnet-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 2px solid var(--prune);
+  border-radius: 12px;
+  background: var(--prune);
+  color: var(--papier);
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.carnet-bouton:hover {
+  background: #3a061c;
+}
+
+.carnet-bouton:disabled {
+  cursor: progress;
+}
+
+.carnet-bouton-clair {
+  background: transparent;
+  color: var(--prune);
+}
+
+.carnet-bouton-clair:hover {
+  background: var(--papier);
+}
+
+.carnet-note {
+  font-size: 0.9375rem;
+}
+
+/* ---------- couverture ---------- */
+
+.carnet-couverture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 2svh, 24px);
+  width: 100%;
+  text-align: center;
+}
+
+.carnet-couverture h1 {
+  font-family: "Hanken Grotesk", Arial, sans-serif;
+  font-size: clamp(2.9rem, 14.4vw, 6.4rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.carnet-couverture h1 em {
+  display: block;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.22em;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.86;
+}
+
+/* 23 + 27 + 34 + 27 + 23 = 134 % : quatre chevauchements de 8,5 %. */
+.carnet-frise {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: min(560px, 58svh);
+  aspect-ratio: 2.12;
+}
+
+.carnet-frise img {
+  position: relative;
+  flex: none;
+  width: 23%;
+  height: 63%;
+  max-width: none;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.carnet-frise img + img {
+  margin-left: -8.5%;
+}
+
+.carnet-frise img:nth-child(2),
+.carnet-frise img:nth-child(4) {
+  z-index: 1;
+  width: 27%;
+  height: 81%;
+}
+
+.carnet-frise img:nth-child(3) {
+  z-index: 2;
+  width: 34%;
+  height: 100%;
+}
+
+.carnet-promesse {
+  max-width: 24em;
+  font-size: clamp(1.125rem, 5vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.carnet-form {
+  width: 100%;
+  max-width: 520px;
+}
+
+.carnet-ligne {
+  display: grid;
+  gap: 8px;
+}
+
+.carnet-ligne input {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 2px solid var(--prune);
+  border-radius: 12px;
+  background: var(--papier);
+  color: var(--prune);
+  font-size: 1.0625rem;
+}
+
+.carnet-ligne input::placeholder {
+  color: var(--prune);
+  opacity: 0.72;
+}
+
+.carnet-piege {
+  position: absolute;
+  left: -9999px;
+}
+
+.carnet-form .carnet-note {
+  margin-top: 6px;
+}
+
+.carnet-case {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding-top: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.carnet-case input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--prune);
+}
+
+.carnet-erreur {
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.carnet-pied {
+  max-width: 34em;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.carnet-pied a {
+  display: inline-block;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- exemple ---------- */
+
+.carnet-avant h2,
+.carnet-apres h2 {
+  margin-bottom: 6px;
+  font-family: "Hanken Grotesk", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.carnet-avant p {
+  max-width: 24em;
+  font-size: 1.125rem;
+}
+
+.carnet-apres p {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(2.25rem, 10.4vw, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- e-mail ---------- */
+
+.carnet-mail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  padding: 24px 22px;
+  border-radius: 12px;
+  background: var(--papier);
+}
+
+.carnet-mail h1 {
+  font-family: "Hanken Grotesk", Arial, sans-serif;
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.carnet-expediteur {
+  margin-bottom: -10px;
+  font-size: 0.9375rem;
+}
+
+/* ---------- questions ---------- */
+
+.carnet-etape-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding-top: clamp(12px, 5svh, 64px);
+}
+
+.carnet-etape {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.carnet-progression {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.carnet-progression .carnet-etape {
+  margin-right: 8px;
+}
+
+.carnet-progression i {
+  flex: 1;
+  max-width: 56px;
+  height: 6px;
+  border: 1.5px solid var(--prune);
+  border-radius: 3px;
+}
+
+.carnet-progression i[data-fait="true"] {
+  background: var(--prune);
+}
+
+.carnet-question {
+  font-family: "Hanken Grotesk", Arial, sans-serif;
+  font-size: clamp(2.125rem, 9.6vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.carnet-etape-form .carnet-question {
+  margin: 16px 0 12px;
+}
+
+.carnet-champ {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 2px solid var(--prune);
+  border-radius: 12px;
+  background: var(--papier);
+  color: var(--prune);
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  resize: none;
+  field-sizing: content;
+}
+
+textarea.carnet-champ {
+  min-height: 132px;
+  max-height: 46svh;
+}
+
+textarea.carnet-champ-long {
+  min-height: 236px;
+  margin-top: 8px;
+  font-size: 1.0625rem;
+}
+
+.carnet-idee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  width: 100%;
+}
+
+.carnet-idee-ouverte {
+  padding-top: 14px;
+}
+
+.carnet-idee p {
+  flex-basis: 100%;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  white-space: pre-line;
+}
+
+.carnet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.carnet-actions .carnet-bouton {
+  padding: 0 12px;
+}
+
+.carnet-actions + .carnet-note {
+  min-height: 1.5em;
+  margin-top: 6px;
+}
+
+.carnet-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+/* ---------- suite ---------- */
+
+.carnet-texte {
+  display: grid;
+  gap: 14px;
+  font-size: 1.125rem;
+}
+
+/* ---------- grands écrans ---------- */
+
+@media (min-width: 640px) {
+  .carnet-ligne {
+    grid-template-columns: 1fr auto;
+  }
+
+  .carnet-case {
+    justify-content: center;
+  }
+
+  .carnet-etape-form {
+    flex: none;
+  }
+
+  .carnet-bas {
+    margin-top: 8px;
+  }
+}
