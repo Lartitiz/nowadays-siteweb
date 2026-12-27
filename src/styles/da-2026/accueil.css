@@ -372,22 +372,6 @@
   margin-top: 1em;
   text-wrap: pretty;
 }
-.da26 .proof {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3vw;
-  padding: 2.2vw 3vw;
-  background: var(--beurre);
-}
-.da26 .proof p {
-  max-width: 24em;
-  font: 400 clamp(28px, 2.4vw, 50px) / 1.1 var(--titre);
-  text-wrap: balance;
-}
-.da26 .proof .pill {
-  padding: 12px 20px;
-}
 @media (max-width: 760px) {
   .da26 #travail {
     margin: 68px 0;
@@ -411,15 +395,6 @@
   }
   .da26 .spread p {
     margin-top: 13px;
-  }
-  .da26 .proof {
-    display: block;
-    padding: 28px 22px;
-  }
-  .da26 .proof p {
-    margin-bottom: 22px;
-    font-size: 28px;
-    text-wrap: pretty;
   }
 }
 

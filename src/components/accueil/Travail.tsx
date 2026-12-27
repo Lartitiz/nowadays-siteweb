@@ -1,5 +1,3 @@
-import { Link } from "@tanstack/react-router";
-
 export function Travail() {
   return (
     <section id="travail" aria-labelledby="commun">
@@ -35,15 +33,6 @@ export function Travail() {
           </p>
           <p>En binôme, on le fait à deux. Avec l’agence, je m’en occupe et vous validez.</p>
         </article>
-      </div>
-      <div className="proof">
-        <p>
-          L214 a installé un camion en plein Paris. Comment toucher aussi les gens qui ne passaient
-          pas par cette rue&nbsp;?
-        </p>
-        <Link className="pill small" to="/etudes/l214" aria-label="Voir l’étude de cas L214">
-          Voir l’étude de cas
-        </Link>
       </div>
     </section>
   );
