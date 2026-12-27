@@ -61,6 +61,8 @@ function aller(n){
 const voisine=d=>aller((vise??actif)+d);
 function regler(){
  actif=-1;
+ // Les fiches décalées compteraient dans la hauteur : on les remet en place pour mesurer.
+ fiches.forEach(f=>{f.style.visibility='';f.style.transform=''});
  dossier.classList.add('fixe');commandes.hidden=false;
  const hauteur=scene.clientHeight;
  fixe=hauteur>0 && scene.scrollHeight<=hauteur+2 && pile.offsetHeight<=hauteur*.99 && scene.querySelector('.index').offsetHeight<=hauteur*.99 && scene.getBoundingClientRect().width>290;
@@ -69,7 +71,6 @@ function regler(){
  pas=Math.round(hauteur*.45);
  dossier.style.height=fixe?Math.round(hauteur+pas*(fiches.length-1+PAUSE))+'px':'';
  if(fixe)course=scene.getBoundingClientRect().bottom-pile.getBoundingClientRect().top;
- else fiches.forEach(f=>{f.style.visibility='';f.style.transform=''});
  suivre();
 }
 const cible=()=>liens.findIndex(l=>l.hash===location.hash);
