@@ -1,0 +1,734 @@
+/*
+ * Page « Déléguer » (/cooperative-asso), offre Ton Agency de Com'.
+ * S'ajoute au socle. Tout est sous #deleguer, sauf l'en-tête posé sur le lilas.
+ */
+
+/* --- Cadre -------------------------------------------------------------- */
+.da26 #principal:has(> #deleguer) {
+  margin-inline: 0;
+}
+.da26:has(#deleguer .chute) {
+  --chute-fond: var(--lilas);
+  --chute-accent: #ffed9c;
+}
+#deleguer {
+  --rose: #ffdce8;
+  --jaune: #ffed9c;
+  overflow-x: clip;
+}
+#deleguer :where(p, ul, dl, dd, figure, blockquote) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#deleguer .tete {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px 6vw;
+  align-items: end;
+}
+#deleguer .tete > p {
+  max-width: 36em;
+  text-wrap: pretty;
+}
+/* L'italique reste d'un seul tenant : il passe à la ligne en entier. */
+#deleguer h2 em {
+  display: inline-block;
+}
+#deleguer h3 {
+  font-size: clamp(28px, 2.5vw, 52px);
+  line-height: 1.06;
+}
+#deleguer .reserver {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+}
+#deleguer .reserver small {
+  font-size: 1rem;
+}
+#deleguer .sur-prune .pill {
+  background: var(--jaune);
+  border-color: var(--jaune);
+  color: var(--prune);
+}
+#deleguer .sur-prune .pill:hover {
+  background: var(--blanc);
+  border-color: var(--blanc);
+}
+
+/* --- Ouverture (les mots qui tombent sont dans chute.css) --------------- */
+#deleguer .ouverture {
+  padding-top: clamp(10px, 2.6svh, 40px);
+  text-align: center;
+}
+#deleguer .ouverture h1 {
+  margin: 0.2em 0 0.24em;
+  font-size: min(7vw, 12.6svh, 128px);
+  line-height: 0.96;
+}
+#deleguer .ouverture h1 > * {
+  display: block;
+}
+#deleguer .ouverture h1 i {
+  color: inherit;
+  font-style: inherit;
+  white-space: nowrap;
+}
+#deleguer .promesse {
+  max-width: 43em;
+  margin: 0 auto 20px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+#deleguer .promesse span {
+  display: block;
+}
+#deleguer .note {
+  margin-top: 10px;
+  font-size: 1rem;
+}
+
+/* --- Références --------------------------------------------------------- */
+#deleguer .references {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5vw;
+  align-items: center;
+  padding-block: clamp(34px, 3.4vw, 64px);
+  border-bottom: 1px solid var(--filet);
+}
+#deleguer .references p {
+  font: italic 400 clamp(26px, 2.1vw, 40px) / 1.1 var(--titre);
+}
+#deleguer .references ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3vw;
+  align-items: center;
+  justify-items: center;
+}
+#deleguer .references li {
+  --h: clamp(56px, 5.4vw, 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--h);
+  overflow: hidden;
+}
+#deleguer .references img {
+  width: auto;
+  flex: none;
+  height: calc(var(--h) * 0.5);
+  filter: url("#deleguer-encre");
+}
+#deleguer .references .haut {
+  height: var(--h);
+}
+#deleguer .references .large {
+  height: calc(var(--h) * 1.7);
+}
+
+/* --- Les deux listes ---------------------------------------------------- */
+#deleguer .listes {
+  padding-block: var(--space);
+}
+#deleguer .paire {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: clamp(36px, 4vw, 72px);
+}
+#deleguer .liste {
+  position: relative;
+  min-height: clamp(520px, 41vw, 760px);
+  padding: clamp(24px, 2.6vw, 50px);
+  border-radius: 14px;
+}
+#deleguer .vous {
+  background: var(--jaune);
+}
+#deleguer .liste h3 {
+  margin-bottom: clamp(18px, 1.8vw, 34px);
+  font-size: clamp(34px, 3.3vw, 68px);
+}
+#deleguer .liste li {
+  position: relative;
+  border-top: 1px solid currentColor;
+}
+#deleguer .fixe,
+#deleguer .liste button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.62em 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: 1.25;
+  text-align: left;
+}
+#deleguer .liste button span {
+  transition: transform 0.22s;
+}
+#deleguer .vous button:hover span {
+  transform: translateX(6px);
+}
+#deleguer .moi button:hover span {
+  transform: translateX(-6px);
+}
+#deleguer .souffle {
+  position: absolute;
+  bottom: clamp(20px, 2.2vw, 44px);
+  left: clamp(22px, 2.4vw, 46px);
+  max-width: 5em;
+  font: italic 400 clamp(84px, 9.4vw, 196px) / 0.9 var(--titre);
+  pointer-events: none;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s 0.35s,
+    transform 0.7s 0.35s;
+}
+#deleguer .souffle.la {
+  opacity: 1;
+  transform: none;
+}
+#deleguer .promis {
+  margin-top: clamp(28px, 3vw, 56px);
+  font: 400 clamp(28px, 2.7vw, 56px) / 1.12 var(--titre);
+  letter-spacing: -0.017em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* --- Ce que je prends en charge ----------------------------------------- */
+#deleguer .missions ul {
+  margin-top: clamp(36px, 4vw, 72px);
+}
+#deleguer .missions li {
+  background: var(--rose);
+  transition: padding 0.35s;
+}
+#deleguer .missions li:nth-child(2) {
+  background: var(--prune);
+  color: var(--blanc);
+}
+#deleguer .missions li:nth-child(3) {
+  background: var(--beurre);
+}
+#deleguer .missions li:nth-child(4) {
+  background: var(--lilas);
+}
+#deleguer .missions li:nth-child(5) {
+  background: var(--jaune);
+}
+#deleguer .missions li .wrap {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 6vw;
+  align-items: center;
+  padding-block: clamp(22px, 2.2vw, 44px);
+  transition: padding 0.35s;
+}
+#deleguer .missions h3 {
+  font-size: clamp(36px, 4.4vw, 96px);
+  line-height: 1;
+  transition: transform 0.35s;
+}
+@media (hover: hover) {
+  #deleguer .missions li:hover .wrap {
+    padding-block: clamp(38px, 4vw, 78px);
+  }
+  #deleguer .missions li:hover h3 {
+    font-style: italic;
+    transform: translateX(1.4vw);
+  }
+}
+#deleguer .apart {
+  margin-inline: var(--x);
+  padding-top: 22px;
+  font-size: 1rem;
+}
+
+/* --- Trois questions ---------------------------------------------------- */
+#deleguer .questions {
+  padding-block: var(--space);
+}
+#deleguer .questions ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-block: clamp(48px, 5vw, 90px) clamp(48px, 4.4vw, 80px);
+  padding-inline: 1vw;
+}
+#deleguer .questions li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: clamp(380px, 31vw, 590px);
+  padding: clamp(24px, 2.4vw, 46px);
+  border-radius: 16px;
+  background: var(--lilas);
+  transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+#deleguer .questions li:nth-child(1) {
+  transform: rotate(-3deg) translateX(1.2vw);
+}
+#deleguer .questions li:nth-child(2) {
+  z-index: 1;
+  background: var(--prune);
+  color: var(--blanc);
+  transform: rotate(1.2deg) translateY(-10px);
+}
+#deleguer .questions li:nth-child(3) {
+  background: var(--jaune);
+  transform: rotate(3.4deg) translateX(-1.2vw);
+}
+#deleguer .questions h3 {
+  font-size: clamp(34px, 3.1vw, 66px);
+  line-height: 1.02;
+}
+@media (hover: hover) {
+  #deleguer .questions li:hover {
+    z-index: 2;
+    transform: rotate(0) translateY(-14px);
+  }
+}
+#deleguer .questions .reserver {
+  justify-content: center;
+}
+
+/* --- Le devis ------------------------------------------------------------ */
+#deleguer .devis {
+  padding-block: var(--space);
+  background: var(--lilas);
+}
+#deleguer .devis > .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 6vw;
+  align-items: start;
+}
+#deleguer .devis .tete {
+  display: block;
+}
+#deleguer .devis .tete > p {
+  margin-top: 1.4em;
+}
+#deleguer .lecteurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(28px, 3vw, 54px);
+}
+#deleguer .lecteurs p {
+  width: 100%;
+  margin-bottom: 4px;
+}
+#deleguer .lecteurs button {
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid var(--prune);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.1;
+  transition:
+    background 0.22s,
+    color 0.22s;
+}
+#deleguer .lecteurs button:hover {
+  background: var(--blanc);
+}
+#deleguer .lecteurs button[aria-pressed="true"] {
+  background: var(--prune);
+  color: var(--blanc);
+}
+#deleguer .document {
+  padding: clamp(24px, 3vw, 58px);
+  border-radius: 6px;
+  background: var(--blanc);
+}
+#deleguer .document h3 {
+  margin-bottom: clamp(18px, 1.8vw, 34px);
+  font-size: clamp(32px, 3vw, 62px);
+}
+#deleguer .document dl > div {
+  display: grid;
+  grid-template-columns: 8.4em 1fr;
+  gap: 4px 20px;
+  align-items: baseline;
+  margin-inline: -14px;
+  padding: 0.85em 14px;
+  border-radius: 6px;
+  box-shadow: inset 0 1px var(--filet);
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+#deleguer .document dt {
+  font: 400 max(24px, 1.32em) / 1.1 var(--titre);
+}
+#deleguer .document .vise {
+  background: var(--jaune);
+  box-shadow: none;
+}
+#deleguer .document .vise dt {
+  font-style: italic;
+}
+
+/* --- Le budget ----------------------------------------------------------- */
+#deleguer .budget {
+  padding-block: clamp(64px, 7vw, 130px);
+}
+#deleguer .budget > .wrap {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(32px, 4vw, 70px) 6vw;
+}
+#deleguer .budget h2 {
+  grid-column: 1 / -1;
+}
+#deleguer .budget h2 em,
+#deleguer .fin h2 em {
+  color: var(--lilas);
+}
+#deleguer .montant small {
+  display: block;
+  font-size: 1em;
+}
+/* Un montant se lit dans la police de texte, jamais dans celle des titres. */
+#deleguer .montant strong {
+  display: block;
+  margin: 0.08em 0 0.14em -0.04em;
+  color: var(--jaune);
+  font-weight: 400;
+  font-size: clamp(52px, 7.6vw, 168px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  word-spacing: 0.04em;
+  white-space: nowrap;
+}
+#deleguer .details p {
+  max-width: 34em;
+}
+#deleguer .details p + p {
+  margin-top: 1em;
+}
+#deleguer .details .reserver {
+  margin-top: 1.8em;
+}
+
+/* --- Les projets --------------------------------------------------------- */
+#deleguer .projets {
+  padding-block: var(--space);
+}
+#deleguer .projets .tete {
+  display: block;
+}
+#deleguer .projets ul {
+  display: flex;
+  gap: 12px;
+  height: clamp(500px, 41vw, 780px);
+  margin-top: clamp(36px, 4vw, 72px);
+}
+#deleguer .projets li {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+#deleguer .projets li a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--beurre);
+  text-decoration: none;
+}
+#deleguer .projets li:nth-child(2) a {
+  background: var(--rose);
+}
+#deleguer .projets li:nth-child(3) a {
+  background: var(--lilas);
+}
+#deleguer .projets li img {
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+}
+#deleguer .projets li:first-child img {
+  object-position: 62% 30%;
+}
+#deleguer .projets li div {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(238px, 19.5vw, 390px);
+  padding: clamp(20px, 1.7vw, 34px);
+}
+#deleguer .projets li h3 {
+  margin-bottom: 0.4em;
+  white-space: nowrap;
+}
+#deleguer .projets .bilan {
+  margin-top: 0.5em;
+}
+#deleguer .projets .lien {
+  margin-top: auto;
+  padding-top: 0.8em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.19em;
+}
+@media (hover: hover) and (min-width: 1051px) {
+  #deleguer .projets li:is(:hover, :focus-within) {
+    flex-grow: 1.55;
+  }
+}
+#deleguer .projets figure {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px 6vw;
+  align-items: end;
+  margin-top: clamp(48px, 5vw, 90px);
+}
+#deleguer .projets blockquote {
+  max-width: 19em;
+  font: 400 clamp(32px, 3.5vw, 74px) / 1.06 var(--titre);
+  letter-spacing: -0.017em;
+  text-wrap: balance;
+}
+#deleguer .projets figure.fibre::after {
+  content: none;
+}
+#deleguer .projets figcaption {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+#deleguer .projets figcaption img {
+  width: 72px;
+  border-radius: 50%;
+}
+#deleguer .projets figcaption small {
+  display: block;
+  font-size: 1rem;
+}
+#deleguer .tous {
+  margin-top: clamp(32px, 3vw, 56px);
+}
+
+/* --- Laetitia ------------------------------------------------------------ */
+#deleguer .laetitia {
+  display: grid;
+  grid-template-columns: 0.82fr 1fr;
+  gap: 7vw;
+  align-items: center;
+  padding-bottom: var(--space);
+}
+#deleguer .laetitia > img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 14px;
+}
+#deleguer .laetitia h2 {
+  margin-bottom: 0.5em;
+}
+#deleguer .laetitia div > p {
+  max-width: 36em;
+  margin-bottom: 1em;
+}
+#deleguer .laetitia .reperes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 4vw;
+  margin: 2em 0 0;
+}
+#deleguer .reperes em {
+  display: block;
+  font: italic 400 clamp(30px, 2.5vw, 52px) / 1.1 var(--titre);
+}
+
+/* --- Avant l'appel -------------------------------------------------------- */
+#deleguer .accord {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 3.6vw, 66px) 6vw;
+  padding-block: var(--space);
+  border-top: 1px solid var(--filet);
+}
+#deleguer .accord h2,
+#deleguer .accord > p {
+  grid-column: 1 / -1;
+}
+#deleguer .accord h3 {
+  margin-bottom: 0.7em;
+}
+#deleguer .accord li {
+  padding: 0.85em 0;
+  border-top: 1px solid var(--filet);
+  text-wrap: pretty;
+}
+
+/* --- Questions fréquentes ------------------------------------------------- */
+#deleguer .faq {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 6vw;
+  align-items: start;
+  padding-block: var(--space);
+  border-top: 1px solid var(--filet);
+}
+#deleguer .faq details {
+  border-top: 1px solid var(--filet);
+}
+#deleguer .faq details:last-child {
+  border-bottom: 1px solid var(--filet);
+}
+#deleguer .faq summary {
+  min-height: 48px;
+  padding: 0.95em 0;
+}
+#deleguer .faq details p {
+  max-width: 40em;
+  padding-bottom: 1.4em;
+}
+
+/* --- Fin ------------------------------------------------------------------ */
+#deleguer .fin {
+  padding-block: clamp(64px, 7vw, 130px);
+}
+#deleguer .fin > .wrap {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 32px 6vw;
+  align-items: center;
+}
+#deleguer .fin h2 {
+  font-size: clamp(56px, 8.4vw, 184px);
+  line-height: 0.95;
+}
+#deleguer .fin .reserver {
+  margin-top: 1.4em;
+}
+
+/* --- Tablette et téléphone -------------------------------------------------- */
+@media (max-width: 1050px) {
+  #deleguer .projets ul {
+    flex-direction: column;
+    height: auto;
+  }
+  #deleguer .projets li a {
+    flex-direction: row;
+  }
+  #deleguer .projets li img {
+    flex: 0 0 42%;
+    width: 42%;
+    height: auto;
+  }
+  #deleguer .projets li div {
+    flex: 1;
+    min-height: 270px;
+  }
+  #deleguer .projets li h3 {
+    white-space: normal;
+  }
+  #deleguer .devis > .wrap {
+    grid-template-columns: 1fr;
+  }
+  #deleguer .questions ul {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 640px;
+    margin-inline: auto;
+    padding: 0;
+  }
+  #deleguer .questions li {
+    min-height: 0;
+  }
+  #deleguer .questions li:nth-child(1) {
+    transform: rotate(-1.4deg);
+  }
+  #deleguer .questions li:nth-child(2) {
+    transform: rotate(0.9deg);
+  }
+  #deleguer .questions li:nth-child(3) {
+    transform: rotate(-0.8deg);
+  }
+}
+@media (min-width: 641px) and (max-width: 1050px) {
+  #deleguer .ouverture h1 {
+    font-size: min(8.8vw, 11svh);
+  }
+}
+@media (max-width: 760px) {
+  #deleguer .tete,
+  #deleguer .missions li .wrap,
+  #deleguer .budget > .wrap,
+  #deleguer .projets figure,
+  #deleguer .laetitia,
+  #deleguer .accord,
+  #deleguer .faq,
+  #deleguer .fin > .wrap {
+    grid-template-columns: 1fr;
+  }
+  #deleguer .missions li .wrap {
+    gap: 10px;
+  }
+  #deleguer .references {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    text-align: center;
+  }
+  #deleguer .references li {
+    --h: 50px;
+  }
+  #deleguer .paire {
+    grid-template-columns: 1fr;
+  }
+  #deleguer .liste {
+    min-height: 0;
+  }
+  /* Hauteurs réservées : la page ne saute pas quand les tâches changent de liste. */
+  #deleguer .vous,
+  #deleguer .moi {
+    min-height: 490px;
+  }
+  #deleguer .projets li a {
+    flex-direction: column;
+  }
+  #deleguer .projets li img {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+  }
+  #deleguer .projets li div {
+    min-height: 0;
+  }
+  #deleguer .faq,
+  #deleguer .laetitia {
+    gap: 32px;
+  }
+}
+@media (max-width: 640px) {
+  #deleguer .ouverture h1 {
+    font-size: min(13.2vw, 6.7svh);
+  }
+  #deleguer .ouverture h1 i {
+    display: block;
+  }
+  #deleguer .document dl > div {
+    grid-template-columns: 1fr;
+  }
+}
