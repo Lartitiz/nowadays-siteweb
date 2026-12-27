@@ -115,8 +115,8 @@ function Index() {
       <Travail />
       <Galerie />
       <Etapes />
-      <Manifeste />
       <Laetitia />
+      <Manifeste />
       <Temoignages />
       <Questions />
       <VoixOff />
