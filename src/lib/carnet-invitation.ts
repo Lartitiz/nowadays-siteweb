@@ -13,6 +13,7 @@ export const ETAPES = [
   "surplace",
   "invitation",
   "suite",
+  "confidentialite",
 ] as const;
 export type Etape = (typeof ETAPES)[number];
 

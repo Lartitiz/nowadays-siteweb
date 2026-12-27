@@ -365,6 +365,24 @@
   font-size: 0.9375rem;
 }
 
+/* ---------- confidentialité ---------- */
+
+.carnet-donnees {
+  font-size: 1rem;
+}
+
+.carnet-donnees dt {
+  font-weight: 700;
+}
+
+.carnet-donnees dd {
+  margin: 2px 0 14px;
+}
+
+.carnet-donnees dd:last-child {
+  margin-bottom: 0;
+}
+
 /* ---------- questions ---------- */
 
 .carnet-etape-form {

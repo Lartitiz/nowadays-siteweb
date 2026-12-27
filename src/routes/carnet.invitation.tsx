@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 
+import type { EtatNewsletter, ModeEnvoi, ResultatEnvoi } from "@/lib/carnet-envoi.server";
 import { demanderCarnet, lireModeCarnet } from "@/lib/carnet.functions";
 import {
   BOUTON_MAIL,
@@ -26,8 +27,8 @@ import directionArtistique from "@/assets/carnet/direction-artistique.webp.asset
 /*
  * Le petit carnet de com' : écrire l'invitation à un atelier ou un événement.
  * Un écran = une valeur de `?etape=`, pour que le bouton retour du téléphone
- * fonctionne. Page en test : aucun lien vers elle sur le site, noindex, absente
- * du sitemap.
+ * fonctionne. Page partagée par son lien : noindex, absente des menus et du
+ * sitemap. L'e-mail ne part qu'en production (voir `carnet-envoi.server.ts`).
  */
 
 const TITRE = "Le petit carnet de com’ · Nowadays Agency";
@@ -128,6 +129,7 @@ const FONDS: Record<Etape | "couverture", "rose" | "beurre" | "lilas"> = {
   surplace: "rose",
   invitation: "beurre",
   suite: "lilas",
+  confidentialite: "beurre",
 };
 
 interface Question {
@@ -175,12 +177,16 @@ const QUESTIONS: Record<Champ, Question> = {
 };
 
 function Page() {
-  const { envoiActif, jeton } = Route.useLoaderData();
-  const { etape } = Route.useSearch();
+  const { mode, jeton } = Route.useLoaderData();
+  const recherche = Route.useSearch();
   const [carnet, setCarnet] = useCarnet();
   // L'e-mail ne vit qu'en mémoire, le temps de regarder l'exemple et revenir.
   const [email, setEmail] = useState("");
   const [newsletter, setNewsletter] = useState(false);
+  // Réponse du serveur, gardée en mémoire : sans elle, on n'annonce pas d'envoi.
+  const [envoye, setEnvoye] = useState<EtatNewsletter | null>(null);
+  const etape =
+    recherche.etape === "mail" && mode !== "simulation" && !envoye ? undefined : recherche.etape;
   const ecran = useRef<HTMLDivElement>(null);
   const precedente = useRef(etape);
 
@@ -198,11 +204,14 @@ function Page() {
       contenu = <Exemple />;
       break;
     case "mail":
-      contenu = envoiActif ? (
-        <MailEnvoye newsletter={newsletter} />
+      contenu = envoye ? (
+        <MailEnvoye newsletter={envoye} />
       ) : (
         <ApercuMail newsletter={newsletter} />
       );
+      break;
+    case "confidentialite":
+      contenu = <Confidentialite />;
       break;
     case "titre":
     case "apres":
@@ -227,8 +236,9 @@ function Page() {
     default:
       contenu = (
         <Couverture
-          envoiActif={envoiActif}
+          mode={mode}
           jeton={jeton}
+          setEnvoye={setEnvoye}
           email={email}
           setEmail={setEmail}
           newsletter={newsletter}
@@ -248,7 +258,7 @@ function Page() {
             Voir un exemple
           </Link>
         )}
-        {etape && !envoiActif && <span className="carnet-mode">Mode brouillon</span>}
+        {etape && mode === "simulation" && <span className="carnet-mode">Mode brouillon</span>}
       </header>
       <div className="carnet-ecran" ref={ecran} key={etape ?? "couverture"}>
         {contenu}
@@ -287,16 +297,27 @@ const PHOTOS = [
   },
 ];
 
+/** Ce qu'on dit quand le lien n'est pas parti. */
+const ERREURS: Record<Exclude<ResultatEnvoi["etat"], "envoye">, string> = {
+  simulation: "Le lien n’est pas parti. Rechargez la page, puis réessayez.",
+  pause: "L’envoi est en pause pour le moment. Réessayez un peu plus tard.",
+  limite: "Il y a eu trop de demandes. Réessayez un peu plus tard.",
+  expire: "Cette page est ouverte depuis longtemps. Rechargez-la, puis réessayez.",
+  erreur: "Le lien n’est pas parti. Réessayez dans un instant.",
+};
+
 function Couverture({
-  envoiActif,
+  mode,
   jeton,
+  setEnvoye,
   email,
   setEmail,
   newsletter,
   setNewsletter,
 }: {
-  envoiActif: boolean;
+  mode: ModeEnvoi;
   jeton: string;
+  setEnvoye: (v: EtatNewsletter) => void;
   email: string;
   setEmail: (v: string) => void;
   newsletter: boolean;
@@ -313,21 +334,22 @@ function Couverture({
     e.preventDefault();
     if (envoi) return;
     setErreur("");
-    if (envoiActif) {
+    if (mode === "pause") {
+      setErreur(ERREURS.pause);
+      return;
+    }
+    if (mode === "actif") {
       setEnvoi(true);
       try {
         const site = piege.current?.value ?? "";
         const res = await demander({ data: { email, newsletter, jeton, site } });
         if (res.etat !== "envoye") {
-          setErreur(
-            res.etat === "expire"
-              ? "Cette page est ouverte depuis longtemps. Rechargez-la, puis réessayez."
-              : "Le lien n’est pas parti. Réessayez dans un instant.",
-          );
+          setErreur(ERREURS[res.etat]);
           return;
         }
+        setEnvoye(res.newsletter);
       } catch {
-        setErreur("Le lien n’est pas parti. Réessayez dans un instant.");
+        setErreur(ERREURS.erreur);
         return;
       } finally {
         setEnvoi(false);
@@ -400,7 +422,7 @@ function Couverture({
                 Je m’abonne à <strong>La Voix Off</strong>
               </span>
               <span className="carnet-newsletter-promesse" id="carnet-newsletter-description">
-                Un conseil facile à appliquer pour votre com’.
+                Un conseil facile à appliquer pour votre com’ par semaine.
               </span>
             </span>
           </label>
@@ -412,13 +434,13 @@ function Couverture({
         )}
       </form>
       <p className="carnet-pied">
-        {!envoiActif && (
+        {mode === "simulation" && (
           <>
             <strong>Mode brouillon :</strong> aucun e-mail ne part, votre adresse n’est pas
             conservée.{" "}
           </>
         )}
-        <Link to="/mentions-legales" hash="donnees">
+        <Link to="/carnet/invitation" search={{ etape: "confidentialite" }}>
           Confidentialité
         </Link>
       </p>
@@ -479,7 +501,7 @@ function ApercuMail({ newsletter }: { newsletter: boolean }) {
   );
 }
 
-function MailEnvoye({ newsletter }: { newsletter: boolean }) {
+function MailEnvoye({ newsletter }: { newsletter: EtatNewsletter }) {
   return (
     <>
       <h1 className="carnet-question" tabIndex={-1}>
@@ -488,9 +510,11 @@ function MailEnvoye({ newsletter }: { newsletter: boolean }) {
       <p className="carnet-aide">
         Cherchez « {OBJET_MAIL} ». S’il n’arrive pas, regardez dans les indésirables.
       </p>
-      {newsletter && (
+      {newsletter !== "aucune" && (
         <p className="carnet-note">
-          Si vous vous étiez désinscrit·e de La Voix Off, je ne vous réinscris pas automatiquement.{" "}
+          {newsletter === "demandee"
+            ? "C’est noté pour La Voix Off. Si vous vous étiez désinscrit·e de La Voix Off, je ne vous réinscris pas automatiquement. "
+            : "L’inscription à La Voix Off n’a pas abouti. Vous pouvez réessayer plus tard. "}
           <a className="carnet-contact" href="mailto:laetitia@nowadaysagency.com">
             Écrivez-moi
           </a>
@@ -498,6 +522,55 @@ function MailEnvoye({ newsletter }: { newsletter: boolean }) {
         </p>
       )}
       <Retour vers={undefined}>Retour</Retour>
+    </>
+  );
+}
+
+/* ------------------------------ confidentialité ------------------------------ */
+
+function Confidentialite() {
+  return (
+    <>
+      <h1 className="carnet-question" tabIndex={-1}>
+        Vos données
+      </h1>
+      <dl className="carnet-donnees">
+        <dt>Votre e-mail</dt>
+        <dd>
+          Il sert à vous envoyer le lien du carnet. L’envoi passe par Resend, aux États-Unis, qui en
+          garde la trace 30 jours. Ce site ne conserve pas votre adresse.
+        </dd>
+        <dt>La Voix Off</dt>
+        <dd>
+          Si vous cochez la case, votre adresse rejoint ma newsletter, gérée avec MailerLite. Sinon,
+          elle n’y va pas. Vous pouvez vous désinscrire depuis chaque envoi.
+        </dd>
+        <dt>Contre les abus</dt>
+        <dd>
+          Pour limiter les envois, le site compte les demandes avec une empreinte de votre adresse
+          IP, jamais l’adresse elle-même. Cette empreinte est effacée au plus tard le lendemain.
+        </dd>
+        <dt>Vos réponses</dt>
+        <dd>
+          Elles restent dans cet onglet de votre navigateur. Elles ne me sont pas envoyées et
+          disparaissent quand vous le fermez.
+        </dd>
+        <dt>Vos droits</dt>
+        <dd>
+          Pour consulter, corriger ou effacer vos données,{" "}
+          <a className="carnet-contact" href="mailto:laetitia@nowadaysagency.com">
+            écrivez-moi
+          </a>
+          . Le détail est dans les{" "}
+          <Link className="carnet-contact" to="/mentions-legales" hash="donnees">
+            mentions légales
+          </Link>
+          .
+        </dd>
+      </dl>
+      <Link to="/carnet/invitation" search={{}} className="carnet-bouton">
+        Retour au carnet
+      </Link>
     </>
   );
 }

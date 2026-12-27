@@ -8,12 +8,12 @@ import { z } from "zod";
  * garde-fous sont dans `carnet-envoi.server.ts`.
  */
 
-/** Tant que l'envoi est désactivé, la page n'envoie même pas l'adresse au serveur. */
+/** Hors production, la page n'envoie même pas l'adresse au serveur. */
 export const lireModeCarnet = createServerFn({ method: "GET" }).handler(async () => {
   const { getRequest } = await import("@tanstack/react-start/server");
-  const { creerJeton, envoiActif } = await import("@/lib/carnet-envoi.server");
-  if (!envoiActif(process.env, getRequest().url)) return { envoiActif: false, jeton: "" };
-  return { envoiActif: true, jeton: creerJeton(process.env) };
+  const { creerJeton, modeEnvoi } = await import("@/lib/carnet-envoi.server");
+  const mode = modeEnvoi(process.env, getRequest().url);
+  return { mode, jeton: mode === "actif" ? creerJeton(process.env) : "" };
 });
 
 const DemandeSchema = z.object({
@@ -28,10 +28,12 @@ export const demanderCarnet = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { getRequest } = await import("@tanstack/react-start/server");
     const { traiterDemande } = await import("@/lib/carnet-envoi.server");
+    const { autoriserEnvoi } = await import("@/lib/carnet-limites.server");
     const requete = getRequest();
     return traiterDemande(
       data,
-      { url: requete.url, origine: requete.headers.get("origin") },
+      { url: requete.url, entetes: requete.headers },
       process.env,
+      autoriserEnvoi,
     );
   });
