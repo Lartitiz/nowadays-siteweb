@@ -90,6 +90,9 @@ export function Traducteur() {
         data-etat={traduit ? "traduit" : "a-traduire"}
       >
         <h1>Le traducteur de jargon marketing</h1>
+        <p className="aide">
+          Je vous explique les mots compliqués du marketing en français de tous les jours.
+        </p>
         <div className="milieu">
           <div aria-live="polite">
             <button
@@ -102,6 +105,7 @@ export function Traducteur() {
             </button>
             {traduit && (
               <div key={mot.id}>
+                <p className="aide">ça veut dire&nbsp;:</p>
                 <p className="sens">{mot.sens}</p>
                 <p className="blague">{mot.blague}</p>
               </div>
@@ -113,7 +117,7 @@ export function Traducteur() {
           className="pill solid"
           onClick={() => (traduit ? tirer() : traduire(mot))}
         >
-          {traduit ? "Tirer un autre mot" : "Traduire"}
+          {traduit ? "Voir un autre mot" : "Traduire ce mot"}
         </button>
       </section>
 

@@ -24,6 +24,12 @@
   font-size: clamp(26px, 2.2vw, 42px);
   line-height: 1.1;
 }
+.da26 .jargon .aide {
+  max-width: 34em;
+  margin: 14px auto 0;
+  font-size: clamp(18px, 1.3vw, 24px);
+  text-wrap: balance;
+}
 .da26 .jargon .milieu {
   display: grid;
   flex: 1;
@@ -49,18 +55,9 @@
   letter-spacing: -0.025em;
   transition: font-size 0.4s cubic-bezier(0.6, 0, 0.2, 1);
 }
-.da26 .jargon .mot span {
-  background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 0 0.04em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
 .da26 .jargon [data-etat="traduit"] .mot {
-  font-size: clamp(30px, 2.8vw, 54px);
+  font-size: clamp(44px, 5vw, 96px);
   cursor: default;
-}
-.da26 .jargon [data-etat="traduit"] .mot span {
-  background-size: 100% 0.04em;
-  transition: background-size 0.4s cubic-bezier(0.6, 0, 0.2, 1);
 }
 /* Un nouveau mot arrive directement à sa taille. */
 .da26 .jargon [data-etat="a-traduire"] .mot,
@@ -68,17 +65,17 @@
   transition: none;
 }
 .da26 .jargon .sens {
-  max-width: 13em;
-  margin: 20px auto 0;
-  font: 400 clamp(46px, 6.4vw, 124px) / 1 var(--titre);
-  letter-spacing: -0.022em;
+  max-width: 24em;
+  margin: 24px auto 0;
+  font-size: clamp(23px, 2.3vw, 44px);
+  line-height: 1.3;
   text-wrap: balance;
   animation: jargon-arrive 0.45s 0.25s ease-out both;
 }
 .da26 .jargon .blague {
-  max-width: 30em;
-  margin: 24px auto 0;
-  font-size: clamp(18px, 1.5vw, 27px);
+  max-width: 34em;
+  margin: 28px auto 0;
+  font-size: clamp(18px, 1.4vw, 26px);
   text-wrap: balance;
   animation: jargon-arrive 0.45s 0.9s ease-out both;
 }
