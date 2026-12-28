@@ -50,6 +50,8 @@ import { Route as EtudesReligionClothingRouteImport } from './routes/etudes.reli
 import { Route as EtudesRessourcesRouteImport } from './routes/etudes.ressources'
 import { Route as EtudesSeaShepherdRouteImport } from './routes/etudes.sea-shepherd'
 import { Route as EtudesStillNordicRouteImport } from './routes/etudes.still-nordic'
+import { Route as VoeuxIndexRouteImport } from './routes/voeux.index'
+import { Route as VoeuxCarteRouteImport } from './routes/voeux.$carte'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -261,6 +263,16 @@ const EtudesStillNordicRoute = EtudesStillNordicRouteImport.update({
   path: '/etudes/still-nordic',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VoeuxIndexRoute = VoeuxIndexRouteImport.update({
+  id: '/voeux/',
+  path: '/voeux/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VoeuxCarteRoute = VoeuxCarteRouteImport.update({
+  id: '/voeux/$carte',
+  path: '/voeux/$carte',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -303,7 +315,9 @@ export interface FileRoutesByFullPath {
   '/etudes/ressources': typeof EtudesRessourcesRoute
   '/etudes/sea-shepherd': typeof EtudesSeaShepherdRoute
   '/etudes/still-nordic': typeof EtudesStillNordicRoute
+  '/voeux/$carte': typeof VoeuxCarteRoute
   '/blog/': typeof BlogIndexRoute
+  '/voeux/': typeof VoeuxIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -346,7 +360,9 @@ export interface FileRoutesByTo {
   '/etudes/ressources': typeof EtudesRessourcesRoute
   '/etudes/sea-shepherd': typeof EtudesSeaShepherdRoute
   '/etudes/still-nordic': typeof EtudesStillNordicRoute
+  '/voeux/$carte': typeof VoeuxCarteRoute
   '/blog': typeof BlogIndexRoute
+  '/voeux': typeof VoeuxIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -390,7 +406,9 @@ export interface FileRoutesById {
   '/etudes/ressources': typeof EtudesRessourcesRoute
   '/etudes/sea-shepherd': typeof EtudesSeaShepherdRoute
   '/etudes/still-nordic': typeof EtudesStillNordicRoute
+  '/voeux/$carte': typeof VoeuxCarteRoute
   '/blog/': typeof BlogIndexRoute
+  '/voeux/': typeof VoeuxIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -435,7 +453,9 @@ export interface FileRouteTypes {
     | '/etudes/ressources'
     | '/etudes/sea-shepherd'
     | '/etudes/still-nordic'
+    | '/voeux/$carte'
     | '/blog/'
+    | '/voeux/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -478,7 +498,9 @@ export interface FileRouteTypes {
     | '/etudes/ressources'
     | '/etudes/sea-shepherd'
     | '/etudes/still-nordic'
+    | '/voeux/$carte'
     | '/blog'
+    | '/voeux'
   id:
     | '__root__'
     | '/'
@@ -521,7 +543,9 @@ export interface FileRouteTypes {
     | '/etudes/ressources'
     | '/etudes/sea-shepherd'
     | '/etudes/still-nordic'
+    | '/voeux/$carte'
     | '/blog/'
+    | '/voeux/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -565,7 +589,9 @@ export interface RootRouteChildren {
   EtudesRessourcesRoute: typeof EtudesRessourcesRoute
   EtudesSeaShepherdRoute: typeof EtudesSeaShepherdRoute
   EtudesStillNordicRoute: typeof EtudesStillNordicRoute
+  VoeuxCarteRoute: typeof VoeuxCarteRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  VoeuxIndexRoute: typeof VoeuxIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -857,6 +883,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EtudesStillNordicRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/voeux/': {
+      id: '/voeux/'
+      path: '/voeux'
+      fullPath: '/voeux/'
+      preLoaderRoute: typeof VoeuxIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/voeux/$carte': {
+      id: '/voeux/$carte'
+      path: '/voeux/$carte'
+      fullPath: '/voeux/$carte'
+      preLoaderRoute: typeof VoeuxCarteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -901,7 +941,9 @@ const rootRouteChildren: RootRouteChildren = {
   EtudesRessourcesRoute: EtudesRessourcesRoute,
   EtudesSeaShepherdRoute: EtudesSeaShepherdRoute,
   EtudesStillNordicRoute: EtudesStillNordicRoute,
+  VoeuxCarteRoute: VoeuxCarteRoute,
   BlogIndexRoute: BlogIndexRoute,
+  VoeuxIndexRoute: VoeuxIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
