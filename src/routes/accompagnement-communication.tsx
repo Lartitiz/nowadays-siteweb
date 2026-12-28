@@ -54,12 +54,12 @@ function FaireEnsemble(){
  <h2 id="sommaire">Dans six mois, <em>tu repars avec quoi ?</em></h2>
  <p>On choisit tes priorités. Chaque mois, on regarde ce qui t’apporte des demandes et des ventes. Et on ajuste.</p>
  <nav aria-label="Sommaire des réalisations">
- <a href="#strategie">Ta stratégie et ton identité visuelle</a>
- <a href="#site">Ton site créé ou refait</a>
- <a href="#reseaux">Tes posts Instagram et LinkedIn publiés</a>
- <a href="#emails">Ta newsletter et tes emails automatisés</a>
- <a href="#prospection">Ta prospection lancée</a>
- <a href="#presse">Tes premiers messages envoyés à la presse</a>
+ <a href="#strategie"><span className="long">Ta stratégie et ton identité visuelle</span><span className="court">Stratégie</span></a>
+ <a href="#site"><span className="long">Ton site créé ou refait</span><span className="court">Site</span></a>
+ <a href="#reseaux"><span className="long">Tes posts Instagram et LinkedIn publiés</span><span className="court">Réseaux</span></a>
+ <a href="#emails"><span className="long">Ta newsletter et tes emails automatisés</span><span className="court">Emails</span></a>
+ <a href="#prospection"><span className="long">Ta prospection lancée</span><span className="court">Prospection</span></a>
+ <a href="#presse"><span className="long">Tes premiers messages envoyés à la presse</span><span className="court">Presse</span></a>
  </nav>
  <div className="pages" hidden><button type="button" aria-label="Fiche précédente">←</button><output>1 / 6</output><button type="button" aria-label="Fiche suivante">→</button></div></div>
  <div className="pile">
