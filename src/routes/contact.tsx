@@ -125,8 +125,8 @@ function ContactPage() {
                 <option value="" disabled>
                   Choisissez une option…
                 </option>
-                <option value="accompagnement">Accompagnement communication</option>
-                <option value="cooperative-asso">Coopérative, asso ou ONG</option>
+                <option value="accompagnement">On s’y met ensemble</option>
+                <option value="cooperative-asso">Je veux déléguer</option>
                 <option value="formation">Formation ou atelier</option>
                 <option value="autre">Autre, ou je ne sais pas encore</option>
               </select>

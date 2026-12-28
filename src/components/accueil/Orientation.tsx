@@ -104,12 +104,15 @@ export function Orientation() {
               </h2>
               <p>
                 Vous gardez la main. Pendant six mois, je deviens votre bras droit. On prépare votre
-                plan de com’ et vos vingt premières publications ensemble.
+                plan de com’ et vos premières publications ensemble.
               </p>
               <p className="cost">
                 {BINOME_PRICING.monthlyTtc} par mois pendant six mois
                 <br />
-                <small>{BINOME_PRICING.monthlyHt} par mois, soit {BINOME_PRICING.totalTtc} au total.</small>
+                <small>
+                  {BINOME_PRICING.monthlyHt} par mois, soit {BINOME_PRICING.totalTtc} pour six mois de
+                  travail à deux.
+                </small>
               </p>
               <Link className="pill solid small" to="/accompagnement-communication">
                 Découvrir la Binôme
@@ -138,7 +141,10 @@ export function Orientation() {
               <p className="cost">
                 À partir de 2 500 € HT par mission
                 <br />
-                <small>Soit 3 000 € TTC. Budget global sur devis.</small>
+                <small>
+                  Soit 3 000 € TTC. Budget global pour une campagne, sur devis. La durée dépend du
+                  projet.
+                </small>
               </p>
               <Link className="pill solid small" to="/cooperative-asso">
                 Découvrir l’agence

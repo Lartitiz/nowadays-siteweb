@@ -29,7 +29,7 @@ export function Ouverture() {
         </h1>
         <p className="promesse">
           Une communication pro, réactive et stylée pour les associations, les institutions et les
-          entreprises qui ont mieux à faire que de galérer sur Instagram.{" "}
+          entreprises qui ont une campagne à lancer et déjà des journées bien remplies.{" "}
           <span>
             À&nbsp;partir de 2&nbsp;500&nbsp;€&nbsp;HT (3&nbsp;000&nbsp;€&nbsp;TTC) la mission.
           </span>

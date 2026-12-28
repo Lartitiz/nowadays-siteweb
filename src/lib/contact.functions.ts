@@ -4,7 +4,7 @@ import { z } from "zod";
 
 const NEED_LABELS: Record<string, string> = {
   accompagnement: "Accompagnement",
-  "cooperative-asso": "Coopérative / association",
+  "cooperative-asso": "Déléguer",
   formation: "Formation",
   autre: "Autre",
 };
