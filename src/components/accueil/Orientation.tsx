@@ -106,6 +106,10 @@ export function Orientation() {
                 Vous gardez la main. Pendant six mois, je deviens votre bras droit. On prépare votre
                 plan de com’ et vos premières publications ensemble.
               </p>
+              <p className="preuve">
+                <q>travail exceptionnel et sous-coté</q>
+                <small>Laurine, formatrice, après six mois en binôme</small>
+              </p>
               <p className="cost">
                 {BINOME_PRICING.monthlyTtc} par mois pendant six mois
                 <br />
@@ -137,6 +141,12 @@ export function Orientation() {
               <p>
                 Un festival à remplir, une campagne à lancer&nbsp;? On fixe les objectifs et le
                 budget. Je prépare la campagne et je la lance avec votre feu vert.
+              </p>
+              <p className="preuve">
+                <strong>500&nbsp;000 vues et plus de 10&nbsp;000 signatures pour L214.</strong>
+                <small>
+                  <Link to="/etudes/l214">Voir la campagne</Link>
+                </small>
               </p>
               <p className="cost">
                 À partir de 3 500 € HT par mission
