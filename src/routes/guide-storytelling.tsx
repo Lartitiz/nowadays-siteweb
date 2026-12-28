@@ -9,13 +9,13 @@ export const Route = createFileRoute("/guide-storytelling")({
       {
         name: "description",
         content:
-          "Reçois le guide gratuit pour écrire le storytelling de ta marque en 5 étapes. Canevas pratique, exemples concrets, méthode testée sur des marques éthiques.",
+          "Reçois le guide gratuit pour écrire l'histoire de ta marque en 5 étapes, à lire et à remplir, avec un exemple suivi du début à la fin.",
       },
       { property: "og:title", content: "Guide storytelling gratuit : la méthode en 5 étapes" },
       {
         property: "og:description",
         content:
-          "Le guide gratuit pour structurer ton récit de marque en 5 étapes. Canevas pratique inclus.",
+          "Le guide gratuit pour écrire l'histoire de ta marque en 5 étapes, à lire et à remplir.",
       },
       { property: "og:url", content: absoluteUrl("/guide-storytelling") },
       { property: "og:type", content: "article" },
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/guide-storytelling")({
 const BENEFITS = [
   {
     title: "Un récit qui résonne",
-    body: "Une histoire de marque ancrée, qui parle au cœur sans tomber dans le pathos ni le storytelling de coach.",
+    body: "Une histoire vraie, racontée simplement, sans pathos ni grand déclic inventé.",
   },
   {
     title: "Une voix distinctive",
@@ -39,8 +39,8 @@ const BENEFITS = [
     body: "Bio, page À propos, posts, pitch client, newsletter : la même colonne vertébrale, déclinée.",
   },
   {
-    title: "Des contenus qui convertissent",
-    body: "Sans vendre. Parce qu'une bonne histoire fait plus de travail qu'une promo répétée 30 fois.",
+    title: "Des gens qui se reconnaissent",
+    body: "Tu pars de ce que la personne vit, avec ses mots à elle, et ça lui donne envie de lire la suite.",
   },
 ];
 
@@ -54,7 +54,7 @@ const AUDIENCE = [
     body: "Tu ne veux plus vendre tes compétences à la liste : tu veux raconter ce qui te rend unique.",
   },
   {
-    label: "Marque éthique en quête d'incarnation",
+    label: "Marque engagée en quête d'incarnation",
     body: "Tu as les valeurs, l'impact, le produit. Manque le récit qui les fait tenir ensemble.",
   },
 ];
@@ -66,8 +66,8 @@ const STEPS = [
     goal: "Remonter aux racines : le déclic, la colère ou l'évidence qui a fait naître ta marque.",
     content: [
       "Les 3 questions fondatrices : pourquoi maintenant, pourquoi toi, pourquoi ça.",
-      "Distinguer le récit personnel et le récit de marque, sans les confondre.",
-      "Exemples : 2 marques éthiques qui racontent leur origine sans tomber dans la confession.",
+      "Passer d'une liste de faits à une histoire, avec des « mais » et des « donc ».",
+      "Mon histoire en version courte, et celle de Lucie, une décoratrice inventée que tu suis dans tout le guide.",
     ],
     activity:
       "Écrire ton « moment de bascule » en 5 lignes, en répondant à : qu'est-ce qui n'allait plus avant cette marque ?",
@@ -107,20 +107,20 @@ const STEPS = [
       "Acte 1 : le monde d'avant (le problème, le statu quo qui dysfonctionne).",
       "Acte 2 : la rencontre (ce qui change, ta proposition, le pivot).",
       "Acte 3 : le monde d'après (la transformation concrète, ce qui devient possible).",
-      "Adaptation aux formats courts : bio Instagram, séquence e-mail, page de vente.",
+      "La grille « Il était une fois », à remplir ligne par ligne.",
     ],
     activity: "Remplir le canevas en 3 actes avec les éléments des étapes 1 à 3.",
     deliverable:
-      "Ta narrative complète, prête à être déclinée : la colonne vertébrale de toute ta com'.",
+      "Ton récit complet en 3 actes, à raccourcir ou à rallonger selon l'endroit où tu le racontes.",
   },
   {
     duration: "environ 15 min",
     title: "La mise en voix",
     goal: "Décliner le récit partout sans le diluer, avec un ton de marque cohérent du pitch au post.",
     content: [
-      "Les 4 surfaces clés : bio (Insta / LinkedIn), page À propos, pitch oral, signature email.",
-      "Les 3 marqueurs de voix : vocabulaire récurrent, rythme de phrase, ce qu'on ne dit jamais.",
-      "Les pièges : voix corporate, jargon coach, fausse intimité.",
+      "Les endroits où la raconter : bio Instagram, page À propos, signature d'e-mail, e-mail de bienvenue.",
+      "Les 3 marqueurs de voix : les mots que tu répètes, la longueur de tes phrases, ce que tu ne dis jamais.",
+      "Un prompt à copier dans ChatGPT ou Claude, qui part de tes notes et n'invente rien.",
     ],
     activity:
       "Réécrire ta bio Instagram et ta phrase d'ouverture de page À propos avec ton nouveau récit.",
@@ -140,7 +140,7 @@ function Page() {
       }
       chapo="Écris l'histoire de ta marque en 5 étapes, avec la méthode que j'utilise avec mes clientes pour transformer un message flou en récit qui résonne."
       bouton="Recevoir le guide"
-      note="5 étapes, canevas inclus."
+      note="5 étapes à lire et à remplir directement dans Canva (un compte gratuit suffit)."
       merci="Merci ! Ton guide arrive dans quelques minutes."
       expediteur="Nowadays Agency"
       fin={{
@@ -149,7 +149,8 @@ function Page() {
             Reçois ton guide <em>maintenant</em>
           </>
         ),
-        texte: "Le guide arrive directement dans ta boîte mail. Bonne écriture, Laetitia.",
+        texte:
+          "Il arrive dans ta boîte mail. C'est un modèle Canva : tu en fais ta copie avec un compte gratuit, et tu remplis les pages jaunes. Bonne écriture, Laetitia.",
       }}
     >
       <Pourquoi
@@ -181,7 +182,7 @@ function Page() {
             Ce que tu vas <em>en tirer</em>
           </>
         }
-        texte="Les mots qui font mouche, la structure du récit étape par étape, des exemples concrets (oui, même Harry Potter) : tout est prêt à appliquer."
+        texte="La structure du récit étape par étape, un exemple suivi du début à la fin, et des cases à remplir avec tes mots."
         liste={BENEFITS}
       />
       <Programme
