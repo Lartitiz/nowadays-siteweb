@@ -32,7 +32,7 @@ const BENEFITS = [
   },
   {
     title: "Des techniques hors-tutos YouTube",
-    body: "Des méthodes testées sur des marques éthiques. Pas du blabla de coach business.",
+    body: "Des méthodes testées avec des marques engagées. Pas du blabla de coach business.",
   },
   {
     title: "Une planification simple",
@@ -62,60 +62,58 @@ const AUDIENCE = [
 const MODULES = [
   {
     duration: "environ 20 min",
-    title: "Bases",
-    goal: "Poser des fondations solides et cohérentes, alignées avec ton univers lifestyle/éthique.",
+    title: "Ton compte",
+    goal: "Savoir à qui tu parles, et ce qu'on comprend en arrivant chez toi.",
     content: [
-      "Contexte & enjeux : pourquoi un bon profil, alignement des valeurs.",
-      "2 axes clés : bio (positionnement, ton, CTA minimal) et photo (cohérence visuelle).",
-      "Les « highlights éthiques » triés et structurés.",
+      "Parler de ce qui intéresse les gens avant de parler de toi.",
+      "Ta bio, ligne par ligne, et trois stories à la une pour répondre aux premières questions.",
     ],
-    activity: "Remplir une grille « identité visuelle + 3 parties clés de la bio ».",
-    deliverable: "Version prête de ta bio + plan rapide de 3 highlights alignés.",
+    activity: "Écrire ta bio, et choisir ce que tu mets dans tes trois bulles.",
+    deliverable: "Une bio prête à copier sur ton profil.",
   },
   {
     duration: "environ 20 min",
-    title: "Stratégie média",
-    goal: "Jeter les bases d'un mix de formats (visuels / vidéos) adaptés à ton audience.",
+    title: "Tes contenus",
+    goal: "Choisir le bon format selon ce que tu as à dire.",
     content: [
-      "Panorama des formats : Reels, Feed, Stories, Carrousels.",
-      "Exemples inspirants, codes éthiques centrés communauté & storytelling.",
+      "À quoi servent la photo, le carrousel, la story et le Reel.",
+      "Combien de contenus pour te faire découvrir, pour créer de la confiance et pour vendre.",
     ],
-    activity:
-      "Remplir ta grille média hebdomadaire (ex. Lundi : quote + Reel, Mercredi : carrousel, Vendredi : Story participative).",
-    deliverable: "Plan média hebdo visuel + note « pourquoi ce choix, impact attendu ».",
+    activity: "Remplir ta semaine : le jour, le format, le sujet, et pourquoi ce choix.",
+    deliverable: "Une semaine de contenus que tu peux tenir.",
   },
   {
     duration: "environ 15 min",
-    title: "Stratégie description",
-    goal: "Maîtriser les mots justes, efficaces, alignés, pour inviter à l'action en douceur.",
+    title: "Tes légendes",
+    goal: "Savoir quoi écrire sous l'image, quand rien ne vient.",
     content: [
-      "Anatomie d'une légende qui fonctionne : accroche, storytelling, valeur, CTA.",
-      "3 modèles de légendes : storytelling produit, engagement doux, appel à la réflexion.",
+      "Une première phrase qui donne envie d'ouvrir, puis une histoire en six étapes.",
+      "Une légende réécrite sous tes yeux, avant et après.",
     ],
-    activity: "Choisir un de tes futurs posts et réécrire la légende en appliquant un modèle.",
-    deliverable: "Ta légende prête, avec note « pourquoi ça marche ».",
+    activity: "Reprendre un de tes posts avec un des trois débuts de légende à compléter.",
+    deliverable: "Une légende prête, et la liste à relire avant de publier.",
   },
   {
     duration: "environ 15 min",
-    title: "Stratégie d'engagement",
-    goal: "Réveiller une communauté engagée sans y passer ta vie.",
+    title: "Ta communauté",
+    goal: "T'occuper des personnes qui te suivent déjà, puis aller en rencontrer d'autres.",
     content: [
-      "Formats d'engagement efficaces : questions ouvertes, sondages Story, tags/collabs.",
-      "Calendrier interactif (ex. « poser une question le mardi », « répondre aux DM le jeudi »).",
+      "Accueillir une personne qui s'abonne et continuer une conversation partie d'une story.",
+      "Commenter chez les autres pour qu'on ait envie de voir qui parle.",
     ],
-    activity: "Identifier 2 à 3 tactiques d'engagement à tester cette semaine.",
-    deliverable: "Mini-planning d'interactions + 2 modèles de phrases à adapter.",
+    activity: "Choisir deux ou trois gestes et les poser dans ton agenda.",
+    deliverable: "Tes gestes de la semaine, et deux modèles de messages à adapter.",
   },
   {
     duration: "environ 20 min",
-    title: "Planification",
-    goal: "Transformer ton énergie en routine fluide et créative, sans pression.",
+    title: "Ton calendrier",
+    goal: "Trouver un rythme que tu peux tenir, avec des idées en réserve.",
     content: [
-      "Pourquoi un calendrier éditorial : clarté, régularité, alignement.",
-      "Les 4 piliers de contenu (inspiration, mise en valeur, communauté, valeurs).",
+      "Ce que tu gardes et ce que tu lâches quand ça déborde.",
+      "Quatre familles d'idées pour ne plus chercher quoi dire.",
     ],
-    activity: "Remplir un calendrier type (1 mois) avec ton mix de contenu selon tes 4 piliers.",
-    deliverable: "Calendrier éditorial visuel (template Canva) prêt à l'emploi.",
+    activity: "Remplir ta réserve d'idées, puis piocher dedans pour ton mois.",
+    deliverable: "Ton calendrier du mois, et de quoi regarder ce qui a marché.",
   },
 ];
 
@@ -140,7 +138,8 @@ function Page() {
             Reçois ton guide <em>maintenant</em>
           </>
         ),
-        texte: "Le guide arrive directement dans ta boîte mail. Bonne lecture, Laetitia.",
+        texte:
+          "Il arrive dans ta boîte mail. C'est un modèle Canva : tu en fais ta copie avec un compte gratuit, et tu remplis les pages jaunes. Bonne lecture, Laetitia.",
       }}
     >
       <Pourquoi
