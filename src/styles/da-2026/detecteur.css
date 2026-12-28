@@ -1,0 +1,185 @@
+/*
+ * Le détecteur de mensonges (/detecteur-de-mensonges). Chargée par cette page
+ * seulement, après socle.css et pages.css ; tout est sous .detecteur.
+ */
+.da26 .detecteur p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* --- Le jeu, bord à bord ------------------------------------------------- */
+.da26 .detecteur .scene {
+  margin: 0 calc(var(--x) * -1);
+  padding: clamp(36px, 6vh, 72px) var(--x) clamp(56px, 8vh, 96px);
+  background: var(--lilas);
+  text-align: center;
+  transition:
+    background-color 0.5s,
+    color 0.5s;
+}
+.da26 .detecteur .scene.trouve {
+  --foyer: var(--beurre);
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .detecteur h1 {
+  font-size: clamp(46px, 6.4vw, 124px);
+}
+.da26 .detecteur .consigne {
+  max-width: 32em;
+  margin: 16px auto 0;
+}
+.da26 .detecteur .piste {
+  padding-top: clamp(20px, 3.4vh, 40px);
+}
+.da26 .detecteur .piste button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.da26 .detecteur .piste button:disabled {
+  cursor: default;
+}
+.da26 .detecteur .phrase {
+  display: inline-block;
+  font: 400 clamp(33px, 4.3vw, 84px) / 1.04 var(--titre);
+  letter-spacing: -0.017em;
+  text-wrap: balance;
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.da26 .detecteur .affolee .phrase {
+  transform: rotate(-3deg);
+}
+.da26 .detecteur .invitation {
+  display: block;
+  margin-top: 12px;
+  line-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.19em;
+}
+.da26 .detecteur canvas {
+  display: block;
+  width: calc(100% + var(--x) * 2);
+  max-width: none;
+  height: clamp(84px, 13vh, 140px);
+  margin: 0 calc(var(--x) * -1);
+}
+.da26 .detecteur .menteuse canvas {
+  height: clamp(150px, 24vh, 250px);
+  margin-block: 10px 8px;
+}
+.da26 .detecteur .trouve canvas {
+  color: #ffdce8;
+}
+.da26 .detecteur .verdict {
+  max-width: 36em;
+  margin: 0 auto;
+  padding-bottom: 12px;
+  outline: 0;
+  animation: detecteur-monter 0.5s both;
+}
+.da26 .detecteur .verdict h2 {
+  margin-bottom: 12px;
+  font-size: clamp(34px, 3.4vw, 64px);
+}
+@keyframes detecteur-monter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.da26 .detecteur .scene .pill {
+  margin-top: 24px;
+  background: var(--beurre);
+  border-color: var(--beurre);
+  color: var(--prune);
+}
+.da26 .detecteur .scene .pill:hover {
+  background: var(--blanc);
+  border-color: var(--blanc);
+}
+
+/* --- À vous de mentir ----------------------------------------------------- */
+.da26 .detecteur .a-vous {
+  padding: var(--space) 0;
+}
+.da26 .detecteur .a-vous > h2 {
+  text-align: center;
+}
+.da26 .detecteur .intro {
+  max-width: 34em;
+  margin: 20px auto 0;
+  text-align: center;
+}
+.da26 .detecteur .atelier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  max-width: 1040px;
+  margin: 48px auto 56px;
+}
+.da26 .detecteur label {
+  display: block;
+  margin-bottom: 24px;
+}
+.da26 .detecteur label span {
+  display: block;
+  margin-bottom: 8px;
+}
+.da26 .detecteur textarea {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 16px;
+  border: 1px solid #8d7480;
+  border-radius: 8px;
+  background: var(--blanc);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.da26 .detecteur textarea::placeholder {
+  color: #75616a;
+  opacity: 1;
+}
+.da26 .detecteur textarea:focus-visible {
+  outline: 3px solid var(--prune);
+  outline-offset: 2px;
+}
+.da26 .detecteur .aide {
+  margin-top: 16px;
+}
+.da26 .detecteur .story {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  aspect-ratio: 9/16;
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: var(--beurre);
+  text-align: center;
+}
+.da26 .detecteur .story h3 {
+  margin-bottom: 6px;
+  font-size: 42px;
+}
+.da26 .detecteur .story p {
+  font-size: 19px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .da26 .detecteur .atelier {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .da26 .detecteur .story {
+    width: min(100%, 300px);
+    margin-inline: auto;
+  }
+}

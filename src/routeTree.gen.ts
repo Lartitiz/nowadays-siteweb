@@ -18,6 +18,7 @@ import { Route as CooperativeAssoRouteImport } from './routes/cooperative-asso'
 import { Route as CoulissesRouteImport } from './routes/coulisses'
 import { Route as CreatricesEthiquesRouteImport } from './routes/creatrices-ethiques'
 import { Route as DemarcheEthiqueRouteImport } from './routes/demarche-ethique'
+import { Route as DetecteurDeMensongesRouteImport } from './routes/detecteur-de-mensonges'
 import { Route as EtudesDeCasProRouteImport } from './routes/etudes-de-cas-pro'
 import { Route as FormationGratuiteInstagramRouteImport } from './routes/formation-gratuite-instagram'
 import { Route as GuideStorytellingRouteImport } from './routes/guide-storytelling'
@@ -99,6 +100,11 @@ const CreatricesEthiquesRoute = CreatricesEthiquesRouteImport.update({
 const DemarcheEthiqueRoute = DemarcheEthiqueRouteImport.update({
   id: '/demarche-ethique',
   path: '/demarche-ethique',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DetecteurDeMensongesRoute = DetecteurDeMensongesRouteImport.update({
+  id: '/detecteur-de-mensonges',
+  path: '/detecteur-de-mensonges',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EtudesDeCasProRoute = EtudesDeCasProRouteImport.update({
@@ -296,6 +302,7 @@ export interface FileRoutesByFullPath {
   '/coulisses': typeof CoulissesRoute
   '/creatrices-ethiques': typeof CreatricesEthiquesRoute
   '/demarche-ethique': typeof DemarcheEthiqueRoute
+  '/detecteur-de-mensonges': typeof DetecteurDeMensongesRoute
   '/etudes-de-cas-pro': typeof EtudesDeCasProRoute
   '/formation-gratuite-instagram': typeof FormationGratuiteInstagramRoute
   '/guide-storytelling': typeof GuideStorytellingRoute
@@ -343,6 +350,7 @@ export interface FileRoutesByTo {
   '/coulisses': typeof CoulissesRoute
   '/creatrices-ethiques': typeof CreatricesEthiquesRoute
   '/demarche-ethique': typeof DemarcheEthiqueRoute
+  '/detecteur-de-mensonges': typeof DetecteurDeMensongesRoute
   '/etudes-de-cas-pro': typeof EtudesDeCasProRoute
   '/formation-gratuite-instagram': typeof FormationGratuiteInstagramRoute
   '/guide-storytelling': typeof GuideStorytellingRoute
@@ -391,6 +399,7 @@ export interface FileRoutesById {
   '/coulisses': typeof CoulissesRoute
   '/creatrices-ethiques': typeof CreatricesEthiquesRoute
   '/demarche-ethique': typeof DemarcheEthiqueRoute
+  '/detecteur-de-mensonges': typeof DetecteurDeMensongesRoute
   '/etudes-de-cas-pro': typeof EtudesDeCasProRoute
   '/formation-gratuite-instagram': typeof FormationGratuiteInstagramRoute
   '/guide-storytelling': typeof GuideStorytellingRoute
@@ -440,6 +449,7 @@ export interface FileRouteTypes {
     | '/coulisses'
     | '/creatrices-ethiques'
     | '/demarche-ethique'
+    | '/detecteur-de-mensonges'
     | '/etudes-de-cas-pro'
     | '/formation-gratuite-instagram'
     | '/guide-storytelling'
@@ -487,6 +497,7 @@ export interface FileRouteTypes {
     | '/coulisses'
     | '/creatrices-ethiques'
     | '/demarche-ethique'
+    | '/detecteur-de-mensonges'
     | '/etudes-de-cas-pro'
     | '/formation-gratuite-instagram'
     | '/guide-storytelling'
@@ -534,6 +545,7 @@ export interface FileRouteTypes {
     | '/coulisses'
     | '/creatrices-ethiques'
     | '/demarche-ethique'
+    | '/detecteur-de-mensonges'
     | '/etudes-de-cas-pro'
     | '/formation-gratuite-instagram'
     | '/guide-storytelling'
@@ -582,6 +594,7 @@ export interface RootRouteChildren {
   CoulissesRoute: typeof CoulissesRoute
   CreatricesEthiquesRoute: typeof CreatricesEthiquesRoute
   DemarcheEthiqueRoute: typeof DemarcheEthiqueRoute
+  DetecteurDeMensongesRoute: typeof DetecteurDeMensongesRoute
   EtudesDeCasProRoute: typeof EtudesDeCasProRoute
   FormationGratuiteInstagramRoute: typeof FormationGratuiteInstagramRoute
   GuideStorytellingRoute: typeof GuideStorytellingRoute
@@ -683,6 +696,13 @@ declare module '@tanstack/react-router' {
       path: '/demarche-ethique'
       fullPath: '/demarche-ethique'
       preLoaderRoute: typeof DemarcheEthiqueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/detecteur-de-mensonges': {
+      id: '/detecteur-de-mensonges'
+      path: '/detecteur-de-mensonges'
+      fullPath: '/detecteur-de-mensonges'
+      preLoaderRoute: typeof DetecteurDeMensongesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/etudes-de-cas-pro': {
@@ -950,6 +970,7 @@ const rootRouteChildren: RootRouteChildren = {
   CoulissesRoute: CoulissesRoute,
   CreatricesEthiquesRoute: CreatricesEthiquesRoute,
   DemarcheEthiqueRoute: DemarcheEthiqueRoute,
+  DetecteurDeMensongesRoute: DetecteurDeMensongesRoute,
   EtudesDeCasProRoute: EtudesDeCasProRoute,
   FormationGratuiteInstagramRoute: FormationGratuiteInstagramRoute,
   GuideStorytellingRoute: GuideStorytellingRoute,
