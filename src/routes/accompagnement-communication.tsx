@@ -144,6 +144,21 @@ function FaireEnsemble(){
  <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a18 18 0 1 1-9 34L5 43l3-12A18 18 0 0 1 24 5Z"/><path d="M15 23h.6m8 0h.6m8 0h.6" strokeWidth="4"/></svg><div><h3>Sur WhatsApp</h3><p>Je te réponds sous 24 à 48 h, du lundi au jeudi.</p></div></div>
  </div>
 </section>
+<section className="width histoires space" id="histoires">
+ <div className="coul"><h2>Je t’emmène dans les coulisses <em>de quatre binômes.</em></h2></div>
+<div className="vitrines">
+<article className="vitrine" id="tanakim">
+ <a className="vue" href="https://tanakim.fr/" aria-label="Voir le site · Tana Kim" target="_blank" rel="noopener"><div className="fenetre"><div className="barre"><span aria-hidden="true">•••</span>Tana Kim · Accueil</div><img src="/da-2026/ensemble/Tana.jpg" alt="Accueil de Tana Kim" loading="lazy" /></div></a>
+ <div className="legende"><small>Nathalie · Art et mode</small><h3>Une œuvre qu’on porte <em>avant de l’accrocher.</em></h3><p>Une toile devient une jupe et un sac, puis quatre tableaux. Avec Nathalie, j’ai construit la page d’accueil autour de cette transformation. On découvre chaque étape en images, du chevalet à la pièce portée.</p><a className="textlink" target="_blank" rel="noopener" href="https://tanakim.fr/">Voir le site de Tana Kim ↗</a></div></article>
+<article className="vitrine" id="lumilace">
+ <a className="vue" href="https://claude.ai/artifact/4uzy1PhkcZmM6oupXR8gh1" aria-label="Voir les six maquettes · Lumilace" target="_blank" rel="noopener"><div className="fenetre"><div className="barre"><span aria-hidden="true">•••</span>Lumilace · Maquette</div><img src="/da-2026/ensemble/Lumilace.jpg" alt="Accueil de Lumilace" loading="lazy" /></div></a>
+ <div className="legende"><small>Matthieu · Création de luminaires</small><h3>Et si on <em>allumait la lampe ?</em></h3><p>Pour choisir un luminaire, j’ai envie de voir la lumière qu’il fera chez moi. J’ai imaginé six pages pour Matthieu. Dès qu’on arrive sur l’accueil, la lampe s’allume et ses ombres se dessinent sur le mur.</p><a className="textlink" target="_blank" rel="noopener" href="https://claude.ai/artifact/4uzy1PhkcZmM6oupXR8gh1">Voir les six maquettes de Lumilace ↗</a></div></article>
+<article className="vitrine" id="margot">
+ <a className="vue" href="https://gotrashy.fr/" aria-label="Voir le site · Gotrashy" target="_blank" rel="noopener"><div className="fenetre"><div className="barre"><span aria-hidden="true">•••</span>Gotrashy · Maquette</div><div className="cadre"><iframe src="/da-2026/ensemble/gotrashy.html" sandbox="" loading="lazy" tabIndex={-1} aria-hidden="true" title="Maquette du site de Gotrashy"></iframe></div></div></a>
+ <div className="legende"><small>Margot · Direction artistique</small><h3>Son site est devenu <em>son portfolio.</em></h3><p>J’ai refait son site WordPress, des textes à l’intégration. Les artistes y découvrent ses collages et ses photos argentiques. Quand Margot contacte un groupe, elle peut lui montrer une pochette proche de son univers.</p><a className="textlink" target="_blank" rel="noopener" href="https://gotrashy.fr/">Voir le site de Gotrashy ↗</a></div></article>
+<article className="vitrine" id="nora">
+ <a className="vue" href="https://omflowher.com/" aria-label="Voir le site de Nora · OmFlowHer" target="_blank" rel="noopener"><div className="fenetre"><div className="barre"><span aria-hidden="true">•••</span>OmFlowHer · Accueil</div><img src="/da-2026/ensemble/OmFlowHer.jpg" width="1567" height="780" alt="Page d’accueil du site de Nora Raya" loading="lazy" /></div></a>
+ <div className="legende"><small>Nora Raya · OmFlowHer</small><h3>Trois publics, <em>un seul site.</em></h3><p>Nora accompagne des femmes en transition, des entrepreneur·es et des équipes. J’ai créé son site de A à Z. Dès l’accueil, chacun·e peut choisir son chemin. Et pour faire connaissance avant de prendre rendez-vous, on peut s’inscrire à ses lettres.</p><a className="textlink" target="_blank" rel="noopener" href="https://omflowher.com/">Voir le site de Nora ↗</a></div></article></div></section>
 <section className="width space budget" id="budget">
 <div className="en-tete"><h2>Tu délègues tout <em>ou on le fait ensemble ?</em></h2><p>Avec moi, tu paies une seule mensualité de <strong><span>450</span> € TTC</strong>, même quand on avance sur plusieurs sujets le même mois.</p></div>
 <div className="table-wrap">
@@ -180,21 +195,6 @@ function FaireEnsemble(){
  <p>Ce que j’ai envie de changer, c’est ça. Qu’on puisse parler de ce qu’on fait, en vivre et se sentir bien avec la façon dont on le vend.</p>
  <p className="line">Quand on peut vivre de son métier, on a aussi un peu plus de liberté pour choisir avec qui on travaille, comment, et à quelles conditions.</p></div>
 </section>
-<section className="width histoires space" id="histoires">
- <div className="coul"><h2>Je t’emmène dans les coulisses <em>de quatre binômes.</em></h2></div>
-<div className="vitrines">
-<article className="vitrine" id="tanakim">
- <a className="vue" href="https://tanakim.fr/" aria-label="Voir le site · Tana Kim" target="_blank" rel="noopener"><div className="fenetre"><div className="barre"><span aria-hidden="true">•••</span>Tana Kim · Accueil</div><img src="/da-2026/ensemble/Tana.jpg" alt="Accueil de Tana Kim" loading="lazy" /></div></a>
- <div className="legende"><small>Nathalie · Art et mode</small><h3>Une œuvre qu’on porte <em>avant de l’accrocher.</em></h3><p>Une toile devient une jupe et un sac, puis quatre tableaux. Avec Nathalie, j’ai construit la page d’accueil autour de cette transformation. On découvre chaque étape en images, du chevalet à la pièce portée.</p><a className="textlink" target="_blank" rel="noopener" href="https://tanakim.fr/">Voir le site de Tana Kim ↗</a></div></article>
-<article className="vitrine" id="lumilace">
- <a className="vue" href="https://claude.ai/artifact/4uzy1PhkcZmM6oupXR8gh1" aria-label="Voir les six maquettes · Lumilace" target="_blank" rel="noopener"><div className="fenetre"><div className="barre"><span aria-hidden="true">•••</span>Lumilace · Maquette</div><img src="/da-2026/ensemble/Lumilace.jpg" alt="Accueil de Lumilace" loading="lazy" /></div></a>
- <div className="legende"><small>Matthieu · Création de luminaires</small><h3>Et si on <em>allumait la lampe ?</em></h3><p>Pour choisir un luminaire, j’ai envie de voir la lumière qu’il fera chez moi. J’ai imaginé six pages pour Matthieu. Dès qu’on arrive sur l’accueil, la lampe s’allume et ses ombres se dessinent sur le mur.</p><a className="textlink" target="_blank" rel="noopener" href="https://claude.ai/artifact/4uzy1PhkcZmM6oupXR8gh1">Voir les six maquettes de Lumilace ↗</a></div></article>
-<article className="vitrine" id="margot">
- <a className="vue" href="https://gotrashy.fr/" aria-label="Voir le site · Gotrashy" target="_blank" rel="noopener"><div className="fenetre"><div className="barre"><span aria-hidden="true">•••</span>Gotrashy · Maquette</div><div className="cadre"><iframe src="/da-2026/ensemble/gotrashy.html" sandbox="" loading="lazy" tabIndex={-1} aria-hidden="true" title="Maquette du site de Gotrashy"></iframe></div></div></a>
- <div className="legende"><small>Margot · Direction artistique</small><h3>Son site est devenu <em>son portfolio.</em></h3><p>J’ai refait son site WordPress, des textes à l’intégration. Les artistes y découvrent ses collages et ses photos argentiques. Quand Margot contacte un groupe, elle peut lui montrer une pochette proche de son univers.</p><a className="textlink" target="_blank" rel="noopener" href="https://gotrashy.fr/">Voir le site de Gotrashy ↗</a></div></article>
-<article className="vitrine" id="nora">
- <a className="vue" href="https://omflowher.com/" aria-label="Voir le site de Nora · OmFlowHer" target="_blank" rel="noopener"><div className="fenetre"><div className="barre"><span aria-hidden="true">•••</span>OmFlowHer · Accueil</div><img src="/da-2026/ensemble/OmFlowHer.jpg" width="1567" height="780" alt="Page d’accueil du site de Nora Raya" loading="lazy" /></div></a>
- <div className="legende"><small>Nora Raya · OmFlowHer</small><h3>Trois publics, <em>un seul site.</em></h3><p>Nora accompagne des femmes en transition, des entrepreneur·es et des équipes. J’ai créé son site de A à Z. Dès l’accueil, chacun·e peut choisir son chemin. Et pour faire connaissance avant de prendre rendez-vous, on peut s’inscrire à ses lettres.</p><a className="textlink" target="_blank" rel="noopener" href="https://omflowher.com/">Voir le site de Nora ↗</a></div></article></div></section>
 <section className="pellicule" id="projets" aria-label="Projets accompagnés">
 <h2>Les projets <em>accompagnés.</em></h2>
 <div className="ruban" role="group" aria-label="Parcourir les photos des projets">
