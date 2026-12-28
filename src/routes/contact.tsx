@@ -262,8 +262,8 @@ function ContactPage() {
                 {BINOME_PRICING.monthlyTtc} par mois pendant six mois ({BINOME_PRICING.monthlyHt}{" "}
                 par mois), soit {BINOME_PRICING.totalTtc} au total, en paiement étalé, pas un
                 abonnement. Pour les structures,{" "}
-                <Link to="/cooperative-asso">Ton Agency de Com’</Link> démarre à 2&nbsp;500&nbsp;€
-                HT (3&nbsp;000&nbsp;€ TTC), en budget de mission fixé avant de commencer. On ajuste
+                <Link to="/cooperative-asso">Ton Agency de Com’</Link> démarre à 3&nbsp;500&nbsp;€
+                HT (4&nbsp;200&nbsp;€ TTC), en budget de mission fixé avant de commencer. On ajuste
                 ensemble au premier appel.
               </>
             ),

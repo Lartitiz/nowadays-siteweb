@@ -31,7 +31,7 @@ export function Ouverture() {
           Une communication pro, réactive et stylée pour les associations, les institutions et les
           entreprises qui ont une campagne à lancer et déjà des journées bien remplies.{" "}
           <span>
-            À&nbsp;partir de 2&nbsp;500&nbsp;€&nbsp;HT (3&nbsp;000&nbsp;€&nbsp;TTC) la mission.
+            À&nbsp;partir de 3&nbsp;500&nbsp;€&nbsp;HT (4&nbsp;200&nbsp;€&nbsp;TTC) la mission.
           </span>
         </p>
         <a className="pill solid" href={CALENDLY_AGENCY_URL} target="_blank" rel="noopener">
