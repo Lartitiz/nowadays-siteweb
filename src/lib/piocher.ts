@@ -20,7 +20,7 @@ export const CARTES: Carte[] = [
     nom: "La Dictée",
     idee: "On trouve ses histoires quand quelqu'un nous pose une question.",
     essai:
-      "Répondez à voix haute à la dernière question d'un·e client·e, avec la dictée du téléphone.",
+      "Répondez à voix haute à la dernière question qu'on vous a posée sur votre travail, avec la dictée du téléphone.",
     apres: "Votre réponse, c'est le texte du post. La question devient la première phrase.",
   },
   {
@@ -46,8 +46,9 @@ export const CARTES: Carte[] = [
     blocage: "Vous n'osez pas vous montrer",
     nom: "Le Raté",
     idee: "Un raté raconté avec humour, ça vous ressemble, et personne ne peut le copier.",
-    essai: "Retrouvez la photo que vous alliez supprimer.",
-    apres: "Mettez-la en story, avec une phrase sur ce qui s'est passé juste avant.",
+    essai: "Retrouvez une photo de vous au travail que vous alliez supprimer.",
+    apres:
+      "Envoyez-la d'abord à un·e proche, avec une phrase sur ce qui s'est passé juste avant. Si ça fait sourire, mettez-la en story avec la même phrase.",
   },
   {
     slug: "les-presentations",
@@ -62,8 +63,9 @@ export const CARTES: Carte[] = [
     blocage: "Vous n'arrivez pas à publier",
     nom: "Le Brouillon",
     idee: "Mieux vaut fait que parfait.",
-    essai: "Reprenez un brouillon qui attend et corrigez une seule chose.",
-    apres: "Publiez-le aujourd'hui.",
+    essai:
+      "Reprenez un brouillon qui attend et corrigez seulement ce qui empêche de le comprendre.",
+    apres: "Relisez-le une fois à voix haute, puis publiez-le comme il est.",
   },
   {
     slug: "le-regard-exterieur",
@@ -73,7 +75,7 @@ export const CARTES: Carte[] = [
     essai:
       "Montrez votre page d'accueil à quelqu'un qui ne connaît pas votre travail et demandez-lui ce que vous vendez.",
     apres:
-      "Si la réponse est floue, réécrivez le titre du haut avec les mots que cette personne aurait compris.",
+      "Si la réponse est floue, expliquez-lui de vive voix ce que vous faites. La phrase qu'elle comprend devient le titre du haut.",
   },
   {
     slug: "leurs-mots",
@@ -89,15 +91,18 @@ export const CARTES: Carte[] = [
     blocage: "Vous parlez dans le vide",
     nom: "Le Café",
     idee: "C'est en vrai que la confiance se crée le plus.",
-    essai: "Proposez un café à une personne dont vous aimez le travail.",
-    apres: "Demandez-lui à qui elle parlerait de vous, et avec quels mots.",
+    essai:
+      "Envoyez un message à une personne dont vous aimez le travail, pour lui proposer un café.",
+    apres:
+      "Demandez-lui à qui elle parlerait de vous, et avec quels mots. Vous saurez à qui adresser votre prochain post, et comment lui parler.",
   },
   {
     slug: "la-pause",
     blocage: "Vous n'avez pas le temps",
     nom: "La Pause",
     idee: "La communication prend du temps, et ne pas aller vite n'est pas un échec.",
-    essai: "Notez trois choses déjà faites ce mois-ci.",
-    apres: "Choisissez une seule action pour la semaine prochaine, et fermez l'ordinateur.",
+    essai: "Notez trois choses déjà faites ce mois-ci pour votre communication, même petites.",
+    apres:
+      "Choisissez celle qui vous a pris le moins de temps, refaites-la la semaine prochaine, et fermez l'ordinateur.",
   },
 ];
