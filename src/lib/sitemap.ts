@@ -22,6 +22,7 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/template-branding", changefreq: "monthly", priority: "0.7" },
   { path: "/plan-communication", changefreq: "monthly", priority: "0.7" },
   { path: "/piocher", changefreq: "monthly", priority: "0.6" },
+  { path: "/traducteur-jargon", changefreq: "monthly", priority: "0.6" },
 ];
 
 const CASE_STUDY_SLUGS = [
