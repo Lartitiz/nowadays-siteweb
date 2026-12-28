@@ -101,7 +101,6 @@ export function Signature() {
         <LienAccueil ancre="voix-off">La Voix Off</LienAccueil>, un e-mail avec des conseils pour
         faire grandir votre compte Instagram.
       </p>
-      <p className="small">Illustrations imaginées par Laetitia et générées avec une IA.</p>
     </div>
   );
 }
