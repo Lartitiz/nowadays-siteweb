@@ -75,14 +75,14 @@ export function Budget() {
         <div className="montant">
           <p>
             <small>À partir de</small>
-            <strong>2&nbsp;500&nbsp;€&nbsp;HT</strong>
-            <small>3&nbsp;000&nbsp;€&nbsp;TTC, pour toute la mission</small>
+            <strong>3&nbsp;500&nbsp;€&nbsp;HT</strong>
+            <small>4&nbsp;200&nbsp;€&nbsp;TTC, pour toute la mission</small>
           </p>
         </div>
         <div className="details">
           <p>
             Le montant dépend de ce que vous me confiez. Une campagne courte démarre à
-            2&nbsp;500&nbsp;€&nbsp;HT, une mission de grande ampleur peut aller jusqu’à
+            3&nbsp;500&nbsp;€&nbsp;HT, une mission de grande ampleur peut aller jusqu’à
             20&nbsp;000&nbsp;€&nbsp;HT.
           </p>
           <p>

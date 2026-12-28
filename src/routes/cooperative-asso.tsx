@@ -22,7 +22,7 @@ import deleguer from "../styles/da-2026/deleguer.css?url";
 
 const TITRE = "Déléguer sa communication | Associations, culture, entreprises | Nowadays";
 const DESCRIPTION =
-  "Je prends en charge la communication des associations, des institutions culturelles et des entreprises. Budget global de mission, échelonnable, à partir de 2 500 € HT.";
+  "Je prends en charge la communication des associations, des institutions culturelles et des entreprises. Budget global de mission, échelonnable, à partir de 3 500 € HT.";
 
 export const Route = createFileRoute("/cooperative-asso")({
   head: () => ({

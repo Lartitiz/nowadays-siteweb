@@ -139,10 +139,10 @@ export function Orientation() {
                 budget. Je prépare la campagne et je la lance avec votre feu vert.
               </p>
               <p className="cost">
-                À partir de 2 500 € HT par mission
+                À partir de 3 500 € HT par mission
                 <br />
                 <small>
-                  Soit 3 000 € TTC. Budget global pour une campagne, sur devis. La durée dépend du
+                  Soit 4 200 € TTC. Budget global pour une campagne, sur devis. La durée dépend du
                   projet.
                 </small>
               </p>
