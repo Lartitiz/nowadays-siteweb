@@ -1,0 +1,253 @@
+/*
+ * « Vous bloquez ? Piochez. » (/piocher). Chargée par cette page, après socle.css
+ * et pages.css ; tout est sous .piocher.
+ */
+.da26 .piocher p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.da26 .piocher .scene {
+  display: grid;
+  min-height: calc(100svh - clamp(89px, calc(4.08vw + 48px), 120px));
+}
+.da26 .piocher .scene > * {
+  grid-area: 1/1;
+}
+.da26 .piocher .jeu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4vh, 48px);
+  padding: 16px 0 56px;
+  text-align: center;
+}
+.da26 .piocher .jeu h1 {
+  font-size: clamp(52px, 7.4vw, 140px);
+}
+.da26 .piocher .jeu h1 + p {
+  max-width: 36em;
+  margin: 18px auto 0;
+  text-wrap: balance;
+}
+.da26 .piocher .eventail {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: clamp(20px, 3vw, 48px) 0 clamp(20px, 2.4vw, 40px);
+  padding: 0;
+}
+.da26 .piocher .dos {
+  --l: clamp(76px, 10.6vw, 190px);
+  flex: none;
+  width: var(--l);
+  aspect-ratio: 5/7;
+  margin-inline: calc(var(--l) * -0.075);
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--l) * 0.09);
+  font: 400 calc(var(--l) * 0.92)/1 var(--titre);
+  display: grid;
+  place-items: center;
+  transform: translateY(calc(var(--k) * var(--k) * var(--l) * 0.017))
+    rotate(calc(var(--k) * 2.5deg));
+  transition: transform 0.3s;
+  animation: piocher-poser 0.55s calc(var(--n) * 45ms) backwards cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.da26 .piocher .dos:hover,
+.da26 .piocher .dos:focus-visible {
+  transform: translateY(calc(var(--k) * var(--k) * var(--l) * 0.017 - var(--l) * 0.16))
+    rotate(calc(var(--k) * 2.5deg));
+}
+.da26 .piocher .dos:focus-visible {
+  outline-color: var(--prune);
+}
+.da26 .piocher .dos span {
+  transform: translateY(-0.05em);
+}
+@keyframes piocher-poser {
+  from {
+    opacity: 0;
+    transform: translateY(60px) rotate(0);
+  }
+}
+.da26 .piocher .prune {
+  background: var(--prune);
+  color: #fff;
+}
+.da26 .piocher .lilas {
+  background: var(--lilas);
+}
+.da26 .piocher .beurre {
+  background: var(--beurre);
+}
+.da26 .piocher .rose {
+  background: var(--rose);
+}
+.da26 .piocher .jeu {
+  transition: opacity 0.25s;
+}
+.da26 .piocher .jeu[inert] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+.da26 .piocher .tiree {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 24px;
+  padding: 12px 0 40px;
+  perspective: 1800px;
+}
+.da26 .piocher .tiree.part {
+  pointer-events: none;
+}
+.da26 .piocher .tiree.part > :not(.carte) {
+  visibility: hidden;
+}
+.da26 .piocher .carte {
+  position: relative;
+  width: min(520px, 100%);
+  min-height: min(620px, 150vw);
+  transform-style: preserve-3d;
+}
+.da26 .piocher .carte:focus {
+  outline: 0;
+}
+.da26 .piocher .face,
+.da26 .piocher .verso {
+  border-radius: 28px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.da26 .piocher .face {
+  display: flex;
+  flex-direction: column;
+  min-height: inherit;
+  padding: 28px 36px 30px;
+  text-align: left;
+  font-size: 19px;
+  line-height: 1.42;
+}
+.da26 .piocher .verso {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: rotateY(180deg);
+  font: 400 340px/1 var(--titre);
+}
+.da26 .piocher .coin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 400 28px/1 var(--titre);
+}
+.da26 .piocher .coin .lettre {
+  font-weight: 400;
+  font-size: 44px;
+}
+.da26 .piocher .face h2 {
+  margin: auto 0 0.4em;
+  padding-top: 22px;
+  font-size: 52px;
+  line-height: 1.02;
+}
+.da26 .piocher .face .idee {
+  margin-bottom: auto;
+  padding-bottom: 22px;
+}
+.da26 .piocher .face h3 {
+  margin: 0 0 4px;
+  font-size: 29px;
+}
+.da26 .piocher .face h3 + p + h3 {
+  margin-top: 18px;
+}
+.da26 .piocher .bas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 28px;
+}
+.da26 .piocher .lien {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+  text-decoration-thickness: 1px;
+}
+.da26 .piocher .mot {
+  display: flex;
+  justify-content: center;
+  gap: 0.16em;
+  font: 400 32px/1 var(--titre);
+}
+.da26 .piocher .mot span {
+  opacity: 0.25;
+}
+.da26 .piocher .mot .allumee {
+  opacity: 1;
+}
+.da26 .piocher .suite {
+  padding: var(--space) 0;
+  text-align: center;
+}
+.da26 .piocher .suite h2 {
+  font-size: clamp(38px, 4.6vw, 92px);
+}
+.da26 .piocher .suite p {
+  max-width: 34em;
+  margin: 20px auto 28px;
+}
+@media (max-width: 760px) {
+  .da26 .piocher .scene {
+    min-height: calc(100svh - 76px);
+  }
+  .da26 .piocher .eventail {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .da26 .piocher .dos {
+    --l: 17.6vw;
+    margin-inline: -0.1vw;
+    transform: translateY(calc(var(--m) * var(--m) * 1.4px)) rotate(calc(var(--m) * 3deg));
+  }
+  .da26 .piocher .dos:hover,
+  .da26 .piocher .dos:focus-visible {
+    transform: translateY(calc(var(--m) * var(--m) * 1.4px - 8px)) rotate(calc(var(--m) * 3deg));
+  }
+  .da26 .piocher .tiree {
+    padding-bottom: 32px;
+  }
+  .da26 .piocher .face {
+    padding: 20px 22px 24px;
+    font-size: 17px;
+    border-radius: 22px;
+  }
+  .da26 .piocher .verso {
+    border-radius: 22px;
+    font-size: 240px;
+  }
+  .da26 .piocher .face h2 {
+    font-size: 36px;
+    padding-top: 18px;
+  }
+  .da26 .piocher .face .idee {
+    padding-bottom: 16px;
+  }
+  .da26 .piocher .face h3 {
+    font-size: 26px;
+  }
+  .da26 .piocher .bas {
+    flex-direction: column;
+  }
+}

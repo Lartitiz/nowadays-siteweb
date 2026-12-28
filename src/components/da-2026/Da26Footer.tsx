@@ -43,6 +43,7 @@ export function Da26Footer() {
         <Link to="/template-branding">Le modèle de branding</Link>
         <Link to="/template-calendrier-editorial">Le calendrier éditorial</Link>
         <Link to="/plan-communication">Le modèle de plan de com’</Link>
+        <Link to="/piocher">Vous bloquez&nbsp;? Piochez.</Link>
       </div>
       <div className="legal">
         <span>© 2026 Nowadays Agency</span>

@@ -23,6 +23,7 @@ import { Route as FormationGratuiteInstagramRouteImport } from './routes/formati
 import { Route as GuideStorytellingRouteImport } from './routes/guide-storytelling'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as MerciRdvRouteImport } from './routes/merci-rdv'
+import { Route as PiocherRouteImport } from './routes/piocher'
 import { Route as PlanCommunicationRouteImport } from './routes/plan-communication'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TaBinomeSaison2RouteImport } from './routes/ta-binome-saison-2'
@@ -123,6 +124,11 @@ const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
 const MerciRdvRoute = MerciRdvRouteImport.update({
   id: '/merci-rdv',
   path: '/merci-rdv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PiocherRoute = PiocherRouteImport.update({
+  id: '/piocher',
+  path: '/piocher',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlanCommunicationRoute = PlanCommunicationRouteImport.update({
@@ -289,6 +295,7 @@ export interface FileRoutesByFullPath {
   '/guide-storytelling': typeof GuideStorytellingRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/merci-rdv': typeof MerciRdvRoute
+  '/piocher': typeof PiocherRoute
   '/plan-communication': typeof PlanCommunicationRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ta-binome-saison-2': typeof TaBinomeSaison2Route
@@ -334,6 +341,7 @@ export interface FileRoutesByTo {
   '/guide-storytelling': typeof GuideStorytellingRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/merci-rdv': typeof MerciRdvRoute
+  '/piocher': typeof PiocherRoute
   '/plan-communication': typeof PlanCommunicationRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ta-binome-saison-2': typeof TaBinomeSaison2Route
@@ -380,6 +388,7 @@ export interface FileRoutesById {
   '/guide-storytelling': typeof GuideStorytellingRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/merci-rdv': typeof MerciRdvRoute
+  '/piocher': typeof PiocherRoute
   '/plan-communication': typeof PlanCommunicationRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ta-binome-saison-2': typeof TaBinomeSaison2Route
@@ -427,6 +436,7 @@ export interface FileRouteTypes {
     | '/guide-storytelling'
     | '/mentions-legales'
     | '/merci-rdv'
+    | '/piocher'
     | '/plan-communication'
     | '/sitemap.xml'
     | '/ta-binome-saison-2'
@@ -472,6 +482,7 @@ export interface FileRouteTypes {
     | '/guide-storytelling'
     | '/mentions-legales'
     | '/merci-rdv'
+    | '/piocher'
     | '/plan-communication'
     | '/sitemap.xml'
     | '/ta-binome-saison-2'
@@ -517,6 +528,7 @@ export interface FileRouteTypes {
     | '/guide-storytelling'
     | '/mentions-legales'
     | '/merci-rdv'
+    | '/piocher'
     | '/plan-communication'
     | '/sitemap.xml'
     | '/ta-binome-saison-2'
@@ -563,6 +575,7 @@ export interface RootRouteChildren {
   GuideStorytellingRoute: typeof GuideStorytellingRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   MerciRdvRoute: typeof MerciRdvRoute
+  PiocherRoute: typeof PiocherRoute
   PlanCommunicationRoute: typeof PlanCommunicationRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TaBinomeSaison2Route: typeof TaBinomeSaison2Route
@@ -692,6 +705,13 @@ declare module '@tanstack/react-router' {
       path: '/merci-rdv'
       fullPath: '/merci-rdv'
       preLoaderRoute: typeof MerciRdvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/piocher': {
+      id: '/piocher'
+      path: '/piocher'
+      fullPath: '/piocher'
+      preLoaderRoute: typeof PiocherRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/plan-communication': {
@@ -915,6 +935,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuideStorytellingRoute: GuideStorytellingRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   MerciRdvRoute: MerciRdvRoute,
+  PiocherRoute: PiocherRoute,
   PlanCommunicationRoute: PlanCommunicationRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TaBinomeSaison2Route: TaBinomeSaison2Route,
