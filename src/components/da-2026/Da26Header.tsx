@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { LienAccueil } from "./LienAccueil";
 
-export function Da26Header() {
+// rdv : l'adresse du rendez-vous de la page ; sans elle, le bouton mène à celui de l'accueil.
+export function Da26Header({ rdv }: { rdv?: string | undefined }) {
   const [ouvert, setOuvert] = useState(false);
   const bouton = useRef<HTMLButtonElement>(null);
 
@@ -37,9 +38,15 @@ export function Da26Header() {
       </LienAccueil>
       <div className="droite">
         <Link to="/a-propos">À propos</Link>
-        <LienAccueil ancre="rdv" className="pill solid">
-          On en parle ?
-        </LienAccueil>
+        {rdv ? (
+          <a href={rdv} className="pill solid" target="_blank" rel="noopener">
+            On en parle ?
+          </a>
+        ) : (
+          <LienAccueil ancre="rdv" className="pill solid">
+            On en parle ?
+          </LienAccueil>
+        )}
       </div>
       <button
         ref={bouton}

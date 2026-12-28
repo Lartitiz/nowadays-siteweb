@@ -55,7 +55,7 @@ function FaireEnsemble(){
  <p>On choisit tes priorités. Chaque mois, on regarde ce qui t’apporte des demandes et des ventes. Et on ajuste.</p>
  <nav aria-label="Sommaire des réalisations">
  <a href="#strategie">Ta stratégie et ton identité visuelle</a>
- <a href="#site">Ton site créé ou mis à jour</a>
+ <a href="#site">Ton site créé ou refait</a>
  <a href="#reseaux">Tes posts Instagram et LinkedIn publiés</a>
  <a href="#emails">Ta newsletter et tes emails automatisés</a>
  <a href="#prospection">Ta prospection lancée</a>
@@ -79,7 +79,7 @@ function FaireEnsemble(){
  <article id="site" className="feuille lilas">
   <span className="patte">Site internet</span><div className="papier">
   <h3>Ton site <em>prêt à vendre.</em></h3>
-  <p>Je crée ton site ou je reprends tes pages. J’écris, je mets en page et on vérifie ensemble qu’on peut facilement acheter, réserver ou demander un devis.</p>
+  <p>Je crée ton site ou je refais celui que tu as. J’écris, je mets en page et on vérifie ensemble qu’on peut facilement acheter, réserver ou demander un devis. Le nombre de pages est écrit dans ta proposition.</p>
   <a className="capture" href="https://gotrashy.fr/" target="_blank" rel="noopener" aria-label="Ouvrir le site de Gotrashy"><div className="ecran"><div className="cadre"><iframe src="/da-2026/ensemble/gotrashy.html" sandbox="" loading="lazy" tabIndex={-1} aria-hidden="true" title="Maquette de l’accueil de Gotrashy"></iframe></div></div><span>Voir le site de Margot, directrice artistique ↗</span></a>
   </div>
  </article>
@@ -217,7 +217,7 @@ function FaireEnsemble(){
 <figure className="ink avis"><div className="width"><blockquote>« travail <em>exceptionnel</em><br /> et <em>sous-coté</em> »</blockquote><figcaption>Extrait du témoignage d’une formatrice après six mois en binôme</figcaption></div></figure><section className="width questions start space"><h2>Tu as des <em>questions ?</em></h2><div className="answers">
 <details><summary>Concrètement, comment ça se passe quand je m’inscris ?</summary><div>On commence par un appel découverte de 30 minutes. On parle de tes offres, de tes ventes et de ce que tu veux changer. Je te propose une première répartition du travail. Si on décide d’avancer ensemble, on fixe le calendrier de nos six séances à l’atelier de lancement.</div></details>
 <details><summary>Qu’est-ce que tu fais quand on n’est pas en visio ?</summary><div>Je travaille directement sur ton site, tes contenus, tes emails et tes prises de contact. Tu me donnes tes exemples, tes photos et les questions qu’on te pose. Tu gardes la main sur ce qui part en ton nom. <a href="#dossiers">Voir les réalisations</a>.</div></details>
-<details><summary>Est-ce qu’on refait tout mon site et mon identité visuelle ?</summary><div>Je peux créer ton identité visuelle et ton site ou reprendre ce qui existe déjà. On regarde ensemble ce qui est utile, du choix des couleurs au nombre de pages. Un logo sur mesure, le montage vidéo et les achats publicitaires ne sont pas inclus d’office. On détaille ensemble ce qui est prévu dans ta proposition avant de commencer.</div></details>
+<details><summary>Est-ce qu’on refait tout mon site et mon identité visuelle ?</summary><div>Oui, si tu en as besoin. Je peux créer ton identité visuelle et ton site, ou reprendre ce qui existe déjà. On choisit ensemble les pages utiles, et leur nombre est écrit dans ta proposition avant de commencer. Un logo sur mesure, le montage vidéo et les achats publicitaires ne sont pas inclus d’office.</div></details>
 <details><summary>Pourquoi le paiement est-il étalé sur six mois ?</summary><div>Pour te permettre de répartir le coût de l’accompagnement, même quand les séances sont plus rapprochées au début. Le tarif couvre aussi le temps que je consacre à ton projet entre nos rendez-vous.</div></details>
 <details id="arret"><summary>Je peux arrêter quand je veux ?</summary><div>Oui. L’accompagnement est pensé sur six mois parce que c’est le temps qu’il faut pour que ta com’ tourne vraiment, mais tu n’es enfermé·e nulle part : tu me préviens par écrit et on arrête les mensualités suivantes. Le mois commencé reste dû, forcément. Seule nuance : une fois que je t’ai remis ta stratégie (les documents prévus dans ta proposition), l’accompagnement compte au minimum trois mensualités en tout, parce que le plus gros du travail est déjà fait. Tu peux aussi faire une pause, jusqu’à deux mois en tout. Le détail est dans mes <a href="/cgv">conditions générales de vente</a>. Et si ta situation change en cours de route, dis-le-moi tôt : on trouvera une solution ensemble.</div></details>
 <details><summary>Comment on sait si ma communication fonctionne ?</summary><div>On choisit les chiffres qui comptent pour toi. Par exemple, les demandes reçues, les devis envoyés et les ventes réalisées. On fait le point chaque mois. Si les visites augmentent et que personne ne te contacte, on regarde ensemble ce qui coince sur la page, dans l’offre ou au moment de réserver.</div></details>
