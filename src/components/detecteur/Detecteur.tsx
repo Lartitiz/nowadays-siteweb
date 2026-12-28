@@ -106,7 +106,9 @@ export function Detecteur() {
   const testerRef = useRef(tester);
   testerRef.current = tester;
   useEffect(() => {
-    const i = PHRASES.findIndex((p) => `#${p.slug}` === window.location.hash);
+    // MailerLite peut coller son suivi (?utm…) après l'ancre : on ne lit que le début.
+    const ancre = window.location.hash.slice(1).split(/[?&]/)[0];
+    const i = PHRASES.findIndex((p) => p.slug === ancre);
     const attente = i < 0 ? 0 : window.setTimeout(() => testerRef.current(i), 500);
     return () => {
       window.clearTimeout(attente);
