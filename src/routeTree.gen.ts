@@ -29,6 +29,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TaBinomeSaison2RouteImport } from './routes/ta-binome-saison-2'
 import { Route as TemplateBrandingRouteImport } from './routes/template-branding'
 import { Route as TemplateCalendrierEditorialRouteImport } from './routes/template-calendrier-editorial'
+import { Route as TraducteurJargonRouteImport } from './routes/traducteur-jargon'
 import { Route as ApiRecapHebdoRouteImport } from './routes/api.recap-hebdo'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -157,6 +158,11 @@ const TemplateCalendrierEditorialRoute =
     path: '/template-calendrier-editorial',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TraducteurJargonRoute = TraducteurJargonRouteImport.update({
+  id: '/traducteur-jargon',
+  path: '/traducteur-jargon',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiRecapHebdoRoute = ApiRecapHebdoRouteImport.update({
   id: '/api/recap-hebdo',
   path: '/api/recap-hebdo',
@@ -301,6 +307,7 @@ export interface FileRoutesByFullPath {
   '/ta-binome-saison-2': typeof TaBinomeSaison2Route
   '/template-branding': typeof TemplateBrandingRoute
   '/template-calendrier-editorial': typeof TemplateCalendrierEditorialRoute
+  '/traducteur-jargon': typeof TraducteurJargonRoute
   '/api/recap-hebdo': typeof ApiRecapHebdoRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/carnet/invitation': typeof CarnetInvitationRoute
@@ -347,6 +354,7 @@ export interface FileRoutesByTo {
   '/ta-binome-saison-2': typeof TaBinomeSaison2Route
   '/template-branding': typeof TemplateBrandingRoute
   '/template-calendrier-editorial': typeof TemplateCalendrierEditorialRoute
+  '/traducteur-jargon': typeof TraducteurJargonRoute
   '/api/recap-hebdo': typeof ApiRecapHebdoRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/carnet/invitation': typeof CarnetInvitationRoute
@@ -394,6 +402,7 @@ export interface FileRoutesById {
   '/ta-binome-saison-2': typeof TaBinomeSaison2Route
   '/template-branding': typeof TemplateBrandingRoute
   '/template-calendrier-editorial': typeof TemplateCalendrierEditorialRoute
+  '/traducteur-jargon': typeof TraducteurJargonRoute
   '/api/recap-hebdo': typeof ApiRecapHebdoRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/carnet/invitation': typeof CarnetInvitationRoute
@@ -442,6 +451,7 @@ export interface FileRouteTypes {
     | '/ta-binome-saison-2'
     | '/template-branding'
     | '/template-calendrier-editorial'
+    | '/traducteur-jargon'
     | '/api/recap-hebdo'
     | '/blog/$slug'
     | '/carnet/invitation'
@@ -488,6 +498,7 @@ export interface FileRouteTypes {
     | '/ta-binome-saison-2'
     | '/template-branding'
     | '/template-calendrier-editorial'
+    | '/traducteur-jargon'
     | '/api/recap-hebdo'
     | '/blog/$slug'
     | '/carnet/invitation'
@@ -534,6 +545,7 @@ export interface FileRouteTypes {
     | '/ta-binome-saison-2'
     | '/template-branding'
     | '/template-calendrier-editorial'
+    | '/traducteur-jargon'
     | '/api/recap-hebdo'
     | '/blog/$slug'
     | '/carnet/invitation'
@@ -581,6 +593,7 @@ export interface RootRouteChildren {
   TaBinomeSaison2Route: typeof TaBinomeSaison2Route
   TemplateBrandingRoute: typeof TemplateBrandingRoute
   TemplateCalendrierEditorialRoute: typeof TemplateCalendrierEditorialRoute
+  TraducteurJargonRoute: typeof TraducteurJargonRoute
   ApiRecapHebdoRoute: typeof ApiRecapHebdoRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CarnetInvitationRoute: typeof CarnetInvitationRoute
@@ -747,6 +760,13 @@ declare module '@tanstack/react-router' {
       path: '/template-calendrier-editorial'
       fullPath: '/template-calendrier-editorial'
       preLoaderRoute: typeof TemplateCalendrierEditorialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/traducteur-jargon': {
+      id: '/traducteur-jargon'
+      path: '/traducteur-jargon'
+      fullPath: '/traducteur-jargon'
+      preLoaderRoute: typeof TraducteurJargonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/recap-hebdo': {
@@ -941,6 +961,7 @@ const rootRouteChildren: RootRouteChildren = {
   TaBinomeSaison2Route: TaBinomeSaison2Route,
   TemplateBrandingRoute: TemplateBrandingRoute,
   TemplateCalendrierEditorialRoute: TemplateCalendrierEditorialRoute,
+  TraducteurJargonRoute: TraducteurJargonRoute,
   ApiRecapHebdoRoute: ApiRecapHebdoRoute,
   BlogSlugRoute: BlogSlugRoute,
   CarnetInvitationRoute: CarnetInvitationRoute,

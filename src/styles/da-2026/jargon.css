@@ -1,0 +1,131 @@
+/*
+ * Le traducteur de jargon (/traducteur-jargon). Chargée par cette page seulement,
+ * après socle.css ; tout est sous .jargon.
+ */
+
+/* --- La scène : un seul mot, sur un aplat bord à bord -------------------- */
+.da26 .jargon .scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: max(500px, calc(100svh - 110px));
+  margin: 0 calc(var(--x) * -1);
+  padding: clamp(28px, 3.4vw, 56px) var(--x) clamp(40px, 5vw, 80px);
+  text-align: center;
+  transition: background-color 0.4s;
+}
+.da26 .jargon .scene[data-fond="beurre"] {
+  background: var(--beurre);
+}
+.da26 .jargon .scene[data-fond="lilas"] {
+  background: var(--lilas);
+}
+.da26 .jargon h1 {
+  font-size: clamp(26px, 2.2vw, 42px);
+  line-height: 1.1;
+}
+.da26 .jargon .milieu {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  padding: 24px 0;
+}
+.da26 .jargon .scene .pill {
+  min-width: 220px;
+  min-height: 54px;
+}
+
+/* --- Le mot, puis sa traduction ------------------------------------------ */
+/* --taille est calculée par Traducteur.tsx ; la valeur de repli sert avant lui. */
+.da26 .jargon .mot {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 var(--taille, 14vw) / 0.98 var(--titre);
+  letter-spacing: -0.025em;
+  transition: font-size 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.da26 .jargon .mot span {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 0 0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.da26 .jargon [data-etat="traduit"] .mot {
+  font-size: clamp(30px, 2.8vw, 54px);
+  cursor: default;
+}
+.da26 .jargon [data-etat="traduit"] .mot span {
+  background-size: 100% 0.04em;
+  transition: background-size 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+/* Un nouveau mot arrive directement à sa taille. */
+.da26 .jargon [data-etat="a-traduire"] .mot,
+.da26 .jargon [data-etat="mesure"] .mot {
+  transition: none;
+}
+.da26 .jargon .sens {
+  max-width: 13em;
+  margin: 20px auto 0;
+  font: 400 clamp(46px, 6.4vw, 124px) / 1 var(--titre);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  animation: jargon-arrive 0.45s 0.25s ease-out both;
+}
+.da26 .jargon .blague {
+  max-width: 30em;
+  margin: 24px auto 0;
+  font-size: clamp(18px, 1.5vw, 27px);
+  text-wrap: balance;
+  animation: jargon-arrive 0.45s 0.9s ease-out both;
+}
+@keyframes jargon-arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+/* --- Dessous : écrire, ou parcourir la liste ------------------------------ */
+.da26 .jargon .suite {
+  padding: clamp(40px, 5vw, 88px) 0 var(--space);
+  text-align: center;
+}
+.da26 .jargon .suite p {
+  margin: 0;
+}
+.da26 .jargon details {
+  max-width: 760px;
+  margin: 12px auto 0;
+  text-align: left;
+}
+.da26 .jargon summary {
+  width: max-content;
+  min-height: 44px;
+  margin: 0 auto;
+}
+.da26 .jargon h2 {
+  margin: 40px 0 12px;
+  font-size: clamp(28px, 2.4vw, 46px);
+}
+.da26 .jargon dl {
+  margin: 0;
+}
+.da26 .jargon dl > div {
+  padding: 10px 0;
+}
+.da26 .jargon dt a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+.da26 .jargon dd {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .da26 .jargon .scene {
+    min-height: max(440px, calc(100svh - 80px));
+  }
+}
