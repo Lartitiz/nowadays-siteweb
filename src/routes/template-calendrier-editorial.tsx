@@ -26,23 +26,60 @@ export const Route = createFileRoute("/template-calendrier-editorial")({
   component: Page,
 });
 
-const ONGLETS = [
+type Capture = {
+  nom: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Même onglet, resserré sur les colonnes utiles pour rester lisible au téléphone. */
+  mobile: { width: number; height: number };
+};
+
+const MOIS: Capture = {
+  nom: "mois",
+  alt: "L'onglet « Ton mois » en janvier : deux contenus par semaine, le mardi et le jeudi, affichés dans les cases du calendrier.",
+  width: 1865,
+  height: 1364,
+  mobile: { width: 776, height: 1120 },
+};
+
+const ONGLETS: { title: string; body: string; capture: Capture }[] = [
   {
     title: "Ta base",
     body: "À qui tu parles, tes trois sujets et ton rythme. Huit cases, une phrase dans chacune, et tu le fais une seule fois.",
+    capture: {
+      nom: "base",
+      alt: "L'onglet « Ta base » : une question par ligne, une case jaune à remplir, et la réponse de Nina en exemple.",
+      width: 1861,
+      height: 763,
+      mobile: { width: 760, height: 763 },
+    },
   },
   {
     title: "Les idées",
     body: "48 idées à compléter avec ton histoire. Chacune te dit quoi raconter, à quoi elle sert et dans quel format.",
+    capture: {
+      nom: "idees",
+      alt: "L'onglet « Les idées » : une liste d'idées à cocher, avec ce que tu racontes, à quoi ça sert et le format.",
+      width: 1807,
+      height: 880,
+      mobile: { width: 800, height: 726 },
+    },
   },
   {
     title: "Le calendrier",
     body: "Une ligne par contenu, avec sa date et où tu en es : une idée, en cours, prêt ou publié.",
+    capture: {
+      nom: "lignes",
+      alt: "L'onglet « Le calendrier » : huit contenus de janvier, avec leur date, leur idée, leur format et où ils en sont.",
+      width: 1316,
+      height: 464,
+      mobile: { width: 680, height: 464 },
+    },
   },
-  {
-    title: "Ton mois",
-    body: "Il se remplit tout seul avec tes dates. Tu vois d'un coup d'œil si tu ne parles que de ton offre, ou jamais.",
-  },
+];
+
+const ENSUITE = [
   {
     title: "Ton bilan",
     body: "Quatre chiffres et deux questions par mois, pour savoir ce que tu refais et ce que tu arrêtes.",
@@ -52,6 +89,27 @@ const ONGLETS = [
     body: "Un prompt déjà rempli avec les réponses de ta base, à copier quand tu veux d'autres idées.",
   },
 ];
+
+function Onglet({ capture }: { capture: Capture }) {
+  const src = `/guide/calendrier-${capture.nom}`;
+  return (
+    <picture>
+      <source
+        media="(max-width: 760px)"
+        srcSet={`${src}-mobile.webp`}
+        width={capture.mobile.width}
+        height={capture.mobile.height}
+      />
+      <img
+        src={`${src}.webp`}
+        alt={typo(capture.alt)}
+        width={capture.width}
+        height={capture.height}
+        loading="lazy"
+      />
+    </picture>
+  );
+}
 
 function Page() {
   return (
@@ -77,21 +135,53 @@ function Page() {
           "Il arrive dans ta boîte mail. Tu en fais ta copie dans Google Sheets, et tu remplis les cases jaunes. À toi de jouer, Laetitia.",
       }}
     >
-      <Bande>
+      <Bande className="captures">
         <div className="centre">
           <h2>
-            Ce que tu vas <em>y trouver</em>
+            Ton mois <em>se remplit tout seul</em>
+          </h2>
+          <p>
+            Tu notes tes contenus, tu leur donnes une date, et ils s’affichent ici. Pour te montrer,
+            j’ai rempli le mois de janvier de Nina, une prof de chant que j’ai inventée.
+          </p>
+        </div>
+        <Onglet capture={MOIS} />
+        <div className="reperes">
+          <p>Sous le mois, trois chiffres te disent si tu ne parles que de ton offre, ou jamais.</p>
+          <img
+            src="/guide/calendrier-reperes.webp"
+            alt={typo(
+              "Le compte du mois : 3 contenus pour me faire découvrir, 3 pour créer la confiance, 2 pour proposer mon offre.",
+            )}
+            width={1865}
+            height={310}
+            loading="lazy"
+          />
+        </div>
+      </Bande>
+      <Bande className="captures">
+        <div className="centre">
+          <h2>
+            Ce que tu vas <em>y remplir</em>
           </h2>
         </div>
-        <ol className="huit">
-          {ONGLETS.map((onglet, i) => (
+        <ol className="onglets">
+          {ONGLETS.map((onglet) => (
             <li key={onglet.title}>
-              <span aria-hidden="true">{i + 1}</span>
               <h3>{typo(onglet.title)}</h3>
               <p>{typo(onglet.body)}</p>
+              <Onglet capture={onglet.capture} />
             </li>
           ))}
         </ol>
+        <div className="lignes">
+          {ENSUITE.map((onglet) => (
+            <div key={onglet.title}>
+              <h3>{typo(onglet.title)}</h3>
+              <p>{typo(onglet.body)}</p>
+            </div>
+          ))}
+        </div>
       </Bande>
       <Duo
         titre={
