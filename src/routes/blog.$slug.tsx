@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import { useMemo, type ComponentType } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 
@@ -7,6 +7,7 @@ import { Bande, DeuxPortes, Fin, Tete, typo } from "@/components/da-2026/Briques
 import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { SCHEMAS_ARTICLES } from "@/components/da-2026/SchemasArticles";
 import { SCHEMAS_EN_PLUS } from "@/components/da-2026/SchemasEnPlus";
+import { Sommaire } from "@/components/da-2026/Sommaire";
 import { RichText } from "@/components/site/RichText";
 import { pickRelated } from "@/lib/articles-related";
 import {
@@ -15,8 +16,9 @@ import {
   type ArticleBlock,
   type ArticleFull,
 } from "@/lib/articles.functions";
-import { dateFr } from "@/lib/date-fr";
+import { dateFr, moisFr } from "@/lib/date-fr";
 import { imageSize } from "@/lib/image-sizes";
+import { ancre, minutesDeLecture, sommaire } from "@/lib/lecture";
 import { absoluteUrl } from "@/lib/site";
 import schemasArticlesCss from "@/styles/da-2026/schemas-articles.css?url";
 import schemasEnPlusCss from "@/styles/da-2026/schemas-en-plus.css?url";
@@ -149,7 +151,7 @@ function renderBlock(b: ArticleBlock, i: number) {
   }
   if (b.type === "h2" || b.type === "h1") {
     return (
-      <h2 key={i}>
+      <h2 key={i} id={ancre(b.text)}>
         <RichText text={b.text} />
       </h2>
     );
@@ -183,6 +185,25 @@ function renderBlock(b: ArticleBlock, i: number) {
       <blockquote key={i}>
         <RichText text={b.text} />
       </blockquote>
+    );
+  }
+  if (b.type === "phrase") {
+    return (
+      <blockquote key={i} className="phrase">
+        <p>{typo(b.text)}</p>
+        {b.source && (
+          <div>
+            <RichText text={b.source} />
+          </div>
+        )}
+      </blockquote>
+    );
+  }
+  if (b.type === "chiffre") {
+    return (
+      <p key={i} className="chiffre">
+        <b>{typo(b.valeur)}</b> <RichText text={b.text} />
+      </p>
     );
   }
   if (b.type === "table") {
@@ -258,45 +279,75 @@ function renderBlock(b: ArticleBlock, i: number) {
   );
 }
 
+/** Le titre, avec ses mots en italique. */
+function avecAccent(titre: string, accent?: string) {
+  const [avant, apres] = accent ? titre.split(typo(accent)) : [titre];
+  if (!accent || apres === undefined) return titre;
+  return (
+    <>
+      {avant}
+      <em>{typo(accent)}</em>
+      {apres}
+    </>
+  );
+}
+
 function ArticlePage() {
   const { slug } = Route.useParams();
   const { data: article } = useSuspenseQuery(articleQueryOptions(slug));
   const { data: allArticles } = useSuspenseQuery(relatedQueryOptions);
 
+  const parties = useMemo(() => sommaire(article?.content ?? []), [article]);
+
   if (!article) return null;
 
-  const related = pickRelated(article.slug, allArticles, 3);
+  const [suite, ...autres] = pickRelated(article.slug, allArticles, 4);
+  const intro = article.intro ?? article.excerpt;
 
   return (
     <Da26Layout>
-      <Tete
-        long
-        fond="lilas"
-        retour={
+      <div className="tete tete-article" data-fond="lilas">
+        <div>
           <Link className="retour" to="/blog">
             Tous les articles
           </Link>
-        }
-        titre={typo(article.title)}
-      >
-        <p className="note">
-          {article.author}, {dateFr(article.published_at)}
-        </p>
-      </Tete>
-      {article.cover_url && (
-        <div
-          className={
-            article.cover_url.endsWith("-couverture.webp") ? "portrait dessinee" : "portrait"
-          }
-        >
+          <h1 className={article.title.length > 45 ? "titre-long" : undefined}>
+            {avecAccent(typo(article.title), article.accent)}
+          </h1>
+          {intro && <p className="chapo">{typo(intro)}</p>}
+          <p className="note">
+            {article.author}, {minutesDeLecture(article.content)} min de lecture
+            <br />
+            {dateFr(article.published_at)}
+            {article.updated_at && <>, mis à jour en {moisFr(article.updated_at)}</>}
+          </p>
+        </div>
+        {article.cover_url && (
           <img
             src={article.cover_url}
-            alt={article.cover_alt ?? ""}
+            alt={article.cover_alt === article.title ? "" : (article.cover_alt ?? "")}
             {...imageSize(article.cover_url)}
           />
-        </div>
-      )}
-      <article className="prose">{article.content.map(renderBlock)}</article>
+        )}
+      </div>
+      <div className="lecture">
+        <Sommaire parties={parties} />
+        <article className="prose">
+          {article.resume && (
+            <section className="minute" aria-labelledby="une-minute">
+              <h2 id="une-minute">
+                Si vous n’avez <em>qu’une minute</em>
+              </h2>
+              <ul>
+                {article.resume.map((r) => (
+                  <li key={r}>{typo(r)}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {article.content.map(renderBlock)}
+        </article>
+      </div>
 
       {/* Passerelle vers les offres : sans elle, un article ne renvoie qu'à
           d'autres articles et à Calendly, donc hors du site. */}
@@ -308,12 +359,14 @@ function ArticlePage() {
         }
       />
 
-      {related.length > 0 && (
+      {suite && (
         <Bande>
-          <h2>
-            À <em>lire</em> aussi
-          </h2>
-          <Articles articles={related} />
+          <Link className="ensuite" to="/blog/$slug" params={{ slug: suite.slug }}>
+            <span>À lire ensuite</span>
+            <h2>{typo(suite.title)}</h2>
+            <span className="pill">Lire l’article</span>
+          </Link>
+          <Articles articles={autres} />
         </Bande>
       )}
       <Fin />

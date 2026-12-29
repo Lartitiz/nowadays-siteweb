@@ -4,6 +4,12 @@
   "seo_description": "Découvrez comment adopter une communication éthique, alignée avec vos valeurs et exempte de marketing toxique. Repensez vos récits et créez un impact plus positif.",
   "cover_url": "/blog/communication-ethique-couverture.webp",
   "cover_alt": "Un petit rond « moi » dans un grand rond « nous »",
+  "accent": "concept marketing",
+  "resume": [
+    "La communication est un outil : elle peut éclairer ou manipuler, selon l’intention.",
+    "Communiquer de façon plus éthique, c’est aligner ce qu’on dit et ce qu’on fait.",
+    "Ça concerne le collectif autant que soi."
+  ],
   "content": [
     {
       "text": "On me demande parfois si « communication éthique », ce n’est pas juste un argument marketing de plus. J’avoue : vu tout ce qu’on fait dire au mot « éthique », la méfiance se comprend. En vrai, c’est tout le contraire d’un concept : c’est une façon de choisir ce qu’on raconte, comment, et à qui.",
@@ -22,8 +28,12 @@
       "type": "h2"
     },
     {
-      "text": "Avant de parler d’éthique, parlons de la communication elle-même. Trop souvent, on la réduit à un canal, à une technologie, à un moyen d’atteindre un objectif. Mais qu’est-ce qu’un outil, sinon ce que l’on en fait ?",
-      "type": "p"
+      "type": "p",
+      "text": "Avant de parler d’éthique, parlons de la communication elle-même. Trop souvent, on la réduit à un canal, à une technologie, à un moyen d’atteindre un objectif."
+    },
+    {
+      "type": "phrase",
+      "text": "Mais qu’est-ce qu’un outil, sinon ce que l’on en fait ?"
     },
     {
       "text": "[Bernard Stiegler](https://www.radiofrance.fr/franceculture/podcasts/ce-qui-nous-arrive-sur-la-toile/internet-n-est-pas-neutre-internet-est-un-pharmakon-9357167) nous rappelle que la technique est un **pharmakon**, à la fois remède et poison. *(En Grèce ancienne, le terme de pharmakon désigne à la fois le remède, le poison, et le bouc-émissaire.)*",

@@ -1,6 +1,12 @@
 {
   "updated_at": "2026-12-29T21:00:00+00:00",
   "excerpt": "Vous êtes-vous déjà demandé à quoi ressemblerait le marketing d’influence dans le futur ? Venez faire un saut dans le temps à travers l’histoire de Lil Jet Spirit, influenceur virtuel en 2035.",
+  "accent": "Influenceur virtuel",
+  "resume": [
+    "C’est un journal imaginaire : Lil Jet Spirit, influenceur virtuel, raconte son métier depuis 2035.",
+    "Dans cette histoire, il n’accepte que les projets qui vont avec ses convictions.",
+    "Pour lui, la transparence est la clé : un partenariat se dit clairement."
+  ],
   "content": [
     {
       "text": "***Connaissez-vous les créateurs virtuels de contenu ? Ces nouveaux influenceurs, stars de l’intelligence artificielle, qui n’existent pas réellement ? Développés grâce à des techniques de design, ils ont de plus en plus d’influence sur les médias sociaux.***",
@@ -20,7 +26,7 @@
     },
     {
       "text": "J’ai conscience d’être un avatar virtuel qui ne vit pas dans le monde physique.",
-      "type": "p"
+      "type": "phrase"
     },
     {
       "text": "Je ne suis fait que de bits.",

@@ -4,6 +4,12 @@
   "seo_description": "Et si changer de mots pouvait transformer votre manière de communiquer ? Découvrez le pouvoir d’un vocabulaire marketing plus responsable, humain et éthique.",
   "cover_url": "/blog/vocabulaire-marketing-responsable-couverture.webp",
   "cover_alt": "« Une cible » barré, et « un public » à la place",
+  "accent": "si guerrier",
+  "resume": [
+    "Le marketing a emprunté ses mots à l’armée : cible, campagne, conquête.",
+    "Ces mots changent la façon dont les client·es se sentent considéré·es, et dont les équipes travaillent.",
+    "On peut en choisir d’autres : cultiver une relation, par exemple, au lieu de conquérir un marché."
+  ],
   "content": [
     {
       "text": "En entreprise, le langage du combat est partout. On parle de *« cibles »*, de *« campagnes »*, de *« parts de marché à conquérir »*. La première fois qu’un client m’a demandé de « cibler les mamans », j’ai eu une brève vision de poussettes dans un stand de tir. Bon.",
@@ -260,8 +266,12 @@
       "type": "p"
     },
     {
-      "text": "Au fond, le marketing, ce n’est pas une guerre à gagner. C’est une rencontre à créer, une relation à cultiver. Changer les mots, c’est déjà changer le terrain de jeu, et remettre du sens là où, trop souvent, on avait mis de la pression. Alors allons-y : changeons de ton.",
-      "type": "p"
+      "type": "phrase",
+      "text": "Au fond, le marketing, ce n’est pas une guerre à gagner. C’est une rencontre à créer, une relation à cultiver."
+    },
+    {
+      "type": "p",
+      "text": "Changer les mots, c’est déjà changer le terrain de jeu, et remettre du sens là où, trop souvent, on avait mis de la pression. Alors allons-y : changeons de ton."
     },
     {
       "type": "cta",

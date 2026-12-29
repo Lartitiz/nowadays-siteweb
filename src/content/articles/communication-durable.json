@@ -1,6 +1,12 @@
 {
   "updated_at": "2026-12-29T21:00:00+00:00",
   "excerpt": "Je suis tombée sous le charme d’Ecotree, jeune startup qui valorise nos forêts françaises en réconciliant rentabilité et développement durable. Voici son histoire.",
+  "accent": "préserver la forêt :",
+  "resume": [
+    "EcoTree permet à des particuliers et à des entreprises de devenir propriétaires d’arbres.",
+    "En 2019, la start-up s’était surtout fait connaître par la presse.",
+    "Sa principale difficulté : les idées reçues sur la coupe des arbres."
+  ],
   "content": [
     {
       "text": "J’ai interviewé Théo, l’un des cofondateurs de la start-up EcoTree, et j’ai été tout de suite séduite par leur idée : proposer aux particuliers et aux entreprises d’investir dans la plantation d’arbres et la gestion forestière, dans une logique de retour sur investissement à la fois écologique et financier. Un projet qui rencontre un franc succès : près de 80 000 arbres ont déjà trouvé preneurs !",
@@ -24,8 +30,13 @@
       "type": "p"
     },
     {
-      "text": "« *Je n’ai jamais rencontré quelqu’un qui n’aimait pas les arbres* », affirme Théo. « *C’est vrai que lorsque l’on évoque l’enfance, on pense aux cabanes dans les arbres !* »",
-      "type": "p"
+      "type": "phrase",
+      "text": "« Je n’ai jamais rencontré quelqu’un qui n’aimait pas les arbres. »",
+      "source": "Théo, cofondateur d’EcoTree"
+    },
+    {
+      "type": "p",
+      "text": "« *C’est vrai que lorsque l’on évoque l’enfance, on pense aux cabanes dans les arbres !* »"
     },
     {
       "text": "Leur rêve devient peu à peu réalité, et l’engouement suit : l’univers de la forêt réveille chez chacun·e des souvenirs et des connotations positives.",

@@ -18,6 +18,10 @@ export type ArticleBlock =
   // lignes — chaque ligne doit avoir autant de cellules que d'en-têtes, la
   // première servant de libellé de ligne (et de titre de carte sur mobile).
   | { type: "table"; caption?: string; headers: string[]; rows: string[][] }
+  // Une phrase du texte, sortie en grand sur toute la largeur.
+  | { type: "phrase"; text: string; source?: string }
+  // Un chiffre du texte, sorti en grand à côté de son explication.
+  | { type: "chiffre"; valeur: string; text: string }
   // Schéma dessiné dans le code (SchemasArticles.tsx et SchemasEnPlus.tsx).
   | { type: "schema"; id: string }
   // Appel à l'action au fil du texte : une phrase et un bouton.
@@ -35,6 +39,12 @@ export type ArticleListItem = {
 
 export type ArticleFull = ArticleListItem & {
   content: ArticleBlock[];
+  /** Mots du titre à passer en italique. */
+  accent?: string;
+  /** Sous le titre de l'article ; à défaut, l'extrait. */
+  intro?: string;
+  /** « Si vous n'avez qu'une minute » : l'essentiel, en deux à quatre lignes. */
+  resume?: string[];
   seo_title: string | null;
   seo_description: string | null;
   /** Sert à renseigner `dateModified` : Google privilégie le contenu tenu à jour. */

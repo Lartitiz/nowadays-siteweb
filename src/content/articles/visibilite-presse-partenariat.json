@@ -1,5 +1,12 @@
 {
   "updated_at": "2026-12-29T21:00:00+00:00",
+  "accent": "Les clés de la visibilité",
+  "intro": "Comment devenir votre propre attachée de presse et choisir vos partenaires, avec l’exemple de Gipsy Baby.",
+  "resume": [
+    "Commencez par les médias spécialisés dans votre domaine.",
+    "Un communiqué de presse tient en une page ou deux, avec une seule information.",
+    "Pour un partenariat, la qualité passe avant la quantité : choisissez des marques qui partagent vos valeurs."
+  ],
   "content": [
     {
       "text": "*« Comment rendre ma marque plus visible ? Comment se faire connaître ? »* Ces questions peuvent sembler vertigineuses au lancement d’une entreprise, surtout quand le budget communication n’existe pas encore.",
@@ -22,8 +29,8 @@
       "type": "h3"
     },
     {
-      "text": "Une chose est sûre : vous êtes la meilleure ambassadrice de votre projet. Alors, comment devenir votre propre attachée de presse ? En communiquant intelligemment et en respectant certains codes, vous pouvez, vous aussi, obtenir des retombées presse. Comme pour l’ensemble de vos communications, vous devez adresser **la bonne information à la bonne cible** ; là, on ne vous apprend rien. Ciblez d’abord les médias spécialisés dans votre domaine, puis adaptez vos messages à d’autres thématiques : intéressez-vous à chaque média et proposez-lui une communication parfaitement adaptée à sa ligne éditoriale.",
-      "type": "p"
+      "type": "p",
+      "text": "Une chose est sûre : vous êtes la meilleure ambassadrice de votre projet. Alors, comment devenir votre propre attachée de presse ? En communiquant intelligemment et en respectant certains codes, vous pouvez, vous aussi, obtenir des retombées presse. Comme pour l’ensemble de vos communications, vous devez adresser **la bonne information à la bonne cible** ; là, on ne vous apprend rien. Ciblez d’abord les médias spécialisés dans votre domaine, puis adaptez vos messages à d’autres thématiques : intéressez-vous à chaque média et proposez-lui une communication parfaitement adaptée à sa ligne éditoriale."
     },
     {
       "text": "Chez Gipsy Baby, Sarah gère elle-même la communication de sa marque : comme toute jeune entreprise, elle n’a pas de budget dédié. Sa stratégie de visibilité ? Miser presque exclusivement sur la presse nationale. Ancienne attachée de presse, elle sait qu’en apparaissant dans la presse grand public, elle se fera un nom rapidement. Mais ce n’est pas tout : Gipsy Baby s’est aussi adressée à des médias spécialisés, la presse tourisme pour toucher les voyageurs, la presse business pour intéresser des investisseurs, et celle des jeunes parents.",
@@ -86,8 +93,16 @@
       "type": "h3"
     },
     {
-      "text": "Un partenariat engage les entreprises entre elles : un mauvais choix risquerait de remettre en cause votre crédibilité et de ternir votre image. Privilégiez donc la qualité à la quantité. Il faut AVANT TOUT que votre potentiel futur partenaire corresponde à vos valeurs et à votre image. Et rappelez-vous : les collaborations les plus efficaces sont celles qui durent, soyez patiente, les résultats arriveront !",
-      "type": "p"
+      "type": "p",
+      "text": "Un partenariat engage les entreprises entre elles : un mauvais choix risquerait de remettre en cause votre crédibilité et de ternir votre image. Privilégiez donc la qualité à la quantité. Il faut AVANT TOUT que votre potentiel futur partenaire corresponde à vos valeurs et à votre image."
+    },
+    {
+      "type": "phrase",
+      "text": "Les collaborations les plus efficaces sont celles qui durent."
+    },
+    {
+      "type": "p",
+      "text": "Soyez patiente, les résultats arriveront !"
     },
     {
       "text": "Chez Gipsy Baby, Sarah ne s’est entourée que de marques françaises bio haut de gamme, sélectionnées elle-même avec précaution et en connaissance de cause (Sarah est maman d’une petite fille). « *J’avais envie de mettre en avant des marques émergentes françaises pour faire découvrir à mes clients des produits de qualité.* »",

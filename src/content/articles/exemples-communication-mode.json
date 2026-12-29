@@ -1,5 +1,12 @@
 {
   "updated_at": "2026-12-29T21:00:00+00:00",
+  "accent": "5 exemples",
+  "intro": "Respire, Fempo, Asphalte, Veja et Girlfriend Collective : ce que ces marques ont fait pour se faire connaître, et ce que vous pouvez leur emprunter.",
+  "resume": [
+    "Respire a vendu 21 000 déos en préventes, sans publicité traditionnelle.",
+    "Fempo et Asphalte demandent l’avis de leur public avant de produire.",
+    "Veja et Girlfriend Collective ont compté sur le bouche-à-oreille."
+  ],
   "content": [
     {
       "text": "Vous voulez savoir comment une petite marque de lifestyle peut passer de « personne ne me connaît » à « j’ai des fans qui pleurent d’émotion quand je lance mon nouveau produit » ? *(J’exagère à peine.)* Vous êtes au bon endroit.",
@@ -284,8 +291,16 @@
       "type": "h3"
     },
     {
-      "text": "Quand la plupart des marques consacrent 50 à 70 % de leur budget à la com’ (oui, oui), Veja a pris une décision radicale : **« Zéro budget pub. On met tout dans le produit. »** Ce n’est pas un gimmick, c’est une vraie stratégie.",
-      "type": "p"
+      "type": "p",
+      "text": "Quand la plupart des marques consacrent 50 à 70 % de leur budget à la com’ (oui, oui), Veja a pris une décision radicale :"
+    },
+    {
+      "type": "phrase",
+      "text": "« Zéro budget pub. On met tout dans le produit. »"
+    },
+    {
+      "type": "p",
+      "text": "Ce n’est pas un gimmick, c’est une vraie stratégie."
     },
     {
       "alt": "site web veja",
