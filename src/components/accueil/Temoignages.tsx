@@ -6,19 +6,19 @@ const TEMOIGNAGES = [
       "Les actions mises en place se sont rapidement traduites par une prise de confiance en moi, et donc de mes tarifs.",
     nom: "Abigail Sia",
     role: "Styliste et directrice artistique",
-    photo: "/da-2026/accueil/abigail.png",
+    photo: "/da-2026/accueil/abigail.webp",
   },
   {
     citation: "[…] une grande capacité d’écoute […]",
     nom: "Emmanuelle Riboud",
     role: "Cheffe et fondatrice de Ressources",
-    photo: "/da-2026/accueil/emmanuelle.png",
+    photo: "/da-2026/accueil/emmanuelle.webp",
   },
   {
     citation: "[…] un excellent état d’esprit, très positif.",
     nom: "Laurent Hequily",
     role: "Fondateur d’Okahina Wave",
-    photo: "/da-2026/accueil/laurent.png",
+    photo: "/da-2026/accueil/laurent.webp",
   },
 ];
 
