@@ -1059,7 +1059,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 0.6em clamp(28px, 4vw, 60px);
 }
-/* Le calendrier, une ligne par chantier et une couleur par temps de la campagne. */
+/* Le calendrier, une ligne par chantier : des barres pour le travail, des étoiles pour les sorties. */
 #deleguer .semaines {
   display: grid;
   grid-template-columns: repeat(16, minmax(0, 1fr));
@@ -1087,17 +1087,45 @@
 }
 #deleguer .planning i {
   display: flex;
+  grid-row: 1;
   align-items: center;
-  min-height: 52px;
+  min-height: 48px;
   margin-inline: 2px;
   padding: 6px 10px;
   border-radius: 6px;
-  background: var(--blanc);
-  box-shadow: inset 0 0 0 1px var(--prune);
+  background: var(--jaune);
   font-style: normal;
 }
-#deleguer .planning [data-phase] {
-  box-shadow: none;
+#deleguer .planning i.echange {
+  background: var(--lilas);
+}
+#deleguer .planning .sortie {
+  grid-row: 2;
+  padding: 7px 0 7px 6px;
+  white-space: nowrap;
+}
+#deleguer .sortie {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#deleguer .etoile {
+  flex: none;
+  width: 18px;
+  fill: currentColor;
+}
+#deleguer .planning .legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 22px;
+}
+#deleguer .planning .legende i {
+  width: 26px;
+  min-height: 18px;
+  margin: 0;
+  padding: 0;
+  border-radius: 4px;
 }
 #deleguer .exemple-devis [data-phase="0"] {
   background: var(--jaune);
@@ -1148,6 +1176,13 @@
   }
   #deleguer .phases .semaines {
     margin-block: 12px;
+  }
+  #deleguer .phases .sortie {
+    align-items: flex-start;
+    margin-top: 10px;
+  }
+  #deleguer .phases .etoile {
+    margin-top: 2px;
   }
   #deleguer .phases i {
     grid-row: 1;

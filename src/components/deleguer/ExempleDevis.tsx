@@ -83,78 +83,87 @@ const POUR_VOUS = [
 // Le calendrier compte seize semaines, d'octobre à janvier. « de » et « a » sont des semaines comprises.
 const SEMAINES = 16;
 const MOIS = ["Octobre", "Novembre", "Décembre", "Janvier"];
+// Au téléphone, la campagne se lit en quatre temps.
 const PHASES = [
   {
     nom: "Préparer",
     quand: "Début octobre",
-    quoi: "Le plan, la page de don, l’outil d’emailing et les messages pour vos relais. Le bandeau part dès votre accord.",
+    fais: "Le plan, la page de don, l’outil d’emailing et les messages pour vos relais.",
+    sort: "Le bandeau dans vos emails.",
     de: 1,
     a: 2,
   },
   {
     nom: "Lancer",
     quand: "De mi-octobre à fin novembre",
-    quoi: "Les premiers emails, les vidéos et les messages de vos relais.",
+    fais: "J’écris les newsletters, je tourne et je monte les vidéos, je contacte vos relais.",
+    sort: "La page de don, la newsletter de lancement et les premières vidéos.",
     de: 3,
     a: 8,
   },
   {
     nom: "Relancer",
     quand: "Décembre",
-    quoi: "Les relances, et le rappel de la réduction d’impôt la dernière semaine.",
+    fais: "Je relance vos bénévoles et vos partenaires, et je termine les derniers contenus.",
+    sort: "Deux newsletters, les dernières vidéos et le rappel de la réduction d’impôt.",
     de: 9,
     a: 12,
   },
   {
     nom: "Faire le bilan",
     quand: "Janvier",
-    quoi: "Le bilan, et ce qu’on garde pour l’année suivante.",
+    fais: "Je regarde ce qui a marché et ce qu’on garde pour l’année suivante.",
+    sort: "Le bilan, offert.",
     de: 13,
     a: 16,
   },
 ];
-// phase : le rang dans PHASES, qui donne la couleur. Sans phase, la barre court sur toute la campagne.
-const LIGNES: {
-  nom: string;
-  barres: { texte: string; de: number; a: number; phase?: number }[];
-}[] = [
-  { nom: "Le plan", barres: [{ texte: "Objectif, messages", de: 1, a: 2, phase: 0 }] },
+type Barre = { texte: string; de: number; a: number; echange?: boolean };
+// barres : ce que je fais. sorties : la semaine où quelque chose est publié ou envoyé.
+const LIGNES: { nom: string; barres: Barre[]; sorties?: { texte: string; de: number }[] }[] = [
+  { nom: "Le plan", barres: [{ texte: "Je prépare", de: 1, a: 2 }] },
   {
     nom: "La page de don",
-    barres: [
-      { texte: "Écriture", de: 1, a: 2, phase: 0 },
-      { texte: "En ligne jusqu’au 31 décembre", de: 3, a: 12 },
-    ],
+    barres: [{ texte: "J’écris", de: 1, a: 2 }],
+    sorties: [{ texte: "En ligne", de: 3 }],
   },
   {
     nom: "Les relais",
     barres: [
-      { texte: "Messages, kit", de: 1, a: 2, phase: 0 },
-      { texte: "Bénévoles et partenaires en parlent", de: 3, a: 8, phase: 1 },
-      { texte: "Je relance tout le monde", de: 9, a: 12, phase: 2 },
+      { texte: "J’écris", de: 1, a: 2 },
+      { texte: "J’échange avec les bénévoles et les partenaires", de: 3, a: 12, echange: true },
+    ],
+    sorties: [
+      { texte: "Kit envoyé", de: 3 },
+      { texte: "Relance", de: 9 },
     ],
   },
   {
     nom: "Les emails",
     barres: [
-      { texte: "Outil, bandeau", de: 1, a: 2, phase: 0 },
-      { texte: "Newsletter de lancement", de: 3, a: 8, phase: 1 },
-      { texte: "Relances et réduction d’impôt", de: 9, a: 12, phase: 2 },
+      { texte: "J’installe l’outil", de: 1, a: 2 },
+      { texte: "J’écris les trois newsletters", de: 3, a: 11 },
+    ],
+    sorties: [
+      { texte: "Bandeau", de: 1 },
+      { texte: "Lancement", de: 4 },
+      { texte: "Relance", de: 9 },
+      { texte: "Rappel", de: 12 },
     ],
   },
   {
     nom: "Les réseaux",
     barres: [
-      { texte: "Vos comptes", de: 1, a: 2, phase: 0 },
-      { texte: "Vidéos en ligne", de: 3, a: 8, phase: 1 },
-      { texte: "Derniers rappels", de: 9, a: 12, phase: 2 },
+      { texte: "Je prépare vos comptes", de: 1, a: 2 },
+      { texte: "Je tourne et je monte les vidéos", de: 3, a: 10 },
     ],
+    sorties: [5, 7, 9, 11].map((de) => ({ texte: "Vidéo", de })),
   },
   {
     nom: "Le suivi",
     barres: [
-      { texte: "Un point par semaine, pendant onze semaines", de: 2, a: 12 },
-      { texte: "Bilan offert", de: 13, a: 16, phase: 3 },
+      { texte: "Un point par semaine avec votre équipe", de: 2, a: 12, echange: true },
+      { texte: "Je fais le bilan", de: 13, a: 16 },
     ],
   },
 ];
@@ -168,6 +177,14 @@ const total = BLOCS.reduce((somme, { prix }) => somme + prix, 0);
 const euros = (montant: number) =>
   `${String(Math.round(montant)).replace(/\B(?=(\d{3})+$)/g, "\u00a0")}\u00a0€`;
 const ttc = (ht: number) => euros(ht * (1 + TVA));
+
+function Etoile() {
+  return (
+    <svg className="etoile" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 1.5l3.1 6.9 7.4.8-5.5 5 1.6 7.4L12 17.8l-6.6 3.8L7 14.2l-5.5-5 7.4-.8z" />
+    </svg>
+  );
+}
 
 /** Le bouton de la section « Un devis que vous pouvez faire circuler », et le devis qu'il ouvre. */
 export function ExempleDevis() {
@@ -301,21 +318,42 @@ export function ExempleDevis() {
                   ))}
                 </span>
               </div>
-              {LIGNES.map(({ nom, barres }) => (
+              {LIGNES.map(({ nom, barres, sorties = [] }) => (
                 <div key={nom}>
                   <span>{nom}</span>
                   <span className="semaines">
-                    {barres.map(({ texte, de, a, phase }) => (
-                      <i key={texte} data-phase={phase} style={place(de, a)}>
+                    {barres.map(({ texte, de, a, echange }) => (
+                      <i
+                        key={texte}
+                        className={echange ? "echange" : undefined}
+                        style={place(de, a)}
+                      >
                         {texte}
                       </i>
+                    ))}
+                    {sorties.map(({ texte, de }) => (
+                      <span key={de} className="sortie" style={place(de, de + 2)}>
+                        <Etoile />
+                        {texte}
+                      </span>
                     ))}
                   </span>
                 </div>
               ))}
+              <p className="legende">
+                <span>
+                  <i /> Je prépare, je produis
+                </span>
+                <span>
+                  <i className="echange" /> J’échange avec vous et vos relais
+                </span>
+                <span>
+                  <Etoile /> Je publie ou j’envoie
+                </span>
+              </p>
             </div>
             <ol className="phases">
-              {PHASES.map(({ nom, quand, quoi, de, a }, i) => (
+              {PHASES.map(({ nom, quand, fais, sort, de, a }, i) => (
                 <li key={nom} data-phase={i}>
                   <h4>{nom}</h4>
                   <p>{quand}</p>
@@ -323,7 +361,11 @@ export function ExempleDevis() {
                     <i style={place(1, SEMAINES)} />
                     <i style={place(de, a)} />
                   </span>
-                  <p>{quoi}</p>
+                  <p>{fais}</p>
+                  <p className="sortie">
+                    <Etoile />
+                    <span>{sort}</span>
+                  </p>
                 </li>
               ))}
             </ol>
