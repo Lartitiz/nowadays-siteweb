@@ -1,0 +1,508 @@
+/*
+ * Les schémas en plus des articles (SchemasEnPlus.tsx). À charger après socle.css
+ * et pages.css. Tout est sous .da26 .scp ; les classes commencent par scp-.
+ * La mise en page suit la largeur du schéma lui-même, pas celle de l'écran.
+ */
+.da26 .prose figure.scp {
+  container: scp / inline-size;
+  margin-block: 3.2em;
+  padding-block: clamp(36px, 3.4vw, 60px);
+  border-block: 1px solid var(--filet);
+}
+.da26 .scp :is(p, ul, ol, li, fieldset, legend, div) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.da26 .scp p {
+  text-wrap: pretty;
+}
+.da26 .scp svg {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+.da26 .scp :is(b, .scp-lie) {
+  white-space: nowrap;
+}
+.da26 .scp b {
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.da26 .scp .scp-titre {
+  margin: 0;
+  font: 400 clamp(31px, 6cqi, 54px) / 1.06 var(--titre);
+  letter-spacing: -0.017em;
+  text-align: center;
+  text-wrap: balance;
+}
+.da26 .scp .scp-intro {
+  max-width: 30em;
+  margin: 14px auto 0;
+  text-align: center;
+  text-wrap: balance;
+}
+.da26 .scp :is(.scp-titre, .scp-intro) + :not(.scp-intro) {
+  margin-top: clamp(28px, 4.6cqi, 44px);
+}
+.da26 .scp .scp-nom {
+  display: block;
+  font: 400 1.42em / 1.1 var(--titre);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.da26 .scp .scp-petit {
+  display: block;
+  margin-top: 0.4em;
+  font-size: 0.95em;
+}
+
+/* --- Boutons : un champ caché dans son étiquette ------------------------------ */
+.da26 .scp .scp-bouton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid var(--prune);
+  border-radius: 8px;
+  background: var(--prune);
+  color: var(--blanc);
+  line-height: 1.1;
+  cursor: pointer;
+}
+.da26 .scp .scp-bouton input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.da26 .scp .scp-bouton:has(:focus-visible) {
+  outline: 3px solid var(--prune);
+  outline-offset: 4px;
+}
+
+/* --- Le message ----------------------------------------------------------------- */
+.da26 .scp .scp-lettre {
+  padding: 0.5em clamp(20px, 4.4cqi, 40px);
+  border-radius: 12px;
+  background: var(--brume);
+}
+.da26 .scp .scp-lettre li {
+  display: grid;
+  grid-template-columns: 9.2em 1fr;
+  gap: 1.6em;
+  padding-block: 1.25em;
+}
+.da26 .scp .scp-lettre li + li {
+  border-top: 1px solid var(--filet);
+}
+.da26 .scp .scp-rien {
+  opacity: 0.75;
+}
+.da26 .scp .scp-action {
+  margin-top: 28px;
+  text-align: center;
+}
+.da26 .scp--message:not(:has(input:checked)) :is(.scp-copie, .scp-retour),
+.da26 .scp--message:has(input:checked) :is(.scp-complet, .scp-aller) {
+  display: none;
+}
+.da26 .scp--message .scp-copie {
+  margin-top: clamp(28px, 4.6cqi, 44px);
+}
+
+/* --- Les jours : un rond par jour ----------------------------------------------- */
+.da26 .scp .scp-mois {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 34px;
+}
+.da26 .scp .scp-mois i {
+  position: relative;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lilas);
+  font-style: normal;
+}
+.da26 .scp i.scp-rond,
+.da26 .scp .scp-mois i.scp-rond {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.da26 .scp .scp-mois span {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  font-size: 17px;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.da26 .scp .scp-mois i:first-child span {
+  left: 0;
+  transform: none;
+}
+.da26 .scp .scp-mois i:last-child span {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+.da26 .scp .scp-rond.scp-plein {
+  background: var(--prune);
+}
+.da26 .scp .scp-rond.scp-vide {
+  background: var(--blanc);
+  box-shadow: inset 0 0 0 2px var(--prune);
+}
+.da26 .scp .scp-rond.scp-moitie {
+  background: linear-gradient(90deg, var(--prune) 50%, var(--lilas) 50%);
+}
+.da26 .scp .scp-etapes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 3cqi, 28px);
+  margin-top: 36px;
+}
+.da26 .scp .scp-etapes i {
+  display: block;
+  margin-bottom: 14px;
+}
+
+/* --- La question ------------------------------------------------------------------ */
+.da26 .scp .scp-question {
+  padding: clamp(28px, 5cqi, 48px) clamp(20px, 4cqi, 40px);
+  border-radius: 20px;
+  background: var(--beurre);
+  text-align: center;
+}
+.da26 .scp .scp-question legend {
+  float: left;
+  width: 100%;
+  font: 400 clamp(26px, 4.4cqi, 40px) / 1.15 var(--titre);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.da26 .scp .scp-question div {
+  clear: both;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 24px;
+}
+.da26 .scp .scp-question .scp-bouton {
+  min-width: 92px;
+}
+.da26 .scp .scp-question .scp-bouton:has(:checked) {
+  background: var(--blanc);
+  color: var(--prune);
+  box-shadow: inset 0 0 0 1px var(--prune);
+}
+.da26 .scp .scp-reponses {
+  display: flex;
+  justify-content: center;
+  gap: clamp(28px, 5cqi, 52px);
+  margin-top: clamp(28px, 4.6cqi, 44px);
+}
+.da26 .scp .scp-reponses > div {
+  flex: 0 1 25em;
+}
+.da26 .scp .scp-reponses svg {
+  width: 110px;
+  margin-bottom: 16px;
+}
+.da26 .scp .scp-reponses .scp-nom + p {
+  margin-top: 0.5em;
+}
+.da26 .scp--question:has([value="oui"]:checked) .scp-non,
+.da26 .scp--question:has([value="non"]:checked) .scp-oui {
+  display: none;
+}
+
+/* --- Les perles -------------------------------------------------------------------- */
+.da26 .scp .scp-fil {
+  --perle: 64px;
+  --rare: 96px;
+  position: relative;
+  max-width: 30em;
+  margin-inline: auto;
+}
+.da26 .scp .scp-fil::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--perle) / 2);
+  bottom: calc(var(--rare) / 2);
+  left: calc(var(--rare) / 2 - 1px);
+  width: 2px;
+  background: var(--prune);
+}
+.da26 .scp .scp-fil label,
+.da26 .scp .scp-rare {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rare) 1fr;
+  align-items: center;
+  gap: 22px;
+  padding-block: 9px;
+}
+.da26 .scp .scp-fil label {
+  cursor: pointer;
+}
+.da26 .scp .scp-fil input {
+  appearance: none;
+  justify-self: center;
+  width: var(--perle);
+  height: var(--perle);
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lilas);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.da26 .scp .scp-fil input:checked {
+  background: var(--prune);
+}
+.da26 .scp .scp-rare i {
+  width: var(--rare);
+  height: var(--rare);
+  border-radius: 50%;
+  background: var(--blanc);
+  box-shadow: inset 0 0 0 2px var(--prune);
+  transition: background 0.2s;
+}
+.da26 .scp .scp-fil:not(:has(input:not(:checked))) .scp-rare i {
+  background: var(--beurre);
+}
+
+/* --- Le flacon ---------------------------------------------------------------------- */
+.da26 .scp .scp-flacons {
+  display: grid;
+  grid-template-columns: 1fr clamp(92px, 26cqi, 230px) 1fr;
+  align-items: center;
+  gap: clamp(12px, 3.4cqi, 30px);
+}
+.da26 .scp .scp-flacons > div:first-child {
+  text-align: right;
+}
+.da26 .scp .scp-flacons li {
+  font: 400 clamp(26px, 5cqi, 44px) / 1.32 var(--titre);
+  letter-spacing: -0.012em;
+}
+.da26 .scp .scp-flacons ul {
+  margin-top: 8px;
+}
+
+/* --- Trois dessins : les portes, les récits -------------------------------------------- */
+.da26 .scp .scp-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3.8cqi, 36px);
+}
+.da26 .scp .scp-trio .scp-nom {
+  margin-top: 0.7em;
+}
+
+/* --- L'ordre --------------------------------------------------------------------------- */
+.da26 .scp .scp-suite + .scp-suite {
+  margin-top: 40px;
+}
+.da26 .scp .scp-suite ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+.da26 .scp .scp-suite li {
+  min-height: 7.4em;
+  padding: 1.25em 1.05em;
+  background: var(--lilas);
+}
+.da26 .scp .scp-suite li p + p {
+  margin-top: 0.5em;
+  font-size: 0.92em;
+  line-height: 1.35;
+}
+.da26 .scp .scp-suite .scp-produit {
+  background: var(--prune);
+  color: var(--blanc);
+}
+
+/* --- Les réponses ------------------------------------------------------------------------ */
+.da26 .scp :is(.scp-entete, .scp-echanges div) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(8px, 2cqi, 18px);
+}
+.da26 .scp .scp-entete {
+  text-align: center;
+}
+.da26 .scp .scp-echanges {
+  display: grid;
+  gap: 36px;
+  margin-top: 26px;
+}
+.da26 .scp .scp-echanges li > p {
+  margin-bottom: 14px;
+  font: italic 400 1.5em / 1.15 var(--titre);
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+}
+.da26 .scp .scp-echanges div p {
+  display: flex;
+  align-items: center;
+  padding: 1.2em clamp(16px, 3.4cqi, 30px);
+  border-radius: 20px;
+}
+.da26 .scp .scp-echanges .scp-pleine {
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .scp .scp-echanges .scp-creuse {
+  box-shadow: inset 0 0 0 1.5px var(--prune);
+}
+
+/* --- Une idée, trois formats --------------------------------------------------------------- */
+.da26 .scp .scp-formats {
+  display: grid;
+  grid-template-columns: 1.25fr 1.5fr 1fr 0.84fr;
+  align-items: end;
+  gap: clamp(18px, 3.6cqi, 34px);
+}
+/* Les quatre légendes gardent la même hauteur, pour que les dessins restent alignés. */
+.da26 .scp .scp-formats li {
+  display: grid;
+  grid-template-rows: auto 5.4em;
+}
+.da26 .scp .scp-formats svg + * {
+  margin-top: 12px;
+}
+.da26 .scp .scp-formats :is(li > p, .scp-nom + p) {
+  font-size: 0.95em;
+  line-height: 1.35;
+}
+
+/* --- Schéma étroit (téléphone) ------------------------------------------------------------------ */
+@container scp (max-width: 540px) {
+  .da26 .scp .scp-lettre li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-block: 18px;
+  }
+  .da26 .scp .scp-mois i {
+    width: 6px;
+    height: 6px;
+  }
+  .da26 .scp .scp-mois i.scp-rond {
+    width: 18px;
+    height: 18px;
+  }
+  .da26 .scp .scp-mois span {
+    bottom: 26px;
+    font-size: 14px;
+  }
+  .da26 .scp .scp-etapes {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .da26 .scp .scp-etapes li {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    column-gap: 16px;
+  }
+  .da26 .scp .scp-etapes i {
+    margin: 2px 0 0;
+  }
+  .da26 .scp .scp-etapes .scp-petit {
+    grid-column: 2;
+  }
+  .da26 .scp .scp-reponses {
+    flex-direction: column;
+  }
+  .da26 .scp .scp-reponses > div {
+    flex: none;
+  }
+  .da26 .scp .scp-fil {
+    --perle: 56px;
+    --rare: 80px;
+  }
+  .da26 .scp :is(.scp-fil label, .scp-rare) {
+    gap: 18px;
+  }
+  .da26 .scp .scp-trio {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .da26 .scp .scp-trio li {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    align-items: center;
+    gap: 20px;
+  }
+  .da26 .scp .scp-trio .scp-nom {
+    margin-top: 0;
+  }
+  .da26 .scp .scp-suite ol {
+    gap: 5px;
+  }
+  .da26 .scp .scp-suite li {
+    min-height: 150px;
+    padding: 16px 9px;
+  }
+  .da26 .scp .scp-suite li .scp-nom {
+    font-size: 22px;
+  }
+  .da26 .scp .scp-suite li p + p {
+    font-size: 14px;
+  }
+  .da26 .scp .scp-entete .scp-nom {
+    font-size: 23px;
+  }
+  .da26 .scp .scp-echanges div p {
+    padding-block: 18px;
+    border-radius: 16px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .da26 .scp .scp-formats {
+    grid-template-columns: 1.5fr 1fr 0.84fr;
+  }
+  .da26 .scp .scp-formats li {
+    grid-template-rows: auto 4.4em;
+  }
+  .da26 .scp .scp-formats li:first-child {
+    display: block;
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 230px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .da26 .scp .scp-formats li > p {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+}
+@container scp (max-width: 330px) {
+  .da26 .scp .scp-suite li {
+    padding-inline: 7px;
+  }
+  .da26 .scp .scp-suite li p + p {
+    font-size: 13px;
+  }
+}

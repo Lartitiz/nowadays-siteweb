@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SITE_ORIGIN, absoluteUrl } from "@/lib/site";
 import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { Tete } from "@/components/da-2026/Briques";
+import { Cookies } from "@/components/Cookies";
 import { Mesure } from "@/components/Mesure";
 
 function NotFoundComponent() {
@@ -186,6 +187,8 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Mesure d'audience maison : voir src/lib/mesure.functions.ts. */}
       <Mesure />
+      {/* Google Analytics, seulement après accord : voir src/lib/consentement.ts. */}
+      <Cookies />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
