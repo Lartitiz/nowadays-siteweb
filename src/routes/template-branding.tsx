@@ -10,13 +10,13 @@ export const Route = createFileRoute("/template-branding")({
       {
         name: "description",
         content:
-          "Reçois gratuitement mon template de branding : 8 étapes pour construire ta stratégie de marque, de la mission au storytelling et à l'identité visuelle.",
+          "Reçois gratuitement mon modèle de branding : 7 petites étapes pour poser ta stratégie de marque, de ta mission à ton identité visuelle et à tes sujets.",
       },
       { property: "og:title", content: "Template Branding gratuit : stratégie de marque" },
       {
         property: "og:description",
         content:
-          "Le modèle à modifier pour clarifier ta marque en 8 étapes. Gratuit, reçu directement par email.",
+          "Le modèle à remplir dans Canva pour poser ta marque en 7 petites étapes. Gratuit, reçu par e-mail.",
       },
       { property: "og:url", content: absoluteUrl("/template-branding") },
       { property: "og:type", content: "article" },
@@ -29,35 +29,31 @@ export const Route = createFileRoute("/template-branding")({
 const PLAN = [
   {
     title: "Ta mission",
-    body: "Définis la raison d'être de ta marque : pourquoi elle existe et quel problème elle cherche à résoudre. C'est le socle de ton identité.",
+    body: "Ce qui t'agace depuis longtemps, et ce que tu aimerais voir changer. Tu repars avec une phrase.",
   },
   {
     title: "Ton audience",
-    body: "Identifie tes clientes idéales. Comprends leurs besoins, leurs désirs et comment elles interagissent avec des marques comme la tienne.",
+    body: "Une seule vraie personne, avec ses mots à elle : ce qu'elle cherche, ce qui la retient, et le moment où elle pense à toi.",
   },
   {
-    title: "Ton offre & positionnement",
-    body: "Détaille tes produits ou services et positionne ta marque de manière unique pour te démarquer de la concurrence.",
+    title: "Ton positionnement",
+    body: "Ce que les autres ne font pas, et ta phrase de présentation : quoi, pour qui, et ce qu'on y gagne.",
   },
   {
-    title: "Tes storytellings",
-    body: "Crée des histoires captivantes qui communiquent tes valeurs et résonnent émotionnellement avec ton audience.",
+    title: "Tes valeurs",
+    body: "Trois valeurs à choisir, comment elles se voient dans ton travail, ce contre quoi tu te bats et la cause que tu défends.",
   },
   {
-    title: "Tes valeurs, ennemis et combats",
-    body: "Expose tes valeurs fondamentales, identifie les problématiques que tu combats et montre comment ta marque s'y oppose activement.",
+    title: "Ton ton",
+    body: "Trois mots qui te ressemblent, les tiens, ceux que tu laisses aux autres, et une première phrase réécrite.",
   },
   {
     title: "Ton identité visuelle",
-    body: "Développe une identité cohérente qui reflète ta mission : logo, palette de couleurs, style typographique.",
+    body: "Six images qui te plaisent, trois couleurs, deux polices et une piste pour ton logo, réunies sur une page.",
   },
   {
-    title: "Tes territoires d'expression",
-    body: "Identifie les plateformes et les moyens de communication où ta marque peut s'exprimer pleinement et toucher ton audience.",
-  },
-  {
-    title: "Ta liste de contenus à créer",
-    body: "Planifie les contenus qui soutiennent ta stratégie de marque, des vidéos engageantes aux articles de blog.",
+    title: "Tes sujets",
+    body: "De quoi tu vas parler dans tes posts, tes e-mails et sur ton site, avec tes trois premières idées de contenus.",
   },
 ];
 
@@ -71,9 +67,9 @@ function Page() {
           Ton template de branding <em>en cadeau</em>
         </>
       }
-      chapo="Un modèle à modifier, structuré et pratique, pour clarifier ta stratégie de marque en 8 étapes. Pensé pour les entrepreneures et créatrices engagées, débutantes ou expérimentées."
+      chapo="Que dit-on de toi quand on te recommande ? Un modèle à remplir en 7 petites étapes, avec une seule chose à faire par page, pour poser ta stratégie de marque à ton rythme."
       bouton="Recevoir mon modèle"
-      note="Gratuit, reçu directement par e-mail."
+      note="Gratuit, à remplir directement dans Canva (un compte gratuit suffit)."
       merci="Merci ! Ton template arrive dans quelques minutes."
       fin={{
         titre: (
@@ -81,13 +77,14 @@ function Page() {
             Reçois ton template <em>maintenant</em>
           </>
         ),
-        texte: "Le modèle arrive directement dans ta boîte mail. Bonne stratégie, Laetitia.",
+        texte:
+          "Il arrive dans ta boîte mail. C'est un modèle Canva : tu en fais ta copie avec un compte gratuit, et tu remplis les cases jaunes. À toi de jouer, Laetitia.",
       }}
     >
       <Bande>
         <div className="centre">
           <h2>
-            Ta stratégie de marque, <em>en 8 étapes</em>
+            Ta stratégie de marque, <em>en 7 étapes</em>
           </h2>
         </div>
         <ol className="huit">
@@ -108,16 +105,14 @@ function Page() {
         }
       >
         <p>
-          Ce template s’adresse aux entrepreneures et créatrices engagées qui cherchent à développer
-          leur activité avec une approche stratégique, que tu sois novice ou expérimentée.
+          À toi si tu lances ton projet, ou s’il tourne déjà et que tu n’arrives toujours pas à dire
+          simplement ce que tu fais.
         </p>
-        <p>Il est conçu pour&nbsp;:</p>
+        <p>À la fin, tu auras&nbsp;:</p>
         <ul className="puces">
-          <li>Faciliter la création et le renforcement de ton identité de marque.</li>
-          <li>
-            Explorer diverses stratégies de positionnement pour distinguer ta marque sur le marché.
-          </li>
-          <li>Maintenir une cohérence de marque dans le temps.</li>
+          <li>Une phrase pour dire ce que tu fais, et pour qui.</li>
+          <li>Ta marque résumée sur une seule page.</li>
+          <li>Ton identité visuelle sur une autre, à donner à qui crée un visuel pour toi.</li>
         </ul>
       </Duo>
     </Guide>
