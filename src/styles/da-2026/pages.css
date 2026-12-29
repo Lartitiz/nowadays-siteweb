@@ -1228,6 +1228,50 @@
   }
 }
 
+/* Captures d'un outil (calendrier éditorial), en grand pour rester lisibles. */
+.da26:where(.interieur) .captures {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+.da26:where(.interieur) .captures img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: clamp(28px, 3vw, 48px);
+  border: 1px solid var(--filet);
+  border-radius: 12px;
+}
+.da26:where(.interieur) .captures .reperes {
+  margin-top: clamp(28px, 3vw, 48px);
+  text-align: center;
+}
+.da26:where(.interieur) .captures .reperes img {
+  margin-top: 18px;
+}
+.da26:where(.interieur) .captures .onglets li {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 0 4vw;
+  align-items: baseline;
+  margin-top: clamp(48px, 5vw, 84px);
+}
+.da26:where(.interieur) .captures .onglets picture {
+  grid-column: 1 / -1;
+}
+.da26:where(.interieur) .captures .lignes {
+  margin-top: clamp(48px, 5vw, 84px);
+}
+@media (max-width: 760px) {
+  .da26:where(.interieur) .captures .onglets li {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  /* Trop large pour un téléphone : la phrase suffit. */
+  .da26:where(.interieur) .captures .reperes img {
+    display: none;
+  }
+}
+
 /* === Guides gratuits ====================================================== */
 .da26:where(.interieur) .recevoir {
   max-width: 980px;
