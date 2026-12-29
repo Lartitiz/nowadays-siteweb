@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Foire } from "@/components/da-2026/Briques";
-import { Benefices, Guide, PourQui, Pourquoi, Programme } from "@/components/da-2026/Guide";
+import { Duo, Foire } from "@/components/da-2026/Briques";
+import { Benefices, Guide, PourQui, Programme } from "@/components/da-2026/Guide";
 import { absoluteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/guide-storytelling")({
@@ -209,14 +209,12 @@ function Page() {
           "Il arrive dans ta boîte mail. C'est un modèle Canva : tu en fais ta copie avec un compte gratuit, et tu remplis les pages jaunes. Bonne écriture, Laetitia.",
       }}
     >
-      <Pourquoi
+      <Duo
         titre={
           <>
             Pourquoi écrire <em>son storytelling&nbsp;?</em>
           </>
         }
-        avis="« Simple, clair et hyper efficace. Ce guide m'a permis de créer un storytelling qui résonne vraiment. »"
-        signature="Une lectrice"
       >
         <p>
           Tu sais ce que tu fais. Tu sais pourquoi tu le fais. Mais quand il faut le raconter (bio
@@ -231,7 +229,7 @@ function Page() {
           Ce guide te donne une méthode concrète, testée sur les marques que j’accompagne, pour
           formuler un récit qui te ressemble, et que tu pourras décliner partout.
         </p>
-      </Pourquoi>
+      </Duo>
       <Benefices
         titre={
           <>
