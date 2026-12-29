@@ -2,6 +2,12 @@
   "updated_at": "2026-12-29T21:00:00+00:00",
   "cover_url": "/blog/brand-content-couverture.webp",
   "cover_alt": "« 30 idées », et trente ronds dont trois à garder",
+  "accent": "30 idées",
+  "resume": [
+    "Un contenu plus éthique, c’est moins de contenus, mais qui durent et qu’on peut réutiliser.",
+    "Gardez 3 à 5 piliers, et coupez celui qui n’apporte rien.",
+    "Une même idée peut devenir un post, une story et un email."
+  ],
   "content": [
     {
       "text": "Tenir une communication régulière quand on dirige **une petite marque éthique**, c’est tout un défi : il faut constamment trouver de nouvelles idées, sans trahir ses valeurs, ni s’épuiser. *(Parce que ça prend BEAUCOUP TROP DE TEMPS de créer du contenu, on le sait.)*",
@@ -25,7 +31,7 @@
     },
     {
       "text": "Un contenu éthique, ce n’est pas du « plus » de contenu, c’est du « mieux ».",
-      "type": "p"
+      "type": "phrase"
     },
     {
       "text": "• C’est **refuser d’alimenter l’infobésité** numérique et choisir la sobriété : publier des contenus qui durent, qu’on peut relire, réutiliser, transmettre.",

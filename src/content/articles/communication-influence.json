@@ -2,6 +2,13 @@
   "updated_at": "2026-12-29T21:00:00+00:00",
   "cover_url": "/blog/communication-influence-couverture.webp",
   "cover_alt": "« Influencer ou manipuler ? », le second mot à moitié caché",
+  "accent": "origines, évolutions et mutations",
+  "intro": "D’où elle vient, ce qui la distingue du marketing d’influence, et comment s’en servir de façon responsable.",
+  "resume": [
+    "La communication d’influence cherche à orienter des décisions publiques. Le marketing d’influence fait recommander une marque par des personnes suivies.",
+    "Elle remonte à la rhétorique grecque, au IVe siècle avant notre ère.",
+    "Elle peut servir une cause sociale ou environnementale, à condition de rester transparente."
+  ],
   "content": [
     {
       "text": "Arme de manipulation massive ou communication d’entreprise authentique, la communication d’influence fait débat depuis toujours.",
@@ -76,8 +83,9 @@
       "id": "histoire"
     },
     {
-      "text": "« Le lien est ténu entre argumentation et influence, et la dérive vers la manipulation est facile », précise la psychosociologue de formation, executive coach et consultante en accompagnement [Christine Marsan](https://christinemarsan.fr/).",
-      "type": "p"
+      "type": "phrase",
+      "text": "« Le lien est ténu entre argumentation et influence, et la dérive vers la manipulation est facile. »",
+      "source": "[Christine Marsan](https://christinemarsan.fr/), psychosociologue de formation, executive coach et consultante en accompagnement"
     },
     {
       "text": "En tant qu’entreprise vous avez un rôle sociétal à jouer, dépassant vos seuls desseins économiques, pour prouver que : oui, la communication d’influence peut vous servir positivement tout en étant responsable !",

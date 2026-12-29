@@ -1,10 +1,13 @@
 {
   "updated_at": "2026-12-29T21:00:00+00:00",
+  "accent": "éthique ?",
+  "intro": "Une méthode qui existe, qui a un nom, et qui marche mieux que le cold email de masse. Voilà comment elle fonctionne.",
+  "resume": [
+    "Une personne à la fois, après 15 à 20 minutes à regarder son travail.",
+    "Un contact par semaine, le lundi matin.",
+    "Une relance après dix jours, deux au maximum."
+  ],
   "content": [
-    {
-      "text": "Une méthode qui existe, qui a un nom, et qui marche mieux que le cold email de masse. Voilà comment elle fonctionne.",
-      "type": "quote"
-    },
     {
       "text": "La prospection éthique consiste à contacter des personnes **une par une**, après avoir vraiment regardé leur travail, en leur laissant à chaque étape la liberté de dire non. Elle s’oppose à la prospection de masse : moins de messages, beaucoup plus de préparation, et un taux de réponse nettement supérieur.",
       "type": "p"
@@ -47,8 +50,13 @@
       "type": "img"
     },
     {
-      "text": "[Saleshandy](https://www.saleshandy.com/blog/cold-email-statistics/) a analysé **53,1 millions de cold emails** envoyés entre janvier et juin 2026, répartis sur 60 000 séquences. Le taux de réponse moyen est de **3,7 %**. Sur cent messages envoyés, quatre personnes répondent, et parmi elles toutes ne sont pas intéressées.",
-      "type": "p"
+      "type": "p",
+      "text": "[Saleshandy](https://www.saleshandy.com/blog/cold-email-statistics/) a analysé **53,1 millions de cold emails** envoyés entre janvier et juin 2026, répartis sur 60 000 séquences."
+    },
+    {
+      "type": "chiffre",
+      "valeur": "3,7 %",
+      "text": "C’est le taux de réponse moyen. Sur cent messages envoyés, quatre personnes répondent, et parmi elles toutes ne sont pas intéressées."
     },
     {
       "text": "Mais le chiffre qui compte est ailleurs, et il change tout : **les campagnes visant moins de 200 personnes obtiennent deux fois plus de réponses que celles qui dépassent 500**. Plus vous envoyez, moins ça marche. Pas proportionnellement moins : mécaniquement moins, par message.",
@@ -215,8 +223,12 @@
       "type": "p"
     },
     {
-      "text": "**Le copier-coller.** Le même message envoyé à cinquante personnes. Elles le sentent, même quand vous changez le prénom. La règle, et c’est celle qui résume tout le reste : **chaque message doit être impossible à envoyer à quelqu’un d’autre.**",
-      "type": "p"
+      "type": "p",
+      "text": "**Le copier-coller.** Le même message envoyé à cinquante personnes. Elles le sentent, même quand vous changez le prénom. La règle, et c’est celle qui résume tout le reste :"
+    },
+    {
+      "type": "phrase",
+      "text": "Chaque message doit être impossible à envoyer à quelqu’un d’autre."
     },
     {
       "text": "**La bague au premier rendez-vous.** « Je serais ravie de travailler avec vous » dès le premier message, alors que vous ne connaissez même pas leurs besoins. D’abord une question, un échange, un café. La collaboration viendra après, ou pas.",

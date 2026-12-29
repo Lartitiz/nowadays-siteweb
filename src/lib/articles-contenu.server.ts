@@ -8,7 +8,17 @@ import type { ArticleBlock, ArticleFull } from "./articles.functions";
  * Un article sans fichier s'affiche tel qu'il est en base.
  */
 type VersionDuSite = Partial<
-  Pick<ArticleFull, "excerpt" | "cover_url" | "cover_alt" | "seo_title" | "seo_description">
+  Pick<
+    ArticleFull,
+    | "excerpt"
+    | "cover_url"
+    | "cover_alt"
+    | "seo_title"
+    | "seo_description"
+    | "accent"
+    | "intro"
+    | "resume"
+  >
 > & { updated_at: string; content: ArticleBlock[] };
 
 const FICHIERS = import.meta.glob<VersionDuSite>("../content/articles/*.json", {

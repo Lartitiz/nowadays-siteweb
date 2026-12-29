@@ -1,6 +1,14 @@
 {
   "updated_at": "2026-12-29T21:00:00+00:00",
   "seo_title": "Créatrice éthique : votre stratégie de communication",
+  "accent": "Créatrice éthique",
+  "intro": "Votre histoire, vos réseaux, vos ambassadeur·ices et Google : les étapes, dans l’ordre.",
+  "resume": [
+    "Commencez par écrire votre histoire, avec vos valeurs dedans.",
+    "Choisissez le réseau où votre cliente passe le plus de temps.",
+    "Pour un·e ambassadeur·ice, le nombre d’abonné·es ne suffit pas : regardez aussi sa communauté.",
+    "Pour Google, écrivez simplement : une phrase, une idée."
+  ],
   "content": [
     {
       "text": "Les médias sociaux sont aujourd’hui indispensables pour se faire connaître en tant que créatrice de mode et design. Bon. On ne vous l’a pas déjà dit et redit, ça ? *(Parce que si tout était aussi simple, ça se saurait.)*",
@@ -142,12 +150,12 @@
       "type": "h3"
     },
     {
-      "text": "Plus c’est flou, moins c’est pertinent.",
+      "text": "Aérez votre texte, réfléchissez à la position des mots et à la hiérarchie des différentes parties.",
       "type": "p"
     },
     {
-      "text": "Aérez votre texte, réfléchissez à la position des mots et à la hiérarchie des différentes parties.",
-      "type": "p"
+      "text": "Plus c’est flou, moins c’est pertinent.",
+      "type": "phrase"
     },
     {
       "text": "2 - Un style concis vous adopterez",

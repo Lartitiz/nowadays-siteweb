@@ -2,6 +2,13 @@
   "updated_at": "2026-12-29T21:00:00+00:00",
   "cover_url": "/blog/influence-recit-ecologie-couverture.webp",
   "cover_alt": "« Un nouvel imaginaire », sous une fleur qui s’ouvre",
+  "accent": "des récits",
+  "intro": "Les histoires qu’on se raconte façonnent ce qu’on désire. Comment en créer de nouvelles ?",
+  "resume": [
+    "Les histoires que nous racontons influencent nos comportements.",
+    "Il en faut de nouvelles, où la surconsommation n’est plus un marqueur social.",
+    "Les créateur·ices de contenu peuvent les faire circuler."
+  ],
   "content": [
     {
       "text": "Il n’y a pas longtemps, j’ai eu un choc. Ce genre de choc qu’on se prend quand on réalise vraiment les enjeux écologiques : on se met à imaginer un monde où les oiseaux ne chantent plus le matin, où l’air qu’on respire nous étouffe, où les catastrophes naturelles s’enchaînent et où tout s’effondre. Et ça m’a tétanisée. Pourtant, c’est le monde que nous sommes en train de créer : notre impact est de plus en plus visible et préoccupant.",
@@ -48,8 +55,16 @@
       "type": "p"
     },
     {
-      "text": "Nous devons faire en sorte que ces modes de vie néo-capitalistes deviennent obsolètes. Et si nous inversions les tendances ? Si acheter une grosse voiture ou le dernier iPhone devenait tout simplement ringard ? Si le nouveau cool se traduisait par des activités de ré-ensauvagement et de collaboration ?",
-      "type": "p"
+      "type": "p",
+      "text": "Nous devons faire en sorte que ces modes de vie néo-capitalistes deviennent obsolètes. Et si nous inversions les tendances ?"
+    },
+    {
+      "type": "phrase",
+      "text": "Si acheter une grosse voiture ou le dernier iPhone devenait tout simplement ringard ?"
+    },
+    {
+      "type": "p",
+      "text": "Si le nouveau cool se traduisait par des activités de ré-ensauvagement et de collaboration ?"
     },
     {
       "text": "**Car pourquoi consommons-nous toujours plus ?** Pour répondre à des besoins d’accomplissement, d’estime et d’appartenance *(coucou, la pyramide de Maslow)* ; et ça, les publicitaires l’ont bien compris. Mais notre besoin d’accomplissement ne doit pas être lié à une compétition constante, notre estime de nous ne devrait pas dépendre de la quantité de biens que nous possédons, et notre besoin d’appartenance ne devrait pas nous pousser à sacrifier la vie sur terre. Il faut se réapproprier ces outils de communication pour construire un nouvel imaginaire.",

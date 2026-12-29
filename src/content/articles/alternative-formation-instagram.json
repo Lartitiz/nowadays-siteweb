@@ -1,11 +1,14 @@
 {
   "updated_at": "2026-12-29T21:00:00+00:00",
   "excerpt": "Oui, il en existe six, de la communauté à quelques dizaines d’euros par mois à la délégation en agence. Ce que chacune coûte vraiment en 2026, et comment choisir.",
+  "accent": "alternative",
+  "intro": "Oui, il en existe six. Et le prix n’est pas le bon critère pour choisir.",
+  "resume": [
+    "Il existe au moins six alternatives, de la communauté à quelques dizaines d’euros par mois à la délégation en agence.",
+    "La question à se poser avant le budget : est-ce qu’il vous manque le savoir, ou le temps et quelqu’un à côté de vous ?",
+    "Pour une solopreneur·e, un accompagnement avec du temps individuel se situe entre 1 500 et 3 000 €."
+  ],
   "content": [
-    {
-      "text": "Oui, il en existe six. Et le prix n’est pas le bon critère pour choisir.",
-      "type": "quote"
-    },
     {
       "text": "Oui. Il existe au moins six alternatives aux formations Instagram en ligne, de la communauté à quelques dizaines d’euros par mois jusqu’à la délégation complète en agence. Laquelle vous convient ne dépend pas de votre budget, mais d’une seule question : **est-ce que ce qui vous manque, c’est le savoir, ou le temps et quelqu’un à côté de vous ?**",
       "type": "p"
@@ -60,8 +63,8 @@
       "type": "p"
     },
     {
-      "text": "« j’aimerais qu’on le fasse avec moi ».",
-      "type": "quote"
+      "type": "phrase",
+      "text": "« J’aimerais qu’on le fasse avec moi. »"
     },
     {
       "text": "Quelles sont les alternatives, concrètement ?",

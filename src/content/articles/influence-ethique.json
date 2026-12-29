@@ -1,5 +1,10 @@
 {
   "updated_at": "2026-12-29T21:00:00+00:00",
+  "accent": "sans manipuler ?",
+  "resume": [
+    "Dès qu’on met un message en avant, on oriente une perception. Ce qui compte, c’est l’intention.",
+    "La différence avec la manipulation tient à la transparence : on laisse aux gens leur libre arbitre."
+  ],
   "content": [
     {
       "text": "L’influence est partout. Elle façonne nos pensées, nos comportements et nos choix, souvent à notre insu. Publicité, réseaux sociaux, discours politiques : c’est un outil aussi puissant que dangereux. **Mais où s’arrête l’influence légitime, et où commence la manipulation toxique ?**",
@@ -10,8 +15,12 @@
       "type": "h2"
     },
     {
-      "text": "On a tendance à croire que l’influence est neutre, simple conséquence naturelle de l’interaction sociale. Mais soyons honnêtes : dès qu’on met un message en avant, on oriente une perception. **Le vrai enjeu, c’est l’intention.**",
-      "type": "p"
+      "type": "p",
+      "text": "On a tendance à croire que l’influence est neutre, simple conséquence naturelle de l’interaction sociale. Mais soyons honnêtes : dès qu’on met un message en avant, on oriente une perception."
+    },
+    {
+      "type": "phrase",
+      "text": "Le vrai enjeu, c’est l’intention."
     },
     {
       "text": "Prenons un exemple simple : dans les années 1920, [**Edward Bernays**](https://www.monde-diplomatique.fr/mav/163/A/59478#:~:text=Brill%20explique%20%C3%A0%20Bernays%20que,de%20leurs%20propres%20p%C3%A9nis%2C%20fumeraient.), père du marketing moderne, a réussi à faire fumer les femmes en rebrandant la cigarette comme un symbole de liberté. Une belle opération de communication ? Certainement. Mais une manipulation pure et simple. Et aujourd’hui encore, des industries utilisent les mêmes ficelles pour nous vendre du rêve.",
