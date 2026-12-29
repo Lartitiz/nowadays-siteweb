@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as AccompagnementCommunicationRouteImport } from './routes/accompagnement-communication'
+import { Route as CadavreExquisRouteImport } from './routes/cadavre-exquis'
 import { Route as CgvRouteImport } from './routes/cgv'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CooperativeAssoRouteImport } from './routes/cooperative-asso'
@@ -73,6 +74,11 @@ const AccompagnementCommunicationRoute =
     path: '/accompagnement-communication',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CadavreExquisRoute = CadavreExquisRouteImport.update({
+  id: '/cadavre-exquis',
+  path: '/cadavre-exquis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CgvRoute = CgvRouteImport.update({
   id: '/cgv',
   path: '/cgv',
@@ -302,6 +308,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/accompagnement-communication': typeof AccompagnementCommunicationRoute
+  '/cadavre-exquis': typeof CadavreExquisRoute
   '/cgv': typeof CgvRoute
   '/contact': typeof ContactRoute
   '/cooperative-asso': typeof CooperativeAssoRoute
@@ -351,6 +358,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/accompagnement-communication': typeof AccompagnementCommunicationRoute
+  '/cadavre-exquis': typeof CadavreExquisRoute
   '/cgv': typeof CgvRoute
   '/contact': typeof ContactRoute
   '/cooperative-asso': typeof CooperativeAssoRoute
@@ -401,6 +409,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/accompagnement-communication': typeof AccompagnementCommunicationRoute
+  '/cadavre-exquis': typeof CadavreExquisRoute
   '/cgv': typeof CgvRoute
   '/contact': typeof ContactRoute
   '/cooperative-asso': typeof CooperativeAssoRoute
@@ -452,6 +461,7 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/accompagnement-communication'
+    | '/cadavre-exquis'
     | '/cgv'
     | '/contact'
     | '/cooperative-asso'
@@ -501,6 +511,7 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/accompagnement-communication'
+    | '/cadavre-exquis'
     | '/cgv'
     | '/contact'
     | '/cooperative-asso'
@@ -550,6 +561,7 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/accompagnement-communication'
+    | '/cadavre-exquis'
     | '/cgv'
     | '/contact'
     | '/cooperative-asso'
@@ -600,6 +612,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
   AccompagnementCommunicationRoute: typeof AccompagnementCommunicationRoute
+  CadavreExquisRoute: typeof CadavreExquisRoute
   CgvRoute: typeof CgvRoute
   ContactRoute: typeof ContactRoute
   CooperativeAssoRoute: typeof CooperativeAssoRoute
@@ -667,6 +680,13 @@ declare module '@tanstack/react-router' {
       path: '/accompagnement-communication'
       fullPath: '/accompagnement-communication'
       preLoaderRoute: typeof AccompagnementCommunicationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cadavre-exquis': {
+      id: '/cadavre-exquis'
+      path: '/cadavre-exquis'
+      fullPath: '/cadavre-exquis'
+      preLoaderRoute: typeof CadavreExquisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cgv': {
@@ -984,6 +1004,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
   AccompagnementCommunicationRoute: AccompagnementCommunicationRoute,
+  CadavreExquisRoute: CadavreExquisRoute,
   CgvRoute: CgvRoute,
   ContactRoute: ContactRoute,
   CooperativeAssoRoute: CooperativeAssoRoute,
