@@ -63,6 +63,9 @@
   padding-top: clamp(10px, 2.6svh, 40px);
   text-align: center;
 }
+#deleguer .ouverture > p:first-child {
+  text-wrap: balance;
+}
 #deleguer .ouverture h1 {
   margin: 0.2em 0 0.24em;
   font-size: min(7vw, 12.6svh, 128px);

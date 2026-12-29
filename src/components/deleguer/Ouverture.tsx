@@ -18,7 +18,7 @@ export function Ouverture() {
   return (
     <Chute mots={MOTS} label="Ce que vous pouvez me confier" className="wrap">
       <div className="ouverture">
-        <p>Ton Agency de Com’</p>
+        <p>Ton Agency de Com’, agence de communication engagée</p>
         <h1>
           <span>
             Déléguez <i>votre com’</i>
@@ -28,8 +28,9 @@ export function Ouverture() {
           </em>
         </h1>
         <p className="promesse">
-          Une communication pro, réactive et stylée pour les associations, les institutions et les
-          entreprises qui ont une campagne à lancer et déjà des journées bien remplies.{" "}
+          Une communication pro, réactive et stylée pour les associations, les institutions
+          culturelles et les entreprises qui ont une campagne à lancer et déjà des journées bien
+          remplies.{" "}
           <span>
             À&nbsp;partir de 3&nbsp;500&nbsp;€&nbsp;HT (4&nbsp;200&nbsp;€&nbsp;TTC) la mission.
           </span>
