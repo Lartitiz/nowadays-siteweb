@@ -1,7 +1,7 @@
 import type { FormEvent, ReactNode } from "react";
 import { useSubscribe } from "@/lib/useSubscribe";
 import type { SubscribeSource } from "@/lib/mailerlite.functions";
-import { Bande, Duo, Tete, typo, type Fond } from "./Briques";
+import { Bande, Tete, typo, type Fond } from "./Briques";
 import { Da26Layout } from "./Da26Layout";
 
 // Page d'un guide gratuit : le formulaire est dans le haut de page, une seule
@@ -177,28 +177,6 @@ export function Guide({
         </div>
       </section>
     </Da26Layout>
-  );
-}
-
-export function Pourquoi({
-  titre,
-  avis,
-  signature,
-  children,
-}: {
-  titre: ReactNode;
-  avis: string;
-  signature: string;
-  children: ReactNode;
-}) {
-  return (
-    <>
-      <Duo titre={titre}>{children}</Duo>
-      <figure className="avis" data-fond="brume">
-        <blockquote>{typo(avis)}</blockquote>
-        <figcaption>{signature}</figcaption>
-      </figure>
-    </>
   );
 }
 
