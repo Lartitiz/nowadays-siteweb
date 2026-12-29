@@ -26,21 +26,6 @@ export const Route = createFileRoute("/plan-communication")({
   component: Page,
 });
 
-const PAGES = [
-  {
-    src: "/guide/plan-de-com-objectifs.webp",
-    alt: "Page du modèle : trois cases à remplir pour tes 3 objectifs prioritaires sur 6 mois, avec un exemple sous chacune.",
-  },
-  {
-    src: "/guide/plan-de-com-messages.webp",
-    alt: "Page du modèle : une phrase à compléter, « je fais, pour, afin de, sans », avec l'exemple d'une créatrice d'alliances.",
-  },
-  {
-    src: "/guide/plan-de-com-calendrier.webp",
-    alt: "Page du modèle : un calendrier Instagram du mois, où chaque contenu est placé selon son rôle.",
-  },
-];
-
 const PARTIES = [
   {
     title: "Tes fondations",
@@ -106,6 +91,34 @@ const QUESTIONS = [
   },
 ];
 
+const APERCU = [
+  {
+    nom: "plan-de-com-messages",
+    hautMobile: 521,
+    alt: "Page du modèle : une phrase à compléter, « je fais, pour, afin de, sans », avec l'exemple d'une créatrice d'alliances.",
+  },
+  {
+    nom: "plan-de-com-objectifs",
+    hautMobile: 510,
+    alt: "Page du modèle : trois cases à remplir pour tes 3 objectifs prioritaires sur 6 mois, avec un exemple sous chacune.",
+  },
+  {
+    nom: "plan-de-com-canaux",
+    hautMobile: 542,
+    alt: "Page du modèle : Instagram, site, newsletter, influence, avec le temps que tu peux donner à chaque canal.",
+  },
+  {
+    nom: "plan-de-com-calendrier",
+    hautMobile: 568,
+    alt: "Page du modèle : un calendrier Instagram du mois, où chaque contenu est placé selon son rôle.",
+  },
+  {
+    nom: "plan-de-com-taches",
+    hautMobile: 553,
+    alt: "Page du modèle : la liste de tâches du mois, semaine par semaine.",
+  },
+];
+
 function Page() {
   return (
     <Guide
@@ -120,6 +133,15 @@ function Page() {
       bouton="Recevoir le modèle"
       note="Gratuit, reçu directement par e-mail."
       merci="Merci ! Ton plan de com' arrive dans quelques minutes."
+      apercu={{
+        titre: (
+          <>
+            Des cases à remplir, <em>et des exemples</em>
+          </>
+        ),
+        texte: "Voilà cinq des 32 pages du modèle.",
+        pages: APERCU,
+      }}
       fin={{
         titre: (
           <>
@@ -129,25 +151,6 @@ function Page() {
         texte: "Le modèle arrive directement dans ta boîte mail. Bon plan de com', Laetitia.",
       }}
     >
-      <Bande>
-        <div className="centre">
-          <h2>
-            Des cases à remplir, <em>et des exemples</em>
-          </h2>
-        </div>
-        <div className="pages-guide">
-          {PAGES.map((page) => (
-            <img
-              key={page.src}
-              src={page.src}
-              alt={typo(page.alt)}
-              width={1200}
-              height={675}
-              loading="lazy"
-            />
-          ))}
-        </div>
-      </Bande>
       <Bande>
         <div className="centre">
           <h2>

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Duo, Foire } from "@/components/da-2026/Briques";
+import { Foire } from "@/components/da-2026/Briques";
 import { Benefices, Guide, PourQui, Pourquoi, Programme } from "@/components/da-2026/Guide";
 import { absoluteUrl } from "@/lib/site";
 
@@ -147,6 +147,34 @@ const QUESTIONS = [
   },
 ];
 
+const APERCU = [
+  {
+    nom: "storytelling-faits",
+    hautMobile: 435,
+    alt: "Page du guide : la même histoire racontée deux fois, d'abord avec des « et puis », ensuite avec un « mais » et un « donc ».",
+  },
+  {
+    nom: "storytelling-la-mienne",
+    hautMobile: 599,
+    alt: "Page du guide : l'histoire de Laetitia en version courte, avec les « mais » et les « donc » surlignés.",
+  },
+  {
+    nom: "storytelling-moment",
+    hautMobile: 622,
+    alt: "Page du guide : cinq lignes à remplir pour raconter le moment où ça a changé, avec un exemple sur chacune.",
+  },
+  {
+    nom: "storytelling-trois-actes",
+    hautMobile: 528,
+    alt: "Page du guide : le récit en trois temps, avant, la rencontre, après.",
+  },
+  {
+    nom: "storytelling-bio",
+    hautMobile: 511,
+    alt: "Page du guide : ta bio Instagram et le début de ta page À propos, avec un exemple et une case à remplir pour chacune.",
+  },
+];
+
 function Page() {
   return (
     <Guide
@@ -162,6 +190,15 @@ function Page() {
       note="5 étapes à lire et à remplir directement dans Canva (un compte gratuit suffit)."
       merci="Merci ! Ton guide arrive dans quelques minutes."
       expediteur="Nowadays Agency"
+      apercu={{
+        titre: (
+          <>
+            Voilà <em>le guide</em>
+          </>
+        ),
+        texte: "Tu lis, tu regardes ce que raconte Lucie, et tu remplis les cases jaunes.",
+        pages: APERCU,
+      }}
       fin={{
         titre: (
           <>
@@ -195,33 +232,6 @@ function Page() {
           formuler un récit qui te ressemble, et que tu pourras décliner partout.
         </p>
       </Pourquoi>
-      <Duo
-        titre={
-          <>
-            Un exemple de storytelling, <em>avant et après</em>
-          </>
-        }
-      >
-        <p>
-          Quand on raconte son parcours, on empile souvent les «&nbsp;et puis&nbsp;». Tout est vrai,
-          sauf qu’on ne sait pas pourquoi on nous le dit. Voilà ce que ça donne chez Lucie, une
-          décoratrice que j’ai inventée&nbsp;:
-        </p>
-        <p>
-          «&nbsp;J’ai travaillé dix ans dans un magasin de meubles, et puis j’ai fait une formation,
-          et puis j’ai créé mon activité de décoratrice.&nbsp;»
-        </p>
-        <p>Et la même histoire, avec un «&nbsp;mais&nbsp;» et un «&nbsp;donc&nbsp;»&nbsp;:</p>
-        <p>
-          «&nbsp;J’étais payée pour vendre des canapés, mais un samedi, j’ai dit à une cliente de
-          garder le sien. Mon responsable était juste derrière moi, donc j’ai assez vite changé de
-          métier.&nbsp;»
-        </p>
-        <p>
-          Dans la deuxième version, il y a un problème, et on a envie de savoir pourquoi elle a dit
-          ça.
-        </p>
-      </Duo>
       <Benefices
         titre={
           <>
