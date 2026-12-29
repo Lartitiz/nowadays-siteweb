@@ -1,0 +1,266 @@
+/* /balance. Chargée par cette page seulement, après socle.css et pages.css. */
+.da26 .jeu-balance p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.da26 .jeu-balance .ba-scene {
+  margin: 0 calc(var(--x) * -1);
+  min-height: min(calc(100svh - 90px), 900px);
+  padding: clamp(32px, 6vh, 72px) var(--x) clamp(56px, 8vh, 96px);
+  background: var(--rose, #ffdae8);
+  color: var(--prune);
+  text-align: center;
+}
+.da26 .jeu-balance h1 {
+  color: inherit;
+  font-size: clamp(46px, 6.4vw, 108px);
+}
+.da26 .jeu-balance h2 {
+  color: inherit;
+}
+.da26 .jeu-balance .ba-consigne {
+  max-width: 32em;
+  margin: 16px auto 0;
+}
+.da26 .jeu-balance .pill:not(.discret) {
+  border-color: var(--prune);
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .jeu-balance button:focus-visible {
+  outline: 3px solid var(--prune);
+  outline-offset: 3px;
+}
+.da26 .jeu-balance .ba-dits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 1000px;
+  margin: 28px auto 0;
+}
+.da26 .jeu-balance .ba-dits button {
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 1px solid var(--prune);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.da26 .jeu-balance .ba-dits button[aria-pressed="true"] {
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .jeu-balance .ba-balance {
+  position: relative;
+  max-width: 900px;
+  height: 540px;
+  margin: 34px auto 0;
+}
+.da26 .jeu-balance .ba-fleau {
+  position: absolute;
+  z-index: 1;
+  top: 70px;
+  right: 21%;
+  left: 21%;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--prune);
+  transform: rotate(var(--ba-a));
+  transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.da26 .jeu-balance .ba-pied {
+  position: absolute;
+  top: 60px;
+  bottom: 0;
+  left: 50%;
+  width: 8px;
+  margin-left: -4px;
+  background: var(--prune);
+}
+.da26 .jeu-balance .ba-pied::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  border-radius: 50%;
+  background: var(--prune);
+}
+.da26 .jeu-balance .ba-pied::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(200px, 36vw);
+  height: 14px;
+  border-radius: 14px 14px 0 0;
+  background: var(--prune);
+  transform: translateX(-50%);
+}
+.da26 .jeu-balance .ba-plateau {
+  position: absolute;
+  top: 74px;
+  width: 40%;
+  height: 350px;
+  transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.da26 .jeu-balance .ba-gauche {
+  left: 1%;
+  transform: translate(var(--ba-e), calc(var(--ba-d) * -1));
+}
+.da26 .jeu-balance .ba-droite {
+  right: 1%;
+  transform: translate(calc(var(--ba-e) * -1), var(--ba-d));
+}
+.da26 .jeu-balance .ba-plateau svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--prune);
+  stroke-width: 1.5;
+}
+.da26 .jeu-balance .ba-fond {
+  position: absolute;
+  right: 0;
+  bottom: -14px;
+  left: 0;
+  height: 18px;
+  border-radius: 3px 3px 60px 60px;
+  background: var(--prune);
+}
+.da26 .jeu-balance .ba-pile {
+  position: absolute;
+  right: 9%;
+  bottom: 4px;
+  left: 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.da26 .jeu-balance .ba-pile button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--blanc);
+  color: var(--prune);
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+}
+.da26 .jeu-balance .ba-pile button:disabled {
+  cursor: default;
+}
+.da26 .jeu-balance .ba-pile button:first-child {
+  border-radius: 6px 6px 0 0;
+}
+.da26 .jeu-balance .ba-pile button + button {
+  box-shadow: 0 -1px 0 #e3a9bf;
+}
+.da26 .jeu-balance .ba-pile .ba-gros {
+  min-height: 84px;
+}
+.da26 .jeu-balance .ba-pile small {
+  font-size: 15px;
+}
+@media (hover: hover) {
+  .da26 .jeu-balance .ba-pile button:hover:enabled {
+    background: var(--beurre);
+  }
+}
+.da26 .jeu-balance .ba-prix {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--prune);
+  color: var(--blanc);
+  font-size: clamp(25px, 4vw, 48px);
+  font-variant-numeric: tabular-nums;
+  transition: height 0.5s;
+}
+.da26 .jeu-balance .ba-message {
+  max-width: 36em;
+  margin: 26px auto 0;
+}
+.da26 .jeu-balance .ba-message h2 {
+  margin-bottom: 12px;
+  font-size: clamp(32px, 3.8vw, 54px);
+}
+.da26 .jeu-balance .ba-reponse {
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--blanc);
+}
+.da26 .jeu-balance .ba-suite {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.da26 .jeu-balance .ba-enleves {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.da26 .jeu-balance .ba-enleves p {
+  width: 100%;
+  font-size: 16px;
+}
+.da26 .jeu-balance .ba-enleves button {
+  min-height: 46px;
+  padding: 5px 14px;
+  border: 1px dashed var(--prune);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+@media (max-width: 820px) {
+  .da26 .jeu-balance .ba-balance {
+    height: 520px;
+    margin-inline: calc(var(--x) * -1 + 8px);
+  }
+  .da26 .jeu-balance .ba-plateau {
+    width: 46%;
+  }
+  .da26 .jeu-balance .ba-pile {
+    right: 3%;
+    left: 3%;
+  }
+  .da26 .jeu-balance .ba-fleau {
+    right: 24%;
+    left: 24%;
+  }
+  .da26 .jeu-balance .ba-pile button {
+    padding: 4px 9px;
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .da26 .jeu-balance .ba-fleau,
+  .da26 .jeu-balance .ba-plateau,
+  .da26 .jeu-balance .ba-prix {
+    transition: none;
+  }
+}

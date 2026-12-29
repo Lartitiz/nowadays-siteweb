@@ -1,0 +1,135 @@
+/* /ticket-de-caisse. Chargée par cette page seulement, après socle.css et pages.css. */
+.da26 .ticket-caisse p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.da26 .ticket-caisse .tc-scene {
+  margin: 0 calc(var(--x) * -1);
+  min-height: min(calc(100svh - 90px), 900px);
+  padding: clamp(32px, 6vh, 72px) var(--x) clamp(56px, 8vh, 96px);
+  background: var(--beurre);
+  color: var(--prune);
+  text-align: center;
+}
+.da26 .ticket-caisse h1 {
+  color: inherit;
+  font-size: clamp(46px, 6.4vw, 108px);
+}
+.da26 .ticket-caisse h2 {
+  color: inherit;
+}
+.da26 .ticket-caisse .tc-consigne {
+  max-width: 32em;
+  margin: 16px auto 0;
+}
+.da26 .ticket-caisse .pill:not(.discret) {
+  border-color: var(--prune);
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .ticket-caisse button:focus-visible {
+  outline: 3px solid var(--prune);
+  outline-offset: 3px;
+}
+.da26 .ticket-caisse .tc-rouleau {
+  position: relative;
+  width: min(400px, calc(100% - 40px));
+  margin: 40px auto 0;
+  overflow: hidden;
+  transition: height 0.3s ease-out;
+}
+.da26 .ticket-caisse .tc-ticket {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 34px 24px 28px;
+  background: var(--blanc);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.da26 .ticket-caisse .tc-ticket p {
+  padding: 7px 0;
+}
+.da26 .ticket-caisse .tc-ticket .tc-nom {
+  padding-bottom: 18px;
+  font: 400 40px/1 var(--titre);
+  text-align: center;
+}
+.da26 .ticket-caisse .tc-ticket .tc-ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.da26 .ticket-caisse .tc-ligne span:last-child {
+  flex: none;
+}
+.da26 .ticket-caisse .tc-ligne small {
+  display: block;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.da26 .ticket-caisse .tc-ticket .tc-total {
+  align-items: baseline;
+  margin-top: 8px;
+  padding: 14px 0;
+  border-block: 1px dashed var(--prune);
+  font-size: 34px;
+  line-height: 1.1;
+}
+.da26 .ticket-caisse .tc-merci {
+  text-align: center;
+}
+.da26 .ticket-caisse .tc-caisse {
+  position: relative;
+  width: min(460px, 100%);
+  margin: 0 auto;
+  padding: 22px 24px 26px;
+  border-radius: 10px 10px 22px 22px;
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .ticket-caisse .tc-caisse::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 18px;
+  left: 18px;
+  height: 7px;
+  border-radius: 0 0 7px 7px;
+  background: #2c0416;
+}
+.da26 .ticket-caisse .tc-caisse output {
+  display: block;
+  margin: 10px 0 18px;
+  font-size: 58px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.da26 .ticket-caisse .tc-caisse .pill {
+  width: 100%;
+  justify-content: center;
+  border-color: var(--beurre);
+  background: var(--beurre);
+  color: var(--prune);
+}
+.da26 .ticket-caisse .tc-caisse .pill:disabled {
+  opacity: 0.6;
+}
+.da26 .ticket-caisse .tc-caisse .pill:focus-visible {
+  outline-color: var(--blanc);
+}
+.da26 .ticket-caisse .tc-fin {
+  padding: clamp(48px, 7vw, 90px) 0;
+  text-align: center;
+}
+.da26 .ticket-caisse .tc-fin h2 {
+  font-size: clamp(34px, 3.8vw, 56px);
+}
+.da26 .ticket-caisse .tc-fin p {
+  max-width: 34em;
+  margin: 18px auto 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .da26 .ticket-caisse .tc-rouleau {
+    transition: none;
+  }
+}
