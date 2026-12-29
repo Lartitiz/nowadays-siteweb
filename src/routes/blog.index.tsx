@@ -1,12 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 
-import { Articles } from "@/components/da-2026/Articles";
-import { Bande, Fin, Tete, typo } from "@/components/da-2026/Briques";
+import { Fin, Tete, avecAccent, typo } from "@/components/da-2026/Briques";
 import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { listArticles } from "@/lib/articles.functions";
-import { dateFr } from "@/lib/date-fr";
 import { imageSize } from "@/lib/image-sizes";
+import { parQuestion } from "@/lib/questions-blog";
 import { absoluteUrl } from "@/lib/site";
 
 const articlesQueryOptions = queryOptions({
@@ -75,43 +74,50 @@ export const Route = createFileRoute("/blog/")({
 
 function BlogPage() {
   const { data: articles } = useSuspenseQuery(articlesQueryOptions);
-  const [une, ...suite] = articles;
+  const groupes = parQuestion(articles);
 
   return (
     <Da26Layout>
-      <Tete
-        fond="lilas"
-        titre={
-          <>
-            Le blog de la communication <em>engagée</em>
-          </>
-        }
-        chapo="Des conseils pratiques pour vous faire connaître tout en respectant votre éthique."
-      />
-      {une && (
-        <Bande>
-          <Link className="une" to="/blog/$slug" params={{ slug: une.slug }} data-fond="beurre">
-            {une.cover_url && (
-              <img
-                src={une.cover_url}
-                {...imageSize(une.cover_url)}
-                alt={une.cover_alt ?? ""}
-                loading="eager"
-              />
-            )}
-            <div>
-              <h2>{typo(une.title)}</h2>
-              {une.excerpt && <p>{typo(une.excerpt)}</p>}
-              <p>
-                <span className="aller">Lire l’article</span>, {dateFr(une.published_at)}
-              </p>
-            </div>
-          </Link>
-        </Bande>
-      )}
-      <Bande>
-        <Articles articles={suite} />
-      </Bande>
+      <div className="tete tete-blog" data-fond="lilas">
+        <h1>
+          Le blog de la communication <em>engagée</em>
+        </h1>
+        <p className="chapo">
+          Des conseils pratiques pour vous faire connaître tout en respectant votre éthique.
+        </p>
+        <ul aria-label="Les questions">
+          {groupes.map((g) => (
+            <li key={g.id}>
+              <a href={`#${g.id}`}>{typo(g.titre)}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {groupes.map((g, n) => (
+        <section key={g.id} id={g.id} className="question" aria-labelledby={`${g.id}-titre`}>
+          <h2 id={`${g.id}-titre`}>{avecAccent(typo(g.titre), g.accent)}</h2>
+          <ul>
+            {g.liste.map((a) => (
+              <li key={a.slug}>
+                <Link to="/blog/$slug" params={{ slug: a.slug }}>
+                  <div>
+                    <h3>{typo(a.title)}</h3>
+                    {a.minutes && <p>{a.minutes} min de lecture</p>}
+                  </div>
+                  {a.cover_url && (
+                    <img
+                      src={a.cover_url}
+                      {...imageSize(a.cover_url)}
+                      alt=""
+                      loading={n === 0 ? "eager" : "lazy"}
+                    />
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
       <Fin />
     </Da26Layout>
   );
