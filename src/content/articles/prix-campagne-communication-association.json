@@ -32,7 +32,8 @@
       "items": [
         "💶 les prix du marché",
         "🧾 un exemple de devis, ligne par ligne",
-        "✂️ ce qu’il faut garder quand le budget est petit"
+        "✂️ ce qu’il faut garder quand le budget est petit",
+        "🧭 ma façon de faire, et ce que je refuse"
       ]
     },
     {
@@ -110,6 +111,42 @@
     {
       "type": "p",
       "text": "La Fabrique du Net ne précise pas si ses prix sont HT ou TTC."
+    },
+    {
+      "type": "h3",
+      "text": "Pourquoi mes prix commencent à 3 500 € HT"
+    },
+    {
+      "type": "p",
+      "text": "Je travaille seule, avec des freelances que j’appelle sur certaines missions, donc vous ne payez pas toute une équipe."
+    },
+    {
+      "type": "p",
+      "text": "Pendant longtemps, j’ai vendu des stratégies sans les mettre en place, parce qu’avec des clientes sans gros budget, je n’étais pas rentable."
+    },
+    {
+      "type": "p",
+      "text": "Une stratégie coûtait cher, et il fallait encore payer quelqu’un pour l’appliquer."
+    },
+    {
+      "type": "p",
+      "text": "Aujourd’hui, pour presque le même prix, je fais la stratégie et je la mets en place."
+    },
+    {
+      "type": "p",
+      "text": "Ce qui a changé, c’est l’IA générative : je l’utilise, [je dis où](/demarche-ethique), et le fond des stratégies, c’est toujours moi."
+    },
+    {
+      "type": "p",
+      "text": "Sans elle, je devrais être bien plus chère, et je ne pourrais plus travailler avec des associations qui n’ont pas beaucoup de budget mais qui ont un message à rendre visible."
+    },
+    {
+      "type": "p",
+      "text": "Je sais aussi l’impact écologique et social que ça peut avoir."
+    },
+    {
+      "type": "phrase",
+      "text": "Je ne sais pas si j’ai raison, ça crée une dissonance en moi, mais je préfère la transparence."
     },
     {
       "type": "h3",
@@ -199,11 +236,39 @@
     },
     {
       "type": "p",
+      "text": "Un simple post, lui, peut prendre entre deux et quatre heures, même avec l’IA."
+    },
+    {
+      "type": "p",
       "text": "Pour un événement ou une campagne d’adhésion, la page de don devient une page d’inscription."
     },
     {
       "type": "p",
       "text": "Le plan, les relais et le suivi restent."
+    },
+    {
+      "type": "h3",
+      "text": "Comment je décide de ce qui entre dans le devis"
+    },
+    {
+      "type": "p",
+      "text": "Je n’aime pas tergiverser 300 000 ans sur la stratégie."
+    },
+    {
+      "type": "p",
+      "text": "Je liste d’abord ce dont vous avez besoin, et ce qui peut servir tout de suite part en premier."
+    },
+    {
+      "type": "p",
+      "text": "Par exemple, un bandeau vers votre page de don peut déjà partir dans vos emails pendant que je prépare le plan."
+    },
+    {
+      "type": "p",
+      "text": "Ensuite, je fais un budget à la carte : chaque ligne a son prix, et vous choisissez celles que vous gardez."
+    },
+    {
+      "type": "p",
+      "text": "La seule ligne que je défends, ce sont les relais, et je vous explique pourquoi plus bas."
     },
     {
       "type": "h3",
@@ -367,6 +432,38 @@
       "text": "Mais il vaut mieux l’avoir décidé avant que le découvrir en janvier."
     },
     {
+      "type": "h3",
+      "text": "Et si votre objectif est trop haut ?"
+    },
+    {
+      "type": "p",
+      "text": "Je vous le dis avant de commencer."
+    },
+    {
+      "type": "p",
+      "text": "Parfois, on se met des objectifs trop ambitieux par rapport à la réalité du terrain."
+    },
+    {
+      "type": "p",
+      "text": "Je regarde donc combien de personnes vous pouvez vraiment toucher : votre liste d’adresses, vos groupes, vos événements, vos partenaires."
+    },
+    {
+      "type": "p",
+      "text": "S’il manque du monde, on trouve un relais de plus ou on baisse le montant."
+    },
+    {
+      "type": "p",
+      "text": "Une fois qu’il est fixé, on n’y touche plus jusqu’à la fin de la campagne."
+    },
+    {
+      "type": "p",
+      "text": "Et je ne vous garantis pas un nombre de dons."
+    },
+    {
+      "type": "phrase",
+      "text": "Je ne vends pas du résultat, je vends des moyens."
+    },
+    {
       "type": "h2",
       "text": "Quelle stratégie de communication pour une association avec un petit budget ?"
     },
@@ -395,6 +492,26 @@
       "text": "Par exemple : « On organise [l’événement] le [date]. Tu peux transférer ce message à trois personnes que ça intéresserait ? »"
     },
     {
+      "type": "p",
+      "text": "Quand L214 m’a contactée pour une campagne sur l’élevage des poulets, j’ai proposé de passer par des créateur·ices de contenu."
+    },
+    {
+      "type": "p",
+      "text": "J’en ai contacté une cinquantaine, et 22 ont relayé la campagne, gratuitement."
+    },
+    {
+      "type": "p",
+      "text": "[Cette campagne](/etudes/l214) a fait 500 000 vues, et la pétition a réuni plus de 10 000 signatures."
+    },
+    {
+      "type": "p",
+      "text": "Mais retenez surtout ce 22 sur 50 : même pour une cause forte, plus de la moitié des personnes contactées n’ont pas relayé."
+    },
+    {
+      "type": "p",
+      "text": "Contactez donc deux fois plus de relais qu’il ne vous en faut."
+    },
+    {
       "type": "h3",
       "text": "2. Une page claire"
     },
@@ -407,6 +524,18 @@
       "text": "Et elle dit ce que vous attendez de la personne qui la lit : donner, s’inscrire ou venir."
     },
     {
+      "type": "p",
+      "text": "Si vos donateur·ices ont droit à une réduction d’impôt, écrivez-le, mais pas en premier."
+    },
+    {
+      "type": "p",
+      "text": "Elle rassure une personne déjà décidée, et elle ne décide personne."
+    },
+    {
+      "type": "p",
+      "text": "Dans mes calendriers de campagne, elle passe en tête seulement la dernière semaine de décembre."
+    },
+    {
       "type": "h3",
       "text": "3. Les réseaux sociaux, pendant la campagne"
     },
@@ -417,6 +546,14 @@
     {
       "type": "p",
       "text": "(Oui, c’est quelqu’un qui vend des vidéos Instagram qui vous le dit.)"
+    },
+    {
+      "type": "p",
+      "text": "Je ne suis pas la « queen » d’Insta, et je crois plus à un écosystème."
+    },
+    {
+      "type": "p",
+      "text": "Vos emails, vos groupes et les gens que vous croisez en vrai comptent autant que vos publications."
     },
     {
       "type": "h3",
@@ -452,11 +589,51 @@
     },
     {
       "type": "h2",
+      "text": "Ce que je refuse dans une campagne de dons, même si ça rapporte"
+    },
+    {
+      "type": "p",
+      "text": "**Je ne culpabilise pas les gens, et je n’invente pas d’urgence.**"
+    },
+    {
+      "type": "p",
+      "text": "Pour moi, manipuler, c’est faire arriver quelqu’un à une fin dont il n’a pas conscience."
+    },
+    {
+      "type": "p",
+      "text": "Rappeler qu’un don fait avant le 31 décembre compte pour les impôts de l’année, c’est une information."
+    },
+    {
+      "type": "p",
+      "text": "Inventer un compte à rebours, c’est choisir à la place de la personne."
+    },
+    {
+      "type": "p",
+      "text": "Je n’écris pas non plus de message qui fait honte à celles et ceux qui ne donnent pas."
+    },
+    {
+      "type": "p",
+      "text": "Je fais passer l’éthique et l’impact avant le retour sur investissement, et je préfère que vous le sachiez avant de signer."
+    },
+    {
+      "type": "p",
+      "text": "Il y a une question que je pose partout :"
+    },
+    {
+      "type": "phrase",
+      "text": "Si la communication est capable de nous donner envie de choses dont on n’a absolument pas besoin, qu’est-ce qu’elle pourrait faire pour des choses dont le monde a besoin ?"
+    },
+    {
+      "type": "p",
+      "text": "Les associations ont une mission engagée dans leur ADN, et c’est pour ça que je travaille avec elles."
+    },
+    {
+      "type": "h2",
       "text": "Quelles aides pour financer la communication d’une association ?"
     },
     {
       "type": "p",
-      "text": "**Il y a le DLA pour la stratégie et Google Ad Grants pour la publicité.**"
+      "text": "**Il y a le DLA pour la stratégie, Google Ad Grants pour la publicité, et parfois des subventions de fin d’année.**"
     },
     {
       "type": "h3",
@@ -492,6 +669,26 @@
     },
     {
       "type": "h3",
+      "text": "Les subventions de fin d’année"
+    },
+    {
+      "type": "p",
+      "text": "À l’automne, il reste parfois de l’argent à distribuer avant la fin de l’année."
+    },
+    {
+      "type": "p",
+      "text": "Posez la question aux financeurs qui vous connaissent déjà, et préparez-vous à répondre vite."
+    },
+    {
+      "type": "p",
+      "text": "Il m’est arrivé de préparer un budget le jour même, parce que le dossier devait partir dans la semaine."
+    },
+    {
+      "type": "p",
+      "text": "C’est aussi à ça que sert un budget à la carte : si vous obtenez moins que prévu, on retire des lignes sans tout recommencer."
+    },
+    {
+      "type": "h3",
       "text": "Le paiement en plusieurs fois"
     },
     {
@@ -521,6 +718,14 @@
     {
       "type": "p",
       "text": "Si les relances ne sont pas écrites dans le devis, elles sont pour vous."
+    },
+    {
+      "type": "p",
+      "text": "Moi, je m’arrête à trois relances."
+    },
+    {
+      "type": "p",
+      "text": "Un partenariat, ça se construit à deux, donc après trois messages sans réponse, je laisse la personne tranquille."
     },
     {
       "type": "h3",
@@ -556,6 +761,22 @@
     },
     {
       "type": "p",
+      "text": "Sur le formulaire de don, j’ajoute une question : « Qu’est-ce qui vous a donné envie de donner ? »"
+    },
+    {
+      "type": "p",
+      "text": "Et une case facultative : « Si quelqu’un vous en a parlé, son prénom »."
+    },
+    {
+      "type": "p",
+      "text": "Vous savez alors quel relais remercier, et qui rappeler l’année suivante."
+    },
+    {
+      "type": "p",
+      "text": "Mettez aussi un lien différent sur chaque support, y compris dans le QR code du flyer, sinon vous ne saurez jamais si le flyer a servi."
+    },
+    {
+      "type": "p",
       "text": "Et pour choisir la personne qui vous accompagnera, j’ai aussi écrit [comment choisir une agence de communication engagée](/blog/agence-communication-engagee)."
     },
     {
@@ -585,6 +806,22 @@
     {
       "type": "p",
       "text": "Partez plutôt de votre objectif et du temps que votre équipe peut donner."
+    },
+    {
+      "type": "h3",
+      "text": "Peut-on négocier le prix d’une campagne ?"
+    },
+    {
+      "type": "p",
+      "text": "Chez moi, le prix d’une ligne ne baisse pas, mais vous pouvez retirer des lignes."
+    },
+    {
+      "type": "p",
+      "text": "Je ne fais pas de promotion, parce que je trouve que ça dévalorise mon travail."
+    },
+    {
+      "type": "p",
+      "text": "Mais parlez-moi de votre budget sans gêne : on se fait toute une montagne du prix, et moi la première."
     },
     {
       "type": "h3",
