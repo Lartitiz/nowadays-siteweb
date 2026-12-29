@@ -15,6 +15,7 @@ import {
   Projets,
   References,
 } from "@/components/deleguer/Sections";
+import { ficheAgency, jsonLd } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
 import socle from "../styles/da-2026/socle.css?url";
 import chute from "../styles/da-2026/chute.css?url";
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/cooperative-asso")({
       { rel: "stylesheet", href: chute },
       { rel: "stylesheet", href: deleguer },
     ],
+    scripts: [jsonLd(ficheAgency)],
   }),
   component: Deleguer,
 });

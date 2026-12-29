@@ -4,6 +4,7 @@ import { DeuxPortes, Fin, Tete } from "@/components/da-2026/Briques";
 import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { EnBref, Recit } from "@/components/da-2026/Recit";
 import { imageSize } from "@/lib/image-sizes";
+import { fichePageAPropos, jsonLd } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
 
 // Page « À propos ».
@@ -39,35 +40,7 @@ export const Route = createFileRoute("/a-propos")({
       { property: "og:url", content: absoluteUrl("/a-propos") },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/a-propos") }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "AboutPage",
-          url: absoluteUrl("/a-propos"),
-          name: "À propos de Nowadays Agency",
-          mainEntity: {
-            "@type": "Person",
-            name: "Laetitia Mattioli",
-            jobTitle: "Fondatrice de Nowadays Agency",
-            worksFor: { "@type": "Organization", name: "Nowadays Agency" },
-            memberOf: {
-              "@type": "Organization",
-              name: "La Prochaine Aire",
-              url: "https://laprochaineaire.fr/",
-            },
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Joigny",
-              postalCode: "89300",
-              addressRegion: "Bourgogne-Franche-Comté",
-              addressCountry: "FR",
-            },
-          },
-        }),
-      },
-    ],
+    scripts: [jsonLd(fichePageAPropos)],
   }),
   component: Page,
 });

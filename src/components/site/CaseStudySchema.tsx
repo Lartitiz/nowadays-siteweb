@@ -1,6 +1,7 @@
 import { useRouterState } from "@tanstack/react-router";
 
 import { getEtudeNeighbours } from "@/lib/etudes-index";
+import { AGENCE } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
 
 // Données structurées des études de cas.
@@ -37,7 +38,7 @@ export function CaseStudySchema({
     name: title,
     headline: title,
     url,
-    creator: { "@type": "Organization", name: "Nowadays Agency", url: absoluteUrl("/") },
+    creator: { "@type": "ProfessionalService", ...AGENCE, name: "Nowadays Agency" },
     about: { "@type": "Organization", name: n.current.brand },
     inLanguage: "fr-FR",
   };
