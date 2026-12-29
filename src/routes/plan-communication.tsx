@@ -1,18 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Bande, Duo, typo } from "@/components/da-2026/Briques";
+import { Bande, Duo, Foire, typo } from "@/components/da-2026/Briques";
 import { Guide, PourQui } from "@/components/da-2026/Guide";
 import { absoluteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/plan-communication")({
   head: () => ({
     meta: [
-      { title: "Modèle de plan de com' gratuit à remplir | Nowadays" },
+      { title: "Modèle de plan de communication gratuit, avec exemples" },
       {
         name: "description",
         content:
-          "Reçois gratuitement mon modèle de plan de communication : 32 pages à remplir dans Canva, de tes objectifs à ton calendrier de contenus, avec des exemples.",
+          "Un modèle de plan de communication gratuit : 32 pages à remplir dans Canva, de tes objectifs à ton calendrier de contenus, avec des exemples.",
       },
-      { property: "og:title", content: "Modèle de plan de com' gratuit à remplir" },
+      { property: "og:title", content: "Modèle de plan de communication gratuit, avec exemples" },
       {
         property: "og:description",
         content:
@@ -76,6 +76,21 @@ const AUDIENCE = [
   },
 ];
 
+const QUESTIONS = [
+  {
+    q: "C'est quoi, un plan de communication ?",
+    r: "Un document qui dit ce que tu veux obtenir, à qui tu parles, ce que tu racontes et à quel endroit. Tu y reviens chaque semaine pour savoir quoi faire.",
+  },
+  {
+    q: "Est-ce qu'il existe en Word, en Excel ou en PDF ?",
+    r: "C'est un modèle Canva. Tu en fais ta copie avec un compte gratuit, tu la remplis, et tu peux la télécharger en PDF. Je n'ai pas de version Word ni Excel.",
+  },
+  {
+    q: "Est-ce qu'il marche pour une association ?",
+    r: "Oui. Les exemples parlent d'une créatrice de bijoux, mais les questions restent les mêmes. La « cliente idéale » devient la personne que vous voulez toucher, par exemple une adhérente ou un donateur.",
+  },
+];
+
 const APERCU = [
   {
     nom: "plan-de-com-messages",
@@ -111,10 +126,10 @@ function Page() {
       source="plan-communication"
       titre={
         <>
-          Ton plan de com’ <em>à remplir</em>
+          Ton modèle de plan de communication <em>à remplir</em>
         </>
       }
-      chapo="Tu en as marre de poster « au feeling » sans savoir si ça marche ? Ce modèle de 32 pages t'aide à décider quoi dire, à qui, et où. Tu le remplis dans Canva, à ton rythme."
+      chapo="Tu en as marre de poster « au feeling » sans savoir si ça marche ? Ce modèle de plan de communication t'aide à décider quoi dire, à qui, et où. Tu le remplis dans Canva, à ton rythme."
       bouton="Recevoir le modèle"
       note="Gratuit, reçu directement par e-mail."
       merci="Merci ! Ton plan de com' arrive dans quelques minutes."
@@ -176,6 +191,14 @@ function Page() {
           </>
         }
         liste={AUDIENCE}
+      />
+      <Foire
+        titre={
+          <>
+            Tes questions <em>avant de t’inscrire</em>
+          </>
+        }
+        questions={QUESTIONS}
       />
     </Guide>
   );

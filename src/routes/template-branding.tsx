@@ -1,18 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Bande, Duo, typo } from "@/components/da-2026/Briques";
+import { Bande, Duo, Foire, typo } from "@/components/da-2026/Briques";
 import { Guide } from "@/components/da-2026/Guide";
 import { absoluteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/template-branding")({
   head: () => ({
     meta: [
-      { title: "Template Branding gratuit | Stratégie de marque | Nowadays" },
+      { title: "Template branding gratuit : ta plateforme de marque" },
       {
         name: "description",
         content:
-          "Reçois gratuitement mon modèle de branding : 7 petites étapes pour poser ta stratégie de marque, de ta mission à ton identité visuelle et à tes sujets.",
+          "Un modèle Canva gratuit pour écrire ta plateforme de marque en 7 petites étapes, de ta mission à ton identité visuelle, avec un exemple suivi.",
       },
-      { property: "og:title", content: "Template Branding gratuit : stratégie de marque" },
+      { property: "og:title", content: "Template branding gratuit : ta plateforme de marque" },
       {
         property: "og:description",
         content:
@@ -57,6 +57,21 @@ const PLAN = [
   },
 ];
 
+const QUESTIONS = [
+  {
+    q: "C'est quoi, une plateforme de marque ?",
+    r: "Un document qui dit ce que ta marque défend, à qui elle parle et à quoi on la reconnaît. Dans ce modèle, tu l'écris petit bout par petit bout, et tu la résumes à la fin sur une seule page.",
+  },
+  {
+    q: "Est-ce que je repars avec un logo et une charte graphique ?",
+    r: "Tu repars avec trois couleurs, deux polices et une piste pour ton logo, réunies sur une page. Le logo lui-même reste à dessiner, par toi ou par quelqu'un dont c'est le métier.",
+  },
+  {
+    q: "Est-ce que je peux l'avoir en PDF ?",
+    r: "Tu reçois un modèle Canva. Tu en fais ta copie avec un compte gratuit, tu la remplis, et tu peux ensuite la télécharger en PDF.",
+  },
+];
+
 const APERCU = [
   {
     nom: "branding-phrase",
@@ -92,10 +107,10 @@ function Page() {
       source="template-branding"
       titre={
         <>
-          Ton template de branding <em>en cadeau</em>
+          Ton template de branding <em>gratuit</em>
         </>
       }
-      chapo="Que dit-on de toi quand on te recommande ? Un modèle à remplir en 7 petites étapes, avec une seule chose à faire par page, pour poser ta stratégie de marque à ton rythme."
+      chapo="Que dit-on de toi quand on te recommande ? Un modèle à remplir en 7 petites étapes, avec une seule chose à faire par page, pour écrire ta plateforme de marque à ton rythme."
       bouton="Recevoir mon modèle"
       note="Gratuit, à remplir directement dans Canva (un compte gratuit suffit)."
       merci="Merci ! Ton template arrive dans quelques minutes."
@@ -152,6 +167,14 @@ function Page() {
           <li>Ton identité visuelle sur une autre, à donner à qui crée un visuel pour toi.</li>
         </ul>
       </Duo>
+      <Foire
+        titre={
+          <>
+            Tes questions <em>avant de t’inscrire</em>
+          </>
+        }
+        questions={QUESTIONS}
+      />
     </Guide>
   );
 }
