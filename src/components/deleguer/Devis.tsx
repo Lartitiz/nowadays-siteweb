@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ExempleDevis } from "@/components/deleguer/ExempleDevis";
 
 const LECTEURS = ["Toute l’équipe", "La direction", "Les finances", "La personne qui fait la com’"];
 
@@ -81,6 +82,7 @@ export function Devis() {
               );
             })}
           </dl>
+          <ExempleDevis />
         </div>
       </div>
     </section>
