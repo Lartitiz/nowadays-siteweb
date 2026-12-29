@@ -20,8 +20,14 @@ const RELATED: Record<string, string[]> = {
     "creatrice-ethique-communication",
   ],
   "prix-campagne-communication-association": [
+    "choisir-agence-communication-association",
     "agence-communication-engagee",
     "visibilite-presse-partenariat",
+    "communication-ethique",
+  ],
+  "choisir-agence-communication-association": [
+    "prix-campagne-communication-association",
+    "agence-communication-engagee",
     "communication-ethique",
   ],
   // Se faire accompagner, et aller chercher ses client·es
@@ -131,7 +137,10 @@ export function pickRelated<T extends { slug: string }>(
 
   // Rotation : on repart de la position de l'article courant dans la liste,
   // pour que deux articles voisins ne proposent pas la même chose.
-  const start = Math.max(articles.findIndex((a) => a.slug === currentSlug), 0);
+  const start = Math.max(
+    articles.findIndex((a) => a.slug === currentSlug),
+    0,
+  );
   for (let i = 0; i < others.length && picked.length < count; i++) {
     const a = others[(start + i) % others.length];
     if (!seen.has(a.slug)) {
