@@ -70,6 +70,7 @@ export async function buildSitemapXml(): Promise<string> {
   }
 
   try {
+    const { dateVersionDuSite } = await import("./articles-contenu.server");
     const { data } = await supabaseAdmin
       .from("articles" as never)
       .select("slug, updated_at")
@@ -77,7 +78,7 @@ export async function buildSitemapXml(): Promise<string> {
     for (const row of (data ?? []) as Array<{ slug: string; updated_at: string }>) {
       entries.push({
         path: `/blog/${row.slug}`,
-        lastmod: row.updated_at?.slice(0, 10),
+        lastmod: (dateVersionDuSite(row.slug) ?? row.updated_at)?.slice(0, 10),
         changefreq: "yearly",
         priority: "0.6",
       });

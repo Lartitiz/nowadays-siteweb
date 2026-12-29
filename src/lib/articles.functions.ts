@@ -2,14 +2,11 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
-import { withCurrentBinomeArticlePrice } from "./article-pricing";
 
 function getPublicClient() {
-  return createClient<Database>(
-    process.env.SUPABASE_URL!,
-    process.env.SUPABASE_PUBLISHABLE_KEY!,
-    { auth: { storage: undefined, persistSession: false, autoRefreshToken: false } },
-  );
+  return createClient<Database>(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!, {
+    auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
+  });
 }
 
 export type ArticleBlock =
@@ -20,7 +17,11 @@ export type ArticleBlock =
   // Tableau comparatif. `headers` donne les en-têtes de colonnes, `rows` les
   // lignes — chaque ligne doit avoir autant de cellules que d'en-têtes, la
   // première servant de libellé de ligne (et de titre de carte sur mobile).
-  | { type: "table"; caption?: string; headers: string[]; rows: string[][] };
+  | { type: "table"; caption?: string; headers: string[]; rows: string[][] }
+  // Schéma dessiné dans le code (SchemasArticles.tsx et SchemasEnPlus.tsx).
+  | { type: "schema"; id: string }
+  // Appel à l'action au fil du texte : une phrase et un bouton.
+  | { type: "cta"; text: string; label: string; href: string };
 
 export type ArticleListItem = {
   slug: string;
@@ -44,12 +45,15 @@ export const listArticles = createServerFn({ method: "GET" }).handler(
   async (): Promise<ArticleListItem[]> => {
     const { data, error } = await getPublicClient()
       .from("articles" as never)
-      .select(
-        "slug, title, excerpt, cover_url, cover_alt, author, published_at",
-      )
+      .select("slug, title, excerpt, cover_url, cover_alt, author, published_at")
       .order("published_at", { ascending: false });
     if (error) throw new Error(error.message);
-    return (data ?? []) as unknown as ArticleListItem[];
+    const { avecVersionDuSite } = await import("./articles-contenu.server");
+    return ((data ?? []) as unknown as ArticleListItem[]).map((a) => {
+      const { slug, title, excerpt, cover_url, cover_alt, author, published_at } =
+        avecVersionDuSite(a);
+      return { slug, title, excerpt, cover_url, cover_alt, author, published_at };
+    });
   },
 );
 
@@ -65,5 +69,6 @@ export const getArticleBySlug = createServerFn({ method: "GET" })
       .maybeSingle();
     if (error) throw new Error(error.message);
     if (!row) return null;
-    return withCurrentBinomeArticlePrice(row as unknown as ArticleFull);
+    const { avecVersionDuSite } = await import("./articles-contenu.server");
+    return avecVersionDuSite(row as unknown as ArticleFull);
   });

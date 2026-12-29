@@ -1,0 +1,438 @@
+/*
+ * Schémas des articles (SchemasArticles.tsx) et encarts d'appel à l'action.
+ * À charger après schemas-en-plus.css, qui pose la base .scp et le conteneur.
+ */
+
+/* --- L'appel à l'action au fil d'un article ------------------------------------- */
+.da26 .prose .appel {
+  margin-block: 3em;
+  padding: clamp(28px, 2.8vw, 48px) clamp(20px, 2.6vw, 44px);
+  border-radius: 12px;
+  background: var(--brume);
+  text-align: center;
+}
+.da26 .prose .appel p {
+  max-width: 20em;
+  margin: 0 auto 22px;
+  font: 400 clamp(26px, 2vw, 36px) / 1.16 var(--titre);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.da26 .prose .appel .pill {
+  white-space: normal;
+  line-height: 1.15;
+}
+
+/* --- Commun ---------------------------------------------------------------------- */
+.da26 .scp sup {
+  font-size: 0.65em;
+  line-height: 0;
+}
+.da26 .scp :is(.sca-frise, .sca-cases) .scp-petit + .scp-nom {
+  margin-top: 0.15em;
+}
+.da26 .scp .scp-nom + .scp-petit {
+  margin-top: 0.4em;
+}
+.da26 .scp .sca-bouton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: var(--blanc);
+  color: var(--prune);
+  line-height: 1.1;
+  cursor: pointer;
+}
+.da26 .scp :is(.sca-bouton, .sca-mot) input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.da26 .scp :is(.sca-bouton, .sca-mot):is(:has(:focus-visible), :focus-visible) {
+  outline: 3px solid var(--beurre);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* --- La frise ---------------------------------------------------------------------- */
+.da26 .scp .sca-frise {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px clamp(20px, 3.6cqi, 34px);
+}
+.da26 .scp .sca-forme {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1.35;
+  margin-bottom: 16px;
+  background: var(--prune);
+  color: var(--blanc);
+  font: 400 clamp(25px, 5cqi, 40px) / 1 var(--titre);
+}
+.da26 .scp .sca-frise li:nth-child(2) .sca-forme {
+  border-radius: 10%;
+  background: color-mix(in srgb, var(--prune) 83%, var(--lilas));
+}
+.da26 .scp .sca-frise li:nth-child(3) .sca-forme {
+  border-radius: 20%;
+  background: color-mix(in srgb, var(--prune) 68%, var(--lilas));
+}
+.da26 .scp .sca-frise li:nth-child(4) .sca-forme {
+  border-radius: 30%;
+  background: color-mix(in srgb, var(--prune) 30%, var(--lilas));
+  color: var(--prune);
+}
+.da26 .scp .sca-frise li:nth-child(5) .sca-forme {
+  border-radius: 40%;
+  background: color-mix(in srgb, var(--prune) 14%, var(--lilas));
+  color: var(--prune);
+}
+.da26 .scp .sca-frise li:nth-child(6) .sca-forme {
+  border-radius: 50%;
+  background: var(--lilas);
+  color: var(--prune);
+}
+
+/* --- Les quatre familles --------------------------------------------------------------- */
+.da26 .scp .sca-familles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(36px, 6cqi, 56px) clamp(28px, 6cqi, 56px);
+  padding: clamp(28px, 5cqi, 48px);
+  border-radius: 12px;
+  background: var(--brume);
+}
+.da26 .scp .sca-familles svg {
+  width: 150px;
+  margin-bottom: 18px;
+}
+.da26 .scp .sca-fort {
+  margin-top: 0.7em;
+  font-weight: 600;
+}
+
+/* --- La phrase à traduire ----------------------------------------------------------------- */
+.da26 .scp .sca-jeu {
+  padding: clamp(40px, 7cqi, 64px) clamp(18px, 5cqi, 48px);
+  border-radius: 12px;
+  background: var(--prune);
+  color: var(--blanc);
+  text-align: center;
+}
+.da26 .scp .sca-phrase {
+  max-width: 17em;
+  margin: 0 auto 24px;
+  font: 400 clamp(31px, 6.4cqi, 54px) / 1.24 var(--titre);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.da26 .scp .sca-mot {
+  position: relative;
+  color: var(--lilas);
+  cursor: pointer;
+}
+.da26 .scp .sca-guerre {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+}
+.da26 .scp .sca-paix {
+  color: var(--beurre);
+}
+.da26 .scp .sca-mot:has(:checked) .sca-guerre,
+.da26 .scp .sca-mot:not(:has(:checked)) .sca-paix {
+  display: none;
+}
+.da26 .scp .sca-jeu .sca-bouton {
+  margin-top: 20px;
+}
+@media (scripting: none) {
+  .da26 .scp .sca-jeu .sca-bouton {
+    display: none;
+  }
+}
+
+/* --- Les dessins avec un nom et une phrase --------------------------------------------------- */
+.da26 .scp .sca-cases {
+  display: grid;
+  gap: 36px clamp(24px, 4.4cqi, 40px);
+}
+.da26 .scp .sca-cases svg {
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--brume);
+}
+.da26 .scp .sca-deux {
+  grid-template-columns: 1fr 1fr;
+}
+.da26 .scp .sca-deux svg {
+  max-width: 220px;
+  margin-bottom: 14px;
+}
+.da26 .scp .sca-trois {
+  grid-template-columns: repeat(3, 1fr);
+}
+.da26 .scp .sca-trois svg {
+  margin-bottom: 14px;
+}
+.da26 .scp .sca-histoire {
+  max-width: 32em;
+  margin-inline: auto;
+  gap: 22px;
+}
+.da26 .scp .sca-histoire li {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  align-items: center;
+  gap: 32px;
+}
+
+/* --- La foule ------------------------------------------------------------------------------------- */
+.da26 .scp .sca-foule {
+  padding: clamp(32px, 6cqi, 56px) clamp(20px, 6cqi, 56px);
+  border-radius: 12px;
+  background: var(--prune);
+  color: var(--blanc);
+  text-align: center;
+}
+.da26 .scp .sca-foule svg {
+  max-width: 560px;
+  margin: 0 auto 28px;
+}
+.da26 .scp .sca-foule circle {
+  fill: var(--lilas);
+  stroke: transparent;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+  transition: fill 0.3s;
+}
+.da26 .scp .sca-foule:has(:checked) .sca-faux {
+  fill: transparent;
+  stroke: var(--lilas);
+}
+.da26 .scp .sca-foule:has(:checked) .sca-vrai {
+  fill: var(--beurre);
+}
+.da26 .scp .sca-foule:has(:checked) .scp-aller,
+.da26 .scp .sca-foule:not(:has(:checked)) .scp-retour {
+  display: none;
+}
+.da26 .scp .sca-foule:not(:has(:checked)) .sca-reponse {
+  display: none;
+}
+.da26 .scp .sca-reponse {
+  max-width: 30em;
+  margin: 24px auto 0;
+}
+.da26 .scp .sca-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3.8cqi, 36px);
+  margin-top: 36px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .da26 .scp .sca-foule circle {
+    transition: none;
+  }
+}
+
+/* --- Le communiqué ----------------------------------------------------------------------------------- */
+.da26 .scp .sca-communique {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: clamp(24px, 5cqi, 48px);
+  padding: clamp(24px, 5cqi, 44px);
+  border-radius: 12px;
+  background: var(--brume);
+}
+.da26 .scp .sca-communique button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--prune);
+  font: 400 clamp(23px, 3.4cqi, 28px) / 1.12 var(--titre);
+  letter-spacing: -0.01em;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.da26 .scp .sca-communique button[aria-pressed="true"] {
+  font-style: italic;
+  text-decoration: none;
+}
+.da26 .scp .sca-choisi button[aria-pressed="false"] {
+  opacity: 0.75;
+}
+.da26 .scp .sca-communique button:focus-visible {
+  outline: 3px solid var(--prune);
+  outline-offset: 2px;
+}
+.da26 .scp .sca-feuille {
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  padding: 32px 28px;
+  background: var(--blanc);
+}
+.da26 .scp .sca-une {
+  margin: 16px 0 auto;
+  font: 400 clamp(32px, 5cqi, 40px) / 1.05 var(--titre);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.da26 .scp .sca-feuille i {
+  height: 3px;
+  margin-top: 15px;
+  background: var(--lilas);
+}
+.da26 .scp .sca-feuille i:last-child {
+  width: 55%;
+}
+
+/* --- Se rapprocher d'un·e journaliste ---------------------------------------------------------------------- */
+.da26 .scp .sca-legende {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+}
+.da26 .scp .sca-legende span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.da26 .scp .sca-legende i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--prune);
+}
+.da26 .scp .sca-legende .sca-vide {
+  background: var(--lilas);
+  box-shadow: inset 0 0 0 1.5px var(--prune);
+}
+.da26 .scp .sca-etapes {
+  max-width: 38em;
+  margin: 28px auto 0;
+}
+.da26 .scp .sca-etapes li {
+  display: grid;
+  grid-template-columns: minmax(104px, 32%) 1fr;
+  align-items: center;
+  gap: clamp(16px, 4cqi, 32px);
+  padding-block: 12px;
+}
+
+/* --- Avec qui s'associer --------------------------------------------------------------------------------------- */
+.da26 .scp .sca-partenaires {
+  max-width: 560px;
+  margin-inline: auto;
+}
+.da26 .scp .sca-partenaires text {
+  font-family: var(--titre);
+  text-anchor: middle;
+}
+
+/* --- Les critères ------------------------------------------------------------------------------------------------- */
+.da26 .scp .sca-criteres {
+  padding: clamp(26px, 5cqi, 44px) clamp(20px, 5cqi, 44px);
+  border-radius: 12px;
+  background: var(--brume);
+}
+.da26 .scp .sca-criteres fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 32px;
+}
+.da26 .scp .sca-criteres legend {
+  margin-bottom: 16px;
+  font: 400 clamp(27px, 4cqi, 34px) / 1.1 var(--titre);
+  letter-spacing: -0.012em;
+}
+.da26 .scp .sca-criteres label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.da26 .scp .sca-criteres input {
+  appearance: none;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border: 2px solid var(--prune);
+  border-radius: 50%;
+  background: var(--blanc);
+  cursor: pointer;
+}
+.da26 .scp .sca-criteres input:checked {
+  background: var(--prune);
+}
+.da26 .scp .sca-criteres input:focus-visible {
+  outline: 3px solid var(--prune);
+  outline-offset: 3px;
+}
+.da26 .scp .sca-compte {
+  margin-top: 24px;
+  font: italic 400 clamp(26px, 4cqi, 32px) / 1.14 var(--titre);
+  letter-spacing: -0.012em;
+}
+
+/* --- Schéma étroit (téléphone) -------------------------------------------------------------------------------------- */
+@container scp (max-width: 540px) {
+  .da26 .scp :is(.sca-frise, .sca-deux, .sca-trois, .sca-familles, .sca-communique, .sca-trio) {
+    grid-template-columns: 1fr;
+  }
+  .da26 .scp .sca-criteres fieldset {
+    grid-template-columns: 1fr;
+  }
+  .da26 .scp :is(.sca-frise, .sca-cases, .sca-histoire) {
+    gap: 26px;
+  }
+  .da26 .scp :is(.sca-frise, .sca-cases) li {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    align-items: start;
+    gap: 18px;
+  }
+  .da26 .scp .sca-forme {
+    aspect-ratio: 1;
+    margin: 0;
+    font-size: 24px;
+  }
+  .da26 .scp .sca-cases svg {
+    margin: 0;
+    padding: 4px;
+  }
+  .da26 .scp .sca-familles svg {
+    width: 120px;
+  }
+  .da26 .scp .sca-feuille {
+    min-height: 300px;
+  }
+}
+
+/* Couvertures dessinées : le mot tient en entier sur téléphone, jamais rogné. */
+@media (max-width: 760px) {
+  .da26.interieur .portrait.dessinee img {
+    aspect-ratio: 4 / 3;
+  }
+}
