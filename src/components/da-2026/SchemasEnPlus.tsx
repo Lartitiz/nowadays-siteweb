@@ -680,6 +680,134 @@ export function SchemaCalcul() {
   );
 }
 
+/* --- Choisir une agence : les étapes ------------------------------------------------ */
+
+const PARCOURS = [
+  { nom: "Se mettre d’accord", texte: "Un objectif, un budget, une personne qui décide" },
+  { nom: "Contacter trois à cinq agences", texte: "Le même message pour toutes" },
+  { nom: "Les rencontrer", texte: "Les mêmes six questions à chaque rendez-vous" },
+  { nom: "Faire voter", texte: "Un devis que tout le bureau comprend" },
+  {
+    nom: "Signer",
+    texte: "Un contrat relu : droits, accès, données, attestation, fin de mission",
+  },
+];
+
+export function SchemaParcours() {
+  return (
+    <Schema
+      nom="parcours"
+      titre={
+        <>
+          Choisir une agence, <em>étape par étape</em>
+        </>
+      }
+    >
+      <ol className="scp-parcours">
+        {PARCOURS.map((e, i) => (
+          <li key={e.nom}>
+            <span aria-hidden="true">{i + 1}</span>
+            <div>
+              <p className="scp-nom">{e.nom}</p>
+              <p className="scp-petit">{typo(e.texte)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Schema>
+  );
+}
+
+/* --- Choisir une agence : qui répond ------------------------------------------------- */
+
+const VOIX = ["bureau", "trésorerie", "bénévole", "équipe"];
+
+function Rond({
+  x,
+  y,
+  r,
+  fond,
+  encre = PRUNE,
+  children,
+}: {
+  x: number;
+  y: number;
+  r: number;
+  fond: string;
+  encre?: string;
+  children: string;
+}) {
+  return (
+    <>
+      <circle cx={x} cy={y} r={r} fill={fond} />
+      <text x={x} y={y + 5} textAnchor="middle" fill={encre}>
+        {children}
+      </text>
+    </>
+  );
+}
+
+function Voix({ relais = false }: { relais?: boolean }) {
+  const arrivee = relais ? 184 : 314;
+  return (
+    <Dessin l={360} h={326}>
+      {VOIX.map((v, i) => (
+        <line
+          key={v}
+          x1={40}
+          y1={40 + i * 82}
+          x2={arrivee}
+          y2={163}
+          stroke={MAUVE}
+          strokeWidth={2}
+        />
+      ))}
+      {relais && <line x1={184} y1={163} x2={314} y2={163} stroke={PRUNE} strokeWidth={4} />}
+      {VOIX.map((v, i) => (
+        <Rond key={v} x={40} y={40 + i * 82} r={38} fond={LILAS}>
+          {v}
+        </Rond>
+      ))}
+      {relais && (
+        <Rond x={184} y={163} r={49} fond={PRUNE} encre="var(--blanc)">
+          une personne
+        </Rond>
+      )}
+      <Rond x={314} y={163} r={44} fond={BEURRE}>
+        l’agence
+      </Rond>
+    </Dessin>
+  );
+}
+
+export function SchemaInterlocuteur() {
+  return (
+    <Schema
+      nom="interlocuteur"
+      titre={
+        <>
+          Qui répond <em>à l’agence&nbsp;?</em>
+        </>
+      }
+    >
+      <ul className="scp-voix">
+        <li>
+          <p className="scp-nom">Quand tout le monde répond</p>
+          <p className="scp-petit">
+            L’agence reçoit quatre avis, et parfois quatre avis différents.
+          </p>
+          <Voix />
+        </li>
+        <li>
+          <p className="scp-nom">Quand une personne répond</p>
+          <p className="scp-petit">Vous en parlez entre vous, puis elle donne une seule réponse.</p>
+          <Voix relais />
+        </li>
+      </ul>
+    </Schema>
+  );
+}
+
 /** Identifiant court (celui d'emplacements.json) → composant. */
 export const SCHEMAS_EN_PLUS = {
   message: SchemaMessage,
@@ -694,6 +822,8 @@ export const SCHEMAS_EN_PLUS = {
   idee: SchemaIdee,
   partage: SchemaPartage,
   calcul: SchemaCalcul,
+  parcours: SchemaParcours,
+  interlocuteur: SchemaInterlocuteur,
 } satisfies Record<string, ComponentType>;
 
 export type SchemaEnPlusId = keyof typeof SCHEMAS_EN_PLUS;

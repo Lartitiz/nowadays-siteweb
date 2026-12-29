@@ -588,3 +588,46 @@
     gap: 20px;
   }
 }
+
+/* --- Choisir une agence : les étapes ------------------------------------------------ */
+.da26 .scp .scp-parcours li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding-block: 20px;
+}
+.da26 .scp .scp-parcours li + li {
+  border-top: 1px solid var(--filet);
+}
+.da26 .scp .scp-parcours span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--lilas);
+  font: 400 32px/1 var(--titre);
+}
+.da26 .scp .scp-parcours li:last-child span {
+  background: var(--prune);
+  color: var(--blanc);
+}
+
+/* --- Choisir une agence : qui répond ------------------------------------------------- */
+.da26 .scp .scp-voix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  text-align: center;
+}
+.da26 .scp .scp-voix svg {
+  max-width: 400px;
+  margin: 24px auto 0;
+  font-size: 14.5px;
+}
+@container scp (max-width: 620px) {
+  .da26 .scp .scp-voix {
+    grid-template-columns: 1fr;
+  }
+}

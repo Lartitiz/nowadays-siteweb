@@ -1,0 +1,831 @@
+{
+  "title": "Comment choisir une agence de communication quand on est une association ?",
+  "seo_title": "Choisir une agence de communication pour une association",
+  "seo_description": "Trois à cinq agences à contacter, un message prêt à copier, un tableau des bons signes et six questions pour le premier rendez-vous de votre association.",
+  "excerpt": "Un message prêt à envoyer aux agences, un tableau des bons signes, six questions pour le premier rendez-vous, et ma méthode pour voir comment une agence réfléchit.",
+  "accent": "une association ?",
+  "intro": "Commencez par vous mettre d’accord entre vous, avant d’appeler qui que ce soit.",
+  "resume": [
+    "Avant de contacter une agence, écrivez votre objectif, votre budget et le nom de la personne qui décide.",
+    "Contactez trois à cinq agences, et envoyez le même message à toutes.",
+    "Choisissez celle qui comprend votre objectif, et dont tout votre bureau comprend le devis."
+  ],
+  "cover_url": "/blog/choisir-agence-communication-association-couverture.webp",
+  "cover_alt": "Un bulletin « Laquelle choisir ? » glissé dans une urne",
+  "author": "Laetitia Mattioli",
+  "published_at": "2026-12-30",
+  "updated_at": "2026-12-30T08:00:00+00:00",
+  "content": [
+    {
+      "type": "p",
+      "text": "**Pour choisir une agence de communication, une association doit regarder trois choses : l’agence vous parle de votre objectif avant de vous parler de supports, elle sait travailler avec des bénévoles, et son devis se comprend sans elle.**"
+    },
+    {
+      "type": "p",
+      "text": "Je vous préviens, je dirige une agence de communication."
+    },
+    {
+      "type": "p",
+      "text": "Sur ce sujet, je suis à peu près aussi neutre qu’un boulanger à qui on demande s’il faut acheter du pain."
+    },
+    {
+      "type": "p",
+      "text": "Alors je vous donne de quoi comparer les agences entre elles, y compris la mienne, et je vous dis plus bas quand il vaut mieux ne pas me choisir."
+    },
+    {
+      "type": "p",
+      "text": "Dans cet article, vous trouverez :"
+    },
+    {
+      "type": "liste",
+      "items": [
+        "✉️ un message prêt à envoyer aux agences",
+        "🔎 un tableau pour repérer les bons et les mauvais signes",
+        "💬 six questions à poser au premier rendez-vous",
+        "🧭 ma méthode pour voir comment une agence réfléchit"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Je suis Laetitia Mattioli, fondatrice de Nowadays Agency, une [agence de communication indépendante et engagée, spécialisée dans l’art de vivre et la culture](/demarche-ethique)."
+    },
+    {
+      "type": "p",
+      "text": "En dix ans, j’ai accompagné plus de 150 projets, dont [des associations](/etudes-de-cas-pro)."
+    },
+    {
+      "type": "p",
+      "text": "Je connais aussi l’autre côté de la table : j’ai cofondé La Prochaine Aire, un tiers-lieu associatif à Joigny, dans l’Yonne."
+    },
+    {
+      "type": "schema",
+      "id": "parcours"
+    },
+    {
+      "type": "h2",
+      "text": "Que préparer avant de contacter une agence de communication ?"
+    },
+    {
+      "type": "p",
+      "text": "**Répondez à trois questions entre vous, avant le premier appel.**"
+    },
+    {
+      "type": "h3",
+      "text": "1. Qu’est-ce que vous voulez obtenir ?"
+    },
+    {
+      "type": "p",
+      "text": "« Être plus visibles », c’est difficile à confier à quelqu’un, parce qu’on ne sait jamais quand c’est fait."
+    },
+    {
+      "type": "p",
+      "text": "« Remplir notre festival de juin » ou « trouver 80 nouvelles adhésions avant septembre », on peut y travailler."
+    },
+    {
+      "type": "p",
+      "text": "Un seul objectif suffit pour commencer."
+    },
+    {
+      "type": "p",
+      "text": "Pour le trouver, je pose cette question : « Comment saurez-vous, dans trois ans, que vous avez réussi ? »"
+    },
+    {
+      "type": "p",
+      "text": "Posez-la à chaque membre du bureau séparément, puis comparez les réponses."
+    },
+    {
+      "type": "h3",
+      "text": "2. Combien pouvez-vous y mettre ?"
+    },
+    {
+      "type": "p",
+      "text": "Donnez votre budget à l’agence, même si c’est une fourchette."
+    },
+    {
+      "type": "p",
+      "text": "On hésite souvent à le dire, de peur que le devis tombe pile sur ce montant."
+    },
+    {
+      "type": "p",
+      "text": "Mais sans budget, chaque agence imagine un projet différent, et vous ne pourrez pas comparer les réponses."
+    },
+    {
+      "type": "p",
+      "text": "Si vous n’avez aucune idée des prix, j’ai détaillé [combien coûte une campagne de communication pour une association](/blog/prix-campagne-communication-association)."
+    },
+    {
+      "type": "h3",
+      "text": "3. Qui décide, et à quelle date ?"
+    },
+    {
+      "type": "p",
+      "text": "Choisissez une personne qui parle à l’agence et qui peut lui dire oui."
+    },
+    {
+      "type": "schema",
+      "id": "interlocuteur"
+    },
+    {
+      "type": "p",
+      "text": "Notez aussi la date de la réunion où le budget sera voté."
+    },
+    {
+      "type": "p",
+      "text": "Une agence qui connaît cette date peut vous répondre à temps."
+    },
+    {
+      "type": "h2",
+      "text": "Comment trouver une agence de communication pour votre association ?"
+    },
+    {
+      "type": "p",
+      "text": "**Demandez d’abord aux associations qui vous ressemblent, puis contactez trois à cinq agences.**"
+    },
+    {
+      "type": "p",
+      "text": "Repérez une association dont vous aimez la communication, et demandez-lui avec qui elle travaille."
+    },
+    {
+      "type": "p",
+      "text": "Demandez-lui aussi comment ça s’est passé, et ce qu’elle a dû faire elle-même."
+    },
+    {
+      "type": "p",
+      "text": "Vous pouvez compléter avec une recherche sur Google ou un annuaire d’agences."
+    },
+    {
+      "type": "p",
+      "text": "[La Fabrique du Net](https://www.lafabriquedunet.fr/agences/pages/agences-communication/guide), qui en est un, conseille de ne pas dépasser cinq agences."
+    },
+    {
+      "type": "p",
+      "text": "Au-delà, vous passerez vos soirées à lire des devis."
+    },
+    {
+      "type": "h3",
+      "text": "Et si un bénévole connaît quelqu’un ?"
+    },
+    {
+      "type": "p",
+      "text": "Il y a souvent un cousin graphiste, et il est peut-être très bien."
+    },
+    {
+      "type": "p",
+      "text": "Mettez-le dans la liste avec les autres, et posez-lui les mêmes questions."
+    },
+    {
+      "type": "p",
+      "text": "Associathèque, le site du Crédit Mutuel pour les associations, [invite à se méfier du « copain du copain »](https://www.associatheque.fr/fr/association-et-communication/externalisation.html)."
+    },
+    {
+      "type": "h3",
+      "text": "Exemple de brief pour une agence de communication"
+    },
+    {
+      "type": "p",
+      "text": "Un « brief », c’est le message qui explique votre projet à l’agence."
+    },
+    {
+      "type": "p",
+      "text": "Un email d’une dizaine de lignes suffit, et vous pouvez copier celui-ci :"
+    },
+    {
+      "type": "quote",
+      "text": "👉 Bonjour,\n\nNous sommes [nom de l’association], à [ville]. Nous [ce que vous faites, en une phrase].\n\nNous cherchons une agence pour [votre objectif], avant le [date].\n\nNous voulons toucher [les personnes à qui vous vous adressez].\n\nNous avons déjà [un site, une liste d’adresses, des photos, des bénévoles disponibles].\n\nNotre budget est de [montant ou fourchette], TTC.\n\n[Prénom et nom] suit le projet. Le conseil d’administration décide le [date].\n\nEst-ce que cette mission est pour vous ? Si oui, comment vous y prendriez-vous ?"
+    },
+    {
+      "type": "p",
+      "text": "La dernière question est la plus utile."
+    },
+    {
+      "type": "p",
+      "text": "Elle vous montre comment l’agence réfléchit, et elle lui laisse la possibilité de dire non."
+    },
+    {
+      "type": "h2",
+      "text": "Ma méthode pour choisir une agence de communication : la faire réfléchir devant vous"
+    },
+    {
+      "type": "p",
+      "text": "**Donnez votre objectif à l’agence, et regardez ce qu’elle en fait pendant le rendez-vous.**"
+    },
+    {
+      "type": "p",
+      "text": "On conseille souvent de comparer les références, les prix et le feeling."
+    },
+    {
+      "type": "p",
+      "text": "C’est utile, mais ça ne vous dit pas comment l’agence va réfléchir à votre projet à vous."
+    },
+    {
+      "type": "p",
+      "text": "Voici les quatre choses que je regarderais à votre place, parce que c’est comme ça que je travaille."
+    },
+    {
+      "type": "h3",
+      "text": "1. Elle part de votre objectif, et elle remonte"
+    },
+    {
+      "type": "p",
+      "text": "Quand je construis une campagne, je commence par la fin."
+    },
+    {
+      "type": "p",
+      "text": "Combien de dons vous faut-il ? Donc combien de personnes doivent arriver sur votre page ? Donc combien faut-il en toucher ?"
+    },
+    {
+      "type": "p",
+      "text": "Ensuite, je regarde ce que chaque canal peut apporter : le marché du samedi, vos emails, les associations amies, la presse."
+    },
+    {
+      "type": "p",
+      "text": "C’est là qu’on voit s’il manque du monde."
+    },
+    {
+      "type": "p",
+      "text": "Demandez à l’agence de faire ce calcul avec vous, même à la louche ([j’ai mis un exemple chiffré ici](/blog/prix-campagne-communication-association))."
+    },
+    {
+      "type": "p",
+      "text": "Ce calcul ne promet aucun résultat, il sert à savoir si votre objectif tient debout."
+    },
+    {
+      "type": "h3",
+      "text": "2. Elle vous dit ce que vous pouvez laisser tomber"
+    },
+    {
+      "type": "p",
+      "text": "Par exemple, je conseille à une petite association de ne pas s’épuiser sur Instagram en dehors de ses campagnes."
+    },
+    {
+      "type": "p",
+      "text": "Ça prend beaucoup de temps pour peu de résultats, et personne ne vous attend dessus."
+    },
+    {
+      "type": "p",
+      "text": "Une agence qui retire une tâche de votre liste a compris que vos bénévoles n’ont que leurs soirées."
+    },
+    {
+      "type": "h3",
+      "text": "3. Elle veut entendre les gens à qui vous parlez"
+    },
+    {
+      "type": "p",
+      "text": "Avant d’écrire une campagne, je propose d’aller interroger quelques personnes qui ont déjà donné ou adhéré."
+    },
+    {
+      "type": "p",
+      "text": "Une demi-heure avec chacune suffit pour avoir leurs mots, et ces mots donnent toute la matière des textes."
+    },
+    {
+      "type": "quote",
+      "text": "Pour moi, la communication, ce n’est qu’une histoire d’empathie."
+    },
+    {
+      "type": "p",
+      "text": "Écoutez aussi le vocabulaire de l’agence."
+    },
+    {
+      "type": "p",
+      "text": "Moi, j’évite le mot « cible », parce que le marketing parle déjà beaucoup comme s’il partait à la guerre."
+    },
+    {
+      "type": "h3",
+      "text": "4. Elle ose toucher à votre message"
+    },
+    {
+      "type": "p",
+      "text": "« Nous avons besoin de vous », c’est vrai, mais presque toutes les associations peuvent l’écrire."
+    },
+    {
+      "type": "p",
+      "text": "Ça parle de votre besoin, et la personne en face ne sait toujours pas à quoi elle va servir."
+    },
+    {
+      "type": "p",
+      "text": "Ce qui donne envie de donner, c’est de comprendre ce qu’on fait en donnant."
+    },
+    {
+      "type": "p",
+      "text": "Montrez votre dernière affiche à l’agence, et demandez-lui ce qu’elle changerait."
+    },
+    {
+      "type": "p",
+      "text": "Si elle trouve tout formidable, montrez-la à quelqu’un d’autre."
+    },
+    {
+      "type": "h2",
+      "text": "Quels critères pour choisir une agence de communication ?"
+    },
+    {
+      "type": "p",
+      "text": "**Regardez comment l’agence travaille avec vous dès les premiers échanges.**"
+    },
+    {
+      "type": "p",
+      "text": "Voici ce que vous pouvez observer, avant même de recevoir le devis."
+    },
+    {
+      "type": "table",
+      "caption": "Les signes à regarder pour choisir une agence de communication",
+      "headers": ["Ce que vous regardez", "Bon signe", "Signe d’alerte"],
+      "rows": [
+        [
+          "Ses premières questions",
+          "Elle vous demande ce que vous voulez obtenir",
+          "Elle vous propose un logo ou un site au bout de cinq minutes"
+        ],
+        [
+          "Ses exemples",
+          "Elle vous dit ce qui a été fait, et ce que ça a donné",
+          "Elle montre de belles images, sans rien dire du résultat"
+        ],
+        [
+          "Votre équipe",
+          "Elle demande qui est bénévole, et combien de temps vous avez",
+          "Elle prévoit des tâches pour vous sans vous en parler"
+        ],
+        [
+          "Ses promesses",
+          "Elle vous dit ce qu’elle va faire, et ce qu’elle ne peut pas garantir",
+          "Elle vous promet un nombre de dons ou d’abonné·es"
+        ],
+        ["Ses mots", "Vous comprenez tout", "Vous hochez la tête en attendant la fin"],
+        ["Ses délais", "Elle vous dit si votre date est trop proche", "Elle dit oui à tout"]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Pour les exemples, insistez un peu."
+    },
+    {
+      "type": "p",
+      "text": "La Fabrique du Net a regardé [les réalisations publiées par les agences](https://www.lafabriquedunet.fr/agences/pages/agences-communication/guide) : seulement 24 % décrivent un résultat obtenu."
+    },
+    {
+      "type": "p",
+      "text": "Et si votre association a des engagements forts, sur l’écologie ou l’inclusion par exemple, j’ai écrit un autre article pour [choisir une agence de communication engagée](/blog/agence-communication-engagee)."
+    },
+    {
+      "type": "h3",
+      "text": "Faut-il une agence qui ne travaille qu’avec des associations ?"
+    },
+    {
+      "type": "p",
+      "text": "Ce n’est pas obligatoire."
+    },
+    {
+      "type": "p",
+      "text": "Par contre, elle doit comprendre trois choses : vos bénévoles ont une vie à côté, votre budget se vote, et la personne qui donne ou qui adhère n’achète pas un produit."
+    },
+    {
+      "type": "h2",
+      "text": "Quelles questions poser à une agence au premier rendez-vous ?"
+    },
+    {
+      "type": "p",
+      "text": "**Posez les mêmes six questions à toutes les agences, et notez les réponses.**"
+    },
+    {
+      "type": "p",
+      "text": "Je vous donne aussi les miennes, pour que vous voyiez à quoi ressemble une réponse."
+    },
+    {
+      "type": "h3",
+      "text": "1. Qui va vraiment travailler avec nous ?"
+    },
+    {
+      "type": "p",
+      "text": "La personne que vous rencontrez n’est pas toujours celle qui fera le travail."
+    },
+    {
+      "type": "p",
+      "text": "Chez moi, c’est moi du début à la fin, avec une graphiste sur certaines missions."
+    },
+    {
+      "type": "h3",
+      "text": "2. Par quoi commenceriez-vous, et qu’est-ce qui peut attendre ?"
+    },
+    {
+      "type": "p",
+      "text": "Une association a rarement le budget pour tout faire d’un coup."
+    },
+    {
+      "type": "p",
+      "text": "L’agence doit pouvoir trier avec vous."
+    },
+    {
+      "type": "h3",
+      "text": "3. Que se passe-t-il si nous sommes en retard ?"
+    },
+    {
+      "type": "p",
+      "text": "Un texte à valider qui traîne pendant les vacances, ça arrive à tout le monde."
+    },
+    {
+      "type": "p",
+      "text": "Demandez ce que ça change pour le calendrier et pour le prix."
+    },
+    {
+      "type": "h3",
+      "text": "4. Qu’est-ce que vous ne faites pas ?"
+    },
+    {
+      "type": "p",
+      "text": "Personne ne sait tout faire en communication, moi compris."
+    },
+    {
+      "type": "p",
+      "text": "Je ne garantis pas un nombre de dons ou de vues, par exemple, parce que ça ne dépend pas que de moi."
+    },
+    {
+      "type": "h3",
+      "text": "5. Est-ce que vous utilisez l’intelligence artificielle ?"
+    },
+    {
+      "type": "p",
+      "text": "Demandez pour quoi faire, et qui relit derrière."
+    },
+    {
+      "type": "p",
+      "text": "Moi, je l’utilise et je le dis : [ma position est écrite ici](/demarche-ethique)."
+    },
+    {
+      "type": "h3",
+      "text": "6. Qu’est-ce qui nous reste quand la mission est finie ?"
+    },
+    {
+      "type": "p",
+      "text": "Vous devez pouvoir continuer sans l’agence."
+    },
+    {
+      "type": "p",
+      "text": "Pendant des années, j’ai surtout livré des stratégies en slides, et l’une d’elles en faisait 179."
+    },
+    {
+      "type": "p",
+      "text": "Les petites entreprises qui les recevaient n’avaient pas les moyens de les appliquer, alors j’ai changé de façon de travailler."
+    },
+    {
+      "type": "p",
+      "text": "Demandez donc si on va vous remettre un document à lire, ou des choses prêtes à utiliser."
+    },
+    {
+      "type": "p",
+      "text": "Dans mes devis, il y a le jour où votre équipe reprend la main, et ce que je lui laisse pour continuer."
+    },
+    {
+      "type": "h3",
+      "text": "Et les questions qu’une agence doit vous poser"
+    },
+    {
+      "type": "p",
+      "text": "Si on ne vous demande rien, méfiez-vous."
+    },
+    {
+      "type": "p",
+      "text": "Moi, j’ai besoin de savoir trois choses avant d’écrire une proposition :"
+    },
+    {
+      "type": "liste",
+      "items": [
+        "qui doit pouvoir dire oui, et à quelle date",
+        "ce que vous avez déjà prévu de financer",
+        "ce que vous voulez me confier, et ce que vous tenez à continuer à faire"
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Comment faire valider le choix de l’agence par le conseil d’administration ?"
+    },
+    {
+      "type": "p",
+      "text": "**Apportez un devis que tout le monde comprend sans que l’agence soit dans la pièce.**"
+    },
+    {
+      "type": "p",
+      "text": "Dans une association, beaucoup de personnes qui votent n’ont jamais parlé à l’agence."
+    },
+    {
+      "type": "p",
+      "text": "Elles découvrent le devis à 21 heures, entre la fuite du toit et la date de la kermesse."
+    },
+    {
+      "type": "h3",
+      "text": "Le test à faire avant la réunion"
+    },
+    {
+      "type": "p",
+      "text": "Donnez le devis à quelqu’un du bureau qui n’a pas suivi le projet."
+    },
+    {
+      "type": "p",
+      "text": "Demandez-lui de vous dire ce que l’agence va faire, et ce que l’association devra faire."
+    },
+    {
+      "type": "p",
+      "text": "Si cette personne bloque, demandez à l’agence de réécrire le passage."
+    },
+    {
+      "type": "h3",
+      "text": "Ce qu’il faut présenter"
+    },
+    {
+      "type": "p",
+      "text": "Une page suffit, avec :"
+    },
+    {
+      "type": "liste",
+      "items": [
+        "l’objectif de la mission",
+        "les deux ou trois agences qui restent, avec leur prix TTC",
+        "celle que vous recommandez, et pourquoi",
+        "ce qui est indispensable maintenant, et ce qui peut attendre un financement"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Pour comparer les devis ligne par ligne, vous avez [quatre questions à poser avant de signer](/blog/prix-campagne-communication-association)."
+    },
+    {
+      "type": "h3",
+      "text": "Après le vote"
+    },
+    {
+      "type": "p",
+      "text": "Prévenez aussi les agences que vous n’avez pas choisies, et dites-leur pourquoi en une phrase."
+    },
+    {
+      "type": "p",
+      "text": "Elles ont travaillé pour vous répondre, et ça leur sera utile."
+    },
+    {
+      "type": "p",
+      "text": "Puis choisissez qui relira les textes."
+    },
+    {
+      "type": "p",
+      "text": "Ma règle avec un collectif, c’est une seule personne qui valide pour tout le monde, sous 48 heures."
+    },
+    {
+      "type": "p",
+      "text": "Ce ne sera peut-être pas parfait, mais votre campagne démarrera."
+    },
+    {
+      "type": "cta",
+      "text": "Vous voulez voir à quoi ressemble un devis qui se comprend tout seul ?",
+      "label": "Voir mon exemple de devis",
+      "href": "/cooperative-asso"
+    },
+    {
+      "type": "h2",
+      "text": "Que faut-il vérifier dans le contrat avec une agence de communication ?"
+    },
+    {
+      "type": "p",
+      "text": "**Vérifiez cinq points : les créations, les accès, les données de vos adhérent·es, l’attestation de vigilance et la fin de la mission.**"
+    },
+    {
+      "type": "p",
+      "text": "C’est la partie la moins drôle de l’article, alors je fais court."
+    },
+    {
+      "type": "h3",
+      "text": "1. Le droit d’utiliser les créations"
+    },
+    {
+      "type": "p",
+      "text": "Payer un logo ou une photo ne vous donne pas automatiquement le droit de l’utiliser partout."
+    },
+    {
+      "type": "p",
+      "text": "Ce droit s’appelle la cession des droits d’auteur, et [elle doit être écrite](https://www.justice.fr/fiche/contrat-cession-droits-auteur)."
+    },
+    {
+      "type": "p",
+      "text": "Le contrat dit ce que vous pouvez faire de chaque création, où, et pendant combien de temps."
+    },
+    {
+      "type": "h3",
+      "text": "2. Les accès à vos comptes"
+    },
+    {
+      "type": "p",
+      "text": "Le site, les réseaux sociaux et l’outil d’emailing doivent être au nom de l’association."
+    },
+    {
+      "type": "p",
+      "text": "L’agence reçoit un accès, et vous pouvez le lui retirer."
+    },
+    {
+      "type": "p",
+      "text": "Pensez-y aussi pour vos bénévoles : le mot de passe de la page Facebook part souvent avec la personne qui l’a créée."
+    },
+    {
+      "type": "h3",
+      "text": "3. Les données de vos adhérent·es"
+    },
+    {
+      "type": "p",
+      "text": "La liste de vos adhérent·es ou de vos donateur·ices contient des données personnelles."
+    },
+    {
+      "type": "p",
+      "text": "Si l’agence s’en sert pour vous, par exemple pour envoyer une newsletter, [un contrat doit le prévoir](https://www.cnil.fr/fr/responsable-de-traitement-et-sous-traitant-6-bonnes-pratiques-pour-respecter-les-donnees)."
+    },
+    {
+      "type": "h3",
+      "text": "4. L’attestation de vigilance"
+    },
+    {
+      "type": "p",
+      "text": "C’est un document de l’Urssaf, qui montre que l’agence déclare son activité et paie ses cotisations."
+    },
+    {
+      "type": "p",
+      "text": "À partir de 5 000 € HT, [vous devez le demander à la signature](https://entreprendre.service-public.gouv.fr/vosdroits/F31422), puis tous les six mois jusqu’à la fin du contrat."
+    },
+    {
+      "type": "h3",
+      "text": "5. La fin de la mission"
+    },
+    {
+      "type": "p",
+      "text": "Le contrat doit dire comment arrêter, de votre côté comme du côté de l’agence."
+    },
+    {
+      "type": "p",
+      "text": "Regardez le délai à respecter, et ce que vous devrez payer si vous arrêtez en cours de route."
+    },
+    {
+      "type": "h2",
+      "text": "Quand ne pas choisir mon agence ?"
+    },
+    {
+      "type": "p",
+      "text": "**Je ne suis pas la bonne personne si votre budget est inférieur à 3 500 € HT, ou si vous avez besoin de toute une équipe en même temps.**"
+    },
+    {
+      "type": "p",
+      "text": "Si votre budget est plus petit, regardez d’abord [les aides pour financer la communication d’une association](/blog/prix-campagne-communication-association)."
+    },
+    {
+      "type": "p",
+      "text": "Je travaille seule, avec des freelances que j’appelle sur certaines missions."
+    },
+    {
+      "type": "p",
+      "text": "Pour une grande campagne nationale, avec un film et des affiches dans le métro, prenez une agence plus grande."
+    },
+    {
+      "type": "p",
+      "text": "Ça va coincer aussi si chaque publication doit être validée par douze personnes, ou s’il vous faut un post viral pour jeudi."
+    },
+    {
+      "type": "p",
+      "text": "À l’inverse, on va bien s’entendre si vous avez une mission à confier, un budget et une personne qui peut décider."
+    },
+    {
+      "type": "p",
+      "text": "Vous pouvez regarder [ce que je prends en charge pour les associations](/cooperative-asso)."
+    },
+    {
+      "type": "p",
+      "text": "Nowadays est aussi référencée en Bourgogne-Franche-Comté auprès du DLA, le dispositif local d’accompagnement, qui [accompagne gratuitement les structures d’utilité sociale](https://normandie.dreets.gouv.fr/Le-dispositif-local-d-accompagnement-au-service-des-structures-d-utilite)."
+    },
+    {
+      "type": "h2",
+      "text": "Questions fréquentes"
+    },
+    {
+      "type": "h3",
+      "text": "Une association est-elle obligée de mettre plusieurs agences en concurrence ?"
+    },
+    {
+      "type": "p",
+      "text": "Ce n’est pas une obligation pour toutes les associations."
+    },
+    {
+      "type": "p",
+      "text": "Mais une association financée ou contrôlée en majorité par une collectivité ou l’État [peut être soumise aux règles des marchés publics](https://www.weka.fr/actualite/subventions/article/dans-quelle-mesure-les-associations-subventionnees-par-des-credits-publics-sont-elles-soumises-au-code-de-la-commande-publique-145092/)."
+    },
+    {
+      "type": "p",
+      "text": "Si c’est votre cas, ou si une subvention paie la mission, posez la question à votre financeur avant de signer."
+    },
+    {
+      "type": "h3",
+      "text": "Combien de temps faut-il pour choisir une agence de communication ?"
+    },
+    {
+      "type": "p",
+      "text": "Je n’ai pas trouvé de durée fiable pour les associations."
+    },
+    {
+      "type": "p",
+      "text": "Partez de la date de votre vote, et comptez à rebours : les agences ont besoin de temps pour répondre, et vous pour les rencontrer."
+    },
+    {
+      "type": "h3",
+      "text": "Faut-il choisir une agence près de chez vous ?"
+    },
+    {
+      "type": "p",
+      "text": "C’est utile si l’agence doit venir filmer, photographier ou rencontrer vos partenaires."
+    },
+    {
+      "type": "p",
+      "text": "Pour un plan de communication, des emails ou une page de site, la visio suffit."
+    },
+    {
+      "type": "p",
+      "text": "Demandez si les déplacements sont compris dans le prix."
+    },
+    {
+      "type": "h3",
+      "text": "Faut-il refaire son logo avant de contacter une agence ?"
+    },
+    {
+      "type": "p",
+      "text": "Je ne commencerais pas par là."
+    },
+    {
+      "type": "p",
+      "text": "Si vous avez un peu d’argent à mettre dans votre communication, un logo cher n’est pas ce qui fera le plus avancer votre projet."
+    },
+    {
+      "type": "p",
+      "text": "Décidez d’abord à qui vous parlez et ce que vous avez à leur dire, et le logo sera plus facile à dessiner ensuite."
+    },
+    {
+      "type": "h3",
+      "text": "Peut-on demander une maquette gratuite avant de choisir ?"
+    },
+    {
+      "type": "p",
+      "text": "Vous pouvez, mais une maquette faite sans connaître votre association vous dira surtout si l’agence dessine bien."
+    },
+    {
+      "type": "p",
+      "text": "Demandez plutôt un exemple de travail déjà fait, et comment l’agence s’y est prise."
+    },
+    {
+      "type": "h3",
+      "text": "L’agence peut-elle parler à la place de l’association ?"
+    },
+    {
+      "type": "p",
+      "text": "Elle peut écrire et publier pour vous, si vous validez."
+    },
+    {
+      "type": "p",
+      "text": "Devant la presse, vos adhérent·es ou la mairie, c’est quelqu’un de l’association qui parle."
+    },
+    {
+      "type": "h2",
+      "text": "Par où commencer pour choisir votre agence de communication ?"
+    },
+    {
+      "type": "p",
+      "text": "**Commencez par remplir le message plus haut, à deux ou trois, pendant votre prochaine réunion.**"
+    },
+    {
+      "type": "p",
+      "text": "Si vous n’êtes pas d’accord sur l’objectif, c’est une bonne nouvelle : vous vous en rendez compte avant d’avoir payé quelqu’un."
+    },
+    {
+      "type": "p",
+      "text": "Vous pouvez aussi m’envoyer ce message, et si la mission n’est pas pour moi, je vous le dirai."
+    },
+    {
+      "type": "cta",
+      "text": "Vous cherchez une agence pour votre association ? Venez me poser vos six questions.",
+      "label": "Parler de mon association et de ma mission",
+      "href": "https://calendly.com/laetitia-mattioli/rendez-vous-avec-laetitia"
+    },
+    {
+      "type": "p",
+      "text": "L’appel dure 45 minutes, il est gratuit et sans engagement."
+    },
+    {
+      "type": "p",
+      "text": "Si vous préférez l’écrit, vous pouvez passer par [la page contact](/contact)."
+    },
+    {
+      "type": "h3",
+      "text": "Sources"
+    },
+    {
+      "type": "liste",
+      "items": [
+        "Nombre d’agences à contacter et réalisations publiées : [La Fabrique du Net](https://www.lafabriquedunet.fr/agences/pages/agences-communication/guide), consulté le 29 décembre 2026",
+        "Choisir un prestataire quand on est une association : [Associathèque](https://www.associatheque.fr/fr/association-et-communication/externalisation.html), consulté le 29 décembre 2026",
+        "Cession des droits d’auteur : [Justice.fr](https://www.justice.fr/fiche/contrat-cession-droits-auteur), consulté le 29 décembre 2026",
+        "Attestation de vigilance : [Service Public Entreprendre](https://entreprendre.service-public.gouv.fr/vosdroits/F31422), consulté le 29 décembre 2026",
+        "Associations et marchés publics : [Weka](https://www.weka.fr/actualite/subventions/article/dans-quelle-mesure-les-associations-subventionnees-par-des-credits-publics-sont-elles-soumises-au-code-de-la-commande-publique-145092/), 13 janvier 2022",
+        "Données personnelles et prestataires : [CNIL](https://www.cnil.fr/fr/responsable-de-traitement-et-sous-traitant-6-bonnes-pratiques-pour-respecter-les-donnees), 8 juillet 2020",
+        "Dispositif local d’accompagnement : [DREETS Normandie](https://normandie.dreets.gouv.fr/Le-dispositif-local-d-accompagnement-au-service-des-structures-d-utilite), 20 octobre 2026"
+      ]
+    }
+  ]
+}

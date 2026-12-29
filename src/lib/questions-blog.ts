@@ -22,6 +22,7 @@ export const QUESTIONS: Question[] = [
     accent: "travailler ?",
     articles: [
       "agence-communication-engagee",
+      "choisir-agence-communication-association",
       "prix-campagne-communication-association",
       "alternative-formation-instagram",
     ],
