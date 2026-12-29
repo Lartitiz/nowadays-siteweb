@@ -103,8 +103,9 @@ export function Orientation() {
                 Ta Binôme <em>de Com’</em>
               </h2>
               <p>
-                Vous gardez la main. Pendant six mois, je deviens votre bras droit. On prépare votre
-                plan de com’ et vos premières publications ensemble.
+                Vous gardez la main. Pendant six mois, je deviens votre bras droit. On met tout en
+                place ensemble, en fonction de vos objectifs&nbsp;: votre stratégie, votre site, vos
+                posts, vos emails, votre prospection. À la fin, c’est prêt.
               </p>
               <p className="preuve">
                 <q>travail exceptionnel et sous-coté</q>
@@ -114,8 +115,8 @@ export function Orientation() {
                 {BINOME_PRICING.monthlyTtc} par mois pendant six mois
                 <br />
                 <small>
-                  {BINOME_PRICING.monthlyHt} par mois, soit {BINOME_PRICING.totalTtc} pour six mois de
-                  travail à deux.
+                  {BINOME_PRICING.monthlyHt} par mois, soit {BINOME_PRICING.totalTtc} pour six mois
+                  de travail à deux.
                 </small>
               </p>
               <Link className="pill solid small" to="/accompagnement-communication">

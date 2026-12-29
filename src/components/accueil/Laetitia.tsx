@@ -17,14 +17,13 @@ export function Laetitia() {
           moi c’est <em>Laetitia.</em>
         </h2>
         <p>
-          J’ai créé Nowadays après avoir vu trop de marques éthiques et engagées s’épuiser à vouloir
+          J’ai créé Nowadays après avoir vu trop de marques engagées s’épuiser à vouloir
           «&nbsp;faire comme les autres&nbsp;». Courir après les algorithmes, sacrifier leurs
           valeurs pour vendre, ou se taire par peur de passer pour trop commerciales.
         </p>
         <p>
-          Aujourd’hui, j’accompagne les projets engagés qui veulent plus qu’un simple plan
-          marketing. Fédérer une communauté, inspirer des changements concrets et bâtir un impact
-          durable.
+          Aujourd’hui, j’accompagne des projets engagés, dans l’art de vivre et la culture, qui
+          veulent donner envie sans forcer la main.
         </p>
         <p>
           Et c’est moi qui m’occupe de votre projet, de notre premier appel jusqu’au bilan. Quand la

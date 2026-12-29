@@ -9,7 +9,7 @@ export function Manifeste() {
           besoin,{" "}
           <em>qu’est-ce qu’elle pourrait faire pour des choses dont le monde a besoin&nbsp;?</em>
         </h2>
-        <Link to="/demarche-ethique">Découvrir ma démarche éthique</Link>
+        <Link to="/demarche-ethique">Découvrir une démarche qui se veut plus éthique</Link>
       </section>
 
       <section className="fit">
