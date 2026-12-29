@@ -17,6 +17,19 @@ export const typo = (texte: string) =>
     .replace(/(?<=«) /g, "\u00a0")
     .replace(/(?<=\d) (?=\d{3})/g, "\u00a0");
 
+/** Le titre, avec ses mots en italique. */
+export function avecAccent(titre: string, accent?: string) {
+  const [avant, apres] = accent ? titre.split(typo(accent)) : [titre];
+  if (!accent || apres === undefined) return titre;
+  return (
+    <>
+      {avant}
+      <em>{typo(accent)}</em>
+      {apres}
+    </>
+  );
+}
+
 /** Haut de page : grand titre centré sur un aplat, dont l'en-tête du site prend la couleur. */
 export function Tete({
   fond = "blanc",

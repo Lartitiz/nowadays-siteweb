@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
+import { minutesDeLecture } from "@/lib/lecture";
 
 function getPublicClient() {
   return createClient<Database>(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!, {
@@ -35,6 +36,8 @@ export type ArticleListItem = {
   cover_alt: string | null;
   author: string;
   published_at: string;
+  /** Temps de lecture, pour les articles dont le texte est dans le site. */
+  minutes?: number;
 };
 
 export type ArticleFull = ArticleListItem & {
@@ -60,9 +63,10 @@ export const listArticles = createServerFn({ method: "GET" }).handler(
     if (error) throw new Error(error.message);
     const { avecVersionDuSite } = await import("./articles-contenu.server");
     return ((data ?? []) as unknown as ArticleListItem[]).map((a) => {
-      const { slug, title, excerpt, cover_url, cover_alt, author, published_at } =
-        avecVersionDuSite(a);
-      return { slug, title, excerpt, cover_url, cover_alt, author, published_at };
+      const { slug, title, excerpt, cover_url, cover_alt, author, published_at, content } =
+        avecVersionDuSite<ArticleListItem & Partial<Pick<ArticleFull, "content">>>(a);
+      const minutes = content && minutesDeLecture(content);
+      return { slug, title, excerpt, cover_url, cover_alt, author, published_at, minutes };
     });
   },
 );

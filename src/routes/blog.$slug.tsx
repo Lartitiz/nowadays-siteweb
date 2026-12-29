@@ -3,7 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 
 import { Articles } from "@/components/da-2026/Articles";
-import { Bande, DeuxPortes, Fin, Tete, typo } from "@/components/da-2026/Briques";
+import { Bande, DeuxPortes, Fin, Tete, avecAccent, typo } from "@/components/da-2026/Briques";
 import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { SCHEMAS_ARTICLES } from "@/components/da-2026/SchemasArticles";
 import { SCHEMAS_EN_PLUS } from "@/components/da-2026/SchemasEnPlus";
@@ -19,6 +19,7 @@ import {
 import { dateFr, moisFr } from "@/lib/date-fr";
 import { imageSize } from "@/lib/image-sizes";
 import { ancre, minutesDeLecture, sommaire } from "@/lib/lecture";
+import { questionDe } from "@/lib/questions-blog";
 import { absoluteUrl } from "@/lib/site";
 import schemasArticlesCss from "@/styles/da-2026/schemas-articles.css?url";
 import schemasEnPlusCss from "@/styles/da-2026/schemas-en-plus.css?url";
@@ -279,19 +280,6 @@ function renderBlock(b: ArticleBlock, i: number) {
   );
 }
 
-/** Le titre, avec ses mots en italique. */
-function avecAccent(titre: string, accent?: string) {
-  const [avant, apres] = accent ? titre.split(typo(accent)) : [titre];
-  if (!accent || apres === undefined) return titre;
-  return (
-    <>
-      {avant}
-      <em>{typo(accent)}</em>
-      {apres}
-    </>
-  );
-}
-
 function ArticlePage() {
   const { slug } = Route.useParams();
   const { data: article } = useSuspenseQuery(articleQueryOptions(slug));
@@ -302,14 +290,17 @@ function ArticlePage() {
   if (!article) return null;
 
   const [suite, ...autres] = pickRelated(article.slug, allArticles, 4);
+  const question = questionDe(article.slug);
   const intro = article.intro ?? article.excerpt;
 
   return (
     <Da26Layout>
       <div className="tete tete-article" data-fond="lilas">
         <div>
-          <Link className="retour" to="/blog">
-            Tous les articles
+          <Link className="retour" to="/blog" hash={question?.id}>
+            {question && question.titre !== typo(article.title).replace(/\u00a0/g, " ")
+              ? typo(question.titre)
+              : "Tous les articles"}
           </Link>
           <h1 className={article.title.length > 45 ? "titre-long" : undefined}>
             {avecAccent(typo(article.title), article.accent)}

@@ -1022,30 +1022,92 @@
 }
 
 /* === Blog ================================================================ */
-.da26:where(.interieur) .une {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
+/* La liste : une question à gauche, ses articles à droite, tous présentés pareil. */
+.da26:where(.interieur) .tete-blog {
+  text-align: left;
+}
+.da26:where(.interieur) .tete-blog h1 {
+  max-width: 9.4em;
+  margin-inline: 0;
+  font-size: clamp(54px, 8.3vw, 160px);
+  line-height: 0.95;
+}
+.da26:where(.interieur) .tete-blog .chapo {
+  max-width: 30em;
+  margin-inline: 0;
+  font-size: clamp(18px, 1.55vw, 28px);
+}
+.da26:where(.interieur) .tete-blog ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(24px, 2.5vw, 48px);
+  margin: clamp(16px, 2.2vw, 44px) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(18px, 1.4vw, 25px);
+}
+.da26:where(.interieur) .tete-blog li a {
+  display: inline-flex;
   align-items: center;
-  overflow: hidden;
-  border-radius: 20px;
+  min-height: 44px;
+}
+.da26:where(.interieur) .question {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 12px clamp(32px, 4.4vw, 84px);
+  align-items: start;
+  margin-block: clamp(52px, 7.2vw, 136px);
+}
+.da26:where(.interieur) .question h2 {
+  margin-top: 0.28em;
+  font-size: clamp(44px, 4.7vw, 90px);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.da26:where(.interieur) .question ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.da26:where(.interieur) .question li + li {
+  border-top: 1px solid var(--filet);
+}
+.da26:where(.interieur) .question li a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(104px, 13.9vw, 260px);
+  gap: clamp(16px, 3.3vw, 64px);
+  align-items: center;
+  padding: clamp(18px, 1.7vw, 32px) 0;
   text-decoration: none;
 }
-.da26:where(.interieur) .une img {
-  height: 100%;
+.da26:where(.interieur) .question h3 {
+  font-size: clamp(25px, 2.65vw, 50px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.da26:where(.interieur) .question li p {
+  margin-top: 10px;
+  font-size: 1rem;
+}
+.da26:where(.interieur) .question img {
+  width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  border-radius: 10px;
 }
-.da26:where(.interieur) .une div {
-  padding: clamp(24px, 3.4vw, 64px);
+.da26:where(.interieur) .question img[src*="creatrice-ethique"] {
+  object-position: 50% 62%;
 }
-.da26:where(.interieur) .une h2 {
-  font-size: clamp(36px, 3.7vw, 74px);
-}
-.da26:where(.interieur) .une p {
-  margin-top: 18px;
-}
-.da26:where(.interieur) .une .aller {
-  margin: 0;
+@media (max-width: 760px) {
+  .da26:where(.interieur) .tete-blog ul {
+    display: block;
+  }
+  .da26:where(.interieur) .question {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .da26:where(.interieur) .question h2 {
+    margin-top: 0;
+  }
 }
 .da26:where(.interieur) .articles {
   display: grid;
@@ -1078,7 +1140,7 @@
 }
 .da26:where(.interieur) .articles a:hover h3,
 .da26:where(.interieur) .projets a:hover h3,
-.da26:where(.interieur) .une:hover h2 {
+.da26:where(.interieur) .question a:hover h3 {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.12em;
@@ -1378,7 +1440,7 @@
   }
 }
 @media (max-width: 760px) {
-  .da26:where(.interieur) :is(.une, .articles) {
+  .da26:where(.interieur) .articles {
     grid-template-columns: 1fr;
   }
   .da26:where(.interieur) .prose thead {
