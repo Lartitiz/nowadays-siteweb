@@ -22,6 +22,7 @@ import { Route as DetecteurDeMensongesRouteImport } from './routes/detecteur-de-
 import { Route as EtudesDeCasProRouteImport } from './routes/etudes-de-cas-pro'
 import { Route as FormationGratuiteInstagramRouteImport } from './routes/formation-gratuite-instagram'
 import { Route as GuideStorytellingRouteImport } from './routes/guide-storytelling'
+import { Route as LaVoixOffRouteImport } from './routes/la-voix-off'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as MerciRdvRouteImport } from './routes/merci-rdv'
 import { Route as PiocherRouteImport } from './routes/piocher'
@@ -121,6 +122,11 @@ const FormationGratuiteInstagramRoute =
 const GuideStorytellingRoute = GuideStorytellingRouteImport.update({
   id: '/guide-storytelling',
   path: '/guide-storytelling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaVoixOffRoute = LaVoixOffRouteImport.update({
+  id: '/la-voix-off',
+  path: '/la-voix-off',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
@@ -306,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/etudes-de-cas-pro': typeof EtudesDeCasProRoute
   '/formation-gratuite-instagram': typeof FormationGratuiteInstagramRoute
   '/guide-storytelling': typeof GuideStorytellingRoute
+  '/la-voix-off': typeof LaVoixOffRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/merci-rdv': typeof MerciRdvRoute
   '/piocher': typeof PiocherRoute
@@ -354,6 +361,7 @@ export interface FileRoutesByTo {
   '/etudes-de-cas-pro': typeof EtudesDeCasProRoute
   '/formation-gratuite-instagram': typeof FormationGratuiteInstagramRoute
   '/guide-storytelling': typeof GuideStorytellingRoute
+  '/la-voix-off': typeof LaVoixOffRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/merci-rdv': typeof MerciRdvRoute
   '/piocher': typeof PiocherRoute
@@ -403,6 +411,7 @@ export interface FileRoutesById {
   '/etudes-de-cas-pro': typeof EtudesDeCasProRoute
   '/formation-gratuite-instagram': typeof FormationGratuiteInstagramRoute
   '/guide-storytelling': typeof GuideStorytellingRoute
+  '/la-voix-off': typeof LaVoixOffRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/merci-rdv': typeof MerciRdvRoute
   '/piocher': typeof PiocherRoute
@@ -453,6 +462,7 @@ export interface FileRouteTypes {
     | '/etudes-de-cas-pro'
     | '/formation-gratuite-instagram'
     | '/guide-storytelling'
+    | '/la-voix-off'
     | '/mentions-legales'
     | '/merci-rdv'
     | '/piocher'
@@ -501,6 +511,7 @@ export interface FileRouteTypes {
     | '/etudes-de-cas-pro'
     | '/formation-gratuite-instagram'
     | '/guide-storytelling'
+    | '/la-voix-off'
     | '/mentions-legales'
     | '/merci-rdv'
     | '/piocher'
@@ -549,6 +560,7 @@ export interface FileRouteTypes {
     | '/etudes-de-cas-pro'
     | '/formation-gratuite-instagram'
     | '/guide-storytelling'
+    | '/la-voix-off'
     | '/mentions-legales'
     | '/merci-rdv'
     | '/piocher'
@@ -598,6 +610,7 @@ export interface RootRouteChildren {
   EtudesDeCasProRoute: typeof EtudesDeCasProRoute
   FormationGratuiteInstagramRoute: typeof FormationGratuiteInstagramRoute
   GuideStorytellingRoute: typeof GuideStorytellingRoute
+  LaVoixOffRoute: typeof LaVoixOffRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   MerciRdvRoute: typeof MerciRdvRoute
   PiocherRoute: typeof PiocherRoute
@@ -724,6 +737,13 @@ declare module '@tanstack/react-router' {
       path: '/guide-storytelling'
       fullPath: '/guide-storytelling'
       preLoaderRoute: typeof GuideStorytellingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/la-voix-off': {
+      id: '/la-voix-off'
+      path: '/la-voix-off'
+      fullPath: '/la-voix-off'
+      preLoaderRoute: typeof LaVoixOffRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mentions-legales': {
@@ -974,6 +994,7 @@ const rootRouteChildren: RootRouteChildren = {
   EtudesDeCasProRoute: EtudesDeCasProRoute,
   FormationGratuiteInstagramRoute: FormationGratuiteInstagramRoute,
   GuideStorytellingRoute: GuideStorytellingRoute,
+  LaVoixOffRoute: LaVoixOffRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   MerciRdvRoute: MerciRdvRoute,
   PiocherRoute: PiocherRoute,
