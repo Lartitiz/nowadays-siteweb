@@ -1,17 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Duo, Foire } from "@/components/da-2026/Briques";
 import { Benefices, Guide, PourQui, Pourquoi, Programme } from "@/components/da-2026/Guide";
 import { absoluteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/guide-storytelling")({
   head: () => ({
     meta: [
-      { title: "Guide storytelling gratuit : la méthode en 5 étapes" },
+      { title: "Storytelling de marque : guide gratuit avec un exemple suivi" },
       {
         name: "description",
         content:
-          "Reçois le guide gratuit pour écrire l'histoire de ta marque en 5 étapes, à lire et à remplir, avec un exemple suivi du début à la fin.",
+          "Un guide gratuit de 34 pages pour écrire l'histoire de ta marque en 5 étapes, avec un exemple de storytelling que tu suis du début à la fin.",
       },
-      { property: "og:title", content: "Guide storytelling gratuit : la méthode en 5 étapes" },
+      {
+        property: "og:title",
+        content: "Storytelling de marque : guide gratuit avec un exemple suivi",
+      },
       {
         property: "og:description",
         content:
@@ -128,6 +132,21 @@ const STEPS = [
   },
 ];
 
+const QUESTIONS = [
+  {
+    q: "C'est quoi, le storytelling de marque ?",
+    r: "C'est raconter d'où vient ton projet et ce qu'il change pour les gens, avec une histoire vraie. Tu t'en sers ensuite dans ta bio, sur ta page À propos ou dans un e-mail de bienvenue.",
+  },
+  {
+    q: "Et si je n'ai pas eu de grand déclic ?",
+    r: "Beaucoup de projets se décident petit à petit. Dans ce cas, tu écris « peu à peu » et tu racontes ce qui s'est accumulé.",
+  },
+  {
+    q: "Est-ce que je peux l'avoir en PDF ?",
+    r: "Tu reçois un modèle Canva. Tu en fais ta copie avec un compte gratuit, tu la remplis, et tu peux ensuite la télécharger en PDF.",
+  },
+];
+
 function Page() {
   return (
     <Guide
@@ -135,10 +154,10 @@ function Page() {
       source="guide-storytelling"
       titre={
         <>
-          Le guide storytelling <em>gratuit</em>
+          Ton storytelling de marque, <em>le guide gratuit</em>
         </>
       }
-      chapo="Écris l'histoire de ta marque en 5 étapes, avec la méthode que j'utilise avec mes clientes pour transformer un message flou en récit qui résonne."
+      chapo="Écris l'histoire de ta marque en 5 étapes, avec la méthode que j'utilise avec mes clientes et un exemple de storytelling à suivre du début à la fin."
       bouton="Recevoir le guide"
       note="5 étapes à lire et à remplir directement dans Canva (un compte gratuit suffit)."
       merci="Merci ! Ton guide arrive dans quelques minutes."
@@ -176,6 +195,33 @@ function Page() {
           formuler un récit qui te ressemble, et que tu pourras décliner partout.
         </p>
       </Pourquoi>
+      <Duo
+        titre={
+          <>
+            Un exemple de storytelling, <em>avant et après</em>
+          </>
+        }
+      >
+        <p>
+          Quand on raconte son parcours, on empile souvent les «&nbsp;et puis&nbsp;». Tout est vrai,
+          sauf qu’on ne sait pas pourquoi on nous le dit. Voilà ce que ça donne chez Lucie, une
+          décoratrice que j’ai inventée&nbsp;:
+        </p>
+        <p>
+          «&nbsp;J’ai travaillé dix ans dans un magasin de meubles, et puis j’ai fait une formation,
+          et puis j’ai créé mon activité de décoratrice.&nbsp;»
+        </p>
+        <p>Et la même histoire, avec un «&nbsp;mais&nbsp;» et un «&nbsp;donc&nbsp;»&nbsp;:</p>
+        <p>
+          «&nbsp;J’étais payée pour vendre des canapés, mais un samedi, j’ai dit à une cliente de
+          garder le sien. Mon responsable était juste derrière moi, donc j’ai assez vite changé de
+          métier.&nbsp;»
+        </p>
+        <p>
+          Dans la deuxième version, il y a un problème, et on a envie de savoir pourquoi elle a dit
+          ça.
+        </p>
+      </Duo>
       <Benefices
         titre={
           <>
@@ -200,6 +246,14 @@ function Page() {
           </>
         }
         liste={AUDIENCE}
+      />
+      <Foire
+        titre={
+          <>
+            Tes questions <em>avant de t’inscrire</em>
+          </>
+        }
+        questions={QUESTIONS}
       />
     </Guide>
   );

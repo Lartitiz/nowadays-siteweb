@@ -1,18 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Bande, Duo, typo } from "@/components/da-2026/Briques";
+import { Bande, Duo, Foire, typo } from "@/components/da-2026/Briques";
 import { Guide } from "@/components/da-2026/Guide";
 import { absoluteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/template-calendrier-editorial")({
   head: () => ({
     meta: [
-      { title: "Calendrier éditorial gratuit à remplir | Google Sheets | Nowadays" },
+      { title: "Modèle de calendrier éditorial gratuit pour Google Sheets" },
       {
         name: "description",
         content:
-          "Reçois gratuitement mon calendrier éditorial : un Google Sheets à copier, avec 48 idées de contenus à compléter et ton mois qui se remplit tout seul.",
+          "Un modèle de calendrier éditorial gratuit à copier dans Google Sheets, avec 48 idées de contenus à compléter et ton mois qui se remplit tout seul.",
       },
-      { property: "og:title", content: "Calendrier éditorial gratuit à remplir" },
+      {
+        property: "og:title",
+        content: "Modèle de calendrier éditorial gratuit pour Google Sheets",
+      },
       {
         property: "og:description",
         content:
@@ -111,6 +114,21 @@ function Onglet({ capture }: { capture: Capture }) {
   );
 }
 
+const QUESTIONS = [
+  {
+    q: "C'est quoi, un calendrier éditorial ?",
+    r: "Un tableau où tu notes ce que tu vas publier, quel jour et dans quel format. Tu décides à l'avance, au lieu de chercher une idée le jour même.",
+  },
+  {
+    q: "Est-ce que je peux l'avoir en Excel ?",
+    r: "Il est fait pour Google Sheets, avec un compte Google gratuit. Je te conseille d'y rester : ton mois se remplit avec des formules, et je ne peux pas te promettre qu'elles marchent toutes dans Excel.",
+  },
+  {
+    q: "C'est vraiment gratuit ?",
+    r: "Oui. Tu me laisses ton prénom et ton e-mail, et tu reçois ensuite mes e-mails. Tu te désinscris en un clic quand tu veux.",
+  },
+];
+
 function Page() {
   return (
     <Guide
@@ -118,10 +136,10 @@ function Page() {
       source="calendrier-editorial"
       titre={
         <>
-          Ton calendrier éditorial <em>à remplir</em>
+          Calendrier éditorial gratuit <em>à remplir</em>
         </>
       }
-      chapo="On est mardi, il faudrait publier, et tu fixes ton écran. Avec ce calendrier, tu notes tes idées quand elles viennent, tu leur donnes une date, et mardi prochain tu n'as plus qu'à regarder."
+      chapo="On est mardi, il faudrait publier, et tu fixes ton écran. Avec ce modèle de calendrier éditorial, tu notes tes idées quand elles viennent, tu leur donnes une date, et mardi prochain tu n'as plus qu'à regarder."
       bouton="Recevoir le calendrier"
       note="Gratuit, à remplir dans Google Sheets (un compte Google gratuit suffit)."
       merci="Merci ! Ton calendrier arrive dans quelques minutes."
@@ -198,6 +216,14 @@ function Page() {
           sautes un jour, personne ne va appeler la police du calendrier.
         </p>
       </Duo>
+      <Foire
+        titre={
+          <>
+            Tes questions <em>avant de t’inscrire</em>
+          </>
+        }
+        questions={QUESTIONS}
+      />
     </Guide>
   );
 }
