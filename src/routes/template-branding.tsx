@@ -57,6 +57,34 @@ const PLAN = [
   },
 ];
 
+const APERCU = [
+  {
+    nom: "branding-phrase",
+    hautMobile: 600,
+    alt: "Page du modèle : une phrase à compléter, « je fais, pour, afin de, sans », avec l'exemple de Nina, prof de chant.",
+  },
+  {
+    nom: "branding-valeurs",
+    hautMobile: 490,
+    alt: "Page du modèle : une vingtaine de valeurs, comme le plaisir, la lenteur ou la franchise, dont trois à choisir.",
+  },
+  {
+    nom: "branding-avant-apres",
+    hautMobile: 480,
+    alt: "Page du modèle : la première phrase du site de Nina avant et après, puis une case pour réécrire la tienne.",
+  },
+  {
+    nom: "branding-couleurs",
+    hautMobile: 475,
+    alt: "Page du modèle : trois couleurs, pour le fond, pour le texte et pour qu'on se souvienne de toi.",
+  },
+  {
+    nom: "branding-une-page",
+    hautMobile: 522,
+    alt: "Page du modèle : ta marque sur une page, six cases où recopier l'essentiel.",
+  },
+];
+
 function Page() {
   return (
     <Guide
@@ -71,6 +99,15 @@ function Page() {
       bouton="Recevoir mon modèle"
       note="Gratuit, à remplir directement dans Canva (un compte gratuit suffit)."
       merci="Merci ! Ton template arrive dans quelques minutes."
+      apercu={{
+        titre: (
+          <>
+            Voilà <em>le modèle</em>
+          </>
+        ),
+        texte: "Une seule chose à faire par page, et les cases jaunes sont pour toi.",
+        pages: APERCU,
+      }}
       fin={{
         titre: (
           <>

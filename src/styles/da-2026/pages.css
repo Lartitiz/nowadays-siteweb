@@ -43,7 +43,9 @@
   background: var(--blanc);
   border-color: var(--blanc);
 }
-.da26:where(.interieur) :is(.tete, .bande, .duo, .faq-page, .fin, .prose) :where(p, ul, ol, dl, dd, figure) {
+.da26:where(.interieur)
+  :is(.tete, .bande, .duo, .faq-page, .fin, .prose)
+  :where(p, ul, ol, dl, dd, figure) {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1212,15 +1214,23 @@
 /* Aperçus de pages d'un guide, côte à côte ; empilés sur téléphone. */
 .da26:where(.interieur) .pages-guide {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(14px, 1.6vw, 28px);
-  margin-top: clamp(32px, 4vw, 72px);
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(16px, 2vw, 32px);
+  max-width: 1180px;
+  margin: clamp(32px, 3.4vw, 56px) auto 0;
+}
+.da26:where(.interieur) .pages-guide picture:first-child {
+  grid-column: 1 / -1;
 }
 .da26:where(.interieur) .pages-guide img {
+  display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--filet);
   border-radius: 12px;
+}
+/* Le haut de page et les pages du guide forment un seul aplat. */
+.da26:where(.interieur) .tete + .bande.apercu {
+  padding-top: 0;
 }
 @media (max-width: 760px) {
   .da26:where(.interieur) .pages-guide {
