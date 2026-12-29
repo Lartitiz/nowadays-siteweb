@@ -8,6 +8,13 @@ import { Da26Layout } from "./Da26Layout";
 // fois ; le bas de page y ramène (#recevoir, une ancre déjà partagée).
 
 type Benefice = { title: string; body: string };
+type Capture = {
+  /** Fichiers `public/guide/{nom}.webp` et `{nom}-mobile.webp` (sans les marges). */
+  nom: string;
+  alt: string;
+  /** Hauteur du fichier pour téléphone, large de 1000 px. */
+  hautMobile: number;
+};
 type Etape = {
   duration?: string;
   title: string;
@@ -79,6 +86,47 @@ function Formulaire({
   );
 }
 
+/** De vraies pages du guide, sur la couleur du haut de page : une en grand, puis les autres. */
+function Apercu({
+  fond,
+  titre,
+  texte,
+  pages,
+}: {
+  fond: Fond;
+  titre: ReactNode;
+  texte: string;
+  pages: Capture[];
+}) {
+  return (
+    <Bande fond={fond} className="apercu">
+      <div className="centre">
+        <h2>{titre}</h2>
+        <p>{typo(texte)}</p>
+      </div>
+      <div className="pages-guide">
+        {pages.map((page) => (
+          <picture key={page.nom}>
+            <source
+              media="(max-width: 760px)"
+              srcSet={`/guide/${page.nom}-mobile.webp`}
+              width={1000}
+              height={page.hautMobile}
+            />
+            <img
+              src={`/guide/${page.nom}.webp`}
+              alt={typo(page.alt)}
+              width={1400}
+              height={788}
+              loading="lazy"
+            />
+          </picture>
+        ))}
+      </div>
+    </Bande>
+  );
+}
+
 export function Guide({
   fond,
   source,
@@ -88,6 +136,7 @@ export function Guide({
   note,
   merci,
   expediteur,
+  apercu,
   children,
   fin,
 }: {
@@ -100,6 +149,8 @@ export function Guide({
   merci: string;
   /** Nom affiché dans la boîte mail, pour retrouver le message. */
   expediteur?: string;
+  /** Pages du guide montrées juste sous le formulaire. */
+  apercu?: { titre: ReactNode; texte: string; pages: Capture[] };
   children: ReactNode;
   fin: { titre: ReactNode; texte: string };
 }) {
@@ -114,6 +165,7 @@ export function Guide({
           expediteur={expediteur}
         />
       </Tete>
+      {apercu && <Apercu fond={fond} {...apercu} />}
       {children}
       <section className="fin long" data-fond="prune">
         <h2>{fin.titre}</h2>

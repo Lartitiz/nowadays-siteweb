@@ -144,6 +144,34 @@ const MODULES = [
   },
 ];
 
+const APERCU = [
+  {
+    nom: "instagram-bio",
+    hautMobile: 551,
+    alt: "Page du guide : la bio Instagram de Jeanne, céramiste, avec le rôle de chaque ligne numéroté de 1 à 4.",
+  },
+  {
+    nom: "instagram-formats",
+    hautMobile: 515,
+    alt: "Page du guide : chaque format a son rôle, le Reel, le carrousel, la photo et la story.",
+  },
+  {
+    nom: "instagram-legendes",
+    hautMobile: 534,
+    alt: "Page du guide : trois premières phrases de légende, avant et après, dont « Cette tasse a failli finir à la poubelle ».",
+  },
+  {
+    nom: "instagram-dosage",
+    hautMobile: 491,
+    alt: "Page du guide : sur dix contenus, quatre pour me faire découvrir, quatre pour créer de la confiance, deux pour vendre.",
+  },
+  {
+    nom: "instagram-mois",
+    hautMobile: 565,
+    alt: "Page du guide : le tableau « Mon mois », à remplir contenu par contenu, avec un exemple sur la première ligne.",
+  },
+];
+
 function Page() {
   return (
     <Guide
@@ -159,6 +187,15 @@ function Page() {
       note="5 modules, environ 90 minutes pour le lire et commencer à le remplir."
       merci="Merci ! Ton guide arrive dans quelques minutes."
       expediteur="Laetitia de Nowadays"
+      apercu={{
+        titre: (
+          <>
+            Voilà <em>le guide</em>
+          </>
+        ),
+        texte: "Tu lis, tu regardes ce que fait Jeanne, et tu remplis les cases jaunes.",
+        pages: APERCU,
+      }}
       fin={{
         titre: (
           <>
