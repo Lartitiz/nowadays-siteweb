@@ -11,7 +11,7 @@ import chute from "../styles/da-2026/chute.css?url";
 import ensemble from "../styles/da-2026/ensemble.css?url";
 
 const title = "Ta binôme de com’ | Accompagnement 6 mois | Nowadays";
-const description = "Coachs, accompagnantes, formatrices : six mois à deux pour mettre en place ta communication, du site à la prospection, en visio. 450 € TTC par mois.";
+const description = "Accompagnantes, formatrices, artistes, créatrices : six mois à deux pour mettre en place ta communication, du site à la prospection. 450 € TTC par mois.";
 export const Route = createFileRoute("/accompagnement-communication")({
  head: () => ({
    meta: [
@@ -43,7 +43,7 @@ function FaireEnsemble(){
   <img src="/da-2026/ensemble/binome.png" alt="Ta binôme de com’" className="signature" />
   <h1>6 mois pour mettre en place <em>toute ta communication.</em></h1>
   <p>Ton branding, ta stratégie, ton site, tes posts, tes emails&nbsp;: <span className="block">je mets tout en place avec toi.</span></p>
-  <p className="pourqui">Pour les coachs, les accompagnantes, les formatrices et les créatrices qui gèrent leur activité seules. On travaille à deux pendant six mois, en visio, partout en France.</p>
+  <p className="pourqui">Pour les accompagnantes, les formatrices, les artistes et les créatrices qui gèrent leur activité seules. On travaille à deux pendant six mois, en visio, partout en France.</p>
   <div className="book"><a className="action" href={CALENDLY_BINOME_URL} target="_blank" rel="noopener">Réserver un appel découverte</a><small>450 € TTC par mois (375 € HT)</small></div>
  </div>
  </Chute>
