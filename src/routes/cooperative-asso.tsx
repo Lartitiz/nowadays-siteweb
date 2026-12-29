@@ -20,9 +20,9 @@ import socle from "../styles/da-2026/socle.css?url";
 import chute from "../styles/da-2026/chute.css?url";
 import deleguer from "../styles/da-2026/deleguer.css?url";
 
-const TITRE = "Déléguer sa communication | Associations, culture, entreprises | Nowadays";
+const TITRE = "Agence de communication pour associations et culture";
 const DESCRIPTION =
-  "Je prends en charge la communication des associations, des institutions culturelles et des entreprises. Budget global de mission, échelonnable, à partir de 3 500 € HT.";
+  "Vous me confiez votre communication, du premier plan au bilan. Pour les associations, la culture et les entreprises. À partir de 3 500 € HT la mission.";
 
 export const Route = createFileRoute("/cooperative-asso")({
   head: () => ({

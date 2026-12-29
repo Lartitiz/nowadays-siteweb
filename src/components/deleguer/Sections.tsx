@@ -202,9 +202,9 @@ export function Laetitia() {
           Du premier appel au bilan, <em>c’est moi.</em>
         </h2>
         <p>
-          Je m’appelle Laetitia Mattioli et j’ai fondé Nowadays en 2017. C’est à moi que vous parlez
-          pendant l’appel, c’est moi qui écris et c’est encore moi qui fais le bilan avec vous à la
-          fin.{" "}
+          Je m’appelle Laetitia Mattioli et j’ai fondé Nowadays, une agence de communication
+          indépendante et engagée, en 2017. C’est à moi que vous parlez pendant l’appel, c’est moi
+          qui écris et c’est encore moi qui fais le bilan avec vous à la fin.{" "}
         </p>
         <p>
           Quand la mission le demande, je travaille avec des freelances de confiance. Vous savez qui
@@ -284,6 +284,17 @@ export function Accord() {
 
 const FAQ: { q: string; r: ReactNode }[] = [
   {
+    q: "Vous travaillez avec quelles structures\u00a0?",
+    r: (
+      <>
+        Avec des associations, des coopératives, des structures culturelles, et aussi des
+        entreprises quand leur projet est utile aux autres. J’ai par exemple travaillé avec{" "}
+        <Link to="/etudes/l214">L214</Link>, <Link to="/etudes/emmaus-defi">Emmaüs Défi</Link> et l’
+        <Link to="/etudes/ensad">École des Arts Décoratifs</Link>.
+      </>
+    ),
+  },
+  {
     q: "Combien de temps dure une mission\u00a0?",
     r: "Une campagne se joue en quelques semaines, une mission plus large s’étale sur plusieurs mois. Les dates sont dans le devis, avant de commencer.",
   },
@@ -312,11 +323,13 @@ const FAQ: { q: string; r: ReactNode }[] = [
     r: "Je forme aussi les équipes aux réseaux sociaux, au référencement et à la prospection. On en parle pendant l’appel, et je vous prépare un devis.",
   },
   {
-    q: "«\u00a0Plus éthique\u00a0», ça veut dire quoi\u00a0?",
+    q: "Une agence de communication «\u00a0engagée\u00a0», ça veut dire quoi\u00a0?",
     r: (
       <>
-        Une agence 100&nbsp;% éthique, ça n’existe pas. J’essaie d’être un peu plus juste chaque
-        année, et je publie <Link to="/demarche-ethique">ma démarche, avec ses limites</Link>.
+        Je ne verdis pas un projet qui ne l’est pas, même avec un beau budget, et je n’utilise ni
+        fausse urgence ni message qui culpabilise. Une agence 100&nbsp;% éthique, ça n’existe pas.
+        J’essaie d’être un peu plus juste chaque année, et je publie{" "}
+        <Link to="/demarche-ethique">ma démarche plus éthique, avec ses limites</Link>.
       </>
     ),
   },
