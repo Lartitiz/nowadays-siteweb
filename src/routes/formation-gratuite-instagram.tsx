@@ -1,21 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Benefices, Guide, PourQui, Pourquoi, Programme } from "@/components/da-2026/Guide";
+import { Duo, Foire } from "@/components/da-2026/Briques";
+import { Benefices, Guide, PourQui, Programme } from "@/components/da-2026/Guide";
 import { absoluteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/formation-gratuite-instagram")({
   head: () => ({
     meta: [
-      { title: "Formation Instagram gratuite | Guide | Nowadays Agency" },
+      { title: "Formation Instagram gratuite : guide à remplir en 5 modules" },
       {
         name: "description",
         content:
-          "Reçois gratuitement le guide pour bâtir une stratégie Instagram alignée : 5 modules, ~90 min, pensé pour les créatrices et marques engagées.",
+          "Reçois par e-mail un guide gratuit de 40 pages pour écrire ta bio, choisir tes contenus et préparer ton mois sur Instagram, avec un exemple suivi.",
       },
-      { property: "og:title", content: "Formation Instagram gratuite : le guide" },
+      {
+        property: "og:title",
+        content: "Formation Instagram gratuite : guide à remplir en 5 modules",
+      },
       {
         property: "og:description",
         content:
-          "Le guide gratuit pour bâtir une stratégie Instagram alignée et durable. 5 modules, ~90 min.",
+          "Un guide gratuit de 40 pages pour écrire ta bio, choisir tes contenus et préparer ton mois.",
       },
       { property: "og:url", content: absoluteUrl("/formation-gratuite-instagram") },
       { property: "og:type", content: "article" },
@@ -27,35 +31,58 @@ export const Route = createFileRoute("/formation-gratuite-instagram")({
 
 const BENEFITS = [
   {
-    title: "Un compte Instagram qui attire",
-    body: "Les bases pour capter l'attention en 3 secondes. Sans devoir se transformer en influenceur·se en maillot de bain.",
+    title: "Une bio qui dit ce que tu fais",
+    body: "Tu l'écris ligne par ligne, puis tu la fais lire à quelqu'un qui ne connaît pas ton travail.",
   },
   {
-    title: "Des techniques hors-tutos YouTube",
-    body: "Des méthodes testées avec des marques engagées. Pas du blabla de coach business.",
+    title: "Des légendes que tu arrives à finir",
+    body: "Trois débuts à compléter pour les jours de légende blanche, et une liste à relire avant de publier.",
   },
   {
-    title: "Une planification simple",
-    body: "Fini le syndrome du « je sais pas quoi poster ». Un calendrier clair et tenable.",
+    title: "Un rythme que tu peux tenir",
+    body: "Tu décides combien tu publies, et ce que tu lâches les semaines où ça déborde.",
   },
   {
-    title: "Une marque qui te ressemble",
-    body: "Parce que ton univers est unique, et que ton logo pastel mérite mieux que 12 likes.",
+    title: "De quoi démarrer une conversation",
+    body: "Deux modèles de messages à adapter, pour parler aux personnes qui te suivent déjà.",
   },
 ];
 
 const AUDIENCE = [
   {
+    label: "Coach ou accompagnante",
+    body: "Tu veux qu'on comprenne ton métier dès qu'on arrive sur ton profil.",
+  },
+  {
     label: "Créatrice ou artisane",
-    body: "Mode, bien-être, déco, art : un univers de marque à faire rayonner.",
+    body: "Tu as plein de choses à montrer, et tu ne sais pas toujours quoi écrire dessous.",
   },
   {
     label: "Débordée mais motivée",
-    body: "Même avec 2h/semaine à consacrer à ta communication.",
+    body: "Tu prends un module quand tu as un moment, et tu reviens à la suite plus tard.",
+  },
+];
+
+const QUESTIONS = [
+  {
+    q: "C'est une formation ou un guide ?",
+    r: "Une formation écrite : un guide de 40 pages, en 5 modules, avec des pages à remplir. Il n'y a pas de vidéo, pas de séance en direct et pas de certificat.",
   },
   {
-    label: "En quête d'une boussole",
-    body: "Tu veux structurer une stratégie claire et alignée avec tes valeurs.",
+    q: "Je débute sur Instagram, c'est pour moi ?",
+    r: "Oui, si ton compte est déjà créé. On commence par ta bio, et je t'explique à quoi sert chaque format. Par contre, le guide ne montre pas comment installer l'application ni sur quels boutons appuyer.",
+  },
+  {
+    q: "Est-ce que je peux l'avoir en PDF ?",
+    r: "Tu reçois un modèle Canva. Tu en fais ta copie avec un compte gratuit, tu la remplis, et tu peux ensuite la télécharger en PDF.",
+  },
+  {
+    q: "Et si je ne suis pas céramiste ?",
+    r: "Jeanne sert d'exemple. Les pages à remplir partent de ton métier à toi et des questions qu'on te pose.",
+  },
+  {
+    q: "C'est vraiment gratuit ?",
+    r: "Oui. Tu me laisses ton prénom et ton e-mail, et tu reçois ensuite mes e-mails. Tu te désinscris en un clic quand tu veux.",
   },
 ];
 
@@ -127,9 +154,9 @@ function Page() {
           Formation Instagram <em>gratuite</em>
         </>
       }
-      chapo="Établis toute ta stratégie Instagram grâce à ce guide, pensé pour les créatrices, artisanes et marques qui veulent communiquer avec sens."
+      chapo="Un guide de 40 pages à lire et à remplir, pour écrire ta bio, tes légendes et ton mois de contenus, même si tu fais ta com' tout·e seul·e."
       bouton="Recevoir le guide"
-      note="5 modules, environ 90 minutes."
+      note="5 modules, environ 90 minutes pour le lire et commencer à le remplir."
       merci="Merci ! Ton guide arrive dans quelques minutes."
       expediteur="Laetitia de Nowadays"
       fin={{
@@ -142,41 +169,41 @@ function Page() {
           "Il arrive dans ta boîte mail. C'est un modèle Canva : tu en fais ta copie avec un compte gratuit, et tu remplis les pages jaunes. Bonne lecture, Laetitia.",
       }}
     >
-      <Pourquoi
+      <Duo
         titre={
           <>
-            Pourquoi télécharger <em>ce guide&nbsp;?</em>
+            Quand tu ne sais plus <em>quoi poster</em>
           </>
         }
-        avis="« Super utile et bien organisée. Les dossiers sont bien pensés ; ça change des formations floues qu'on ne termine jamais. »"
-        signature="Une participante"
       >
         <p>
-          Tu te sens un peu comme un fantôme digital sur Instagram malgré tes efforts&nbsp;? Tu
-          postes… et personne ne répond à l’appel&nbsp;?
+          Tu postes… et personne ne répond à l’appel&nbsp;? Tu cherches encore une idée de post à
+          23h57&nbsp;?
         </p>
         <p>
-          Cette mini-formation gratuite est là pour t’aider à communiquer avec sens, gagner en
-          visibilité et arrêter de t’épuiser à chercher la bonne idée de post à 23h57.
+          Dans ce guide, on part de ce qui intéresse les gens avant de parler de ton travail.
+          Ensuite tu choisis tes formats, et tu te fais une réserve d’idées pour les semaines où
+          rien ne vient.
         </p>
         <p>
-          Des solutions pratiques pour bâtir une stratégie Instagram performante, tout en respectant
-          tes valeurs et tes objectifs.
+          À chaque module, tu lis, tu remplis la page jaune et tu essaies sur ton compte. Pour les
+          exemples, j’ai inventé une céramiste, Jeanne, qu’on retrouve du début à la fin. (Elle
+          écrit ses légendes sans jamais bloquer, c’est à ça qu’on voit qu’elle n’existe pas.)
         </p>
-      </Pourquoi>
+      </Duo>
       <Benefices
         titre={
           <>
             Ce que tu vas <em>en tirer</em>
           </>
         }
-        texte="4 acquis concrets, pensés pour passer de « je poste au feeling » à une présence Instagram alignée et durable."
+        texte="À la fin, tu as de quoi remplir ton compte pour le mois qui vient."
         liste={BENEFITS}
       />
       <Programme
         titre={
           <>
-            5 modules, <em>environ 90&nbsp;min</em> en tout
+            Ce qu’il y a dans <em>les 5&nbsp;modules</em>
           </>
         }
         etapes={MODULES}
@@ -188,6 +215,14 @@ function Page() {
           </>
         }
         liste={AUDIENCE}
+      />
+      <Foire
+        titre={
+          <>
+            Tes questions <em>avant de t’inscrire</em>
+          </>
+        }
+        questions={QUESTIONS}
       />
     </Guide>
   );
