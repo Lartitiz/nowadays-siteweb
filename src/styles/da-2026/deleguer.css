@@ -874,11 +874,11 @@
   border-radius: 6px;
   background: var(--blanc);
 }
-#deleguer .document h3 {
+#deleguer .document > h3 {
   margin-bottom: clamp(18px, 1.8vw, 34px);
   font-size: clamp(32px, 3vw, 62px);
 }
-#deleguer .document dl > div {
+#deleguer .document > dl > div {
   display: grid;
   grid-template-columns: 8.4em 1fr;
   gap: 4px 20px;
@@ -891,7 +891,7 @@
     background 0.3s,
     box-shadow 0.3s;
 }
-#deleguer .document dt {
+#deleguer .document > dl dt {
   font: 400 max(24px, 1.32em) / 1.1 var(--titre);
 }
 #deleguer .document .vise {
@@ -900,6 +900,320 @@
 }
 #deleguer .document .vise dt {
   font-style: italic;
+}
+
+#deleguer .document > .pill {
+  margin-top: clamp(22px, 2vw, 38px);
+}
+
+/* --- L'exemple de devis ---------------------------------------------------- */
+#deleguer .exemple-devis {
+  width: min(1120px, 94vw);
+}
+#deleguer .exemple-devis > div {
+  display: grid;
+  gap: clamp(36px, 4.4vw, 64px);
+  padding: 0 clamp(18px, 4.4vw, 64px) clamp(28px, 4.4vw, 64px);
+  font-size: clamp(17px, 1.25vw, 20px);
+  line-height: 1.4;
+}
+#deleguer .exemple-devis .barre {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-bottom: calc(-1 * clamp(12px, 2vw, 32px));
+  padding-block: 12px;
+  background: var(--blanc);
+}
+#deleguer .exemple-devis h2 {
+  font-size: clamp(38px, 5vw, 76px);
+}
+#deleguer .exemple-devis .titre p {
+  max-width: 40em;
+  margin-top: 1em;
+}
+#deleguer .exemple-devis h3 {
+  margin-bottom: 0.5em;
+  font-size: clamp(30px, 3vw, 46px);
+}
+/* Le partage du travail, une case par chose à faire. */
+#deleguer .partage {
+  padding: clamp(24px, 3.4vw, 48px);
+  border-radius: 6px;
+  background: var(--prune);
+  color: var(--blanc);
+}
+#deleguer .partage > p:first-child {
+  font: 400 clamp(34px, 4.6vw, 68px) / 1.04 var(--titre);
+}
+#deleguer .partage em {
+  display: inline-block;
+  color: var(--jaune);
+}
+#deleguer .partage > div {
+  display: grid;
+  grid-template-columns: repeat(28, 1fr);
+  gap: clamp(3px, 0.5vw, 8px);
+  margin-top: clamp(20px, 2.4vw, 34px);
+}
+#deleguer .partage i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--jaune);
+}
+#deleguer .partage i.client {
+  background: var(--lilas);
+}
+#deleguer .partage .legende {
+  display: flex;
+  gap: 24px;
+  margin-top: 14px;
+}
+#deleguer .legende span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#deleguer .legende i {
+  width: 14px;
+}
+#deleguer .exemple-devis .cadre {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px clamp(28px, 4vw, 60px);
+}
+#deleguer .exemple-devis .cadre dt {
+  margin-bottom: 0.3em;
+  font: 400 clamp(25px, 2vw, 32px) / 1.1 var(--titre);
+}
+#deleguer .blocs > li {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 6.6em;
+  gap: 12px clamp(20px, 3vw, 44px);
+  padding-block: 1.2em;
+  box-shadow: inset 0 1px var(--filet);
+}
+#deleguer .blocs h4 {
+  margin: 0 0 0.3em;
+  font: 400 clamp(25px, 2vw, 32px) / 1.08 var(--titre);
+}
+#deleguer .blocs ul li,
+#deleguer .reste li {
+  position: relative;
+  padding-left: 1.5em;
+}
+#deleguer .blocs ul li + li {
+  margin-top: 0.4em;
+}
+#deleguer .blocs ul li::before,
+#deleguer .reste li::before {
+  content: "";
+  position: absolute;
+  top: 0.34em;
+  left: 0;
+  width: 0.72em;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--prune);
+}
+#deleguer .blocs .prix {
+  text-align: right;
+  white-space: nowrap;
+}
+#deleguer .blocs small {
+  display: block;
+  font-size: 1rem;
+}
+#deleguer .total {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 24px;
+  align-items: baseline;
+  margin-top: 12px;
+  padding: clamp(18px, 2.2vw, 30px);
+  border-radius: 6px;
+  background: var(--jaune);
+}
+#deleguer .total span {
+  font: 400 clamp(28px, 2.6vw, 40px) / 1.1 var(--titre);
+}
+#deleguer .total strong {
+  font-weight: 400;
+  font-size: clamp(30px, 3.2vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+#deleguer .total small {
+  grid-column: 1 / -1;
+  font-size: 1em;
+}
+#deleguer .reste {
+  padding: clamp(24px, 3.4vw, 48px);
+  border-radius: 6px;
+  background: var(--lilas);
+}
+#deleguer .reste ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em clamp(28px, 4vw, 60px);
+}
+/* Le calendrier, une ligne par chantier : des barres pour le travail, des étoiles pour les sorties. */
+#deleguer .semaines {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+}
+#deleguer .planning {
+  --mois: calc(100% / 4);
+  font-size: 1rem;
+  line-height: 1.15;
+}
+#deleguer .planning > div {
+  display: grid;
+  grid-template-columns: 7.6em 1fr;
+  align-items: center;
+}
+#deleguer .planning > div > span:first-child {
+  font: 400 1.4em / 1.1 var(--titre);
+}
+#deleguer .planning .semaines {
+  padding-block: 4px;
+  background: repeating-linear-gradient(90deg, var(--filet) 0 1px, transparent 1px var(--mois));
+}
+#deleguer .planning b {
+  padding: 0 0 10px 10px;
+  font-weight: 400;
+}
+#deleguer .planning i {
+  display: flex;
+  grid-row: 1;
+  align-items: center;
+  min-height: 48px;
+  margin-inline: 2px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--jaune);
+  font-style: normal;
+}
+#deleguer .planning i.echange {
+  background: var(--lilas);
+}
+#deleguer .planning .sortie {
+  grid-row: 2;
+  padding: 7px 0 7px 6px;
+  white-space: nowrap;
+}
+#deleguer .sortie {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#deleguer .etoile {
+  flex: none;
+  width: 18px;
+  fill: currentColor;
+}
+#deleguer .planning .legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 22px;
+}
+#deleguer .planning .legende i {
+  width: 26px;
+  min-height: 18px;
+  margin: 0;
+  padding: 0;
+  border-radius: 4px;
+}
+#deleguer .exemple-devis [data-phase="0"] {
+  background: var(--jaune);
+}
+#deleguer .exemple-devis [data-phase="1"] {
+  background: var(--lilas);
+}
+#deleguer .exemple-devis [data-phase="2"] {
+  background: var(--prune);
+  color: var(--blanc);
+}
+#deleguer .exemple-devis [data-phase="3"] {
+  background: var(--rose);
+}
+/* Le planning est muet pour les lecteurs d'écran : la liste reste lue à sa place. */
+#deleguer .phases {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#deleguer .exemple-devis .suite p {
+  max-width: 36em;
+}
+#deleguer .exemple-devis .suite .reserver {
+  margin-top: 1.2em;
+}
+@media (max-width: 860px) {
+  #deleguer .planning {
+    display: none;
+  }
+  #deleguer .phases {
+    position: static;
+    display: grid;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  #deleguer .phases li {
+    padding: 18px;
+    border-radius: 6px;
+  }
+  #deleguer .phases h4 {
+    margin: 0 0 0.2em;
+    font: 400 28px / 1.1 var(--titre);
+  }
+  #deleguer .phases .semaines {
+    margin-block: 12px;
+  }
+  #deleguer .phases .sortie {
+    align-items: flex-start;
+    margin-top: 10px;
+  }
+  #deleguer .phases .etoile {
+    margin-top: 2px;
+  }
+  #deleguer .phases i {
+    grid-row: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: currentColor;
+  }
+  #deleguer .phases i:first-child {
+    opacity: 0.2;
+  }
+  #deleguer .exemple-devis .cadre,
+  #deleguer .reste ul,
+  #deleguer .blocs > li {
+    grid-template-columns: 1fr;
+  }
+  #deleguer .blocs .prix {
+    text-align: left;
+  }
+  #deleguer .blocs small {
+    display: inline;
+    margin-left: 0.4em;
+  }
+}
+@media (max-width: 560px) {
+  #deleguer .partage > div {
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+  }
+  #deleguer .total {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* --- Le budget ----------------------------------------------------------- */
@@ -1313,7 +1627,7 @@
   #deleguer .ouverture h1 i {
     display: block;
   }
-  #deleguer .document dl > div {
+  #deleguer .document > dl > div {
     grid-template-columns: 1fr;
   }
 }
