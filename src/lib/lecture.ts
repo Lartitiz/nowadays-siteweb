@@ -34,6 +34,7 @@ export function minutesDeLecture(content: ArticleBlock[]): number {
   const mots = content
     .flatMap((b) => [
       "text" in b ? b.text : "",
+      ...(b.type === "liste" ? b.items : []),
       ...(b.type === "table" ? [...b.headers, ...b.rows.flat()] : []),
     ])
     .map((t) => t.replace(/\]\([^)]*\)/g, "]"))

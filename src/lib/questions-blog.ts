@@ -20,7 +20,11 @@ export const QUESTIONS: Question[] = [
     id: "avec-qui-travailler",
     titre: "Avec qui travailler ?",
     accent: "travailler ?",
-    articles: ["agence-communication-engagee", "alternative-formation-instagram"],
+    articles: [
+      "agence-communication-engagee",
+      "prix-campagne-communication-association",
+      "alternative-formation-instagram",
+    ],
   },
   {
     id: "influencer-sans-manipuler",

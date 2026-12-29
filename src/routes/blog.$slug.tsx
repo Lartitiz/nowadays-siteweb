@@ -236,6 +236,22 @@ function renderBlock(b: ArticleBlock, i: number) {
       </table>
     );
   }
+  if (b.type === "liste") {
+    return (
+      <ul key={i}>
+        {b.items.map((item) => {
+          // RichText retire les émojis : celui qui sert de puce s'affiche à part.
+          const puce = item.match(/^(\p{Extended_Pictographic}\uFE0F?) /u)?.[1];
+          return (
+            <li key={item} className={puce ? "avec-puce" : undefined}>
+              {puce && <span aria-hidden="true">{puce}</span>}
+              <RichText text={puce ? item.slice(puce.length + 1) : item} />
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
   if (b.type === "schema") {
     const Schema = SCHEMAS[b.id];
     return Schema ? <Schema key={i} /> : null;
