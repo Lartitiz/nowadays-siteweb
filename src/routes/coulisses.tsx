@@ -212,7 +212,9 @@ function EnTete({ periode, onPeriode }: { periode: Periode; onPeriode: (p: Perio
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h1 className="text-4xl leading-[1.05] md:text-5xl">Les coulisses</h1>
-        <p className="mt-2">Aucun cookie, aucune donnée personnelle, rien n'est envoyé à Google.</p>
+        <p className="mt-2">
+          Ces chiffres-ci : aucun cookie, aucune donnée personnelle, rien n'est envoyé à Google.
+        </p>
       </div>
       <div className="flex items-center gap-2">
         {PERIODES.map((p) => (

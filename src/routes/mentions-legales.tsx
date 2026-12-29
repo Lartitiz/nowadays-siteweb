@@ -25,7 +25,7 @@ export const Route = createFileRoute("/mentions-legales")({
   component: Page,
 });
 
-const LAST_UPDATE = "27 décembre 2026";
+const LAST_UPDATE = "29 décembre 2026";
 
 const SECTIONS = [
   ["editrice", "Éditrice du site"],
@@ -157,27 +157,47 @@ function Page() {
           </a>
           .
         </p>
-        <p>
-          La mesure de fréquentation du site, qui ne vous demande aucune information, est décrite
-          dans la section 06 ci-dessous.
-        </p>
+        <p>La mesure de fréquentation du site est décrite dans la section 6 ci-dessous.</p>
       </Section>
 
       <Section id="cookies">
         <p>
-          Ce site ne dépose aucun cookie publicitaire ni aucun cookie de mesure d’audience. Le seul
-          cookie déposé est «&nbsp;__cf_bm&nbsp;», posé par Cloudflare, le service qui protège le
-          site contre les robots&nbsp;: il est nécessaire à sa sécurité et expire au bout de 30
-          minutes.
+          Ce site ne dépose aucun cookie publicitaire. Un seul cookie est déposé sans vous demander
+          votre accord&nbsp;: «&nbsp;__cf_bm&nbsp;», posé par Cloudflare, le service qui protège le
+          site contre les robots. Il est nécessaire à sa sécurité et expire au bout de 30 minutes.
         </p>
         <p>
-          Pour mesurer la fréquentation, le site utilise deux outils, sans cookie. Le premier est
-          interne&nbsp;: il compte les pages vues, la provenance des visites et le type d’appareil,
-          sans enregistrer votre adresse IP. Le second est le service de statistiques de Lovable,
-          l’hébergeur du site&nbsp;: il relève les pages consultées et les clics au cours d’une
-          visite, avec un identifiant de visite qui n’est pas enregistré sur votre appareil&nbsp;;
-          ces données sont traitées par Lovable. Les polices de caractères sont hébergées sur le
-          site lui-même&nbsp;: aucune connexion à un service extérieur.
+          <strong>Google Analytics, seulement si vous acceptez.</strong> Ce service me dit quelles
+          pages sont lues, d’où viennent les visites et sur quel type d’appareil. Il dépose des
+          cookies de mesure («&nbsp;_ga&nbsp;» et «&nbsp;_ga_&nbsp;» suivi d’un identifiant), qui
+          expirent au bout de 13 mois. Les données sont traitées pour mon compte par Google Ireland
+          Limited et peuvent être transférées aux États-Unis, dans le cadre de protection des
+          données entre l’Union européenne et les États-Unis. Les données liées à ces cookies sont
+          conservées 14 mois au plus après votre dernière visite. Les fonctions publicitaires de
+          Google sont désactivées sur ce site. En savoir plus&nbsp;:{" "}
+          <a
+            href="https://policies.google.com/privacy?hl=fr"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            règles de confidentialité de Google
+          </a>
+          .
+        </p>
+        <p>
+          Si vous refusez, rien n’est envoyé à Google et le site fonctionne de la même façon. Votre
+          réponse est gardée six mois sur votre appareil. Vous pouvez changer d’avis à tout moment
+          avec «&nbsp;Gérer mes cookies&nbsp;», en bas de chaque page&nbsp;: un refus efface les
+          cookies de Google Analytics.
+        </p>
+        <p>
+          Le site utilise aussi deux outils de mesure sans cookie, pour toutes les visites. Le
+          premier est interne&nbsp;: il compte les pages vues, la provenance des visites et le type
+          d’appareil, sans enregistrer votre adresse IP. Le second est le service de statistiques de
+          Lovable, l’hébergeur du site&nbsp;: il relève les pages consultées et les clics au cours
+          d’une visite, avec un identifiant de visite qui n’est pas enregistré sur votre
+          appareil&nbsp;; ces données sont traitées par Lovable. Les polices de caractères sont
+          hébergées sur le site lui-même&nbsp;: aucune connexion à un service extérieur.
         </p>
       </Section>
 
@@ -208,9 +228,8 @@ function Page() {
 
       <Section id="historique">
         <p>
-          Dernière mise à jour&nbsp;: {LAST_UPDATE}. Cette version met à jour le nom de la
-          newsletter et l’hébergement des polices de caractères. Elle remplace la version du 19
-          novembre 2026.
+          Dernière mise à jour&nbsp;: {LAST_UPDATE}. Cette version ajoute Google Analytics, qui
+          n’est utilisé qu’avec votre accord. Elle remplace la version du 27 décembre 2026.
         </p>
       </Section>
     </PageLegale>

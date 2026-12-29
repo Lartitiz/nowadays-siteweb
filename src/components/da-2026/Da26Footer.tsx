@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { rouvrirQuestion } from "@/lib/consentement";
 import { LienAccueil } from "./LienAccueil";
 
 export function Da26Footer() {
@@ -51,6 +52,9 @@ export function Da26Footer() {
         <span>Joigny · Paris · À distance</span>
         <Link to="/mentions-legales">Mentions légales</Link>
         <Link to="/cgv">CGV</Link>
+        <button type="button" onClick={rouvrirQuestion}>
+          Gérer mes cookies
+        </button>
         <LienAccueil ancre="haut">Haut de page</LienAccueil>
       </div>
     </footer>
