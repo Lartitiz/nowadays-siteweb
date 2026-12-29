@@ -108,7 +108,7 @@ export const ficheBinome = {
   name: "Ta Binôme de Com’",
   serviceType: "Accompagnement en communication sur six mois",
   description:
-    "Pour les solopreneur·es qui veulent garder la main sur leur communication. Six mois à deux, en visio, partout en France, pour tout mettre en place : stratégie, identité visuelle, site, réseaux sociaux, e-mails, prospection et presse.",
+    "Pour les accompagnantes, les formatrices, les artistes et les créatrices qui gèrent leur activité seules. Six mois à deux, en visio, partout en France, pour tout mettre en place : stratégie, identité visuelle, site, réseaux sociaux, e-mails, prospection et presse.",
   url: absoluteUrl("/accompagnement-communication"),
   provider: AGENCE,
   areaServed: FRANCE,
