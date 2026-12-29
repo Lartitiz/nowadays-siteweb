@@ -20,7 +20,7 @@ import {
 // /carnet/invitation n'a pas le pied de page qui permet de changer d'avis.
 const SANS_GOOGLE = ["/coulisses", "/merci-rdv", "/carnet/invitation"];
 
-// Hauteur du bandeau sur téléphone (200 px) et sa marge du bas.
+// Hauteur du bandeau sur téléphone (180 px au plus), sa marge du bas et un peu d’avance.
 const HAUTEUR_TELEPHONE = 210;
 
 export function Cookies() {
@@ -85,9 +85,8 @@ export function Cookies() {
       <section className="cookies" aria-labelledby="cookies-titre" tabIndex={-1} ref={boite}>
         <h2 id="cookies-titre">Je peux compter votre visite&nbsp;?</h2>
         <p>
-          Avec votre accord, Google Analytics dépose des cookies pour me dire quelles pages sont
-          lues et d’où viennent les visites. Aucune publicité. Si vous refusez, le site marche
-          pareil, et vous pouvez changer d’avis en bas de chaque page.{" "}
+          Les cookies de Google Analytics me disent quelles pages sont lues et d’où viennent les
+          visites. Vous pouvez changer d’avis en bas de chaque page.{" "}
           <a href="/mentions-legales#cookies">En savoir plus</a>
         </p>
         <div className="cookies-choix">
