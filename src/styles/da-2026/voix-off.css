@@ -1,0 +1,160 @@
+/*
+ * La voix off (/la-voix-off). Chargée par cette page seulement, après socle.css
+ * et pages.css ; tout est sous .voix-off.
+ */
+.da26 .voix-off p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.da26 .voix-off .scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: max(540px, calc(100svh - 96px));
+  margin: 0 calc(var(--x) * -1);
+  padding: 40px var(--x);
+  text-align: center;
+}
+.da26 .voix-off h1 {
+  font-size: clamp(52px, 8vw, 128px);
+  text-align: center;
+}
+.da26 .voix-off .scene > p {
+  max-width: 32em;
+}
+.da26 .voix-off h1 + p {
+  margin: 24px auto 32px;
+}
+.da26 .voix-off .lien {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.da26 .voix-off .jouer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.5em;
+  min-height: 48px;
+  padding: 8px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--beurre);
+  color: var(--prune);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* --- La voix ------------------------------------------------------------- */
+.da26 .voix-off .film,
+.da26 .voix-off .fin {
+  --foyer: var(--beurre);
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .voix-off .film {
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: clamp(28px, 6vh, 72px) 24px;
+}
+.da26 .voix-off .polie {
+  display: flex;
+  align-items: center;
+  max-width: 34em;
+  min-height: 6.2em;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.45;
+  transition: opacity 0.4s;
+}
+.da26 .voix-off .parle .polie {
+  opacity: 0.62;
+}
+.da26 .voix-off .scene > .pensee {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 17em;
+  color: var(--beurre);
+  font: italic 400 clamp(39px, 5.2vw, 88px) / 1.08 var(--titre);
+}
+.da26 .voix-off .pensee > span {
+  display: block;
+  text-wrap: balance;
+}
+.da26 .voix-off [data-t] {
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.da26 .voix-off [data-t].dit {
+  opacity: 1;
+}
+.da26 .voix-off .regie {
+  width: 100%;
+  max-width: 720px;
+}
+.da26 .voix-off canvas {
+  display: block;
+  width: 100%;
+  height: 56px;
+  color: var(--beurre);
+}
+.da26 .voix-off .commandes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* --- La fin et la version à lire ------------------------------------------ */
+.da26 .voix-off .fin {
+  gap: 24px;
+}
+.da26 .voix-off .fin h2 {
+  max-width: 16em;
+  font-size: clamp(42px, 5.6vw, 92px);
+  text-align: center;
+  outline: none;
+}
+.da26 .voix-off .texte {
+  max-width: 36em;
+  margin: auto;
+  padding: 56px 0 72px;
+}
+.da26 .voix-off .texte h1 {
+  margin-bottom: 40px;
+  font-size: clamp(42px, 5vw, 72px);
+}
+.da26 .voix-off .texte .dite {
+  margin: 12px 0 36px;
+  color: var(--prune);
+  font: italic 400 30px / 1.18 var(--titre);
+}
+.da26 .voix-off .conseil {
+  padding: clamp(56px, 9vh, 112px) 0;
+  text-align: center;
+}
+.da26 .voix-off .conseil h2 {
+  font-size: clamp(40px, 5vw, 84px);
+  text-align: center;
+}
+.da26 .voix-off .conseil p {
+  max-width: 34em;
+  margin: 24px auto 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .da26 .voix-off * {
+    transition: none !important;
+  }
+}
