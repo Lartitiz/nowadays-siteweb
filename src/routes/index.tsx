@@ -88,7 +88,7 @@ export const Route = createFileRoute("/")({
           knowsAbout: [
             "communication engagée",
             "communication responsable",
-            "communication plus éthique",
+            "communication éthique",
             "stratégie de communication",
             "réseaux sociaux",
             "relations presse",
