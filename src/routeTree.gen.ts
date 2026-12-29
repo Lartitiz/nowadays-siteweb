@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as AccompagnementCommunicationRouteImport } from './routes/accompagnement-communication'
+import { Route as BoutiquePiegeeRouteImport } from './routes/boutique-piegee'
+import { Route as BoutonsRouteImport } from './routes/boutons'
 import { Route as CadavreExquisRouteImport } from './routes/cadavre-exquis'
 import { Route as CgvRouteImport } from './routes/cgv'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -74,6 +76,16 @@ const AccompagnementCommunicationRoute =
     path: '/accompagnement-communication',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BoutiquePiegeeRoute = BoutiquePiegeeRouteImport.update({
+  id: '/boutique-piegee',
+  path: '/boutique-piegee',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoutonsRoute = BoutonsRouteImport.update({
+  id: '/boutons',
+  path: '/boutons',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CadavreExquisRoute = CadavreExquisRouteImport.update({
   id: '/cadavre-exquis',
   path: '/cadavre-exquis',
@@ -308,6 +320,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/accompagnement-communication': typeof AccompagnementCommunicationRoute
+  '/boutique-piegee': typeof BoutiquePiegeeRoute
+  '/boutons': typeof BoutonsRoute
   '/cadavre-exquis': typeof CadavreExquisRoute
   '/cgv': typeof CgvRoute
   '/contact': typeof ContactRoute
@@ -358,6 +372,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/accompagnement-communication': typeof AccompagnementCommunicationRoute
+  '/boutique-piegee': typeof BoutiquePiegeeRoute
+  '/boutons': typeof BoutonsRoute
   '/cadavre-exquis': typeof CadavreExquisRoute
   '/cgv': typeof CgvRoute
   '/contact': typeof ContactRoute
@@ -409,6 +425,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/accompagnement-communication': typeof AccompagnementCommunicationRoute
+  '/boutique-piegee': typeof BoutiquePiegeeRoute
+  '/boutons': typeof BoutonsRoute
   '/cadavre-exquis': typeof CadavreExquisRoute
   '/cgv': typeof CgvRoute
   '/contact': typeof ContactRoute
@@ -461,6 +479,8 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/accompagnement-communication'
+    | '/boutique-piegee'
+    | '/boutons'
     | '/cadavre-exquis'
     | '/cgv'
     | '/contact'
@@ -511,6 +531,8 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/accompagnement-communication'
+    | '/boutique-piegee'
+    | '/boutons'
     | '/cadavre-exquis'
     | '/cgv'
     | '/contact'
@@ -561,6 +583,8 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/accompagnement-communication'
+    | '/boutique-piegee'
+    | '/boutons'
     | '/cadavre-exquis'
     | '/cgv'
     | '/contact'
@@ -612,6 +636,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
   AccompagnementCommunicationRoute: typeof AccompagnementCommunicationRoute
+  BoutiquePiegeeRoute: typeof BoutiquePiegeeRoute
+  BoutonsRoute: typeof BoutonsRoute
   CadavreExquisRoute: typeof CadavreExquisRoute
   CgvRoute: typeof CgvRoute
   ContactRoute: typeof ContactRoute
@@ -680,6 +706,20 @@ declare module '@tanstack/react-router' {
       path: '/accompagnement-communication'
       fullPath: '/accompagnement-communication'
       preLoaderRoute: typeof AccompagnementCommunicationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boutique-piegee': {
+      id: '/boutique-piegee'
+      path: '/boutique-piegee'
+      fullPath: '/boutique-piegee'
+      preLoaderRoute: typeof BoutiquePiegeeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boutons': {
+      id: '/boutons'
+      path: '/boutons'
+      fullPath: '/boutons'
+      preLoaderRoute: typeof BoutonsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cadavre-exquis': {
@@ -1004,6 +1044,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
   AccompagnementCommunicationRoute: AccompagnementCommunicationRoute,
+  BoutiquePiegeeRoute: BoutiquePiegeeRoute,
+  BoutonsRoute: BoutonsRoute,
   CadavreExquisRoute: CadavreExquisRoute,
   CgvRoute: CgvRoute,
   ContactRoute: ContactRoute,

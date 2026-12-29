@@ -1,0 +1,124 @@
+/*
+ * Les boutons (/boutons). Chargée par cette page seulement, après socle.css et
+ * pages.css ; tout est sous .boutons-prix.
+ */
+.da26 .boutons-prix p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.da26 .boutons-prix .bt-scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(calc(100svh - 90px), 900px);
+  margin: 0 calc(var(--x) * -1);
+  padding: clamp(32px, 6vh, 72px) var(--x) clamp(56px, 8vh, 96px);
+  background: var(--prune);
+  color: var(--blanc);
+  text-align: center;
+}
+.da26 .boutons-prix h1 {
+  color: inherit;
+  font-size: clamp(46px, 6.4vw, 108px);
+}
+.da26 .boutons-prix .bt-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.da26 .boutons-prix .bt-consigne {
+  max-width: 32em;
+  margin: 16px auto 0;
+}
+.da26 .boutons-prix .bt-phrase {
+  max-width: 21em;
+  margin: clamp(28px, 5vh, 52px) auto 0;
+  font: 400 clamp(33px, 4.5vw, 68px) / 1.32 var(--titre);
+  letter-spacing: -0.012em;
+  word-spacing: 0.06em;
+}
+.da26 .boutons-prix .bt-phrase button {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0.07em 0.05em;
+  padding: 0.04em 0.3em 0.1em;
+  border: 0;
+  border-radius: 10px;
+  background: var(--beurre, #f9f4b9);
+  box-shadow: 0 7px 0 #b9ae62;
+  color: var(--prune);
+  font: inherit;
+  line-height: 1.08;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.16s,
+    box-shadow 0.16s,
+    opacity 0.16s;
+}
+.da26 .boutons-prix .bt-phrase button:active,
+.da26 .boutons-prix .bt-phrase .bt-parti {
+  box-shadow: 0 0 0 #b9ae62;
+  transform: translateY(7px);
+}
+.da26 .boutons-prix .bt-phrase .bt-parti {
+  opacity: 0;
+}
+.da26 .boutons-prix .bt-nue {
+  max-width: 9em;
+  font-size: clamp(50px, 8.6vw, 138px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.da26 .boutons-prix .bt-retour {
+  min-height: 3em;
+  max-width: 30em;
+  margin: 28px auto 0;
+}
+.da26 .boutons-prix .bt-tien,
+.da26 .boutons-prix .bt-suite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.da26 .boutons-prix .bt-suite {
+  margin-top: 28px;
+}
+.da26 .boutons-prix .bt-tien input {
+  width: 150px;
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid #c9a5b5;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.da26 .boutons-prix .bt-tien input::placeholder {
+  color: #dcc3ce;
+}
+.da26 .boutons-prix .pill {
+  border-color: var(--beurre, #f9f4b9);
+  background: var(--beurre, #f9f4b9);
+  color: var(--prune);
+}
+.da26 .boutons-prix .pill.discret {
+  border-color: var(--blanc);
+  background: none;
+  color: var(--blanc);
+}
+.da26 .boutons-prix button:focus-visible,
+.da26 .boutons-prix input:focus-visible {
+  outline: 3px solid var(--blanc);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .da26 .boutons-prix .bt-phrase button {
+    transition: none;
+  }
+}
