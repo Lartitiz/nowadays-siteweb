@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { CALENDLY_BINOME_URL } from "@/lib/links";
+import { ficheBinome, jsonLd } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
 import { Chute, type MotQuiTombe } from "@/components/da-2026/Chute";
 import { activerEnsemble } from "@/components/ensemble/interactions";
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/accompagnement-communication")({
      {rel:"canonical",href:absoluteUrl("/accompagnement-communication")},
      {rel:"stylesheet",href:socle}, {rel:"stylesheet",href:chute}, {rel:"stylesheet",href:ensemble},
    ],
+   scripts: [jsonLd(ficheBinome)],
  }),
  component: FaireEnsemble,
 });

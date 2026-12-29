@@ -13,7 +13,8 @@ import appCss from "../styles.css?url";
 import socleCss from "../styles/da-2026/socle.css?url";
 import pagesCss from "../styles/da-2026/pages.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { SITE_ORIGIN, absoluteUrl } from "@/lib/site";
+import { ficheAgence, jsonLd } from "@/lib/schema";
+import { absoluteUrl } from "@/lib/site";
 import { Da26Layout } from "@/components/da-2026/Da26Layout";
 import { Tete } from "@/components/da-2026/Briques";
 import { Cookies } from "@/components/Cookies";
@@ -144,21 +145,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: socleCss },
       { rel: "stylesheet", href: pagesCss },
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "@id": `${SITE_ORIGIN}/#organization`,
-          name: "Nowadays Agency",
-          alternateName: "Nowadays",
-          description:
-            "Agence de communication indépendante et engagée, spécialisée dans l’art de vivre et la culture.",
-          url: absoluteUrl("/"),
-        }),
-      },
-    ],
+    scripts: [jsonLd(ficheAgence)],
   }),
   shellComponent: RootShell,
   component: RootComponent,

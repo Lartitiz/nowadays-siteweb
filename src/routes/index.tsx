@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ficheSite, jsonLd } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
 
 import { Da26Layout } from "@/components/da-2026/Da26Layout";
@@ -64,43 +65,7 @@ export const Route = createFileRoute("/")({
       { rel: "stylesheet", href: socleCss },
       { rel: "stylesheet", href: accueilCss },
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ProfessionalService",
-          name: "Nowadays Agency",
-          description:
-            "Agence de communication indépendante et engagée, spécialisée dans l'art de vivre et la culture.",
-          url: absoluteUrl("/"),
-          email: "laetitia@nowadaysagency.com",
-          telephone: "+33614133921",
-          founder: { "@type": "Person", name: "Laetitia Mattioli" },
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Joigny",
-            postalCode: "89300",
-            addressCountry: "FR",
-          },
-          areaServed: "FR",
-          priceRange: "€€",
-          knowsAbout: [
-            "communication engagée",
-            "communication responsable",
-            "communication plus éthique",
-            "stratégie de communication",
-            "réseaux sociaux",
-            "relations presse",
-            "référencement naturel",
-          ],
-          sameAs: [
-            "https://www.instagram.com/nowadaysagency/",
-            "https://www.linkedin.com/company/nowadays-agency/",
-          ],
-        }),
-      },
-    ],
+    scripts: [jsonLd(ficheSite)],
   }),
   component: Index,
 });

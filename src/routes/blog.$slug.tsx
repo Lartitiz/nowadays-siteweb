@@ -20,6 +20,7 @@ import { dateFr, moisFr } from "@/lib/date-fr";
 import { imageSize } from "@/lib/image-sizes";
 import { ancre, minutesDeLecture, sommaire } from "@/lib/lecture";
 import { questionDe } from "@/lib/questions-blog";
+import { AGENCE, auteurice } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
 import schemasArticlesCss from "@/styles/da-2026/schemas-articles.css?url";
 import schemasEnPlusCss from "@/styles/da-2026/schemas-en-plus.css?url";
@@ -73,11 +74,8 @@ export const Route = createFileRoute("/blog/$slug")({
       headline: a.title,
       description,
       datePublished: a.published_at,
-      author: { "@type": "Person", name: a.author },
-      publisher: {
-        "@type": "Organization",
-        name: "Nowadays Agency",
-      },
+      author: auteurice(a.author),
+      publisher: { "@type": "ProfessionalService", ...AGENCE, name: "Nowadays Agency" },
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": absoluteUrl(`/blog/${a.slug}`),
