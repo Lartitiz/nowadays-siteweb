@@ -31,8 +31,7 @@ export function Da26Footer() {
       </div>
       <div>
         <h3>Faire circuler</h3>
-        <Link to="/blog">Les Tracts, le blog</Link>
-        <LienAccueil ancre="manifeste">Le manifeste</LienAccueil>
+        <Link to="/blog">Le blog</Link>
         <Link to="/demarche-ethique">Ma démarche plus éthique</Link>
         <LienAccueil ancre="voix-off">La Voix Off</LienAccueil>
         <a href="https://www.instagram.com/nowadaysagency/">Instagram</a>

@@ -83,7 +83,7 @@ function BlogPage() {
         fond="lilas"
         titre={
           <>
-            Les Tracts, <em>le blog</em>
+            Le <em>blog</em>
           </>
         }
         chapo="Des conseils pratiques pour vous faire connaître tout en respectant votre éthique."
