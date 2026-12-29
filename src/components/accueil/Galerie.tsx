@@ -19,20 +19,13 @@ const ECHELLES = [1, 0.86, 0.72, 0.59, 0.48];
 const SEUIL_BALAYAGE = 28;
 
 function Visuel({ projet }: { projet: Projet }) {
-  if (typeof projet.image !== "string") {
-    const { planche, viewBox, width, height } = projet.image;
-    return (
-      <svg aria-hidden="true" viewBox={viewBox} preserveAspectRatio="xMidYMid slice">
-        <image href={`/da-2026/accueil/${planche}`} width={width} height={height} />
-      </svg>
-    );
-  }
   const style: CSSProperties = {
     ...(projet.cadrage ? { objectPosition: projet.cadrage } : {}),
     ...(projet.entier ? { objectFit: "contain" } : {}),
   };
   return (
     <img
+      className={projet.image.startsWith("extraits/") ? "extrait" : undefined}
       src={`/da-2026/accueil/${projet.image}`}
       alt=""
       draggable={false}
@@ -274,50 +267,50 @@ function References() {
         </defs>
       </svg>
       <div className="marks" role="group" aria-label="Quelques références">
-        <img src="/da-2026/accueil/l214.png" width={351} height={144} alt="L214" className="l214" />
-        {/* Le logo est découpé dans l'en-tête du communiqué. Ce premier filtre en
-            efface le fond bleu ; la feuille de style le repeint ensuite en prune. */}
-        <svg
-          className="notaires"
-          role="img"
-          aria-label="Chambre des notaires de Paris"
-          viewBox="29 55 245 91"
-          overflow="hidden"
-        >
-          <defs>
-            <filter id="da26-detourage" colorInterpolationFilters="sRGB">
-              <feColorMatrix
-                type="matrix"
-                values="0 0 0 0 0.1  0 0 0 0 0.13  0 0 0 0 0.3  1.53 0 0 0 -.31"
-              />
-            </filter>
-          </defs>
-          <image
-            href="/da-2026/accueil/chambre-presse.jpg"
-            width={1191}
-            height={1684}
-            filter="url(#da26-detourage)"
-          />
-        </svg>
         <img
-          src="/da-2026/accueil/artsmark.png"
+          src="/da-2026/accueil/l214.webp"
+          loading="lazy"
+          width={351}
+          height={144}
+          alt="L214"
+          className="l214"
+        />
+        <img
+          src="/da-2026/accueil/notaires.webp"
+          width={245}
+          height={91}
+          alt="Chambre des notaires de Paris"
+          className="notaires"
+          loading="lazy"
+        />
+        <img
+          src="/da-2026/accueil/artsmark.webp"
+          loading="lazy"
           width={400}
           height={383}
           alt="École des Arts Décoratifs – PSL"
           className="artsmark"
         />
         <div className="ywc">
-          <img src="/da-2026/accueil/zywc2.png" width={250} height={188} alt="Yes We Camp" />
+          <img
+            src="/da-2026/accueil/zywc2.webp"
+            loading="lazy"
+            width={250}
+            height={188}
+            alt="Yes We Camp"
+          />
         </div>
         <img
-          src="/da-2026/accueil/emmausmark.png"
+          src="/da-2026/accueil/emmausmark.webp"
+          loading="lazy"
           width={256}
           height={213}
           alt="Emmaüs Défi"
           className="emmaus"
         />
         <img
-          src="/da-2026/accueil/oasis.png"
+          src="/da-2026/accueil/oasis.webp"
+          loading="lazy"
           width={297}
           height={170}
           alt="Coopérative Oasis"

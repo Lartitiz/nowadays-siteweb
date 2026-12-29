@@ -1256,10 +1256,11 @@
   border-radius: 6px;
   object-fit: contain;
 }
-.da26:where(.accueil) .fullimg svg {
+.da26:where(.accueil) .fullimg .extrait {
   width: 100%;
   max-width: min(100%, 47vh);
   aspect-ratio: 3 / 4;
+  object-fit: cover;
 }
 .da26:where(.accueil) .narrative {
   display: flex;

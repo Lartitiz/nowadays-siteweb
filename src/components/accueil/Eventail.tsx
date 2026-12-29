@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from "react";
+import { ScriptOnce } from "@tanstack/react-router";
 
 type Carte =
   | { genre: "photo"; nom: string; image: string }
@@ -39,7 +40,11 @@ const MEDIAS: { nom: string; href?: string }[] = [
 
 // Les cartes en éventail du haut de l'accueil : projets, chiffres et presse.
 // Sur téléphone et tablette, l'éventail devient une rangée qu'on fait glisser,
-// centrée au départ sur la carte presse.
+// centrée au départ sur la carte presse. Le petit script la centre avant le premier
+// affichage ; l'effet s'en charge quand on arrive depuis une autre page du site.
+const CENTRER =
+  'var r=document.querySelector(".eventail");if(r)r.scrollLeft=(r.scrollWidth-r.clientWidth)/2';
+
 export function Eventail() {
   const rangee = useRef<HTMLUListElement>(null);
 
@@ -49,59 +54,64 @@ export function Eventail() {
   }, []);
 
   return (
-    <ul
-      ref={rangee}
-      className="eventail"
-      tabIndex={0}
-      aria-label="Quelques projets, leurs résultats et la presse"
-    >
-      {CARTES.map((c, i) => (
-        <li
-          key={i}
-          className={`carte-${c.genre}`}
-          style={{ "--d": i - 3, "--s": i % 2 ? 1 : -1 } as CSSProperties}
-        >
-          {c.genre === "photo" && (
-            <>
-              <img
-                src={`/da-2026/accueil/cartes/${c.image}.webp`}
-                width={580}
-                height={725}
-                alt=""
-                draggable={false}
-              />
-              <span className="nom">{c.nom}</span>
-            </>
-          )}
-          {c.genre === "chiffre" && (
-            <>
-              <p className="chiffre">{c.chiffre}</p>
-              <p className="detail">{c.texte}</p>
-              <p className="envie">
-                Donner envie <em>{c.envie}</em>
-              </p>
-            </>
-          )}
-          {c.genre === "presse" && (
-            <>
-              <p className="titre-presse">
-                La presse <em>en parle.</em>
-              </p>
-              <p className="medias">
-                {MEDIAS.map(({ nom, href }) =>
-                  href ? (
-                    <a key={nom} href={href} aria-label={`Lire l’article de ${nom}`}>
-                      {nom}
-                    </a>
-                  ) : (
-                    <span key={nom}>{nom}</span>
-                  ),
-                )}
-              </p>
-            </>
-          )}
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul
+        ref={rangee}
+        className="eventail"
+        tabIndex={0}
+        aria-label="Quelques projets, leurs résultats et la presse"
+      >
+        {CARTES.map((c, i) => (
+          <li
+            key={i}
+            className={`carte-${c.genre}`}
+            style={{ "--d": i - 3, "--s": i % 2 ? 1 : -1 } as CSSProperties}
+          >
+            {c.genre === "photo" && (
+              <>
+                <img
+                  src={`/da-2026/accueil/cartes/${c.image}.webp`}
+                  width={580}
+                  height={725}
+                  alt=""
+                  draggable={false}
+                  // Les deux cartes des bords sont hors de l'écran sur téléphone.
+                  loading={Math.abs(i - 3) > 1 ? "lazy" : undefined}
+                />
+                <span className="nom">{c.nom}</span>
+              </>
+            )}
+            {c.genre === "chiffre" && (
+              <>
+                <p className="chiffre">{c.chiffre}</p>
+                <p className="detail">{c.texte}</p>
+                <p className="envie">
+                  Donner envie <em>{c.envie}</em>
+                </p>
+              </>
+            )}
+            {c.genre === "presse" && (
+              <>
+                <p className="titre-presse">
+                  La presse <em>en parle.</em>
+                </p>
+                <p className="medias">
+                  {MEDIAS.map(({ nom, href }) =>
+                    href ? (
+                      <a key={nom} href={href} aria-label={`Lire l’article de ${nom}`}>
+                        {nom}
+                      </a>
+                    ) : (
+                      <span key={nom}>{nom}</span>
+                    ),
+                  )}
+                </p>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+      <ScriptOnce>{CENTRER}</ScriptOnce>
+    </>
   );
 }
