@@ -1,0 +1,110 @@
+/*
+ * Le cadavre exquis (/cadavre-exquis). Chargée par cette page seulement, après
+ * socle.css et pages.css ; tout est sous .cadavre.
+ */
+.da26 .cadavre p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.da26 .cadavre .scene {
+  margin: 0 calc(var(--x) * -1);
+  padding: clamp(32px, 6vh, 72px) var(--x) clamp(56px, 8vh, 96px);
+  background: var(--lilas);
+  text-align: center;
+}
+.da26 .cadavre h1 {
+  font-size: clamp(46px, 6.4vw, 108px);
+}
+.da26 .cadavre .consigne {
+  max-width: 32em;
+  margin: 16px auto 0;
+}
+.da26 .cadavre .papier {
+  max-width: 1080px;
+  margin: clamp(28px, 4.5vh, 44px) auto 0;
+  background: var(--blanc);
+  box-shadow: 0 16px 0 rgb(85 13 44 / 0.1);
+}
+.da26 .cadavre .feuillet {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  align-items: center;
+}
+.da26 .cadavre .feuillet + .feuillet {
+  border-top: 1px dashed rgb(85 13 44 / 0.4);
+}
+/* La bande du milieu garde l'ombre du pli. */
+.da26 .cadavre .feuillet:nth-child(even) {
+  background: linear-gradient(#f3eff9, var(--blanc) 60%);
+}
+.da26 .cadavre .feuillet > span {
+  position: absolute;
+  inset: 12px 0 auto;
+  font-size: 15px;
+  pointer-events: none;
+}
+.da26 .cadavre .feuillet > button {
+  height: 100%;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 34px/1 var(--titre);
+}
+.da26 .cadavre .rail {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.da26 .cadavre .rail::-webkit-scrollbar {
+  display: none;
+}
+.da26 .cadavre .rail p {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(124px, 17vh, 180px);
+  padding: 34px 8px 18px;
+  scroll-snap-align: center;
+  font: 400 clamp(29px, 4.3vw, 62px) / 1.04 var(--titre);
+  letter-spacing: -0.017em;
+  text-wrap: balance;
+}
+.da26 .cadavre .boutons-jeu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 40px;
+}
+.da26 .cadavre .pill:not(.discret) {
+  border-color: var(--prune);
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .cadavre .gardees {
+  max-width: 760px;
+  margin: 40px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.da26 .cadavre .gardees li {
+  padding: 14px 0;
+  border-top: 1px solid rgb(85 13 44 / 0.25);
+}
+.da26 .cadavre .message {
+  min-height: 1.5em;
+  margin-top: 20px;
+}
+.da26 .cadavre .message + .boutons-jeu {
+  margin-top: 16px;
+}
+@media (max-width: 820px) {
+  .da26 .cadavre .feuillet {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+  }
+}
