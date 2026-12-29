@@ -182,7 +182,13 @@ export function VoixOff() {
           <h1 className="sr-only">La voix off</h1>
           <p className="polie">{typo(SCENES[n].polie)}</p>
           <p className="pensee">
-            <span key={n}>
+            {/* Le navigateur attend souvent un geste avant de lire le son : on le propose en grand. */}
+            {!commence && !joue && (
+              <button type="button" className="jouer" onClick={jouer}>
+                Écouter ce que je pense
+              </button>
+            )}
+            <span key={n} hidden={!commence && !joue}>
               {MOTS[n].map((m) => (
                 <span key={m.temps}>
                   <span data-t={m.temps}>{m.texte}</span>{" "}
@@ -192,7 +198,7 @@ export function VoixOff() {
           </p>
           <div className="regie">
             <canvas ref={toile} aria-hidden="true" />
-            <div className="commandes">
+            <div className="commandes" hidden={!commence && !joue}>
               <button type="button" className="lien" onClick={revenir}>
                 Revenir
               </button>
@@ -201,7 +207,7 @@ export function VoixOff() {
                 className="jouer"
                 onClick={() => (joue ? audio.current?.pause() : jouer())}
               >
-                {joue ? "Pause" : commence ? "Reprendre" : "Écouter"}
+                {joue ? "Pause" : "Reprendre"}
               </button>
               <button type="button" className="lien" onClick={passer}>
                 Passer
