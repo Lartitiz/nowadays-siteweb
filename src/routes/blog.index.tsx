@@ -17,13 +17,13 @@ const articlesQueryOptions = queryOptions({
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "Le blog | Nowadays | Communication plus éthique" },
+      { title: "Le blog de la communication engagée | Nowadays Agency" },
       {
         name: "description",
         content:
           "Des conseils pratiques pour vous faire connaître tout en respectant votre éthique. Stratégie, influence, branding, marketing responsable.",
       },
-      { property: "og:title", content: "Le blog | Nowadays | Communication plus éthique" },
+      { property: "og:title", content: "Le blog de la communication engagée | Nowadays Agency" },
       {
         property: "og:description",
         content:
@@ -83,7 +83,7 @@ function BlogPage() {
         fond="lilas"
         titre={
           <>
-            Le <em>blog</em>
+            Le blog de la communication <em>engagée</em>
           </>
         }
         chapo="Des conseils pratiques pour vous faire connaître tout en respectant votre éthique."
