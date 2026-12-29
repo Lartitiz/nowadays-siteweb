@@ -23,9 +23,6 @@
 .da26 .voix-off .scene > p {
   max-width: 32em;
 }
-.da26 .voix-off h1 + p {
-  margin: 24px auto 32px;
-}
 .da26 .voix-off .lien {
   min-height: 44px;
   padding: 8px 12px;
@@ -131,11 +128,6 @@
   object-fit: cover;
   border-radius: 18px;
 }
-.da26 .voix-off .debut img {
-  width: min(100%, 460px);
-  height: auto;
-  margin-bottom: 28px;
-}
 .da26 .voix-off .photos {
   position: relative;
   width: 100%;
@@ -206,9 +198,6 @@
   }
 }
 @media (min-width: 900px) {
-  .da26 .voix-off .debut h1 {
-    font-size: clamp(64px, 6.4vw, 104px);
-  }
   .da26 .voix-off .film {
     display: grid;
     grid-template: auto 1fr auto / minmax(0, 5fr) minmax(0, 7fr);

@@ -2,10 +2,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { typo } from "@/components/da-2026/Briques";
 import { AUDIO, SCENES, type Scene } from "@/lib/voix-off";
 
-type Ecran = "debut" | "film" | "texte" | "fin";
+type Ecran = "film" | "texte" | "fin";
 
 const MAILTO = "mailto:laetitia@nowadaysagency.com?subject=Ma%20voix%20off%20%C3%A0%20moi";
-/** Quand on arrive sur une phrase précise, un court silence avant la voix. */
+/** Quand on arrive sur une phrase, un court silence avant la voix. */
 const ELAN = 0.7;
 
 function dessiner(toile: HTMLCanvasElement, scene: Scene, temps: number) {
@@ -41,10 +41,12 @@ const decouper = (scene: Scene) => {
 const MOTS = SCENES.map(decouper);
 
 export function VoixOff() {
-  const [ecran, setEcran] = useState<Ecran>("debut");
+  const [ecran, setEcran] = useState<Ecran>("film");
   const [n, setN] = useState(0);
   const [joue, setJoue] = useState(false);
   const [commence, setCommence] = useState(false);
+  /** Le navigateur a refusé de lancer le son sans geste. */
+  const [bloque, setBloque] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
   const toile = useRef<HTMLCanvasElement>(null);
   const film = useRef<HTMLElement>(null);
@@ -81,26 +83,42 @@ export function VoixOff() {
   );
 
   const jouer = useCallback(() => {
-    // Refusé tant que la personne n'a pas touché la page : le bouton « Écouter » reste affiché.
-    audio.current?.play().catch(() => setJoue(false));
+    audio.current?.play().catch(() => {
+      setJoue(false);
+      setBloque(true);
+    });
   }, []);
 
   const lancer = useCallback(
     (i: number) => {
       setEcran("film");
-      aller(i ? SCENES[i].voix - ELAN : 0);
+      aller(SCENES[i].voix - ELAN);
       jouer();
       window.scrollTo(0, 0);
     },
     [aller, jouer],
   );
 
-  // Dans l'e-mail, chaque phrase a son lien : la page s'ouvre dessus et essaie de la lire.
+  // La voix démarre dès l'arrivée, sur la phrase du lien de l'e-mail ou sur la première.
   useEffect(() => {
     // MailerLite peut coller son suivi (?utm…) après l'ancre : on ne lit que le début.
     const i = Number(window.location.hash.slice(1).split(/[?&]/)[0]);
-    if (i >= 1 && i <= SCENES.length) lancer(i - 1);
+    lancer(i >= 1 && i <= SCENES.length ? i - 1 : 0);
   }, [lancer]);
+
+  // Son refusé : toucher la page n'importe où suffit à le lancer.
+  useEffect(() => {
+    if (!bloque || commence || ecran !== "film") return;
+    const toucher = (e: Event) => {
+      if (!(e.target as Element).closest("button, a")) jouer();
+    };
+    document.addEventListener("pointerup", toucher);
+    document.addEventListener("click", toucher);
+    return () => {
+      document.removeEventListener("pointerup", toucher);
+      document.removeEventListener("click", toucher);
+    };
+  }, [bloque, commence, ecran, jouer]);
 
   // Les mots s'écrivent en même temps que la voix.
   useEffect(() => {
@@ -160,29 +178,6 @@ export function VoixOff() {
         onSeeked={afficher}
         onEnded={finir}
       />
-      {ecran === "debut" && (
-        <section className="scene debut">
-          <img
-            src="/media/voix-off/photo-0.webp"
-            width={1200}
-            height={900}
-            alt="Laetitia dans son fauteuil, en gilet jaune, devant une grande fenêtre"
-          />
-          <h1>
-            Un e-mail <em>très poli</em>
-          </h1>
-          <p>
-            Je vous ai écrit un e-mail de bienvenue. Et pendant que vous le lisez, voilà ce que je
-            pense vraiment. Avec ma voix, et en une minute.
-          </p>
-          <button type="button" className="pill solid" onClick={() => lancer(0)}>
-            Allumer la voix off
-          </button>
-          <button type="button" className="lien" onClick={() => setEcran("texte")}>
-            Lire sans le son
-          </button>
-        </section>
-      )}
       {ecran === "film" && (
         <section className="scene film" ref={film}>
           <h1 className="sr-only">La voix off</h1>
@@ -202,7 +197,7 @@ export function VoixOff() {
           <p className="polie">{typo(SCENES[n].polie)}</p>
           <p className="pensee">
             {/* Le navigateur attend souvent un geste avant de lire le son : on le propose en grand. */}
-            {!commence && !joue && (
+            {bloque && !commence && (
               <button type="button" className="jouer" onClick={jouer}>
                 Écouter ce que je pense
               </button>
@@ -217,6 +212,11 @@ export function VoixOff() {
           </p>
           <div className="regie">
             <canvas ref={toile} aria-hidden="true" />
+            {bloque && !commence && (
+              <button type="button" className="lien" onClick={() => setEcran("texte")}>
+                Lire sans le son
+              </button>
+            )}
             <div className="commandes" hidden={!commence && !joue}>
               <button type="button" className="lien" onClick={revenir}>
                 Revenir
