@@ -11,7 +11,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: max(540px, calc(100svh - 96px));
+  min-height: max(480px, calc(100svh - 124px));
   margin: 0 calc(var(--x) * -1);
   padding: 40px var(--x);
   text-align: center;
@@ -63,7 +63,7 @@
 .da26 .voix-off .film {
   justify-content: space-between;
   gap: 24px;
-  padding-block: clamp(28px, 6vh, 72px) 24px;
+  padding-block: clamp(16px, 4vh, 64px) 16px;
 }
 .da26 .voix-off .polie {
   display: flex;
@@ -86,6 +86,14 @@
   max-width: 17em;
   color: var(--beurre);
   font: italic 400 clamp(39px, 5.2vw, 88px) / 1.08 var(--titre);
+}
+.da26 .voix-off [hidden] {
+  display: none;
+}
+.da26 .voix-off .pensee .jouer {
+  min-height: 60px;
+  padding: 12px 30px;
+  font: 400 20px / 1.2 var(--texte, inherit);
 }
 .da26 .voix-off .pensee > span {
   display: block;
@@ -156,5 +164,10 @@
 @media (prefers-reduced-motion: reduce) {
   .da26 .voix-off * {
     transition: none !important;
+  }
+}
+@media (min-width: 900px) {
+  .da26 .voix-off .polie {
+    min-height: 3.2em;
   }
 }
