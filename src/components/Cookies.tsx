@@ -20,6 +20,9 @@ import {
 // /carnet/invitation n'a pas le pied de page qui permet de changer d'avis.
 const SANS_GOOGLE = ["/coulisses", "/merci-rdv", "/carnet/invitation"];
 
+// Hauteur du bandeau sur téléphone (200 px) et sa marge du bas.
+const HAUTEUR_TELEPHONE = 210;
+
 export function Cookies() {
   const chemin = useRouterState({ select: (s) => s.location.pathname });
   const exclu = SANS_GOOGLE.includes(chemin.replace(/\/+$/, ""));
@@ -31,8 +34,30 @@ export function Cookies() {
     if (exclu) return;
     const choix = lireChoix();
     if (choix === "oui") activerGoogle();
-    else if (choix === null) setOuvert(true);
-  }, [exclu]);
+    if (choix !== null) return;
+
+    // Sur téléphone, la question ne couvre jamais un formulaire d'inscription
+    // du premier écran (guides) : elle attend qu'il soit remonté au-dessus.
+    const formulaire = document.querySelector("main form");
+    const telephone = window.matchMedia("(max-width: 760px)").matches;
+    function gene() {
+      if (!telephone || !formulaire) return false;
+      const { top, bottom } = formulaire.getBoundingClientRect();
+      return top < window.innerHeight && bottom > window.innerHeight - HAUTEUR_TELEPHONE;
+    }
+    if (!gene()) {
+      setOuvert(true);
+      return;
+    }
+    setOuvert(false);
+    function surDefilement() {
+      if (gene()) return;
+      window.removeEventListener("scroll", surDefilement);
+      setOuvert(true);
+    }
+    window.addEventListener("scroll", surDefilement, { passive: true });
+    return () => window.removeEventListener("scroll", surDefilement);
+  }, [exclu, chemin]);
 
   useEffect(
     () =>

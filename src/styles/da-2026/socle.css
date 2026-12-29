@@ -487,19 +487,28 @@ html:has(.da26 dialog[open]) {
   }
 }
 @media (max-width: 760px) {
+  /* Le plus bas possible : sur les pages des guides, le bouton d'inscription
+     arrive juste au-dessus. */
   .da26.cookies-cadre {
-    bottom: 10px;
-    left: 10px;
-    width: calc(100vw - 20px);
+    bottom: 6px;
+    left: 6px;
+    width: calc(100vw - 12px);
+    font-size: 14px;
   }
   .da26 .cookies {
-    padding: 18px;
+    padding: 12px 14px;
   }
   .da26 .cookies h2 {
-    font-size: 26px;
+    font-size: 24px;
   }
   .da26 .cookies p {
-    margin: 8px 0 14px;
+    margin: 4px 0 10px;
+    line-height: 1.32;
+  }
+  .da26 .cookies .pill {
+    min-height: 44px;
+    padding: 8px;
+    font-size: 16px;
   }
 }
 @media print {
