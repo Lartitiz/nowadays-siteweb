@@ -1,0 +1,139 @@
+/* /paris-ouverts. Chargée par cette page seulement, après socle.css et pages.css. */
+.da26 .paris-ouverts p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.da26 .paris-ouverts .po-scene {
+  margin: 0 calc(var(--x) * -1);
+  min-height: min(calc(100svh - 90px), 900px);
+  padding: clamp(32px, 6vh, 72px) var(--x) clamp(56px, 8vh, 96px);
+  background: var(--lilas);
+  color: var(--prune);
+  text-align: center;
+}
+.da26 .paris-ouverts h1 {
+  color: inherit;
+  font-size: clamp(46px, 6.4vw, 108px);
+}
+.da26 .paris-ouverts h2 {
+  color: inherit;
+}
+.da26 .paris-ouverts .po-consigne {
+  max-width: 32em;
+  margin: 16px auto 0;
+}
+.da26 .paris-ouverts .pill:not(.discret) {
+  border-color: var(--prune);
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .paris-ouverts button:focus-visible {
+  outline: 3px solid var(--prune);
+  outline-offset: 3px;
+}
+.da26 .paris-ouverts .po-piste {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 2vw, 28px);
+  max-width: 720px;
+  margin: 36px auto 0;
+}
+.da26 .paris-ouverts .po-post {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--blanc);
+  color: var(--prune);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.da26 .paris-ouverts .po-post:disabled {
+  cursor: default;
+}
+.da26 .paris-ouverts .po-post > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.da26 .paris-ouverts .po-compte {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 16px;
+}
+.da26 .paris-ouverts .po-compte img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.da26 .paris-ouverts .po-bas {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px clamp(12px, 2vw, 22px) 18px;
+}
+.da26 .paris-ouverts .po-bas b {
+  font: 400 clamp(29px, 4vw, 46px)/1.02 var(--titre);
+  letter-spacing: -0.017em;
+}
+.da26 .paris-ouverts .po-bas small {
+  margin: 8px 0 16px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.da26 .paris-ouverts .po-mise {
+  align-self: start;
+  margin-top: auto;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--prune);
+  color: var(--blanc);
+  font-size: 16px;
+  line-height: 1.25;
+}
+.da26 .paris-ouverts .po-course {
+  display: block;
+  margin-top: auto;
+  font-size: 16px;
+}
+.da26 .paris-ouverts .po-barre {
+  display: block;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ece6fb;
+}
+.da26 .paris-ouverts .po-barre i {
+  display: block;
+  height: 100%;
+  background: var(--prune);
+}
+.da26 .paris-ouverts .po-score {
+  display: block;
+  margin: 10px 0 2px;
+  font-size: clamp(27px, 4.4vw, 48px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.da26 .paris-ouverts .po-verdict {
+  max-width: 34em;
+  margin: 32px auto 0;
+}
+.da26 .paris-ouverts .po-verdict h2 {
+  font-size: clamp(46px, 6vw, 84px);
+}
+.da26 .paris-ouverts .po-verdict p {
+  margin-top: 12px;
+}
+.da26 .paris-ouverts .po-verdict .pill {
+  margin-top: 24px;
+}
+.da26 .paris-ouverts .po-verdict .po-source {
+  margin-top: 28px;
+  font-size: 16px;
+}

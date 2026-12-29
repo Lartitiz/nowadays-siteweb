@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as AccompagnementCommunicationRouteImport } from './routes/accompagnement-communication'
+import { Route as BalanceRouteImport } from './routes/balance'
 import { Route as BoutiquePiegeeRouteImport } from './routes/boutique-piegee'
 import { Route as BoutonsRouteImport } from './routes/boutons'
 import { Route as CadavreExquisRouteImport } from './routes/cadavre-exquis'
@@ -28,12 +29,14 @@ import { Route as GuideStorytellingRouteImport } from './routes/guide-storytelli
 import { Route as LaVoixOffRouteImport } from './routes/la-voix-off'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as MerciRdvRouteImport } from './routes/merci-rdv'
+import { Route as ParisOuvertsRouteImport } from './routes/paris-ouverts'
 import { Route as PiocherRouteImport } from './routes/piocher'
 import { Route as PlanCommunicationRouteImport } from './routes/plan-communication'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TaBinomeSaison2RouteImport } from './routes/ta-binome-saison-2'
 import { Route as TemplateBrandingRouteImport } from './routes/template-branding'
 import { Route as TemplateCalendrierEditorialRouteImport } from './routes/template-calendrier-editorial'
+import { Route as TicketDeCaisseRouteImport } from './routes/ticket-de-caisse'
 import { Route as TraducteurJargonRouteImport } from './routes/traducteur-jargon'
 import { Route as ApiRecapHebdoRouteImport } from './routes/api.recap-hebdo'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -76,6 +79,11 @@ const AccompagnementCommunicationRoute =
     path: '/accompagnement-communication',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BalanceRoute = BalanceRouteImport.update({
+  id: '/balance',
+  path: '/balance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BoutiquePiegeeRoute = BoutiquePiegeeRouteImport.update({
   id: '/boutique-piegee',
   path: '/boutique-piegee',
@@ -157,6 +165,11 @@ const MerciRdvRoute = MerciRdvRouteImport.update({
   path: '/merci-rdv',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParisOuvertsRoute = ParisOuvertsRouteImport.update({
+  id: '/paris-ouverts',
+  path: '/paris-ouverts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PiocherRoute = PiocherRouteImport.update({
   id: '/piocher',
   path: '/piocher',
@@ -188,6 +201,11 @@ const TemplateCalendrierEditorialRoute =
     path: '/template-calendrier-editorial',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TicketDeCaisseRoute = TicketDeCaisseRouteImport.update({
+  id: '/ticket-de-caisse',
+  path: '/ticket-de-caisse',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TraducteurJargonRoute = TraducteurJargonRouteImport.update({
   id: '/traducteur-jargon',
   path: '/traducteur-jargon',
@@ -320,6 +338,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/accompagnement-communication': typeof AccompagnementCommunicationRoute
+  '/balance': typeof BalanceRoute
   '/boutique-piegee': typeof BoutiquePiegeeRoute
   '/boutons': typeof BoutonsRoute
   '/cadavre-exquis': typeof CadavreExquisRoute
@@ -336,12 +355,14 @@ export interface FileRoutesByFullPath {
   '/la-voix-off': typeof LaVoixOffRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/merci-rdv': typeof MerciRdvRoute
+  '/paris-ouverts': typeof ParisOuvertsRoute
   '/piocher': typeof PiocherRoute
   '/plan-communication': typeof PlanCommunicationRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ta-binome-saison-2': typeof TaBinomeSaison2Route
   '/template-branding': typeof TemplateBrandingRoute
   '/template-calendrier-editorial': typeof TemplateCalendrierEditorialRoute
+  '/ticket-de-caisse': typeof TicketDeCaisseRoute
   '/traducteur-jargon': typeof TraducteurJargonRoute
   '/api/recap-hebdo': typeof ApiRecapHebdoRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -372,6 +393,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/accompagnement-communication': typeof AccompagnementCommunicationRoute
+  '/balance': typeof BalanceRoute
   '/boutique-piegee': typeof BoutiquePiegeeRoute
   '/boutons': typeof BoutonsRoute
   '/cadavre-exquis': typeof CadavreExquisRoute
@@ -388,12 +410,14 @@ export interface FileRoutesByTo {
   '/la-voix-off': typeof LaVoixOffRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/merci-rdv': typeof MerciRdvRoute
+  '/paris-ouverts': typeof ParisOuvertsRoute
   '/piocher': typeof PiocherRoute
   '/plan-communication': typeof PlanCommunicationRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ta-binome-saison-2': typeof TaBinomeSaison2Route
   '/template-branding': typeof TemplateBrandingRoute
   '/template-calendrier-editorial': typeof TemplateCalendrierEditorialRoute
+  '/ticket-de-caisse': typeof TicketDeCaisseRoute
   '/traducteur-jargon': typeof TraducteurJargonRoute
   '/api/recap-hebdo': typeof ApiRecapHebdoRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -425,6 +449,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/accompagnement-communication': typeof AccompagnementCommunicationRoute
+  '/balance': typeof BalanceRoute
   '/boutique-piegee': typeof BoutiquePiegeeRoute
   '/boutons': typeof BoutonsRoute
   '/cadavre-exquis': typeof CadavreExquisRoute
@@ -441,12 +466,14 @@ export interface FileRoutesById {
   '/la-voix-off': typeof LaVoixOffRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/merci-rdv': typeof MerciRdvRoute
+  '/paris-ouverts': typeof ParisOuvertsRoute
   '/piocher': typeof PiocherRoute
   '/plan-communication': typeof PlanCommunicationRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ta-binome-saison-2': typeof TaBinomeSaison2Route
   '/template-branding': typeof TemplateBrandingRoute
   '/template-calendrier-editorial': typeof TemplateCalendrierEditorialRoute
+  '/ticket-de-caisse': typeof TicketDeCaisseRoute
   '/traducteur-jargon': typeof TraducteurJargonRoute
   '/api/recap-hebdo': typeof ApiRecapHebdoRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -479,6 +506,7 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/accompagnement-communication'
+    | '/balance'
     | '/boutique-piegee'
     | '/boutons'
     | '/cadavre-exquis'
@@ -495,12 +523,14 @@ export interface FileRouteTypes {
     | '/la-voix-off'
     | '/mentions-legales'
     | '/merci-rdv'
+    | '/paris-ouverts'
     | '/piocher'
     | '/plan-communication'
     | '/sitemap.xml'
     | '/ta-binome-saison-2'
     | '/template-branding'
     | '/template-calendrier-editorial'
+    | '/ticket-de-caisse'
     | '/traducteur-jargon'
     | '/api/recap-hebdo'
     | '/blog/$slug'
@@ -531,6 +561,7 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/accompagnement-communication'
+    | '/balance'
     | '/boutique-piegee'
     | '/boutons'
     | '/cadavre-exquis'
@@ -547,12 +578,14 @@ export interface FileRouteTypes {
     | '/la-voix-off'
     | '/mentions-legales'
     | '/merci-rdv'
+    | '/paris-ouverts'
     | '/piocher'
     | '/plan-communication'
     | '/sitemap.xml'
     | '/ta-binome-saison-2'
     | '/template-branding'
     | '/template-calendrier-editorial'
+    | '/ticket-de-caisse'
     | '/traducteur-jargon'
     | '/api/recap-hebdo'
     | '/blog/$slug'
@@ -583,6 +616,7 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/accompagnement-communication'
+    | '/balance'
     | '/boutique-piegee'
     | '/boutons'
     | '/cadavre-exquis'
@@ -599,12 +633,14 @@ export interface FileRouteTypes {
     | '/la-voix-off'
     | '/mentions-legales'
     | '/merci-rdv'
+    | '/paris-ouverts'
     | '/piocher'
     | '/plan-communication'
     | '/sitemap.xml'
     | '/ta-binome-saison-2'
     | '/template-branding'
     | '/template-calendrier-editorial'
+    | '/ticket-de-caisse'
     | '/traducteur-jargon'
     | '/api/recap-hebdo'
     | '/blog/$slug'
@@ -636,6 +672,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
   AccompagnementCommunicationRoute: typeof AccompagnementCommunicationRoute
+  BalanceRoute: typeof BalanceRoute
   BoutiquePiegeeRoute: typeof BoutiquePiegeeRoute
   BoutonsRoute: typeof BoutonsRoute
   CadavreExquisRoute: typeof CadavreExquisRoute
@@ -652,12 +689,14 @@ export interface RootRouteChildren {
   LaVoixOffRoute: typeof LaVoixOffRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   MerciRdvRoute: typeof MerciRdvRoute
+  ParisOuvertsRoute: typeof ParisOuvertsRoute
   PiocherRoute: typeof PiocherRoute
   PlanCommunicationRoute: typeof PlanCommunicationRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TaBinomeSaison2Route: typeof TaBinomeSaison2Route
   TemplateBrandingRoute: typeof TemplateBrandingRoute
   TemplateCalendrierEditorialRoute: typeof TemplateCalendrierEditorialRoute
+  TicketDeCaisseRoute: typeof TicketDeCaisseRoute
   TraducteurJargonRoute: typeof TraducteurJargonRoute
   ApiRecapHebdoRoute: typeof ApiRecapHebdoRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -706,6 +745,13 @@ declare module '@tanstack/react-router' {
       path: '/accompagnement-communication'
       fullPath: '/accompagnement-communication'
       preLoaderRoute: typeof AccompagnementCommunicationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/balance': {
+      id: '/balance'
+      path: '/balance'
+      fullPath: '/balance'
+      preLoaderRoute: typeof BalanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/boutique-piegee': {
@@ -820,6 +866,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MerciRdvRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/paris-ouverts': {
+      id: '/paris-ouverts'
+      path: '/paris-ouverts'
+      fullPath: '/paris-ouverts'
+      preLoaderRoute: typeof ParisOuvertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/piocher': {
       id: '/piocher'
       path: '/piocher'
@@ -860,6 +913,13 @@ declare module '@tanstack/react-router' {
       path: '/template-calendrier-editorial'
       fullPath: '/template-calendrier-editorial'
       preLoaderRoute: typeof TemplateCalendrierEditorialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ticket-de-caisse': {
+      id: '/ticket-de-caisse'
+      path: '/ticket-de-caisse'
+      fullPath: '/ticket-de-caisse'
+      preLoaderRoute: typeof TicketDeCaisseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/traducteur-jargon': {
@@ -1044,6 +1104,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
   AccompagnementCommunicationRoute: AccompagnementCommunicationRoute,
+  BalanceRoute: BalanceRoute,
   BoutiquePiegeeRoute: BoutiquePiegeeRoute,
   BoutonsRoute: BoutonsRoute,
   CadavreExquisRoute: CadavreExquisRoute,
@@ -1060,12 +1121,14 @@ const rootRouteChildren: RootRouteChildren = {
   LaVoixOffRoute: LaVoixOffRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   MerciRdvRoute: MerciRdvRoute,
+  ParisOuvertsRoute: ParisOuvertsRoute,
   PiocherRoute: PiocherRoute,
   PlanCommunicationRoute: PlanCommunicationRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TaBinomeSaison2Route: TaBinomeSaison2Route,
   TemplateBrandingRoute: TemplateBrandingRoute,
   TemplateCalendrierEditorialRoute: TemplateCalendrierEditorialRoute,
+  TicketDeCaisseRoute: TicketDeCaisseRoute,
   TraducteurJargonRoute: TraducteurJargonRoute,
   ApiRecapHebdoRoute: ApiRecapHebdoRoute,
   BlogSlugRoute: BlogSlugRoute,
