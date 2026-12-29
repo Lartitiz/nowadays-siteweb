@@ -438,3 +438,72 @@ html:has(.da26 dialog[open]) {
     margin-bottom: 5px;
   }
 }
+
+/* --- Question sur les cookies (<Cookies>) -------------------------------- */
+/* Posée par-dessus la page, sans la bloquer ni la décaler. */
+.da26.cookies-cadre {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 20;
+  width: min(430px, calc(100vw - 40px));
+  background: none;
+  font-size: 16px;
+}
+.da26 .cookies {
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--lilas);
+  color: var(--prune);
+}
+.da26 .cookies h2 {
+  font-size: 30px;
+  line-height: 1.05;
+}
+.da26 .cookies p {
+  margin: 12px 0 18px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.da26 .cookies-choix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.da26 .legal button {
+  padding: 7px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.da26 .legal button:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1050px) {
+  .da26 .legal button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 760px) {
+  .da26.cookies-cadre {
+    bottom: 10px;
+    left: 10px;
+    width: calc(100vw - 20px);
+  }
+  .da26 .cookies {
+    padding: 18px;
+  }
+  .da26 .cookies h2 {
+    font-size: 26px;
+  }
+  .da26 .cookies p {
+    margin: 8px 0 14px;
+  }
+}
+@media print {
+  .da26.cookies-cadre {
+    display: none;
+  }
+}
