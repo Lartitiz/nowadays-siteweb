@@ -161,7 +161,13 @@ export function VoixOff() {
         onEnded={finir}
       />
       {ecran === "debut" && (
-        <section className="scene">
+        <section className="scene debut">
+          <img
+            src="/media/voix-off/photo-0.webp"
+            width={1200}
+            height={900}
+            alt="Laetitia dans son fauteuil, en gilet jaune, devant une grande fenêtre"
+          />
           <h1>
             Un e-mail <em>très poli</em>
           </h1>
@@ -180,6 +186,19 @@ export function VoixOff() {
       {ecran === "film" && (
         <section className="scene film" ref={film}>
           <h1 className="sr-only">La voix off</h1>
+          <div className="photos">
+            {/* Toutes chargées d'avance : le changement de scène ne montre jamais de vide. */}
+            {SCENES.map((s, i) => (
+              <img
+                key={s.photo}
+                src={s.photo}
+                width={800}
+                height={1000}
+                alt={i === n ? s.alt : ""}
+                className={i === n ? "vue" : undefined}
+              />
+            ))}
+          </div>
           <p className="polie">{typo(SCENES[n].polie)}</p>
           <p className="pensee">
             {/* Le navigateur attend souvent un geste avant de lire le son : on le propose en grand. */}
@@ -222,7 +241,8 @@ export function VoixOff() {
             La voix off, <em>à lire</em>
           </h1>
           {SCENES.map((s) => (
-            <div key={s.debut}>
+            <div key={s.debut} className="passage">
+              <img src={s.photo} width={800} height={1000} alt={s.alt} loading="lazy" />
               <p>{typo(s.polie)}</p>
               <p className="dite">{typo(s.pensee)}</p>
             </div>
