@@ -952,7 +952,7 @@
 }
 #deleguer .partage > div {
   display: grid;
-  grid-template-columns: repeat(25, 1fr);
+  grid-template-columns: repeat(28, 1fr);
   gap: clamp(3px, 0.5vw, 8px);
   margin-top: clamp(20px, 2.4vw, 34px);
 }
@@ -1059,19 +1059,66 @@
   grid-template-columns: 1fr 1fr;
   gap: 0.6em clamp(28px, 4vw, 60px);
 }
-#deleguer .dates {
+/* Le calendrier, une ligne par chantier et une couleur par temps de la campagne. */
+#deleguer .semaines {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
 }
-#deleguer .dates li {
-  padding-top: 14px;
-  box-shadow: inset 0 1px var(--prune);
+#deleguer .planning {
+  --mois: calc(100% / 4);
+  font-size: 1rem;
+  line-height: 1.15;
 }
-#deleguer .dates b {
-  display: block;
-  margin-bottom: 0.4em;
-  font: 400 clamp(23px, 1.7vw, 27px) / 1.1 var(--titre);
+#deleguer .planning > div {
+  display: grid;
+  grid-template-columns: 7.6em 1fr;
+  align-items: center;
+}
+#deleguer .planning > div > span:first-child {
+  font: 400 1.4em / 1.1 var(--titre);
+}
+#deleguer .planning .semaines {
+  padding-block: 4px;
+  background: repeating-linear-gradient(90deg, var(--filet) 0 1px, transparent 1px var(--mois));
+}
+#deleguer .planning b {
+  padding: 0 0 10px 10px;
+  font-weight: 400;
+}
+#deleguer .planning i {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  margin-inline: 2px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--blanc);
+  box-shadow: inset 0 0 0 1px var(--prune);
+  font-style: normal;
+}
+#deleguer .planning [data-phase] {
+  box-shadow: none;
+}
+#deleguer .exemple-devis [data-phase="0"] {
+  background: var(--jaune);
+}
+#deleguer .exemple-devis [data-phase="1"] {
+  background: var(--lilas);
+}
+#deleguer .exemple-devis [data-phase="2"] {
+  background: var(--prune);
+  color: var(--blanc);
+}
+#deleguer .exemple-devis [data-phase="3"] {
+  background: var(--rose);
+}
+/* Le planning est muet pour les lecteurs d'écran : la liste reste lue à sa place. */
+#deleguer .phases {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 #deleguer .exemple-devis .suite p {
   max-width: 36em;
@@ -1080,9 +1127,39 @@
   margin-top: 1.2em;
 }
 @media (max-width: 860px) {
+  #deleguer .planning {
+    display: none;
+  }
+  #deleguer .phases {
+    position: static;
+    display: grid;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  #deleguer .phases li {
+    padding: 18px;
+    border-radius: 6px;
+  }
+  #deleguer .phases h4 {
+    margin: 0 0 0.2em;
+    font: 400 28px / 1.1 var(--titre);
+  }
+  #deleguer .phases .semaines {
+    margin-block: 12px;
+  }
+  #deleguer .phases i {
+    grid-row: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: currentColor;
+  }
+  #deleguer .phases i:first-child {
+    opacity: 0.2;
+  }
   #deleguer .exemple-devis .cadre,
   #deleguer .reste ul,
-  #deleguer .dates,
   #deleguer .blocs > li {
     grid-template-columns: 1fr;
   }

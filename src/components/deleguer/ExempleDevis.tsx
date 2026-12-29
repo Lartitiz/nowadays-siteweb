@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { Reserver } from "@/components/deleguer/Sections";
 
 const TVA = 0.2;
@@ -41,6 +41,7 @@ const BLOCS = [
     titre: "Les emails et les supports",
     gain: "Tout est prêt, et tout dit la même chose.",
     taches: [
+      "La mise en place de votre outil d’emailing",
       "Trois newsletters de campagne",
       "Un bandeau à glisser dans vos emails",
       "Un flyer avec un QR code",
@@ -50,11 +51,12 @@ const BLOCS = [
   },
   {
     titre: "Les réseaux sociaux",
-    gain: "Vous ne cherchez plus quoi publier.",
+    gain: "Vous n’avez rien à publier vous-même.",
     taches: [
       "Vos comptes, prêts pour la campagne",
       "Le calendrier des publications",
-      "Dix publications, écrites et mises en page",
+      "Plusieurs vidéos, du tournage au montage",
+      "Leur publication sur vos comptes",
     ],
     prix: 1350,
   },
@@ -75,21 +77,88 @@ const POUR_VOUS = [
   "Transférer mes messages dans vos groupes",
   "Suivre les dons reçus",
   "Être là pendant vos événements",
+  "Demander leur accord aux personnes filmées",
 ];
 
-const DATES = [
+// Le calendrier compte seize semaines, d'octobre à janvier. « de » et « a » sont des semaines comprises.
+const SEMAINES = 16;
+const MOIS = ["Octobre", "Novembre", "Décembre", "Janvier"];
+const PHASES = [
   {
-    quand: "Dès votre accord",
-    quoi: "Le bandeau, pour que vos emails parlent déjà de la campagne.",
+    nom: "Préparer",
+    quand: "Début octobre",
+    quoi: "Le plan, la page de don, l’outil d’emailing et les messages pour vos relais. Le bandeau part dès votre accord.",
+    de: 1,
+    a: 2,
   },
-  { quand: "Début octobre", quoi: "Le plan, la page de don et les messages pour vos relais." },
-  { quand: "Mi-octobre à fin novembre", quoi: "Le lancement." },
   {
+    nom: "Lancer",
+    quand: "De mi-octobre à fin novembre",
+    quoi: "Les premiers emails, les vidéos et les messages de vos relais.",
+    de: 3,
+    a: 8,
+  },
+  {
+    nom: "Relancer",
     quand: "Décembre",
     quoi: "Les relances, et le rappel de la réduction d’impôt la dernière semaine.",
+    de: 9,
+    a: 12,
   },
-  { quand: "Janvier", quoi: "Le bilan, et ce qu’on garde pour l’année suivante." },
+  {
+    nom: "Faire le bilan",
+    quand: "Janvier",
+    quoi: "Le bilan, et ce qu’on garde pour l’année suivante.",
+    de: 13,
+    a: 16,
+  },
 ];
+// phase : le rang dans PHASES, qui donne la couleur. Sans phase, la barre court sur toute la campagne.
+const LIGNES: {
+  nom: string;
+  barres: { texte: string; de: number; a: number; phase?: number }[];
+}[] = [
+  { nom: "Le plan", barres: [{ texte: "Objectif, messages", de: 1, a: 2, phase: 0 }] },
+  {
+    nom: "La page de don",
+    barres: [
+      { texte: "Écriture", de: 1, a: 2, phase: 0 },
+      { texte: "En ligne jusqu’au 31 décembre", de: 3, a: 12 },
+    ],
+  },
+  {
+    nom: "Les relais",
+    barres: [
+      { texte: "Messages, kit", de: 1, a: 2, phase: 0 },
+      { texte: "Bénévoles et partenaires en parlent", de: 3, a: 8, phase: 1 },
+      { texte: "Je relance tout le monde", de: 9, a: 12, phase: 2 },
+    ],
+  },
+  {
+    nom: "Les emails",
+    barres: [
+      { texte: "Outil, bandeau", de: 1, a: 2, phase: 0 },
+      { texte: "Newsletter de lancement", de: 3, a: 8, phase: 1 },
+      { texte: "Relances et réduction d’impôt", de: 9, a: 12, phase: 2 },
+    ],
+  },
+  {
+    nom: "Les réseaux",
+    barres: [
+      { texte: "Vos comptes", de: 1, a: 2, phase: 0 },
+      { texte: "Vidéos en ligne", de: 3, a: 8, phase: 1 },
+      { texte: "Derniers rappels", de: 9, a: 12, phase: 2 },
+    ],
+  },
+  {
+    nom: "Le suivi",
+    barres: [
+      { texte: "Un point par semaine, pendant onze semaines", de: 2, a: 12 },
+      { texte: "Bilan offert", de: 13, a: 16, phase: 3 },
+    ],
+  },
+];
+const place = (de: number, a: number): CSSProperties => ({ gridColumn: `${de} / ${a + 1}` });
 
 const pourMoi = BLOCS.reduce((somme, { taches }) => somme + taches.length, 0);
 const enTout = pourMoi + POUR_VOUS.length;
@@ -220,11 +289,41 @@ export function ExempleDevis() {
 
           <section>
             <h3>Le calendrier</h3>
-            <ol className="dates">
-              {DATES.map(({ quand, quoi }) => (
-                <li key={quand}>
-                  <b>{quand}</b>
-                  {quoi}
+            {/* Sur grand écran, le planning. Au téléphone, les quatre temps l'un sous l'autre. */}
+            <div className="planning" aria-hidden="true">
+              <div>
+                <span />
+                <span className="semaines">
+                  {MOIS.map((mois, i) => (
+                    <b key={mois} style={place(i * 4 + 1, i * 4 + 4)}>
+                      {mois}
+                    </b>
+                  ))}
+                </span>
+              </div>
+              {LIGNES.map(({ nom, barres }) => (
+                <div key={nom}>
+                  <span>{nom}</span>
+                  <span className="semaines">
+                    {barres.map(({ texte, de, a, phase }) => (
+                      <i key={texte} data-phase={phase} style={place(de, a)}>
+                        {texte}
+                      </i>
+                    ))}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <ol className="phases">
+              {PHASES.map(({ nom, quand, quoi, de, a }, i) => (
+                <li key={nom} data-phase={i}>
+                  <h4>{nom}</h4>
+                  <p>{quand}</p>
+                  <span className="semaines" aria-hidden="true">
+                    <i style={place(1, SEMAINES)} />
+                    <i style={place(de, a)} />
+                  </span>
+                  <p>{quoi}</p>
                 </li>
               ))}
             </ol>
@@ -234,8 +333,6 @@ export function ExempleDevis() {
             <div>
               <dt>En plus, si vous le souhaitez</dt>
               <dd>
-                Une vidéo pour les réseaux&nbsp;: {euros(580)}&nbsp;HT ({ttc(580)}&nbsp;TTC).
-                <br />
                 La presse locale et spécialisée, du communiqué aux relances&nbsp;: {euros(510)}
                 &nbsp;HT ({ttc(510)}&nbsp;TTC).
               </dd>
