@@ -19,6 +19,11 @@ const RELATED: Record<string, string[]> = {
     "alternative-formation-instagram",
     "creatrice-ethique-communication",
   ],
+  "prix-campagne-communication-association": [
+    "agence-communication-engagee",
+    "visibilite-presse-partenariat",
+    "communication-ethique",
+  ],
   // Se faire accompagner, et aller chercher ses client·es
   "alternative-formation-instagram": [
     "agence-communication-engagee",

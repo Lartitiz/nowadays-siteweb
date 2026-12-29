@@ -1174,6 +1174,18 @@
 .da26:where(.interieur) .prose :is(h2, h3) + * {
   margin-top: 0.8em;
 }
+.da26:where(.interieur) .prose > ul {
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.da26:where(.interieur) .prose > ul li + li {
+  margin-top: 0.45em;
+}
+.da26:where(.interieur) .prose > ul .avec-puce {
+  display: flex;
+  gap: 0.6em;
+  margin-left: -1.1em;
+}
 /* Le gras n'existe que dans les textes longs, où il aide à parcourir. */
 .da26:where(.interieur) .prose strong {
   font-weight: 600;

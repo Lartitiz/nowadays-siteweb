@@ -506,3 +506,85 @@
     font-size: 13px;
   }
 }
+
+/* --- Prix d'une campagne : qui fait quoi ----------------------------------------- */
+.da26 .scp .scp-partage > li {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: center;
+  gap: 24px;
+  padding-block: 22px;
+}
+.da26 .scp .scp-partage > li + li {
+  border-top: 1px solid var(--filet);
+}
+.da26 .scp .scp-partage ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.da26 .scp .scp-partage ul li {
+  text-align: center;
+}
+.da26 .scp .scp-partage ul p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.da26 .scp .scp-partage span {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-inline: auto;
+  border-radius: 50%;
+  font-size: 16px;
+  line-height: 1;
+}
+.da26 .scp .scp-vous {
+  background: var(--prune);
+  color: var(--blanc);
+}
+.da26 .scp .scp-paye {
+  background: var(--lilas);
+  color: var(--prune);
+}
+
+/* --- Prix d'une campagne : le calcul ------------------------------------------------ */
+.da26 .scp .scp-calcul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 36px;
+  text-align: center;
+}
+.da26 .scp .scp-calcul p:first-child {
+  font-size: clamp(24px, 4cqi, 34px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.da26 .scp .scp-condition {
+  max-width: 34em;
+  margin: 24px auto 0;
+  font-size: 0.95em;
+  text-align: center;
+  text-wrap: balance;
+}
+@container scp (max-width: 560px) {
+  .da26 .scp .scp-partage > li {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .da26 .scp .scp-partage span {
+    width: 58px;
+    height: 58px;
+    font-size: 15px;
+  }
+  .da26 .scp .scp-partage ul p {
+    font-size: 14px;
+  }
+  .da26 .scp .scp-calcul {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

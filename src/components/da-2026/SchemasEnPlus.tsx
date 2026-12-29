@@ -589,6 +589,97 @@ export function SchemaIdee() {
   );
 }
 
+/* --- Prix d'une campagne : qui fait quoi --------------------------------------- */
+
+const PARTAGE_ETAPES = ["Plan", "Supports", "Relances", "Validation"];
+const PARTAGE = [
+  { nom: "Votre équipe seule", vous: [1, 1, 1, 1], prix: "Pas de prestation à payer" },
+  { nom: "Des freelances", vous: [1, 0, 1, 1], prix: "Environ 400 € par jour" },
+  { nom: "Une seule personne", vous: [0, 0, 0, 1], prix: "Dès 3 500 € HT chez moi" },
+  { nom: "Une agence", vous: [0, 0, 0, 1], prix: "15 000 € de budget médian" },
+];
+
+export function SchemaPartage() {
+  return (
+    <Schema
+      nom="partage"
+      titre={
+        <>
+          Qui fait quoi, <em>et pour combien&nbsp;?</em>
+        </>
+      }
+      intro="Plus il y a de ronds « vous », plus il vous faut du temps."
+    >
+      <ul className="scp-partage">
+        {PARTAGE.map((l) => (
+          <li key={l.nom}>
+            <div>
+              <p className="scp-nom">{l.nom}</p>
+              <p className="scp-petit">{typo(l.prix)}</p>
+            </div>
+            <ul>
+              {PARTAGE_ETAPES.map((e, i) => (
+                <li key={e}>
+                  <span className={l.vous[i] ? "scp-vous" : "scp-paye"}>
+                    {l.vous[i] ? "vous" : "payé"}
+                  </span>
+                  <p>{e}</p>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </Schema>
+  );
+}
+
+/* --- Prix d'une campagne : le calcul --------------------------------------------- */
+
+export function SchemaCalcul() {
+  return (
+    <Schema
+      nom="calcul"
+      titre={
+        <>
+          De votre objectif <em>aux personnes à toucher</em>
+        </>
+      }
+    >
+      <ol className="scp-calcul">
+        <li>
+          <p>{typo("6 000 €")}</p>
+          <p className="scp-petit">l’objectif de la campagne</p>
+        </li>
+        <li>
+          <p>{typo("150 dons")}</p>
+          <p className="scp-petit">{typo("si chaque don fait 40 €")}</p>
+        </li>
+        <li>
+          <p>{typo("15 000 visites")}</p>
+          <p className="scp-petit">si une visite sur cent donne</p>
+        </li>
+      </ol>
+      <Dessin l={1000} h={196}>
+        {Array.from({ length: 100 }, (_, i) => (
+          <circle
+            key={i}
+            cx={20 + (i % 25) * 40}
+            cy={20 + Math.floor(i / 25) * 52}
+            r={15}
+            fill={i === 62 ? PRUNE : LILAS}
+          />
+        ))}
+      </Dessin>
+      <p className="scp-condition">
+        {typo(
+          "Cent visites, un don. C’est un exemple inventé : remplacez ces chiffres par les vôtres.",
+        )}
+      </p>
+    </Schema>
+  );
+}
+
 /** Identifiant court (celui d'emplacements.json) → composant. */
 export const SCHEMAS_EN_PLUS = {
   message: SchemaMessage,
@@ -601,6 +692,8 @@ export const SCHEMAS_EN_PLUS = {
   ordre: SchemaOrdre,
   reponses: SchemaReponses,
   idee: SchemaIdee,
+  partage: SchemaPartage,
+  calcul: SchemaCalcul,
 } satisfies Record<string, ComponentType>;
 
 export type SchemaEnPlusId = keyof typeof SCHEMAS_EN_PLUS;

@@ -70,12 +70,13 @@ export async function buildSitemapXml(): Promise<string> {
   }
 
   try {
-    const { dateVersionDuSite } = await import("./articles-contenu.server");
+    const { articlesDuSiteSeul, dateVersionDuSite } = await import("./articles-contenu.server");
     const { data } = await supabaseAdmin
       .from("articles" as never)
       .select("slug, updated_at")
       .order("updated_at", { ascending: false });
-    for (const row of (data ?? []) as Array<{ slug: string; updated_at: string }>) {
+    const enBase = (data ?? []) as Array<{ slug: string; updated_at: string | null }>;
+    for (const row of [...enBase, ...articlesDuSiteSeul(enBase.map((a) => a.slug))]) {
       entries.push({
         path: `/blog/${row.slug}`,
         lastmod: (dateVersionDuSite(row.slug) ?? row.updated_at)?.slice(0, 10),

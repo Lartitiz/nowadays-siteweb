@@ -23,6 +23,8 @@ export type ArticleBlock =
   | { type: "phrase"; text: string; source?: string }
   // Un chiffre du texte, sorti en grand à côté de son explication.
   | { type: "chiffre"; valeur: string; text: string }
+  // Liste à puces. Un émoji en tête de ligne remplace la puce.
+  | { type: "liste"; items: string[] }
   // Schéma dessiné dans le code (SchemasArticles.tsx et SchemasEnPlus.tsx).
   | { type: "schema"; id: string }
   // Appel à l'action au fil du texte : une phrase et un bouton.
@@ -61,8 +63,12 @@ export const listArticles = createServerFn({ method: "GET" }).handler(
       .select("slug, title, excerpt, cover_url, cover_alt, author, published_at")
       .order("published_at", { ascending: false });
     if (error) throw new Error(error.message);
-    const { avecVersionDuSite } = await import("./articles-contenu.server");
-    return ((data ?? []) as unknown as ArticleListItem[]).map((a) => {
+    const { articlesDuSiteSeul, avecVersionDuSite } = await import("./articles-contenu.server");
+    const enBase = (data ?? []) as unknown as ArticleListItem[];
+    const tous = [...enBase, ...articlesDuSiteSeul(enBase.map((a) => a.slug))].sort(
+      (a, b) => Date.parse(b.published_at) - Date.parse(a.published_at),
+    );
+    return tous.map((a) => {
       const { slug, title, excerpt, cover_url, cover_alt, author, published_at, content } =
         avecVersionDuSite<ArticleListItem & Partial<Pick<ArticleFull, "content">>>(a);
       const minutes = content && minutesDeLecture(content);
@@ -82,7 +88,7 @@ export const getArticleBySlug = createServerFn({ method: "GET" })
       .eq("slug", data.slug)
       .maybeSingle();
     if (error) throw new Error(error.message);
-    if (!row) return null;
-    const { avecVersionDuSite } = await import("./articles-contenu.server");
+    const { articlesDuSiteSeul, avecVersionDuSite } = await import("./articles-contenu.server");
+    if (!row) return articlesDuSiteSeul([]).find((a) => a.slug === data.slug) ?? null;
     return avecVersionDuSite(row as unknown as ArticleFull);
   });
