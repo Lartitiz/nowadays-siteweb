@@ -1,9 +1,12 @@
+import type { ComponentType } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 
 import { Articles } from "@/components/da-2026/Articles";
 import { Bande, DeuxPortes, Fin, Tete, typo } from "@/components/da-2026/Briques";
 import { Da26Layout } from "@/components/da-2026/Da26Layout";
+import { SCHEMAS_ARTICLES } from "@/components/da-2026/SchemasArticles";
+import { SCHEMAS_EN_PLUS } from "@/components/da-2026/SchemasEnPlus";
 import { RichText } from "@/components/site/RichText";
 import { pickRelated } from "@/lib/articles-related";
 import {
@@ -15,6 +18,10 @@ import {
 import { dateFr } from "@/lib/date-fr";
 import { imageSize } from "@/lib/image-sizes";
 import { absoluteUrl } from "@/lib/site";
+import schemasArticlesCss from "@/styles/da-2026/schemas-articles.css?url";
+import schemasEnPlusCss from "@/styles/da-2026/schemas-en-plus.css?url";
+
+const SCHEMAS: Record<string, ComponentType> = { ...SCHEMAS_ARTICLES, ...SCHEMAS_EN_PLUS };
 
 const articleQueryOptions = (slug: string) =>
   queryOptions({
@@ -29,10 +36,13 @@ const relatedQueryOptions = queryOptions({
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ context, params }) => {
-    const article = await context.queryClient.ensureQueryData(articleQueryOptions(params.slug));
+    // La liste sert aux « à lire aussi ». On l'attend : sinon la page entière part
+    // cachée du serveur, et reste vide sans JavaScript.
+    const [article] = await Promise.all([
+      context.queryClient.ensureQueryData(articleQueryOptions(params.slug)),
+      context.queryClient.ensureQueryData(relatedQueryOptions).catch(() => null),
+    ]);
     if (!article) throw notFound();
-    // Pré-charger la liste pour les "articles récents" (best effort)
-    void context.queryClient.ensureQueryData(relatedQueryOptions);
     return { article };
   },
   head: ({ loaderData }) => {
@@ -100,7 +110,11 @@ export const Route = createFileRoute("/blog/$slug")({
     };
     return {
       meta,
-      links: [{ rel: "canonical", href: absoluteUrl(`/blog/${a.slug}`) }],
+      links: [
+        { rel: "canonical", href: absoluteUrl(`/blog/${a.slug}`) },
+        { rel: "stylesheet", href: schemasEnPlusCss },
+        { rel: "stylesheet", href: schemasArticlesCss },
+      ],
       scripts: [
         { type: "application/ld+json", children: JSON.stringify(articleSchema) },
         { type: "application/ld+json", children: JSON.stringify(breadcrumbs) },
@@ -202,6 +216,26 @@ function renderBlock(b: ArticleBlock, i: number) {
       </table>
     );
   }
+  if (b.type === "schema") {
+    const Schema = SCHEMAS[b.id];
+    return Schema ? <Schema key={i} /> : null;
+  }
+  if (b.type === "cta") {
+    const externe = b.href.startsWith("http");
+    return (
+      <div key={i} className="appel">
+        <p>{typo(b.text)}</p>
+        <a
+          className="pill solid small"
+          href={b.href}
+          target={externe ? "_blank" : undefined}
+          rel={externe ? "noopener noreferrer" : undefined}
+        >
+          {typo(b.label)}
+        </a>
+      </div>
+    );
+  }
   if (b.type === "button") {
     const externe = b.href.startsWith("http");
     return (
@@ -250,7 +284,11 @@ function ArticlePage() {
         </p>
       </Tete>
       {article.cover_url && (
-        <div className="portrait">
+        <div
+          className={
+            article.cover_url.endsWith("-couverture.webp") ? "portrait dessinee" : "portrait"
+          }
+        >
           <img
             src={article.cover_url}
             alt={article.cover_alt ?? ""}
