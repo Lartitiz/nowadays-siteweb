@@ -21,6 +21,7 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/formation-gratuite-instagram", changefreq: "monthly", priority: "0.7" },
   { path: "/template-branding", changefreq: "monthly", priority: "0.7" },
   { path: "/plan-communication", changefreq: "monthly", priority: "0.7" },
+  { path: "/template-calendrier-editorial", changefreq: "monthly", priority: "0.7" },
   { path: "/piocher", changefreq: "monthly", priority: "0.6" },
   { path: "/traducteur-jargon", changefreq: "monthly", priority: "0.6" },
 ];
