@@ -38,14 +38,14 @@ const data: CaseStudyData = {
     paragraphs: [
       "Emmaüs Défi, connu pour son engagement envers les personnes en situation de précarité, voulait renforcer son impact réel et toucher le cœur de sa communauté.",
       "L'idée ? Augmenter la proximité et créer plus d'interactions sur les réseaux. Bref, du vrai lien, pas juste des likes.",
-      "Donner aux communicants d'Emmaüs Défi les clés d'un personal branding efficace : parce que derrière chaque marque engagée, il y a des humains. En racontant leur propre histoire, ils renforcent l'authenticité de l'organisation, créent plus de proximité et augmentent l'engagement.",
+      "Donner aux communicant·es d'Emmaüs Défi les clés d'un personal branding efficace : parce que derrière chaque marque engagée, il y a des humains. En racontant leur propre histoire, ils renforcent l'authenticité de l'organisation, créent plus de proximité et augmentent l'engagement.",
     ],
   },
   solutions: [
     {
       title: "Un atelier de personal branding",
       paragraphs: [
-        "En une demi-journée, j'ai accompagné les communicants d'Emmaüs Défi à développer leur personal branding. L'objectif : leur apprendre à incarner les valeurs de l'organisation de manière authentique et engageante.",
+        "En une demi-journée, j'ai accompagné les communicant·es d'Emmaüs Défi à développer leur personal branding. L'objectif : leur apprendre à incarner les valeurs de l'organisation de manière authentique et engageante.",
       ],
     },
     {
