@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { Reserver } from "@/components/deleguer/Sections";
 
 const TVA = 0.2;
@@ -190,10 +190,22 @@ function Etoile() {
 export function ExempleDevis() {
   const dialogue = useRef<HTMLDialogElement>(null);
 
+  // Les articles du blog renvoient vers /cooperative-asso#exemple-de-devis : le devis s'ouvre seul.
+  useEffect(() => {
+    const ouvrir = () => {
+      const d = dialogue.current;
+      if (window.location.hash === "#exemple-de-devis" && d && !d.open) d.showModal();
+    };
+    ouvrir();
+    window.addEventListener("hashchange", ouvrir);
+    return () => window.removeEventListener("hashchange", ouvrir);
+  }, []);
+
   return (
     <>
       <button
         type="button"
+        id="exemple-de-devis"
         className="pill solid"
         aria-haspopup="dialog"
         onClick={() => dialogue.current?.showModal()}
