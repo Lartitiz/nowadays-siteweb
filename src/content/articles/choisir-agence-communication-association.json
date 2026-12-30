@@ -194,6 +194,10 @@
       "text": "👉 Bonjour,\n\nNous sommes [nom de l’association], à [ville]. Nous [ce que vous faites, en une phrase].\n\nNous cherchons une agence pour [votre objectif], avant le [date].\n\nNous voulons toucher [les personnes à qui vous vous adressez].\n\nNous avons déjà [un site, une liste d’adresses, des photos, des bénévoles disponibles].\n\nNotre budget est de [montant ou fourchette], TTC.\n\n[Prénom et nom] suit le projet. Le conseil d’administration décide le [date].\n\nEst-ce que cette mission est pour vous ? Si oui, comment vous y prendriez-vous ?"
     },
     {
+      "type": "schema",
+      "id": "brief"
+    },
+    {
       "type": "p",
       "text": "La dernière question est la plus utile."
     },
@@ -240,6 +244,10 @@
     {
       "type": "p",
       "text": "C’est là qu’on voit s’il manque du monde."
+    },
+    {
+      "type": "schema",
+      "id": "manque"
     },
     {
       "type": "p",
@@ -304,6 +312,10 @@
     {
       "type": "p",
       "text": "Ce qui donne envie de donner, c’est de comprendre ce qu’on fait en donnant."
+    },
+    {
+      "type": "schema",
+      "id": "affiches"
     },
     {
       "type": "p",
@@ -525,6 +537,10 @@
     {
       "type": "p",
       "text": "Si cette personne bloque, demandez à l’agence de réécrire le passage."
+    },
+    {
+      "type": "schema",
+      "id": "ligne-devis"
     },
     {
       "type": "h3",

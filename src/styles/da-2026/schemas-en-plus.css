@@ -631,3 +631,126 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Choisir une agence : le message rempli ------------------------------------------- */
+.da26 .scp .scp-mail {
+  max-width: 620px;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--filet);
+  border-radius: 12px;
+}
+.da26 .scp .scp-mail > p {
+  padding: 16px clamp(20px, 4.4cqi, 32px);
+  background: var(--lilas);
+}
+.da26 .scp .scp-mail > div {
+  display: grid;
+  gap: 0.9em;
+  padding: 24px clamp(20px, 4.4cqi, 32px) 28px;
+}
+.da26 .scp .scp-mail mark {
+  padding: 0.1em 0.12em;
+  border-radius: 4px;
+  background: var(--beurre);
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* --- Choisir une agence : le monde qui manque ------------------------------------------ */
+.da26 .scp .scp-canaux {
+  display: flex;
+  gap: 6px;
+}
+.da26 .scp .scp-canaux li {
+  flex-basis: 0;
+}
+.da26 .scp .scp-canaux span {
+  display: block;
+  height: 84px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  background: var(--lilas);
+}
+.da26 .scp .scp-canaux li:last-child span {
+  border: 2px dashed var(--prune);
+  background: none;
+}
+
+/* --- Choisir une agence : deux affiches, deux lignes de devis -------------------------- */
+.da26 .scp :is(.scp-affiches, .scp-devis) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.da26 .scp :is(.scp-affiches, .scp-devis) > li {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 14px;
+}
+.da26 .scp .scp-affiches > li {
+  text-align: center;
+}
+.da26 .scp .scp-affiches > li > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  aspect-ratio: 3 / 4;
+  padding: 36px 24px 28px;
+  background: var(--brume);
+}
+.da26 .scp .scp-affiches > li:last-child > div {
+  background: var(--beurre);
+}
+.da26 .scp .scp-affiches > li > div > p:first-child {
+  font: 400 clamp(32px, 5.6cqi, 42px) / 1.06 var(--titre);
+  text-wrap: balance;
+}
+.da26 .scp .scp-affiches svg {
+  max-width: 240px;
+  margin-inline: auto;
+}
+.da26 .scp .scp-devis > li > div {
+  padding: 24px;
+  border: 1px solid var(--filet);
+  border-radius: 12px;
+}
+.da26 .scp .scp-devis > li > div > * + * {
+  margin-top: 14px;
+}
+.da26 .scp .scp-devis > li > div > p:last-child {
+  font-weight: 600;
+}
+.da26 .scp .scp-devis > li:last-child > div {
+  background: var(--lilas);
+}
+.da26 .scp .scp-devis ul li {
+  padding-block: 7px;
+  border-top: 1px solid var(--filet);
+  line-height: 1.35;
+}
+@container scp (max-width: 560px) {
+  .da26 .scp :is(.scp-affiches, .scp-devis) {
+    grid-template-columns: 1fr;
+  }
+  .da26 .scp .scp-canaux {
+    display: grid;
+    gap: 14px;
+  }
+  .da26 .scp .scp-canaux li {
+    display: grid;
+    grid-template-columns: 1fr 3.2em 1.5fr;
+    align-items: center;
+    gap: 12px;
+  }
+  .da26 .scp .scp-canaux span {
+    width: var(--part);
+    height: 40px;
+    margin: 0;
+  }
+  .da26 .scp .scp-canaux .scp-petit {
+    margin: 0;
+  }
+}

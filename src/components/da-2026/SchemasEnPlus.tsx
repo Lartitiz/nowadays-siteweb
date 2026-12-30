@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useState, type ChangeEvent, type ComponentType, type ReactNode } from "react";
 import { typo } from "@/components/da-2026/Briques";
 
@@ -808,6 +809,182 @@ export function SchemaInterlocuteur() {
   );
 }
 
+/* --- Choisir une agence : les exemples d'une même association inventée ----------------- */
+
+const MAIL = [
+  [
+    "Nous sommes ",
+    "Deux Roues et Demie",
+    ". Nous ",
+    "réparons des vélos avec leurs propriétaires",
+    ".",
+  ],
+  [
+    "Nous cherchons une agence pour ",
+    "trouver 80 nouvelles adhésions",
+    ", avant le ",
+    "1er\u00a0septembre",
+    ".",
+  ],
+  ["Nous voulons toucher ", "les gens du coin qui ont un vélo cassé au garage", "."],
+  ["Nous avons déjà ", "300 adresses email, des photos et quatre bénévoles le samedi", "."],
+  ["Notre budget est de ", "4 500 à 5 500 €", ", TTC."],
+  ["", "Camille", " suit le projet. Le conseil d’administration décide le ", "12\u00a0mars", "."],
+  ["Est-ce que cette mission est pour vous ? Si oui, comment vous y prendriez-vous ?"],
+];
+
+export function SchemaBrief() {
+  return (
+    <Schema
+      nom="brief"
+      titre={
+        <>
+          Le même message, <em>une fois rempli</em>
+        </>
+      }
+      intro="L’association est inventée. En jaune, ce qu’elle a complété."
+    >
+      <div className="scp-mail">
+        <p>{typo("Objet : 80 adhésions avant septembre")}</p>
+        <div>
+          <p>Bonjour,</p>
+          {MAIL.map((ligne) => (
+            <p key={ligne.join("")}>
+              {ligne.map((t, i) => (i % 2 ? <mark key={t}>{typo(t)}</mark> : typo(t)))}
+            </p>
+          ))}
+        </div>
+      </div>
+    </Schema>
+  );
+}
+
+const CANAUX = [
+  { nom: "Vos emails", combien: 300 },
+  { nom: "Le marché du samedi", combien: 400 },
+  { nom: "Les associations amies", combien: 500 },
+  { nom: "Il manque", combien: 400 },
+];
+
+export function SchemaManque() {
+  return (
+    <Schema
+      nom="manque"
+      titre={
+        <>
+          Est-ce qu’il manque <em>du monde&nbsp;?</em>
+        </>
+      }
+      intro="Notre association inventée veut 80 adhésions. Si une personne sur vingt adhère, elle doit en toucher 1 600."
+    >
+      <ul className="scp-canaux">
+        {CANAUX.map((c) => (
+          <li
+            key={c.nom}
+            style={{ flexGrow: c.combien, "--part": `${c.combien / 5}%` } as CSSProperties}
+          >
+            <span aria-hidden="true" />
+            <p className="scp-nom">{c.combien}</p>
+            <p className="scp-petit">{c.nom}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="scp-condition">
+        {typo(
+          "Il manque 400 personnes : on ajoute un canal, ou on baisse l’objectif. Ces chiffres sont inventés, mettez les vôtres.",
+        )}
+      </p>
+    </Schema>
+  );
+}
+
+export function SchemaAffiches() {
+  return (
+    <Schema
+      nom="affiches"
+      titre={
+        <>
+          La même affiche, <em>avec un autre message</em>
+        </>
+      }
+      intro="Deux affiches inventées, pour la même association de réparation de vélos."
+    >
+      <ul className="scp-affiches">
+        <li>
+          <div>
+            <p>Nous avons besoin de vous&nbsp;!</p>
+            <p>Adhérez à l’association.</p>
+          </div>
+          <p className="scp-petit">Elle parle de ce qui manque à l’association.</p>
+        </li>
+        <li>
+          <div>
+            <p>
+              Votre vélo dort au garage&nbsp;? <em>On le répare avec vous.</em>
+            </p>
+            <Dessin l={300} h={170}>
+              <g
+                fill="none"
+                stroke={PRUNE}
+                strokeWidth={7}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx={68} cy={112} r={50} />
+                <circle cx={232} cy={112} r={50} />
+                <path d="M68 112 L112 48 L202 48 L142 112 Z M142 112 L104 30 M232 112 L196 22 L222 18 M88 28 H120" />
+              </g>
+            </Dessin>
+            <p>Adhérez, et venez samedi matin.</p>
+          </div>
+          <p className="scp-petit">Elle dit ce que la personne va pouvoir faire.</p>
+        </li>
+      </ul>
+    </Schema>
+  );
+}
+
+export function SchemaLigneDevis() {
+  return (
+    <Schema
+      nom="ligne-devis"
+      titre={
+        <>
+          Une ligne de devis, <em>floue ou claire</em>
+        </>
+      }
+      intro="La première est inventée. La deuxième vient de mon exemple de devis."
+    >
+      <ul className="scp-devis">
+        <li>
+          <div>
+            <p className="scp-nom">Communication digitale</p>
+            <p>Forfait</p>
+            <p>{typo("1 500 €")}</p>
+          </div>
+          <p className="scp-petit">
+            {typo("Combien de supports ? Qui les écrit ? Le prix est-il HT ou TTC ?")}
+          </p>
+        </li>
+        <li>
+          <div>
+            <p className="scp-nom">Les emails et les supports</p>
+            <ul>
+              <li>La mise en place de votre outil d’emailing</li>
+              <li>Trois newsletters de campagne</li>
+              <li>Un bandeau à glisser dans vos emails</li>
+              <li>Un flyer avec un QR code</li>
+              <li>Un visuel à projeter pendant vos événements</li>
+            </ul>
+            <p>{typo("550 € HT, soit 660 € TTC")}</p>
+          </div>
+          <p className="scp-petit">Tout le bureau peut dire ce que l’agence va faire.</p>
+        </li>
+      </ul>
+    </Schema>
+  );
+}
+
 /** Identifiant court (celui d'emplacements.json) → composant. */
 export const SCHEMAS_EN_PLUS = {
   message: SchemaMessage,
@@ -824,6 +1001,10 @@ export const SCHEMAS_EN_PLUS = {
   calcul: SchemaCalcul,
   parcours: SchemaParcours,
   interlocuteur: SchemaInterlocuteur,
+  brief: SchemaBrief,
+  manque: SchemaManque,
+  affiches: SchemaAffiches,
+  "ligne-devis": SchemaLigneDevis,
 } satisfies Record<string, ComponentType>;
 
 export type SchemaEnPlusId = keyof typeof SCHEMAS_EN_PLUS;
