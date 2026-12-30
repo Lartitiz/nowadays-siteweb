@@ -1396,9 +1396,60 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.12em;
 }
+/* Questions fréquentes : un aplat lilas, la question ouverte devient une carte blanche. */
+.da26:where(.interieur) .prose .faq-article {
+  margin-block: clamp(56px, 5vw, 96px);
+  padding: clamp(36px, 3.6vw, 68px) clamp(24px, 3vw, 56px) clamp(24px, 3vw, 56px);
+  border-radius: 14px;
+  background: var(--lilas);
+}
+.da26:where(.interieur) .prose .faq-article h2 {
+  margin-bottom: 0.6em;
+  font-size: clamp(42px, 4.4vw, 84px);
+  text-align: center;
+}
+.da26:where(.interieur) .prose .faq-article details {
+  margin: 0;
+  padding-inline: clamp(16px, 1.8vw, 34px);
+  border-radius: 12px;
+}
+.da26:where(.interieur) .prose .faq-article details:not([open]) + details:not([open]) {
+  border-top: 1px solid var(--filet);
+  border-radius: 0;
+}
+.da26:where(.interieur) .prose .faq-article details[open] {
+  margin-block: 8px;
+  background: var(--blanc);
+}
+.da26:where(.interieur) .prose .faq-article summary {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding-block: 0.95em;
+  cursor: pointer;
+}
+.da26:where(.interieur) .prose .faq-article summary h3 {
+  margin: 0;
+  font-size: clamp(25px, 2vw, 38px);
+  text-wrap: balance;
+}
+.da26:where(.interieur) .prose .faq-article summary:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+.da26:where(.interieur) .prose .faq-article details > div {
+  max-width: 34em;
+  padding-bottom: 1.5em;
+}
+.da26:where(.interieur) .prose .faq-article details > div > * + * {
+  margin-top: 0.8em;
+}
 /* Images et tableaux débordent à droite, dans la place laissée libre. */
 @media (min-width: 1051px) {
-  .da26:where(.interieur) .prose :is(figure, table) {
+  .da26:where(.interieur) .prose :is(figure, table, .faq-article) {
     width: max(100%, min(100% + 9em, 100vw - 2 * var(--x) - var(--sommaire) - var(--ecart) - 20px));
   }
 }
