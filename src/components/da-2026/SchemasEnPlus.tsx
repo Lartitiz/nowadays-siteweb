@@ -815,6 +815,8 @@ const MAIL = [
   [
     "Nous sommes ",
     "Deux Roues et Demie",
+    ", à ",
+    "Sainte-Rustine",
     ". Nous ",
     "réparons des vélos avec leurs propriétaires",
     ".",
@@ -827,9 +829,15 @@ const MAIL = [
     ".",
   ],
   ["Nous voulons toucher ", "les gens du coin qui ont un vélo cassé au garage", "."],
-  ["Nous avons déjà ", "300 adresses email, des photos et quatre bénévoles le samedi", "."],
+  ["Nous avons déjà ", "300 adresses email, des photos et quatre bénévoles le mercredi", "."],
   ["Notre budget est de ", "4 500 à 5 500 €", ", TTC."],
-  ["", "Camille", " suit le projet. Le conseil d’administration décide le ", "12\u00a0mars", "."],
+  [
+    "",
+    "Camille Petit",
+    " suit le projet. Le conseil d’administration décide le ",
+    "12\u00a0mars",
+    ".",
+  ],
   ["Est-ce que cette mission est pour vous ? Si oui, comment vous y prendriez-vous ?"],
 ];
 
@@ -860,7 +868,7 @@ export function SchemaBrief() {
 }
 
 const CANAUX = [
-  { nom: "Vos emails", combien: 300 },
+  { nom: "Ses emails", combien: 300 },
   { nom: "Le marché du samedi", combien: 400 },
   { nom: "Les associations amies", combien: 500 },
   { nom: "Il manque", combien: 400 },
@@ -935,7 +943,7 @@ export function SchemaAffiches() {
                 <path d="M68 112 L112 48 L202 48 L142 112 Z M142 112 L104 30 M232 112 L196 22 L222 18 M88 28 H120" />
               </g>
             </Dessin>
-            <p>Adhérez, et venez samedi matin.</p>
+            <p>Adhérez, et venez mercredi après-midi.</p>
           </div>
           <p className="scp-petit">Elle dit ce que la personne va pouvoir faire.</p>
         </li>
