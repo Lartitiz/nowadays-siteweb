@@ -294,6 +294,47 @@ function renderBlock(b: ArticleBlock, i: number) {
   );
 }
 
+type Bloc = { b: ArticleBlock; i: number };
+
+/** « Questions fréquentes » : chaque question se déplie, la première est ouverte. */
+function Faq({ titre, blocs }: { titre: string; blocs: Bloc[] }) {
+  const questions: Array<{ q: string; reponse: Bloc[] }> = [];
+  for (const bloc of blocs) {
+    if (bloc.b.type === "h3") questions.push({ q: bloc.b.text, reponse: [] });
+    else questions.at(-1)?.reponse.push(bloc);
+  }
+  const id = ancre(titre);
+  return (
+    <section className="faq-article" aria-labelledby={id}>
+      <h2 id={id}>{avecAccent(typo(titre), "fréquentes")}</h2>
+      {questions.map(({ q, reponse }, n) => (
+        <details key={q} open={n === 0}>
+          <summary>
+            {/* Le caractère invisible empêche de couper « faut-il » en fin de ligne. */}
+            <h3>{typo(q).replace(/-/g, "-\u2060")}</h3>
+          </summary>
+          <div>{reponse.map(({ b, i }) => renderBlock(b, i))}</div>
+        </details>
+      ))}
+    </section>
+  );
+}
+
+/** Le texte de l'article, où la partie « Questions fréquentes » devient un bloc à part. */
+function renderContenu(content: ArticleBlock[]) {
+  const debut = content.findIndex((b) => b.type === "h2" && /^questions fréquentes/i.test(b.text));
+  const titre = content[debut];
+  if (titre?.type !== "h2" || content[debut + 1]?.type !== "h3") return content.map(renderBlock);
+  const suivant = content.findIndex((b, i) => i > debut && b.type === "h2");
+  const fin = suivant === -1 ? content.length : suivant;
+  const blocs = content.map((b, i) => ({ b, i }));
+  return [
+    ...blocs.slice(0, debut).map(({ b, i }) => renderBlock(b, i)),
+    <Faq key="faq" titre={titre.text} blocs={blocs.slice(debut + 1, fin)} />,
+    ...blocs.slice(fin).map(({ b, i }) => renderBlock(b, i)),
+  ];
+}
+
 function ArticlePage() {
   const { slug } = Route.useParams();
   const { data: article } = useSuspenseQuery(articleQueryOptions(slug));
@@ -350,7 +391,7 @@ function ArticlePage() {
               </ul>
             </section>
           )}
-          {article.content.map(renderBlock)}
+          {renderContenu(article.content)}
         </article>
       </div>
 
